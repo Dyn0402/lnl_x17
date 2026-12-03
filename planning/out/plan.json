@@ -2259,13 +2259,13 @@
    "r": "No H₂⁺ beam on the CN, so no 441 keV calibration",
    "l": "med",
    "i": "med",
-   "m": "3 Dec (PF): the CN can provide it but 0.883 MV is at its limit; a one-day test on the 15° line is planned. Without it the H₂⁺ day is also at 1.10 MeV (the request stays 8 beam days). The energy scale then comes from the 18.15 MeV pairs; the run loses its transition without an expected anomaly, the in-beam film thickness from the 1.10 MeV / 441 keV yield ratio (fallback: 478 keV PIGE, T4) and the direct test of the holder's opposite-arm conversions at 17.64 MeV (a third of the 441 keV pairs, R14)."
+   "m": "3 Dec (PF): the CN can provide it but 0.883 MV is at its limit; a one-day test on the 15° line is planned. Without it the H₂⁺ day is also at 1.10 MeV (the request stays 9 beam days). The energy scale then comes from the 18.15 MeV pairs; the run loses its transition without an expected anomaly, the in-beam film thickness from the 1.10 MeV / 441 keV yield ratio (fallback: 478 keV PIGE, T4) and the direct test of the holder's opposite-arm conversions at 17.64 MeV (a third of the 441 keV pairs, R14)."
   },
   {
    "r": "CN gives fewer beam hours than assumed (18 h per beam day) or a shorter block",
    "l": "low",
    "i": "med",
-   "m": "PF (26 Nov): the CN can run 24/24 incl. weekends; the plan already counts 18 h of beam per day (75 %) as a safety factor. 8 beam days give 106 h at 1.10 MeV: 2.8 × R(ATOMKI) (L19). The reach scales as the square root of the hours: at 8 h per working day (the old assumption) it would be 4.3 ×."
+   "m": "PF (26 Nov): the CN can run 24/24 incl. weekends; the plan already counts 18 h of beam per day (75 %) as a safety factor. 9 beam days (8 + the energy calibration, PF 3 Dec) give 106 h at 1.10 MeV: 2.8 × R(ATOMKI) (L19). The reach scales as the square root of the hours: at 8 h per working day (the old assumption) it would be 4.3 ×."
   },
   {
    "r": "The built Cu hemisphere limits the physics reach",
@@ -2307,7 +2307,7 @@
    "r": "Not ready by July: only ~5 months from the PAC (late Jan) to the end of the allocation period (30 Jul 2027)",
    "l": "med",
    "i": "high",
-   "m": "Moved from H2 2027 to June–July on 25 Nov (the call covers 20 Feb – 30 Jul). Go/no-go on cosmics by 14 May; B's window and the DREAM loan asked before the PAC (M1, M2); the hardware asks go out in December. If the go/no-go fails, ask LNL to move the 8 days to the next period (autumn 2027, after the August closure)."
+   "m": "Moved from H2 2027 to June–July on 25 Nov (the call covers 20 Feb – 30 Jul). Go/no-go on cosmics by 14 May; B's window and the DREAM loan asked before the PAC (M1, M2); the hardware asks go out in December. If the go/no-go fails, ask LNL to move the 9 days to the next period (autumn 2027, after the August closure)."
   },
   {
    "r": "Proposal deadline missed (next call ~a year later)",
@@ -3254,29 +3254,35 @@
   {
    "day": "before",
    "E_p": "—",
-   "what": "Installation weeks, VERTICAL pair: ≥ 3 nights of cosmics with the full trigger. Measures the arm-to-arm time of flight (σ_t), each arm's MIP gain and the rejection of every cosmic veto, in the worst geometry",
+   "what": "Installation week in another LNL laboratory (no beam time), VERTICAL pair: one week of cosmics with the full trigger. Measures the arm-to-arm time of flight (σ_t), each arm's MIP gain and the rejection of every cosmic veto, in the worst geometry",
    "beam": "off"
   },
   {
    "day": "1",
+   "E_p": "—",
+   "what": "Energy calibration of the accelerator (PF, 3 Dec)",
+   "beam": "on"
+  },
+  {
+   "day": "2",
    "E_p": "1.10 MeV",
    "what": "Roll to the HORIZONTAL pair. Beam on target at low current; current scan 0.05 → 1 µA (~2 h): trigger rates, DREAM live time, Micromegas occupancy, singles; γ-yield reference (BaF₂ monitor); then ~16 h in the 18.15 MeV region",
    "beam": "on"
   },
   {
-   "day": "2",
+   "day": "3",
    "E_p": "0.441 MeV",
    "what": "H₂⁺ at 0.883 MV (two 0.441 MeV protons), IF the CN can provide it: 17.64 MeV M1 IPC, ~160 selected beam pairs in the beam day (a third external conversions, run L19; rate to ~9 %), opening-angle shape, energy scale and the holder's conversions at 17.64 MeV; the 1.10 MeV / 441 keV γ₀ yield ratio gives the film thickness. Otherwise this day is at 1.10 MeV",
    "beam": "on"
   },
   {
-   "day": "3–7",
+   "day": "4–8",
    "E_p": "1.10 MeV",
-   "what": "18.15 MeV region: IPC spectrum, X17 window (90 h; 106 h = 5.9 beam days with day 1); γ-yield check each day",
+   "what": "18.15 MeV region: IPC spectrum, X17 window (90 h; 106 h = 5.9 beam days with day 2); γ-yield check each day",
    "beam": "on"
   },
   {
-   "day": "8",
+   "day": "9",
    "E_p": "1.10 MeV",
    "what": "Arms ADJACENT (90°): small-angle IPC and external conversions (~1,100 pairs in the beam day)",
    "beam": "on"

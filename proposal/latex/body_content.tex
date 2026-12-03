@@ -50,10 +50,19 @@ result~\cite{MEG24}. PADME found a small excess near 16.9~MeV in $e^+e^-$
 annihilation, with a global significance of about $2\sigma$~\cite{PADME25}. In 2026, a simulation by members of MEG~II showed that cosmic muons produce a peak near
 $140^\circ$ in models of the ATOMKI spectrometers. For the five-arm spectrometer under typical ATOMKI running conditions,
 these cosmic-ray coincidences are more frequent than the internal pair creation (IPC) pairs in the signal window~\cite{MEG26}.
+The peak comes from the geometry of these spectrometers and from their event selection. The ATOMKI spectrometers are
+rings of five or six small telescopes at fixed angles around the target. A muon that crosses two telescopes
+$120^\circ$ apart is reconstructed near $140^\circ$, and the energy-sum cut selects these muons~\cite{MEG26}. The same
+discrete geometry gives the opening-angle acceptance sharp peaks and edge effects, as the ATOMKI group showed when it
+designed its spectrometer~\cite{Gul16}. However, the cosmic-ray simulation does not explain all the ATOMKI results.
 
-A measurement that settles the question must therefore calibrate its angular response on a transition with no
-anomaly. Its acceptance must also be large for adequate statistics.
-The MX17 apparatus was designed for these requirements. It took data in 2026 at CERN n\_TOF, where it searches for
+A measurement that settles the question therefore needs an apparatus with a geometry different from the ATOMKI one,
+and it must account properly for the cosmic-ray background. It must also calibrate its angular response on a
+transition with no anomaly, and its acceptance must be large for adequate statistics.
+The MX17 apparatus was designed for these requirements. Its arms are large flat detectors, each covering about
+$90^\circ$ around the target. For this reason its acceptance changes smoothly with the opening angle, without the
+regular structure of a ring of small telescopes (Fig.~\ref{fig:acc}(a)), and the cosmic-ray pairs are spread over a
+broad range of angles, without a narrow peak (Fig.~\ref{fig:pred}(a)). It took data in 2026 at CERN n\_TOF, where it searches for
 \Xs{} in $^3$He$(n,e^+e^-)^4$He~\cite{Gus25,Mas26}. Our goal is a four-arm \Xs{} experiment at LNL on \Li\pee\Be{}, which we
 plan to propose for late 2027.
 
@@ -78,7 +87,8 @@ At LNL the beam, the target and the $\gamma$-ray rates are new compared to n\_TO
 beam, with the TPC faces at 20~cm from the target (Fig.~\ref{fig:setup}(c)). The opening angle of a pair is the angle
 between its two TPC segments, as seen from the target. As at n\_TOF, the trigger is a 20~ns coincidence of the SiPM wall
 and a plastic scintillator. Every arm with such a coincidence triggers the readout, so single-arm events are recorded too.
-The target is a metallic lithium film, 10--12~\si{\micro\metre} thick. It sits at the apex of the existing target holder,
+The target is a metallic lithium film, 10--12~\si{\micro\metre} thick. Metallic lithium contains no other element, so it
+avoids the competing reactions on the other elements of the compound targets used in other experiments. The film sits at the apex of the existing target holder,
 a copper hemisphere with a 300~\si{\micro\metre} wall that closes the beam line (inset of Fig.~\ref{fig:setup}(c)).
 This holder is used routinely at the BELINA facility at LNL for neutron production. A new, optimised target is under
 development and will probably be ready for this measurement. The copper scatters leptons, which smears the opening angle,
@@ -117,7 +127,7 @@ at 1.10~MeV. The red line is an \Xs{} signal at the expected limit of this run.}
 \label{fig:pred}
 \end{figure}
 
-\textbf{Measurements.} Besides a scan of the beam current (Section~III), the run makes three measurements. Each one
+\textbf{Measurements.} Besides the energy calibration of the accelerator and a scan of the beam current (Section~III), we make three measurements. Each one
 tests one part of the simulation, and Figure~\ref{fig:pred} shows its Geant4 prediction. A
 \emph{selected pair} has a track in both TPCs that points to the target, a time difference between the arms that is
 consistent with two leptons from the target, an energy sum of 13--19~MeV and an opening angle above $90^\circ$.
@@ -126,9 +136,9 @@ consistent with two leptons from the target, an energy sum of 13--19~MeV and an 
 reconstructed as a pair with an opening angle below $180^\circ$. Figure~\ref{fig:pred}(a) shows that 57\,\% of these
 coincidences fall at 125--$160^\circ$, where the \Xs{} signal is expected. MX17 recognises a muon in two ways. The two track segments lie on one straight line that misses
 the target, and the muon reaches the second arm 2.3~ns after the first. In the simulation these two vetoes reject 96\,\% of the cosmic-ray pairs (99.5\,\% with the
-energy-sum window). We measure the opening-angle distribution of the cosmic rays and the rejection during at least
-three nights before the beam days at another lab at LNL, with the two arms stacked vertically, where the cosmic-ray rate is highest. About 1000
-pairs should survive the selection, so the rejection is measured to about 3\,\%.
+energy-sum window). We measure the opening-angle distribution of the cosmic rays and the rejection during one week before the beam time,
+in another laboratory at LNL, with the two arms stacked vertically, where the cosmic-ray rate is highest. This
+measurement uses no beam time. About 3500 pairs should survive the selection, so the rejection is measured to about 2\,\%.
 
 \emph{(2) Calibration at $E_p = 441$~keV.} This narrow resonance populates the 17.64~MeV state, which decays by an M1
 transition. ATOMKI saw no anomaly here. They explained a small deviation at large angles by an admixture of E1 pairs from direct capture~\cite{Kra16}. The opening-angle distribution of the IPC pairs of this transition is therefore known,
@@ -156,9 +166,9 @@ The goal of this measurement is to validate our simulation expectations and demo
 
 % 2026-11-26: Table I (use of the days with Geant4 rates) removed for Fig. 4; its rates are in the text below and in
 % Section II. It is in git history (22e1f5f) if it should come back.
-\textbf{Use of the beam time.} We define a \emph{beam day} as 18 hours of CN beam. On day 1 we scan
-the beam current from 0.05 to 1~\si{\micro\ampere}, measure the trigger rates, the live time and the Micromegas occupancy,
-and then take data at 1.10~MeV. Day 2 is the calibration at 441~keV, days 3--7 are at 1.10~MeV, and on day 8 the arms are
+\textbf{Use of the beam time.} We define a \emph{beam day} as 18 hours of CN beam. Day 1 is the energy calibration of
+the accelerator. On day 2 we scan the beam current from 0.05 to 1~\si{\micro\ampere}, measure the trigger rates, the live time and
+the Micromegas occupancy, and then take data at 1.10~MeV. Day 3 is the calibration at 441~keV, days 4--8 are at 1.10~MeV, and on day 9 the arms are
 at $90^\circ$ to each other for the external conversions. At 1~\si{\micro\ampere} the target emits $5.4\times10^{4}$
 ground-state $\gamma$ rays per second at 441~keV and $8.5\times10^{3}$ at 1.10~MeV (11~\si{\micro\metre} film). Geant4
 predicts a trigger rate of 218~Hz per arm at 441~keV and 67~Hz at 1.10~MeV. Cosmic rays give 1.9~Hz of triggers in both arms with the arms vertical.
@@ -183,11 +193,12 @@ about 28 beam days, four arms to about 15, and large plastic scintillators that 
 about one. These numbers rest on the simulation that this run tests, underlining the importance of this beam time for the future physics program.
 %which is why the test comes first.
 
-\textbf{Beam time request.} We request \textbf{8 beam days on the CN}, in June or July 2027. Table~\ref{tab:request}
+\textbf{Beam time request.} We request \textbf{9 beam days on the CN}, in June or July 2027. Table~\ref{tab:request}
 summarises the request.
-Both arms will be tested together on cosmic rays immediately preceding any allotted beam time.
+The cosmic-ray measurement takes the week before the beam time, in another laboratory at LNL, and uses no beam time.
 \begin{itemize}
-\item \textbf{Beam:} continuous, at most one energy change per day. Protons of 1.10~MeV, up to 1~\si{\micro\ampere} on
+\item \textbf{Beam:} continuous, at most one energy change per day. Protons for 1 beam day of energy calibration of the accelerator.
+Protons of 1.10~MeV, up to 1~\si{\micro\ampere} on
 target, for 7 beam days. H$_2^+$ at 0.883~MV, up to 0.5~\si{\micro\ampere}
 (1~\si{\micro\ampere} of 0.441~MeV protons), for 1 beam day. If the test of this beam fails, this day is also at 1.10~MeV.
 \item \textbf{Target:} metallic lithium (natural, 92.4\,\% \Li{}, free of boron), 10--12~\si{\micro\metre}
@@ -204,10 +215,11 @@ beam line.
 \hline
 \ Beam & $E_p$ (MeV) & Intensity & Beam mode & Target & Backing & Beam time \ \\
 \hline
+\ $p$ & calibration & & continuous & metallic Li, 10--12~\si{\micro\metre} & Cu, 300~\si{\micro\metre} & 1 day \ \\
 \ $p$ & 1.10 & $\le 1$~\si{\micro\ampere} & continuous & metallic Li, 10--12~\si{\micro\metre} & Cu, 300~\si{\micro\metre} & 7 days \ \\
 \ H$_2^+$ & 0.441 per $p$ & $\le 0.5$~\si{\micro\ampere} & continuous & metallic Li, 10--12~\si{\micro\metre} & Cu, 300~\si{\micro\metre} & 1 day$^*$ \ \\
 \hline
-\multicolumn{6}{|r|}{total \ } & 8 days \ \\
+\multicolumn{6}{|r|}{total \ } & 9 days \ \\
 \hline
 \end{tabular}
 \end{table}
@@ -222,6 +234,7 @@ beam line.
 \bibitem{MEG24} K.~Afanaciev \emph{et al.} (MEG~II Collaboration), Eur.\ Phys.\ J.\ C \textbf{85}, 763 (2025).
 \bibitem{PADME25} F.~Bossi \emph{et al.} (PADME Collaboration), J.\ High Energy Phys.\ \textbf{11}, 007 (2025).
 \bibitem{MEG26} H.~Benmansour \emph{et al.}, arXiv:2609.18383 (2026).
+\bibitem{Gul16} J.~Guly\'as \emph{et al.}, Nucl.\ Instrum.\ Methods Phys.\ Res.\ A \textbf{808}, 21 (2016).
 \bibitem{Gus25} C.~Gustavino \emph{et al.}, Nucl.\ Instrum.\ Methods Phys.\ Res.\ A \textbf{1072}, 170087 (2025).
 \bibitem{Mas26} P.~Mastinu and C.~Gustavino, EPJ Web Conf.\ \textbf{378}, 04004 (2026).
 \end{thebibliography}

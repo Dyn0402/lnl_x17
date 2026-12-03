@@ -204,7 +204,7 @@ details summary { cursor: pointer; color: var(--ink-2); }
     <div>
       <p class="crumb"><a href="./">← Facility studies</a> · <a href="lnl.html">the LNL study</a> · <a href="budget.html">budget</a></p>
       <h1>LNL feasibility run: two MX17 arms on ⁷Li(p,e⁺e⁻)⁸Be</h1>
-      <p class="tagline">First beam slot at INFN Legnaro: an X17 feasibility study of 8 beam days on the CN in June or July 2027 (AN2000 probably not available, 25 Nov). The proposal goes to the
+      <p class="tagline">First beam slot at INFN Legnaro: an X17 feasibility study of 9 beam days on the CN in June or July 2027 (AN2000 probably not available, 25 Nov). The proposal goes to the
         PAC by <b>10 Dec 2026</b>. Updated <span id="upd"></span>.</p>
     </div>
     <button class="themebtn" id="themebtn" type="button">Theme</button>
@@ -214,7 +214,7 @@ details summary { cursor: pointer; color: var(--ink-2); }
     The January call allocates beam from 20 Feb to 30 Jul 2027 (Pierfrancesco, 25 Nov; the call page prints 2026). We therefore aim for
     June or July, not the second half of 2027: both arms on cosmics by mid-May, installation at LNL from mid-June, beam from about 5 July.</div>
   <div class="note" style="border-left-color:var(--warning);background:var(--surface);margin:8px 0 6px"><b>26 Nov: beam days.</b>
-    Pierfrancesco: the CN can run 24 hours a day, weekends included. Every day count on this page is a <b>beam day</b>: 18 h of CN beam (27 Nov; it was 24 h at 80 % = 19.2 h). The proposal asks 8 beam days on the CN at 1 µA (the allocation): 106 h (5.9 beam days) at
+    Pierfrancesco: the CN can run 24 hours a day, weekends included. Every day count on this page is a <b>beam day</b>: 18 h of CN beam (27 Nov; it was 24 h at 80 % = 19.2 h). The proposal asks 9 beam days on the CN at 1 µA (8, plus 1 for the accelerator's energy calibration, PF 3 Dec): 106 h (5.9 beam days) at
     1.10 MeV with the arms opposite, which gives 2.8 × R(ATOMKI) with the liquid cells working (L19 external conversions; it was 4.3 × for 8 working days of 8 h). The 441 keV point needs an H₂⁺ beam. The reach tables below use the L19 external conversions (100 times the statistics, sim2arm/EPC_L19.md): the reference row needs 260 beam days to 3σ. The Al-holder rows still rest on 2 simulated external conversions (task R13). A Li film known to ±50 % moves 2.8 × between 4.5 × and 2.4 × (slot1_feasibility/LI_THICKNESS.md).</div>
   <div class="note" style="border-left-color:var(--warning);background:var(--surface);margin:8px 0 6px"><b>Corrected 20 Nov.</b>
     The two-arm Geant4 numbers use the Cu hemisphere that is built (R 11 mm, 300 µm wall; runs L18 and L19). The 19 Nov version used the Cu
@@ -226,7 +226,7 @@ details summary { cursor: pointer; color: var(--ink-2); }
   <section class="pane" id="p-overview">
     <div class="card intro">
       <div>
-        <p class="lead">An <b>X17 feasibility study of 8 beam days</b> (18 h of CN beam each) with <b>two MX17 arms</b> on the CN at LNL, June or July 2027.
+        <p class="lead">An <b>X17 feasibility study of 9 beam days</b> (18 h of CN beam each) with <b>two MX17 arms</b> on the CN at LNL, June or July 2027.
           Proposal due <b>10 Dec 2026</b>.</p>
         <p class="small muted" style="margin:0">Background, the plan in a paragraph and the LNL call: <a href="#ov-details">at the bottom</a>.</p>
       </div>
@@ -339,7 +339,7 @@ details summary { cursor: pointer; color: var(--ink-2); }
 
   <!-- BEAM & REACH -->
   <section class="pane" id="p-reach">
-    <h3 style="margin-top:0">The 8 beam days (CN, 18 h of beam each)</h3>
+    <h3 style="margin-top:0">The 9 beam days (CN, 18 h of beam each)</h3>
     <div class="days" id="days"></div>
     <div class="card" id="dayinfo" style="margin-top:10px"></div>
     <h2>What the run can reach (beam days: 18 h of beam each)</h2>
@@ -554,7 +554,7 @@ function countdown() {
   $("#cd-sub").textContent = `${open} proposal tasks open · submit target 9 Dec (one day of margin) · PAC ${fmt(D.pac[0])}–${fmtY(D.pac[1])}`;
 }
 const STEPS = [["Proposal", "2026-11-18", "2026-12-10"], ["PAC", "2026-12-11", "2027-01-29"], ["Prepare", "2027-01-30", "2027-03-31"],
-  ["Bench", "2027-04-01", "2027-06-11"], ["Install", "2027-06-12", "2027-07-04"], ["8 beam days", "2027-07-05", "2027-07-16"], ["Results", "2027-07-17", "2027-09-30"]];
+  ["Bench", "2027-04-01", "2027-06-11"], ["Install", "2027-06-12", "2027-07-04"], ["9 beam days", "2027-07-05", "2027-07-17"], ["Results", "2027-07-18", "2027-09-30"]];
 function overview() {
   countdown();
   const st = $("#stepper"); st.innerHTML = "";
@@ -568,7 +568,7 @@ function overview() {
   const fx = $("#facts"); fx.innerHTML = "";
   [["Machine", "CN, 0.8–5.5 MV (AN2000 probably not available, 25 Nov)"],
    ["Beam", "protons 1.10 MeV ≤ 1 µA; H₂⁺ 0.883 MV ≤ 0.5 µA (0.441 MeV protons, if available); continuous"],
-   ["Beam days", "8 beam days (18 h of CN beam each; the CN runs 24/24 incl. weekends, PF 26 Nov): 1 scan + 1.10 MeV · 1 at 441 keV (H₂⁺, else 1.10 MeV) · 5 at 1.10 MeV · 1 adjacent; 106 h = 5.9 beam days at 1.10 MeV opposite; cosmic nights before the beam"],
+   ["Beam days", "9 beam days (18 h of CN beam each; the CN runs 24/24 incl. weekends, PF 26 Nov): 1 energy calibration · 1 scan + 1.10 MeV · 1 at 441 keV (H₂⁺, else 1.10 MeV) · 5 at 1.10 MeV · 1 adjacent; 106 h = 5.9 beam days at 1.10 MeV opposite; one week of cosmics in another LNL lab before the beam, no beam time"],
    ["Set-up", "2 of the 4 MX17 arms (A ready, B after a drift-window repair), ~24 scintillator channels"],
    ["When", "June or July 2027, inside the call's period (20 Feb – 30 Jul 2027); about 5–14 July is our plan, not an allocation"],
    ["Expected reach", "The 8-beam-day CN run (5.9 beam days = 106 h at 1.10 MeV with the arms opposite): " + (rl ? rl.r90_over_atomki + " × R(ATOMKI)" : "–") + " at 90 % CL with two 2 cm liquid cells in new cans" + (rn ? `, ${rn.r90_over_atomki} × with the liquid as at n_TOF` : "") + (rm ? `, ${rm.r90_over_atomki} × without it` : "") + " (Geant4, two arms, horizontal pair, built Cu hemisphere, " + (rl ? rl.film.replace(/ \(.*\)/, "") : "") + ", external conversions from run L19). An ATOMKI-size signal would show at " + (rl ? rl.z_run : "–") + "σ. MEG II: 2.07 ×. A Li film thinner or thicker by 50 %: 4.5 × to 2.4 ×; a 2.5 × higher cosmic rate: 3.1 ×; 4 µA: ~1.35 × (scaled to 18 h beam days). The lighter Al end piece: 0.9–1.2 × (Geant4, R10; its external conversions not yet at L19 statistics, R13)"],
@@ -580,7 +580,7 @@ function overview() {
   });
   const dc = $("#decisions"); dc.innerHTML = "";
   const DEC = [
-    ["Machine", "The CN (AN2000 probably not available, 25 Nov). 8 beam days (the allocation); 24/24 incl. weekends (PF, 26 Nov), counted as 18 h of beam per day; 1 µA assumed: 5.9 beam days at 1.10 MeV, 2.8 × R(ATOMKI) (L19). Open: H₂⁺ for 441 keV (D⁺ level: PF asks), >1 µA (4 µA → ~1.35 ×), the line; CN_BEAM.md."],
+    ["Machine", "The CN (AN2000 probably not available, 25 Nov). 9 beam days (8 + energy calibration, PF 3 Dec); 24/24 incl. weekends (PF, 26 Nov), counted as 18 h of beam per day; 1 µA assumed: 5.9 beam days at 1.10 MeV, 2.8 × R(ATOMKI) (L19). Open: H₂⁺ for 441 keV (D⁺ level: PF asks), >1 µA (4 µA → ~1.35 ×), the line; CN_BEAM.md."],
     ["Spokesperson & GLIMOS", "Decided: P. Mastinu for both (Dylan, 24 and 27 Nov)."],
     ["Target & holder", "Pressed Li on Cu, 10–12 µm, in the Cu hemisphere (already built: most likely). Confirm with Pierfrancesco."],
     ["Liquid cells", "Decided 20 Nov: two 45 × 45 × 2 cm cells in new cans (the liquid exists, PF). Without them ×2.8 in days. Open: thicker (4 cm, or 2 + 2 in series) and wider cells that could replace the big plastics, from ~60 L (S6–S8)."],

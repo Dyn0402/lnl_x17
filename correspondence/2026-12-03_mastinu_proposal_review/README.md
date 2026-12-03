@@ -85,3 +85,13 @@ spelling fixed. Nothing has been changed in the proposal yet.
   test on the 15° line is planned. Also in `planning/plan.py` (question to the Accelerator Division, risk).
 - Still open: comments 3, 4, 9, 10 (new arguments to write), 5 (cosmics in PF's lab, "5 days plus the weekend"),
   15 (question to Dylan), 17 (+1 day for the energy calibration).
+
+## Applied on 3 Dec, second round (Dylan's decisions)
+
+- Comment 17: 9 beam days (day 1 = energy calibration of the accelerator); Table I, §III, plan and page.
+- Comment 5: cosmic rays for one week before the beam time in another LNL laboratory, no beam time (abstract, §II(1), §III).
+- Comments 3, 9, 10 and 8's note: geometry paragraph in §I (ring of small telescopes → cosmic peak and sharp acceptance
+  structure, [MEG26], [Gul16]; MX17 arms of ~90° → smooth acceptance, broad cosmic distribution, Figs. 2(a) and 3(a)),
+  one sentence in the abstract.
+- Comment 4: one general sentence on metallic Li (abstract, target paragraph).
+- Comment 15 and the open questions: draft reply in `../2026-12-03_DRAFT_reply_mastinu_review.md` (not sent).

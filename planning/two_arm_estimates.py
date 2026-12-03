@@ -1,4 +1,4 @@
-"""Two-arm feasibility run at LNL: what 8 beam days can show.
+"""Two-arm feasibility run at LNL: what 9 beam days can show.
 
 Updated 2026-11-27: a BEAM DAY is 18 h of CN beam (was 24 h at 80 % = 19.2 h, 26 Nov); see OPER_EFF.
 
@@ -71,9 +71,10 @@ def beam_days(days24: float) -> float:
     return days24 / OPER_EFF
 
 
+# 3 Dec (PF's review): + day 1 for the energy calibration of the accelerator, so 9 beam days; the old days 1-8 are now 2-9.
 # The request: 8 beam days on the CN (the allocation) at 1 µA.  Day 1: current scan (~2 h) then 1.10 MeV; day 2: H2+ at
 # 0.883 MV for 441 keV (else 1.10 MeV); days 3-7: 1.10 MeV; day 8: arms adjacent.
-N_BEAM_DAYS = 8
+N_BEAM_DAYS = 9
 H_SCAN = 2.0
 H441 = BEAM_DAY_H                   # one beam day at 441 keV
 H110 = 6 * BEAM_DAY_H - H_SCAN      # days 1 and 3-7 with the arms opposite: 113.2 h
@@ -84,17 +85,18 @@ RUN_BEAM_DAYS = H110 / BEAM_DAY_H   # 5.9 beam days
 
 BEAM_PLAN = [
     # (day, E_p, what, beam)
-    ("before", "—", "Installation weeks, VERTICAL pair: ≥ 3 nights of cosmics with the full trigger. Measures the arm-to-arm "
+    ("before", "—", "Installation week in another LNL laboratory (no beam time), VERTICAL pair: one week of cosmics with the full trigger. Measures the arm-to-arm "
                     "time of flight (σ_t), each arm's MIP gain and the rejection of every cosmic veto, in the worst geometry", "off"),
-    ("1", "1.10 MeV", "Roll to the HORIZONTAL pair. Beam on target at low current; current scan 0.05 → 1 µA (~2 h): trigger "
+    ("1", "—", "Energy calibration of the accelerator (PF, 3 Dec)", "on"),
+    ("2", "1.10 MeV", "Roll to the HORIZONTAL pair. Beam on target at low current; current scan 0.05 → 1 µA (~2 h): trigger "
                       f"rates, DREAM live time, Micromegas occupancy, singles; γ-yield reference (BaF₂ monitor); then ~{BEAM_DAY_H - H_SCAN:.0f} h in the 18.15 MeV region", "on"),
-    ("2", "0.441 MeV", "H₂⁺ at 0.883 MV (two 0.441 MeV protons), IF the CN can provide it: 17.64 MeV M1 IPC, ~160 selected beam "
+    ("3", "0.441 MeV", "H₂⁺ at 0.883 MV (two 0.441 MeV protons), IF the CN can provide it: 17.64 MeV M1 IPC, ~160 selected beam "
                        "pairs in the beam day (a third external conversions, run L19; rate to ~9 %), opening-angle shape, energy "
                        "scale and the holder's conversions at 17.64 MeV; the 1.10 MeV / 441 keV γ₀ yield ratio gives the film "
                        "thickness. Otherwise this day is at 1.10 MeV", "on"),
-    ("3–7", "1.10 MeV", f"18.15 MeV region: IPC spectrum, X17 window ({5 * BEAM_DAY_H:.0f} h; {H110:.0f} h = "
-                        f"{RUN_BEAM_DAYS:.1f} beam days with day 1); γ-yield check each day", "on"),
-    ("8", "1.10 MeV", f"Arms ADJACENT (90°): small-angle IPC and external conversions (~{round(500 / 8 * BEAM_DAY_H, -2):,.0f} pairs in the beam day)", "on"),
+    ("4–8", "1.10 MeV", f"18.15 MeV region: IPC spectrum, X17 window ({5 * BEAM_DAY_H:.0f} h; {H110:.0f} h = "
+                        f"{RUN_BEAM_DAYS:.1f} beam days with day 2); γ-yield check each day", "on"),
+    ("9", "1.10 MeV", f"Arms ADJACENT (90°): small-angle IPC and external conversions (~{round(500 / 8 * BEAM_DAY_H, -2):,.0f} pairs in the beam day)", "on"),
 ]
 DAYS_ON_RES = RUN_DAYS24   # the run's 1.10 MeV exposure in days of 24 h (was 5.0 until 26 Nov)
 LIVE = 0.95                # inside the fit numbers

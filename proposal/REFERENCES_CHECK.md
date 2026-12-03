@@ -69,3 +69,10 @@ All ten entries agree with INSPIRE. One correction was made: [9] has only two au
 - The Hanoi result shares authors with ATOMKI (item 4). One could write "a two-arm spectrometer in Hanoi, built with
   ATOMKI".
 - [7] is an arXiv preprint (September 2026). If it is published before the PAC, update the reference.
+
+## 3 Dec 2026: added [Gul16]
+
+- J. Gulyás et al., Nucl. Instrum. Methods Phys. Res. A 808, 21 (2016), "A pair spectrometer for measuring
+  multipolarities of energetic nuclear transitions". Full text read (research subagent, 3 Dec). Sec. 6.4 and Fig. 2 are
+  the source for the sharp acceptance peaks of a ring of telescopes, cited in §I. [GS25] was removed with the AN2000
+  placeholder (PF's review).
