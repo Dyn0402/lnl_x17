@@ -1,5 +1,9 @@
 # DRAFT reply to Pierfrancesco on his proposal review (3 Dec 2026). Not sent.
 
+Decided with Dylan (3 Dec): the calibration day uses our Li target (no question); the arXiv manuscript is the MEG II
+cosmic paper (his point: MEG II showed the ATOMKI-geometry problem, our 90° arms avoid it); "regular structure" as
+written; his lab hosts the cosmic week; no question on the 15° test.
+
 Notes for Dylan first, then the e-mail text. The research behind it is in section 3.
 
 ## 1. What changed in the proposal after his review
@@ -17,56 +21,27 @@ Notes for Dylan first, then the e-mail text. The research behind it is in sectio
   The new reference is Gulyás et al., NIM A 808, 21 (2016).
 - **Metallic lithium:** one general sentence on avoiding the competing reactions of compound targets.
 
-## 2. The e-mail
+## 2. The e-mail (Dylan's decisions of 3 Dec: brief; questions 1 and 5 only)
 
 > Dear Pierfrancesco,
 >
-> Thank you very much for the careful reading. I applied all your corrections, and the new version is on Overleaf.
-> Here is what changed, an answer to your question, and a few questions back.
+> Thank you for the careful reading. I applied all your corrections, and the new version is on Overleaf. The beam
+> table is now in the body. The request now includes a day for the energy calibration of the accelerator. The cosmic
+> rays are measured for a week in your laboratory before the beam time, so they use no beam time. I also added a
+> paragraph on the geometry. MEG II showed that the ring of small ATOMKI telescopes makes a cosmic peak near 140°.
+> Each MX17 arm covers about 90°, so our acceptance changes smoothly with the angle and avoids this problem.
 >
-> **Changes.** The beam table is now in the body. The request is 9 beam days: one day for the energy calibration of
-> the accelerator, then the same 8 days as before. The cosmic rays are measured for one week before the beam time, in
-> your laboratory, so they use no beam time. I added a paragraph on the geometry: the ATOMKI spectrometers are rings
-> of five or six small telescopes, and this discrete geometry makes both the cosmic peak and the sharp structures in
-> their acceptance. Each MX17 arm covers about 90°, so our acceptance changes smoothly with the opening angle, and in
-> our simulation the cosmic-ray pairs are spread over a broad range of angles without a narrow peak.
+> On your question about 17.64 MeV: the cosmic rays are the same at both resonances, but the internal pairs are not.
+> The 441 keV resonance gives about 6 times more γ rays per µA, so the same cosmic contribution is small there and
+> large at 18.15 MeV (in our simulation, 51 cosmic pairs for 160 beam pairs per day at 441 keV, and 51 for 54 at
+> 1.10 MeV). For the same reason, the 441 keV data cannot measure the cosmic rays well: they sit on a large background
+> of different shape. For any cosmic subtraction we would use the beam-off data instead: the week in your laboratory
+> and the down time during the changes of the beam configuration.
 >
-> **Your question: why does the cosmic peak not appear at 17.64 MeV?** The cosmic-ray rate is the same at both
-> resonances, but the rate of internal pairs is not. The cosmic rays scale with the running time. The internal pairs
-> scale with the beam charge and the cross section, and the 441 keV resonance gives several times more γ rays per µA
-> than 1.10 MeV. In our film we expect 5.4 × 10⁴ γ rays per second at 441 keV and 8.5 × 10³ at 1.10 MeV, a factor of
-> about 6. The same cosmic-ray contribution is therefore a small fraction of the 17.64 MeV pairs and a large fraction
-> of the 18.15 MeV pairs. Our own predictions show this. Per beam day we expect 51 cosmic-ray pairs for 160 beam pairs
-> at 441 keV, and about 51 cosmic-ray pairs for 54 beam pairs at 1.10 MeV. The Benmansour paper makes the same point
-> in its section VI.D: the 17.6 MeV line shows no excess because its internal-pair rate is large compared with the
-> cosmic rays.
->
-> One could ask whether the 17.64 MeV data could then measure the cosmic rays, so that they can be subtracted at
-> 18.15 MeV. I think this is hard. At 17.64 MeV the cosmic rays are a small part of a large background whose shape
-> must itself be known: the M1 internal pairs, the external conversions and the E1 admixture. Extracting the cosmic
-> contribution from it needs the very simulation that we want to test. Beam-off data with the same cuts measure the
-> cosmic rays directly, which is why we take a full week of them.
->
-> I also agree with your point that the cosmic rays do not explain everything. The Benmansour paper itself says that
-> it does not reproduce the ¹²C excess above 150°, and that the excess turning on and off with the beam energy across
-> the 1030 keV resonance constrains a cosmic explanation.
->
-> **Questions.**
-> 1. You wrote that we "can even ask 5 days plus the weekend". I did not understand this. Do you mean 5 weekdays of
->    beam plus the weekend instead of 9 beam days, or the cosmic-ray running over a weekend? For now the proposal asks
->    for 9 beam days.
-> 2. The energy calibration day: which reaction and which target do you use? Table I lists it with our lithium target
->    on the copper holder, and I can change that.
-> 3. The large angular acceptance "as stated in the arXiv manuscript": which manuscript did you mean? I did not find
->    this statement in Benmansour et al. (arXiv:2609.18383), so the proposal now supports it with our own simulation.
-> 4. "A different regular structure": I wrote it as the contrast between a ring of small telescopes and large arms of
->    about 90°. Is this what you meant?
-> 5. The new optimised target: what is it (backing, holder material and wall thickness), and when will it be ready?
->    Our simulations say that an aluminium holder gives about 5 times fewer γ conversions than the copper one, so this
->    changes the background a lot.
-> 6. Your laboratory for the cosmic-ray week: is there room for the two arms stacked vertically, with power, the gas
->    and the DAQ, for about a week?
-> 7. The H₂⁺ test on the 15° line: when is it, and will it measure the D⁺ fraction? We would be glad to join it.
+> Two questions:
+> 1. How many days should we request, and in what form: 9 beam days, or 7 weekdays and a weekend?
+> 2. You wrote: "a new optimized target is under development and will be probably ready for the measurement". What
+>    is this new target?
 >
 > Best,
 > Dylan
