@@ -2187,7 +2187,7 @@
   },
   {
    "who": "LNL Accelerator Division",
-   "q": "H₂⁺ from the CN source at 0.883 MV (two 0.441 MeV protons), up to 0.5 µA? 26 Nov: PF says a small D⁺ contamination is possible and he will ask the machine people for a number. The 441 keV calibration depends on H₂⁺; the proposal does not."
+   "q": "H₂⁺ from the CN source at 0.883 MV (two 0.441 MeV protons), up to 0.5 µA? 26 Nov: PF says a small D⁺ contamination is possible and he will ask the machine people for a number. The 441 keV calibration depends on H₂⁺; the proposal does not. 3 Dec (PF, proposal review): the CN can provide H₂⁺, but 0.883 MV is at the limit of the machine, so it must be tested; a one-day test on the 15° line is already planned (also for the D⁺ content)."
   },
   {
    "who": "Pierfrancesco",
@@ -2259,7 +2259,7 @@
    "r": "No H₂⁺ beam on the CN, so no 441 keV calibration",
    "l": "med",
    "i": "med",
-   "m": "Without it the H₂⁺ day is also at 1.10 MeV (the request stays 8 beam days). The energy scale then comes from the 18.15 MeV pairs; the run loses its transition without an expected anomaly, the in-beam film thickness from the 1.10 MeV / 441 keV yield ratio (fallback: 478 keV PIGE, T4) and the direct test of the holder's opposite-arm conversions at 17.64 MeV (a third of the 441 keV pairs, R14)."
+   "m": "3 Dec (PF): the CN can provide it but 0.883 MV is at its limit; a one-day test on the 15° line is planned. Without it the H₂⁺ day is also at 1.10 MeV (the request stays 8 beam days). The energy scale then comes from the 18.15 MeV pairs; the run loses its transition without an expected anomaly, the in-beam film thickness from the 1.10 MeV / 441 keV yield ratio (fallback: 478 keV PIGE, T4) and the direct test of the holder's opposite-arm conversions at 17.64 MeV (a third of the 441 keV pairs, R14)."
   },
   {
    "r": "CN gives fewer beam hours than assumed (18 h per beam day) or a shorter block",

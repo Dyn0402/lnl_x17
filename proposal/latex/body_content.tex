@@ -1,4 +1,5 @@
-% Body (at most 4 pages). Compiled by body.tex (alone) and main.tex (full proposal).
+% Body (at most 5 pages). 2026-12-03: PF's annotated review applied (straightforward comments; correspondence/2026-12-03_mastinu_proposal_review/).
+% Compiled by body.tex (alone) and main.tex (full proposal).
 \begin{center}
 \begin{large}
 {\bf Test and calibration of the MX17 spectrometer on \Li\pee\Be{},\\ in preparation for an X17 search at LNL}\\
@@ -50,22 +51,17 @@ annihilation, with a global significance of about $2\sigma$~\cite{PADME25}. In 2
 $140^\circ$ in models of the ATOMKI spectrometers. For the five-arm spectrometer under typical ATOMKI running conditions,
 these cosmic-ray coincidences are more frequent than the internal pair creation (IPC) pairs in the signal window~\cite{MEG26}.
 
-A measurement that settles the question therefore needs four things. The lepton directions must be measured. The
-rejection of cosmic rays must be strong, and it must be demonstrated with data. The angular response must be
-calibrated on a transition with no anomaly. Finally, the acceptance must be large for adequate statistics.
+A measurement that settles the question must therefore calibrate its angular response on a transition with no
+anomaly. Its acceptance must also be large for adequate statistics.
 The MX17 apparatus was designed for these requirements. It took data in 2026 at CERN n\_TOF, where it searches for
 \Xs{} in $^3$He$(n,e^+e^-)^4$He~\cite{Gus25,Mas26}. Our goal is a four-arm \Xs{} experiment at LNL on \Li\pee\Be{}, which we
-plan to propose for late 2027. Before that, we must show with a proton beam and a lithium
-target that we understand the apparatus. \todo{This measurement would be complementary to the
-scintillator-telescope spectrometer that took data on AN2000 in 2023--24~\cite{GS25}.}
-\todo{one sentence after talking to the LNL \Be{} group (T.~Marchi et al.)}
+plan to propose for late 2027.
 
 \section{Proposed Experiment}
 
 \textbf{Aim of the run.} The physics run will look for \Xs{} as a small excess in the opening-angle distribution of
 the pairs, on top of three backgrounds: the IPC pairs, the external conversions of $\gamma$ rays near the target, and
-the cosmic rays. A Geant4 simulation predicts the opening-angle distribution of each background and of the signal, so
-the physics result is only as good as this simulation. The aim of this run is to test it. We measure the opening-angle
+the cosmic rays. A Geant4 simulation predicts the opening-angle distribution of each background and of the signal. We measure the opening-angle
 distributions of known processes and compare them with Geant4. If they agree, we know the acceptance, the angular
 response and the backgrounds of the apparatus, and we can design the physics run with confidence. If not, the difference
 shows what must be understood first. 
@@ -76,15 +72,16 @@ bars read out by SiPMs, plastic scintillators read out by PMTs, and a liquid sci
 area of $40\times36$~cm$^2$ and a 3~cm drift gap. It measures a segment of each track with an angular resolution of
 about 1$^\circ$ for cosmic-ray muons and an efficiency above 90\,\%. The scintillators provide the trigger, the time and
 the energy for each lepton. Figure~\ref{fig:setup}(b) shows the tracks measured at n\_TOF by two opposite arms. The tracks point back to
-the target, showing early evidence that the system works as intended as analysis is ongoing.
+the target, so cosmic rays, whose tracks miss the target, can be recognised effectively.
 
 At LNL the beam, the target and the $\gamma$-ray rates are new compared to n\_TOF. We place the two best arms on opposite sides of the
 beam, with the TPC faces at 20~cm from the target (Fig.~\ref{fig:setup}(c)). The opening angle of a pair is the angle
 between its two TPC segments, as seen from the target. As at n\_TOF, the trigger is a 20~ns coincidence of the SiPM wall
 and a plastic scintillator. Every arm with such a coincidence triggers the readout, so single-arm events are recorded too.
-The target is a metallic lithium film, 10--12~\si{\micro\metre} thick, pressed in the argon glovebox of the LNL CN target
-laboratory. It sits at the apex of the existing target holder, a copper hemisphere with a 300~\si{\micro\metre} wall that
-closes the beam line (inset of Fig.~\ref{fig:setup}(c)). The copper scatters leptons, which smears the opening angle,
+The target is a metallic lithium film, 10--12~\si{\micro\metre} thick. It sits at the apex of the existing target holder,
+a copper hemisphere with a 300~\si{\micro\metre} wall that closes the beam line (inset of Fig.~\ref{fig:setup}(c)).
+This holder is used routinely at the BELINA facility at LNL for neutron production. A new, optimised target is under
+development and will probably be ready for this measurement. The copper scatters leptons, which smears the opening angle,
 and converts $\gamma$ rays into $e^+e^-$ pairs. This run would measure both effects.
 
 \begin{figure}[t]
@@ -138,8 +135,9 @@ transition. ATOMKI saw no anomaly here. They explained a small deviation at larg
 and it tests the acceptance and the angular response of the simulation. In opposite arms, Figure~\ref{fig:pred}(b) shows about 160 selected pairs from the beam and 51 cosmic-ray pairs in
 one beam day, so we measure the pair rate to about 9\,\%. The energy sum of these IPC pairs calibrates our setup's energy scale. The CN cannot accelerate
 protons to 441~keV, so we propose an H$_2^+$ beam at 0.883~MV, which gives two protons of 0.441~MeV each, as in part of
-the MEG~II beam~\cite{MEG24}. We expect such a beam to contain some D$^+$, which has the same mass, and its
-contamination will have to be studied. 
+the MEG~II beam~\cite{MEG24}. The CN can provide this beam, but 0.883~MV is at the limit of the accelerator's voltage,
+so the beam must be tested. We also expect such a beam to contain some D$^+$, which has the same mass. A one-day test
+on the $15^\circ$ line is already planned for this purpose.
 %Without H$_2^+$, the run has no calibration transition.
 
 \emph{(3) The 18.15~MeV region at $E_p = 1.10$~MeV.} ATOMKI measured its 2016 anomaly, at 6.8 standard deviations, at this beam energy~\cite{Kra16}.
@@ -185,17 +183,34 @@ about 28 beam days, four arms to about 15, and large plastic scintillators that 
 about one. These numbers rest on the simulation that this run tests, underlining the importance of this beam time for the future physics program.
 %which is why the test comes first.
 
-\textbf{Beam time request.} We request \textbf{8 beam days on the CN}, in June or July 2027.
+\textbf{Beam time request.} We request \textbf{8 beam days on the CN}, in June or July 2027. Table~\ref{tab:request}
+summarises the request.
 Both arms will be tested together on cosmic rays immediately preceding any allotted beam time.
 \begin{itemize}
 \item \textbf{Beam:} continuous, at most one energy change per day. Protons of 1.10~MeV, up to 1~\si{\micro\ampere} on
-target, for 7 beam days. If the CN can provide it, H$_2^+$ at 0.883~MV, up to 0.5~\si{\micro\ampere}
-(1~\si{\micro\ampere} of 0.441~MeV protons), for 1 beam day. Otherwise this day is also at 1.10~MeV.
+target, for 7 beam days. H$_2^+$ at 0.883~MV, up to 0.5~\si{\micro\ampere}
+(1~\si{\micro\ampere} of 0.441~MeV protons), for 1 beam day. If the test of this beam fails, this day is also at 1.10~MeV.
 \item \textbf{Target:} metallic lithium (natural, 92.4\,\% \Li{}, free of boron), 10--12~\si{\micro\metre}
 (0.6~mg/cm$^2$), on a copper backing of 300~\si{\micro\metre} (the target holder).
 \item \textbf{Experimental setup:} MX17, two arms, on about $1.5\times1.5$~m$^2$ of free floor around the end of the
 beam line. 
 \end{itemize}
+
+\begin{table}[h]
+\caption{Beam request. A beam day is 18~h of CN beam. $^*$If the test of the H$_2^+$ beam at 0.883~MV fails, this day is at 1.10~MeV.}
+\label{tab:request}
+\centering
+\begin{tabular}{|c|c|c|c|c|c|c|}
+\hline
+\ Beam & $E_p$ (MeV) & Intensity & Beam mode & Target & Backing & Beam time \ \\
+\hline
+\ $p$ & 1.10 & $\le 1$~\si{\micro\ampere} & continuous & metallic Li, 10--12~\si{\micro\metre} & Cu, 300~\si{\micro\metre} & 7 days \ \\
+\ H$_2^+$ & 0.441 per $p$ & $\le 0.5$~\si{\micro\ampere} & continuous & metallic Li, 10--12~\si{\micro\metre} & Cu, 300~\si{\micro\metre} & 1 day$^*$ \ \\
+\hline
+\multicolumn{6}{|r|}{total \ } & 8 days \ \\
+\hline
+\end{tabular}
+\end{table}
 
 \textbf{Readiness and safety.} One TPC chamber is ready, and a simple drift window repair of the other will be done at CEA Saclay in February 2027. Some PMTs and scintillator readouts are still to be borrowed. At 1.10~MeV the target also emits about $10^7$ $\gamma$ rays per second of 478~keV from \Li$(p,p'\gamma)$ (about 1~\si{\micro\sievert}/h at 1~m). We plan to use a non-flammable pre-mixed gas for the Micromegas (Ar/CO$_2$/iC$_4$H$_{10}$, 93/5/2).
 
@@ -209,5 +224,4 @@ beam line.
 \bibitem{MEG26} H.~Benmansour \emph{et al.}, arXiv:2609.18383 (2026).
 \bibitem{Gus25} C.~Gustavino \emph{et al.}, Nucl.\ Instrum.\ Methods Phys.\ Res.\ A \textbf{1072}, 170087 (2025).
 \bibitem{Mas26} P.~Mastinu and C.~Gustavino, EPJ Web Conf.\ \textbf{378}, 04004 (2026).
-\bibitem{GS25} B.~G\'ongora-Serv\'in \emph{et al.}, Acta Phys.\ Pol.\ B Proc.\ Suppl.\ \textbf{18}, 2-A13 (2025).
 \end{thebibliography}

@@ -70,3 +70,18 @@ spelling fixed. Nothing has been changed in the proposal yet.
 - Target: the existing Cu holder is the BELINA one; a new optimised target may be ready.
 - Open physics question for Dylan (15): why the cosmic peak would appear at 18.15 MeV but not at 17.64 MeV with the
   same cuts.
+
+## Applied on 3 Dec (the straightforward comments)
+
+- Comments 1, 2, 5, 6, 7 (abstract): PADME and "once the same data selection is applied" added, item (i) on cosmic
+  rays removed (items renumbered), "if the CN can provide one" removed. The beam-request table is now Table I in the
+  body, §III. "June or July 2027" moved into the abstract text.
+- Comments 8, 11 (introduction): the two struck requirements removed. The paragraph now says that the measurement must
+  calibrate its angular response on a transition with no anomaly and needs a large acceptance. "Before that …", the
+  AN2000 placeholder (and its reference [GS25]) and the Marchi placeholder removed.
+- Comments 12, 13, 14 (page 3): struck text removed; "so cosmic rays, whose tracks miss the target, can be recognised
+  effectively"; the holder is used routinely at BELINA, and a new optimised target will probably be ready.
+- Comments 6, 16 (H₂⁺): the CN can provide it, 0.883 MV is at the machine's limit, so it must be tested; a one-day
+  test on the 15° line is planned. Also in `planning/plan.py` (question to the Accelerator Division, risk).
+- Still open: comments 3, 4, 9, 10 (new arguments to write), 5 (cosmics in PF's lab, "5 days plus the weekend"),
+  15 (question to Dylan), 17 (+1 day for the energy calibration).
