@@ -1,5 +1,45 @@
 # Handoff
 
+## PF's proposal review (3 Dec) applied; reply sent — updated 2026-12-03 (dylan-Yoga)
+
+**Resume:** PF's review is in the proposal and on Overleaf; reply sent. Next: his answers (days/form of request, new target).
+
+**Goal:** fold Pierfrancesco's annotated review of the proposal into the text before the PAC deadline (10 Dec).
+
+**Done (3 Dec):**
+- His annotated PDF and a page-by-page list of his 17 comments: `correspondence/2026-12-03_mastinu_proposal_review/`
+  (README lists what was applied).
+- Proposal: struck text removed; beam table moved from the abstract to the body (Table I); PADME and "once the same data
+  selection is applied" in the abstract; BELINA holder + new optimised target; H₂⁺ possible but at the CN's voltage limit,
+  one-day test on the 15° line planned.
+- **9 beam days** (day 1 = energy calibration of the accelerator, his request; old days 1–8 → 2–9). Time at 1.10 MeV
+  unchanged (5.9 beam days), so the reach is unchanged. Also in `planning/two_arm_estimates.py`, `plan.py`, the page.
+- Cosmic rays: one week before the beam time in another LNL lab (PF's), no beam time (Dylan: never imply beam nights).
+  ~3500 selected pairs (500/day vertical, `sim2arm/PREDICTIONS.md` §2), rejection to ~2 %.
+- §I geometry paragraph: ATOMKI rings of 5–6 small telescopes → cosmic peak (MEG26) and sharp acceptance structure
+  (new ref Gulyás NIM A 808, 21 (2016)); MX17 arms of ~90° → smooth acceptance (Fig. 2a), broad cosmics (Fig. 3a).
+  One sentence in the abstract. Metallic-Li sentence (general, no compounds named, Dylan).
+- Overleaf pushed by git (was untouched since 3d69b7d, identical to what PF reviewed). Site page + PDF deployed.
+- Reply to PF: `correspondence/2026-12-03_DRAFT_reply_mastinu_review.md`; Dylan sent a version of it on 3 Dec.
+
+**Next steps:**
+1. PF's answers: how many days and in what form (9 beam days, or 7 weekdays + a weekend?); what the "new optimized
+   target" is. Update Table I / §III / plan accordingly. A lighter (Al) holder changes the EPC background a lot (R13).
+2. Dylan proof-reads the new §I paragraph and abstract sentences on Overleaf. "The cosmic-ray simulation does not
+   explain all the ATOMKI results" has no citation of its own (Benmansour itself says the ¹²C >150° excess isn't reproduced).
+3. Still open from before: P7 co-proponents/affiliations (red markers), R13 (Al holder EPC run).
+
+**Gotchas / decisions:**
+- PF's 17.64 MeV question: answer sent = IPC rate ~6× higher at 441 keV so cosmics are a small fraction there; any
+  cosmic subtraction uses beam-off data (lab week + beam-configuration down time), not the 441 keV data.
+- Calibration day in Table I assumes our Li target on the Cu holder (Dylan: don't ask).
+- Benmansour (arXiv:2609.18383) does not discuss large arms/90° acceptance; the 90° claim rests on our own figures.
+- Overleaf: re-clone and diff before every push (`git clone https://git.overleaf.com/6afdf0e8d237ac71ebb14b1f`).
+
+**Key files & commands:**
+- `proposal/latex/{abstract,body}_content.tex`; `make -C proposal/latex && make -C proposal/latex zip`
+- `python3 site/build_page.py`, then dylan-cern-site `python3 scripts/build.py && scripts/deploy-eos.sh`
+
 ## Proposal v1 to Pierfrancesco; L20 same-arm study; references, γ monitor, page audit — updated 2026-11-27 (dylan-MS-7C84)
 
 **Resume:** draft v1 is with Pierfrancesco (sent 27 Nov); next: fold in his comments, then P7 (co-proponents) and R13 (Al holder EPC).

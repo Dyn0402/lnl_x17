@@ -1,4 +1,4 @@
-# DRAFT reply to Pierfrancesco on his proposal review (3 Dec 2026). Not sent.
+# Reply to Pierfrancesco on his proposal review (3 Dec 2026). Dylan sent a version of the e-mail below on 3 Dec.
 
 Decided with Dylan (3 Dec): the calibration day uses our Li target (no question); the arXiv manuscript is the MEG II
 cosmic paper (his point: MEG II showed the ATOMKI-geometry problem, our 90° arms avoid it); "regular structure" as
