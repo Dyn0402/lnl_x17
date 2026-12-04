@@ -1,5 +1,34 @@
 # Handoff
 
+## The JUNO liquid: diagnosis of the n_TOF cells and a plan for the 70 L — 2026-12-04 (dylan-MS-7C84)
+
+**Resume:** `liquid/LIQUID_PLAN.md` done (toys only). Next: Dylan's call on dropping the thin layer; ask PF (S8); bench (S13); Geant4 (S14).
+
+**Done (4 Dec):**
+- 70 L confirmed in the CERN mail (PF, 26 Nov: "70 l"). No e-mail names the liquid; the n_TOF run report says "the JUNO
+  liquid", collected from Germany (LAB + PPO + bis-MSB is the JUNO recipe: to confirm).
+- Diagnosis: a fit of the C4 muon-efficiency profiles gives ~1 pe/MeV (0.5–1.3) at the cell centre, 4.5–6 mV/pe, so a
+  muon made 2–4 pe against a ~3 pe threshold. The ray-trace reproduces 0.9 pe/MeV from the geometry alone (Al liner, no
+  TIR, 2 cm slab, one 1.5" PMT through a funnel). A white liner does not help a thin cell; clear acrylic + 2" guides at
+  both ends gives ×8. Cell C: bubble at its top PMT.
+- Use: energy, not trigger (PAIR is wall-only; R11) or timing (1 → 0.6 ns TOF changes nothing in Geant4). Depth first:
+  6 cm of LAB stops 98 % of the X17 leptons; 2 cm costs ×4–6 in days at any light yield.
+- Slot 1 build: 55 × 55 × 8 cm per arm right behind the SiPM wall (in place of the small plastics), 48 L, 2–4 acrylic
+  bars read at both ends: 11 pe/MeV with the plastics' 8 × 2" PMTs, 23 with 12 × 3" (n_TOF scale). Slot 2: 5 cm on four
+  arms (61 L) or buy ~30 L more.
+- plan.py: S8, S9, S12 updated; S6/S7 folded into the new S14 (Geant4); S13 (liquid sample + prototype bar); budget line
+  "Acrylic bars"; risk and question updated. Page rebuilt and deployed. Inventory `ls` note corrected (x17_facility_search).
+
+**Gotchas:**
+- The raw ray-trace is ×25 optimistic for the n_TOF hardware; every pe/MeV is scaled by 0.04 (bar 0.031, cells 0.040 and
+  0.074). The plastic bars' "10 pe/MeV" is an upper bound on a from the MIP width, not a pe count.
+- The pair toy has no cosmics and was ~×2 optimistic where Geant4 exists; the ×5–7 against "liquid working" is a toy number.
+- Nothing was sent to anyone. PF also asked today (09:33) for a material/cost table for the initial two-detector test;
+  the liquid lines for it are in LIQUID_PLAN.md §9.
+
+**Key files:** `liquid/LIQUID_PLAN.md`; `liquid/toy/{optics_liquid,fit_ntof_cell,depth_scan,builds,make_figures}.py`
+(nTof_x17 venv python); `liquid/out/`.
+
 ## A fresh look at the measurement: wall-only PAIR trigger and the energy resolution — updated 2026-12-04 (dylan-MS-7C84)
 
 **Resume:** fresh look done; decided: wall-only PAIR trigger, plastic or JUNO liquid for the energy. Next: plan.py S11 (wall checks) and S12 (resolution vs cost).

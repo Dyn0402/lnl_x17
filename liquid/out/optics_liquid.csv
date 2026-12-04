@@ -1,0 +1,25 @@
+design,W_cm,L_cm,T_cm,litres,n_pmt,pe_per_MeV,rms,min_over_max,sigma_t_5MeV_ns,note,group,T,bars,pmt_arm,K
+"plastic bar 20x30x2, 1 x 2"" (n_TOF)",20,30,2,1.2,1,12.78,0.1378,0.6947,0.254,measured: ~10 pe/MeV (upper bound on a),calib,,,,0.04
+"n_TOF cell as built (Al liner R 0.86, funnel to 1.5"")",44.6,44.6,2,3.98,1,0.8726,0.3785,0.3691,3.463,,ntof,,,,0.04
+  Al liner R 0.80,44.6,44.6,2,3.98,1,0.6575,0.4772,0.2808,3.808,,ntof,,,,0.04
+  Al liner R 0.92,44.6,44.6,2,3.98,1,1.271,0.2433,0.5209,1.981,,ntof,,,,0.04
+  liquid attenuation 2 m instead of 10 m,44.6,44.6,2,3.98,1,0.7479,0.4506,0.3101,3.469,,ntof,,,,0.04
+"step 1: 2"" PMT on a fishtail guide (T 0.85)",44.6,44.6,2,3.98,1,2.547,0.3877,0.3716,1.463,,steps,,,,0.04
+step 1b: white liner R 0.95 instead of Al,44.6,44.6,2,3.98,1,0.7355,0.9211,0.09505,5.224,,steps,,,,0.04
+step 2: clear acrylic walls (TIR) instead of Al,44.6,44.6,2,3.98,1,1.835,0.1205,0.6963,1.952,,steps,,,,0.04
+"step 3: acrylic + 2"" fishtail",45,45,2,4.05,1,5.309,0.1157,0.7225,0.6038,,steps,,,,0.04
+"step 4: acrylic + 2"" fishtail at both ends",45,45,2,4.05,2,6.919,0.0479,0.8771,0.5002,,steps,,,,0.04
+"thin: 55x55x2 acrylic, 2"" both ends",55,55,2,6.05,2,5.372,0.05154,0.8707,0.6332,,build,2,1,2,0.04
+"thin: 55x55x2 as 2 bars 27.5x55x2, 2"" both ends",27.5,55,2,3.02,2,10.02,0.07425,0.8186,0.4139,,build,2,2,4,0.04
+"55x55x4 acrylic, 3"" both ends",55,55,4,12.1,2,6.642,0.05867,0.8416,0.565,,build,4,1,2,0.04
+"55x55x8 white can, 4 x 3"" on the back",55,55,8,24.2,4,16.52,0.16,0.6703,0.7966,,build,8,1,4,0.04
+"55x55x8 white can, 9 x 3"" on the back",55,55,8,24.2,9,27.15,0.1442,0.6964,0.6741,,build,8,1,9,0.04
+"55x55x8 as 2 bars 27.5x55x8, 3"" on each end window",27.5,55,8,12.1,2,18.92,0.09691,0.7449,0.3872,,build,8,2,4,0.04
+"55x55x8 as 2 bars, 2"" (the plastics' PMTs) on each end",27.5,55,8,12.1,2,10.84,0.09123,0.7551,0.6294,,build,8,2,4,0.04
+"55x55x8 as 3 bars 18.3x55x8, 3"" on each end window",18.3,55,8,8.05,2,22.65,0.1129,0.7222,0.3804,,build,8,3,6,0.04
+"55x55x8 as 4 bars 13.75x55x8, 3"" on each end window",13.7,55,8,6.03,2,25.6,0.1152,0.7263,0.3009,,build,8,4,8,0.04
+"55x55x8 as 4 bars, 3"" via fishtail guides",13.7,55,8,6.03,2,12.34,0.1478,0.6955,0.3729,,build,8,4,8,0.04
+"55x55x8 as 4 bars, DIY acrylic (r_tir 0.95), 3"" ports",13.7,55,8,6.03,2,20.55,0.1414,0.6975,0.3361,,build,8,4,8,0.04
+"55x55x6 as 4 bars 13.75x55x6, 3"" on each end window",13.7,55,6,4.52,2,27.08,0.1119,0.7437,0.2919,,build,6,4,8,0.04
+"55x55x5 as 3 bars 18.3x55x5, 3"" on each end window",18.3,55,5,5.03,2,24.09,0.1057,0.7491,0.2954,,build,5,3,6,0.04
+"55x55x5 as 3 bars, 2"" on each end window",18.3,55,5,5.03,2,17.34,0.09296,0.7566,0.4284,,build,5,3,6,0.04

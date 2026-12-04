@@ -18,7 +18,7 @@ HERE = Path(__file__).resolve().parent
 OUT = HERE / "out"
 OUT.mkdir(exist_ok=True)
 
-UPDATED = "2026-11-27"
+UPDATED = "2026-12-04"
 DEADLINE = "2026-12-10T23:59:00+01:00"   # PAC proposal deadline, CET
 PAC = ("2027-01-25", "2027-01-29")
 
@@ -168,19 +168,23 @@ TASKS = [
     dict(id="S5", ws="scint", due="2026-11-20", who="Dylan", status="done",
          t="Liquid cells decided (PF + Dylan, 20 Nov): the proposal assumes 2 cells, 2 cm thick, one per arm, in new cans (the simulated 'liquid working': 2.35 × R(ATOMKI) in 5 d; 4.3 × without)"),
     dict(id="S6", ws="scint", due="2027-01-31", who="Dylan", status="todo",
-         t="Thicker liquid cells: Geant4 scan 2 / 2+2 in series / 4 / 5 cm (PF: '4 cm in parallel or 2 cm in series'); expose the LS dimensions on the MX17_Full_Geant command line (slot1_feasibility/LIQUID_CELLS.md §2)"),
+         t="(Folded into S14, 4 Dec: the liquid study says depth first, 6–8 cm.) Thicker liquid cells: Geant4 scan 2 / 2+2 in series / 4 / 5 cm (PF: '4 cm in parallel or 2 cm in series'); expose the LS dimensions on the MX17_Full_Geant command line (slot1_feasibility/LIQUID_CELLS.md §2)"),
     dict(id="S7", ws="scint", due="2027-02-28", who="Dylan", status="todo",
-         t="Wider liquid cells to replace the big plastics, within the 70 L (PF, 26 Nov): oversized-cell Geant4 run at 35/41/47 cm (60–80 cm sides need 27–56 L for 2 arms, ~53 L for 4 arms at 60 × 60 × 3 cm); trigger leg, light collection, PMTs (LIQUID_CELLS.md §3)"),
+         t="(Folded into S14, 4 Dec: 55 × 55 cm right behind the SiPM wall covers the cone; liquid/LIQUID_PLAN.md §5–6.) Wider liquid cells to replace the big plastics, within the 70 L (PF, 26 Nov): oversized-cell Geant4 run at 35/41/47 cm (60–80 cm sides need 27–56 L for 2 arms, ~53 L for 4 arms at 60 × 60 × 3 cm); trigger leg, light collection, PMTs (LIQUID_CELLS.md §3)"),
     dict(id="S8", ws="scint", due="2026-12-05", who="Dylan", status="todo",
-         t="Ask PF: how much liquid (70 L, PF 26 Nov), which liquid, who remakes the cans and when, how many PMTs; '4 cm in parallel / 2 cm in series': per arm or in total?"),
+         t="Ask PF: how much liquid (70 L, PF 26 Nov; e-mails re-read 4 Dec), which liquid (the JUNO liquid, LAB + PPO + bis-MSB, per the n_TOF run report: confirm), where it is now and how much sat in the n_TOF cans, nitrogen and storage, more of the same batch for four arms, who builds acrylic bars, how many PMTs; '4 cm in parallel / 2 cm in series': per arm or in total? (liquid/LIQUID_PLAN.md §9)"),
     dict(id="S9", ws="scint", due="2027-04-01", who="Pierfrancesco", status="todo", dep=["S8"],
-         t="Remake 2 liquid-cell cans (45 × 45 × 2 cm baseline, or the S6/S7 design) and fill them"),
+         t="Build the liquid calorimeter for slot 1 (liquid/LIQUID_PLAN.md §5, §7): 2–3 clear acrylic bars per arm, 55 × 55 × 8 cm per arm (48 L), a PMT on each end window, no PMT on top, a riser per bar; fill with nitrogen-bubbled liquid from the unused shipment. Not new CFRP cans: the n_TOF cans gave ~1 pe/MeV"),
     dict(id="S10", ws="scint", due="2026-12-04", who="Dylan", status="done",
          t="PAIR trigger on the SiPM walls alone, decided (Dylan, 4 Dec): PAIR = wall OR of one arm AND wall OR of the other arm, no plastic required; the planned PAIR runs in parallel and SINGLE keeps wall AND plastic. One wall threshold at 0.35–0.40 MeV (above the 0.311 MeV Compton edge of the 478 keV line; no upper threshold). Estimate: ×5 X17 pairs in slot 1 with the 16 bars read, ×7 with 20; 478 keV randoms < 1 Hz (fresh_look/FRESH_LOOK.md §5.1, §5.1.1)"),
     dict(id="S11", ws="scint", due="2027-01-31", who="Dylan", status="todo", dep=["S10"],
          t="Wall-only PAIR, the checks: (1) light yield of a wall segment in pe/MeV and the width of its cosmic peak, from the n_TOF data (50 pe/MeV keeps 94 % of the pairs at 0.35 MeV, 20 pe/MeV keeps 79 %); (2) pair acceptance and rates with a wall-only leg from the Geant4 tables with all pairs (EOS, x17_facility_search/lnl/fetch_sel.sh); (3) one free N1081B section and a second M1 threshold setting for the two-arm set-up; (4) add it to bench test T1 (S4)"),
     dict(id="S12", ws="scint", due="2027-02-28", who="Dylan", status="todo",
-         t="Energy measurement behind the arms: plastic or the JUNO liquid we have, no crystals (Dylan, 4 Dec; crystals cost 50–80 k€ per arm). Find the best energy resolution for a reasonable cost: a light-yield target in pe/MeV (toy: 10 pe/MeV gives 0.40 MeV on the pair mass, 21 gives 0.34, 41 gives 0.28–0.32), split plates, PMT coverage, a reflective vessel for the liquid, and a Geant4 run for the energy lost before the scintillator (fresh_look/FRESH_LOOK.md §5.4.1, Table 7; with S6, S7)"),
+         t="Energy measurement behind the arms: plastic or the JUNO liquid we have, no crystals (Dylan, 4 Dec; crystals cost 50–80 k€ per arm). Find the best energy resolution for a reasonable cost: a light-yield target in pe/MeV (toy: 10 pe/MeV gives 0.40 MeV on the pair mass, 21 gives 0.34, 41 gives 0.28–0.32), split plates, PMT coverage, a reflective vessel for the liquid, and a Geant4 run for the energy lost before the scintillator (fresh_look/FRESH_LOOK.md §5.4.1, Table 7; with S6, S7). Liquid answer (4 Dec, liquid/LIQUID_PLAN.md, toys): use the liquid, 8 cm deep right behind the SiPM wall in acrylic bars read at both ends; 11 pe/MeV with the plastics' 8 × 2\" PMTs, 23 with 12 × 3\" (n_TOF scale); depth matters more than light (2 cm costs ×4–6 in days)"),
+    dict(id="S13", ws="scint", due="2027-02-15", who="Pierfrancesco / Dylan", status="todo", dep=["S8"],
+         t="Liquid bench (liquid/LIQUID_PLAN.md §8): (1) a sample of each shipment: light yield against a fresh reference, absorbance at 430 nm; (2) one prototype acrylic bar 18 × 55 × 8 cm (8 L) with two PMTs: single-pe amplitude, muon peak (~14 MeV flat), Cs-137 or Bi-207 Compton edge, position scan. Target ≥ 10 pe/MeV per bar (two ends summed); first with the borrowed 2\" PMTs, then a 3\" if one can be borrowed"),
+    dict(id="S14", ws="scint", due="2027-02-28", who="Dylan", status="todo",
+         t="Geant4 of the liquid calorimeter (replaces S6, S7): liquid bars 55 × 55 × 8 cm right behind the SiPM wall, no small plastics, wall-only PAIR, energy sum from the liquid; 2 / 5 / 8 cm against pass 4. The toy says ×5–7 fewer days than the 2 cm 'liquid working' case and was ~×2 optimistic where Geant4 checked it (liquid/LIQUID_PLAN.md §5)"),
     # --- target
     dict(id="T1", ws="target", due="2026-12-01", who="Pierfrancesco", status="todo",
          t="Target for the proposal: pressed Li on Cu (CN group), 10–12 µm; holder: the Cu hemisphere (already built: R 11 mm, 300 µm, rim; simulated as dome300 since 20 Nov, the 19 Nov numbers used the Cu ogive by mistake); a lighter Al end piece (Al ogive + Cu liner, or a flat Al end cap at 45°) would cut the days ×7 in simulation (R10: 21 d against 151 d to 3σ, liquid working): ask whether one can be made for slot 1. PF (20 Nov): the hemisphere exists and works, 'at least for the forward angles'; he has asked for an engineering thesis on the holder"),
@@ -279,12 +283,12 @@ HARDWARE = [
          detail="Behind the SiPM wall; trigger and energy."),
     dict(id="pmt", part="PMTs + bases for the plastics", qty="4 (+2 for liquid cells)", grp="Scintillators", status="find", org="INFN / LNL", src="lender to find (INFN / LNL pool)",
          who="Pierfrancesco", state="to find", need="2027-04-01", b="If the PMTs must be bought: 4–6 fast 2″ PMTs + bases", inv=["pmt_small"], place=["plast"], tasks=["S1"],
-         note="The n_TOF PMTs went back to their lender. Borrow again or find others that fit; buying is the expensive fallback.",
+         note="The n_TOF PMTs went back to their lender. Borrow again or find others that fit; buying is the expensive fallback. With the liquid plan of 4 Dec these 8 × 2″ PMTs read the liquid bars instead (two bars per arm, liquid/LIQUID_PLAN.md §5).",
          detail="Fast 2″ tubes. Ask whether the original lender can lend them again (question for Pierfrancesco)."),
-    dict(id="ls", part="Liquid cells 45 × 45 × 2 cm, new cans", qty="2", grp="Scintillators", status="make", org="MX17 collaboration", src="liquid from the n_TOF set-up (70 L, PF 26 Nov); cans remade",
-         who="Pierfrancesco / Dylan", state="to make", need="2027-04-01", b="New cans for the 2 liquid cells", inv=["ls"], place=["ls"], tasks=["S5", "S6", "S7", "S8", "S9"],
+    dict(id="ls", part="Liquid calorimeter: acrylic bars, 55 × 55 × 8 cm per arm", qty="4–6 bars", grp="Scintillators", status="make", org="MX17 collaboration", src="the JUNO liquid from the n_TOF set-up (70 L, PF 26 Nov); new acrylic bars (the n_TOF cans gave ~1 pe/MeV)",
+         who="Pierfrancesco / Dylan", state="to make", need="2027-04-01", b="Acrylic bars for the liquid (2–3 per arm, 55 × 55 × 8 cm per arm)", inv=["ls"], place=["ls"], tasks=["S5", "S8", "S9", "S12", "S13", "S14"],
          note="In the proposal (PF, 20 Nov: 'the liquid we have, the cans have to be remade'). Without them the days to 3σ go up ×2.8 (260 → 735 beam days). 67–76 % pile-up at n_TOF (γ-flash); LNL rates are far lower.",
-         detail="2 PMTs and 2 digitizer channels. Thicker (4 cm, or 2 + 2 in series) and wider cells (in place of the big plastics) to study: slot1_feasibility/LIQUID_CELLS.md."),
+         detail="Plan of 4 Dec (liquid/LIQUID_PLAN.md, toys): 8 cm deep right behind the SiPM wall in place of the small plastics, 48 L for two arms; a PMT at each end of each bar: 8 PMTs (the plastics' 2″, 11 pe/MeV) or 12 × 3″ (23 pe/MeV); 8–12 digitizer channels. A prototype bar first (S13), Geant4 (S14). The proposal still quotes the simulated 2 cm cells."),
     # --- Trigger & DAQ
     dict(id="dig", part="Digitizers, ~24 channels", qty="1 V1742 or 2 × V1730", grp="Trigger & DAQ", status="find", org="INFN / LNL", src="LNL pool; else the CERN electronics pool (desktop CAEN DT5730SB); else a CAEN loan",
          who="Pierfrancesco / CAEN", state="to find", need="2027-04-01", b="If no LNL digitizer loan: 4 × DT5730SB (32 ch) rented from the CERN pool", place=["vme"], tasks=["S2"],
@@ -398,7 +402,7 @@ BUDGET = [
     dict(item="Repair B's drift window", c=300, lo=0, hi=1000, basis="items.py driftfix (guess)", tier="need"),
     dict(item="Gas: premix bottles, regulators, panel", c=3000, lo=2000, hi=4500, basis="items.py gas", tier="need"),
     dict(item="CERN pool rental fee: 2 N1081B, N93B, FIFOs, NIM bin, LV", c=600, lo=550, hi=1400, basis="CERN epool catalogue monthly fees (read 25 Nov 2026): 2 × N1081B 70.30 + N93B 14.96 + 4 × 428F 14.76 + NIM bin UEN01 12.18 + 300 W PS UEP22M 27.40 + fan tray 6.09 + Delta SM3545-D LV 24.88 = 285 CHF/month; × 2 months (the LNL run, Dylan 25 Nov) × 1.07 €/CHF. Low: 3 FIFOs; high: 2 bins and 4 months (also the June–July cosmic test). Whether the modules may go to LNL is still to ask", tier="need"),
-    dict(item="New cans for the 2 liquid cells", c=1500, lo=600, hi=3000, basis="guess (ask PF: CFRP or Al, LNL workshop)", tier="need"),
+    dict(item="Acrylic bars for the liquid (2–3 per arm, 55 × 55 × 8 cm per arm)", c=2500, lo=1000, hi=5000, basis="guess, no quote (cast PMMA, polished, bonded; LNL workshop or a supplier); liquid/LIQUID_PLAN.md §5, §7", tier="need"),
     dict(item="Shipping CEA/CERN → LNL and back", c=2000, lo=1000, hi=4000, basis="guess", tier="need"),
     dict(item="New aluminised-mylar drift windows, A and B", c=1250, lo=500, hi=2500, basis="items.py windows €2.5k for 4, × 2/4", tier="low"),
     dict(item="Low-permeation gas lines", c=400, lo=250, hi=700, basis="items.py gaslines; critical since 26 Nov (gas/GAS_STUDY.md §8)", tier="need"),
@@ -425,7 +429,7 @@ QUESTIONS = [
     dict(who="Pierfrancesco", q="Can the CN give more than 1 µA at 1.10 MeV? The beam sheet says 1 µA at 0.8–2 MeV; the CN paper's ~4 µA limit is set by neutrons, and ⁷Li(p,n) makes none below 1.88 MeV. In the 5.9 beam days at 1.10 MeV, 4 µA would bring the limit from 2.8 to ~1.35 × R(ATOMKI), below MEG II (2.07 ×; scaled from the L19 4 µA fit, CN_BEAM.md §3). 26 Nov: PF says the spot is smaller than 5 mm FWHM ('5 mm diameter is even more than the FWHM'), so our σ = 2 mm Gaussian is conservative; the current itself not yet answered."),
     dict(who="Pierfrancesco", q="Target for the proposal: pressed Li on Cu in the existing Cu hemisphere: confirm it fits the CN line end?"),
     dict(who="Pierfrancesco", q="Can the stand roll 90° about the beam? Plan (sim2arm): vertical pair for the cosmic nights before the beam, horizontal for the beam days."),
-    dict(who="Pierfrancesco", q="Liquid scintillator: 70 L (PF, 26 Nov). Still open: which liquid, who remakes the cans and by when, how many PMTs? '4 cm in parallel or 2 cm in series': per arm or in total? Wider cells could replace the big plastics (LIQUID_CELLS.md)."),
+    dict(who="Pierfrancesco", q="Liquid scintillator: 70 L (PF, 26 Nov). Still open: is it the JUNO liquid (LAB + 2.5 g/L PPO + 3 mg/L bis-MSB)? Where is it now, and how much sat in the n_TOF cans since July? Was it bubbled with nitrogen, stored dark? Can the German group supply ~30 L more of the same batch for four arms? Who can build acrylic bars (LNL workshop)? How many PMTs (2″ or 3″) can you find? The plan (liquid/LIQUID_PLAN.md): 8 cm deep acrylic bars right behind the SiPM wall, read at both ends, in place of the small plastics."),
     dict(who="Pierfrancesco", q="The holder thesis: when would a student start, and could a lighter end piece exist before the June–July 2027 run?"),
     dict(who="Pierfrancesco", q="γ-yield monitor: PF (26 Nov) has a BaF₂, 2 cm thick, or can get a NaI(Tl) if it need not be too thick; he asks the γ energies. Answer him: 17.64 and 18.15 MeV counted above ~5 MeV (the γ₀ yield) and 478 keV at 1.10 MeV (Li content, PIGE). The proposal uses his BaF₂ (27 Nov); a NaI ≥ 3″×3″ would be better (6× the rate, partial γ₀/γ₁ separation), GAMMA_MONITOR.md. Still ask: the BaF₂ diameter and PMT, the NaI size, a free digitizer channel, and how the current is measured on the closed target (the yield per µC is the LiOH alarm)."),
     dict(who="Pierfrancesco", q="Li films (LI_THICKNESS.md, 25 Nov): can LNL measure each film's thickness and uniformity before the run (RBS / NRA / PIGE at a few spots, or weighing)? How long does a film change take on the CN line, and how many spare films can we have?"),
@@ -463,8 +467,8 @@ RISKS = [
          m="Simulated (sim2arm; external conversions from run L19, 26 Nov): with the hemisphere's 300 µm wall five days give 2.7 × R(ATOMKI) (liquid working), above MEG II's limit, and the run's 5.9 beam days give 2.8 ×; the holder's conversions are signal-like. A lighter Al end piece (Al ogive + Cu liner) gives 0.9–1.2 × in five days (Geant4, R10, 25 Nov; its conversions rest on 2 MC events: R13). Ask PF whether one can be made (T1); otherwise sell the run as the feasibility test it is."),
     dict(r="Cosmic veto weaker than simulated (σ_t > 0.4 ns, segments worse than 3°)", l="med", i="med",
          m="n_TOF beam-off muons: σ_t 0.52–0.64 ns per arm (19 Nov). Horizontal pair for the beam days: its days barely depend on σ_t (17.4 d with no TOF, 17.7 at any σ_t; sim2arm tof_scan); the vertical pair goes 17.1 → 18.7 d from 0.3 to 0.7 ns. R4 with the LNL readout."),
-    dict(r="Liquid-cell cans not remade in time, or PMTs not found", l="med", i="med",
-         m="The proposal assumes them (2.8 × R(ATOMKI) in the 5.9 beam days at 1.10 MeV); without them 4.8 ×, the run stays a feasibility test. Ask now (S8); the n_TOF cans as a fallback if they can be reused."),
+    dict(r="Liquid calorimeter not built in time, or PMTs not found", l="med", i="med",
+         m="The proposal assumes working liquid cells (2.8 × R(ATOMKI) in the 5.9 beam days at 1.10 MeV); without them 4.8 ×, the run stays a feasibility test. Ask now (S8); the plastics' 8 × 2″ PMTs are enough for 2 bars per arm (11 pe/MeV, liquid/LIQUID_PLAN.md §5). The n_TOF cans are no fallback: ~1 pe/MeV (§2)."),
     dict(r="Li film degrades (LiOH) under beam", l="med", i="med",
          m="10–12 µm films; γ-yield monitor each day; a spare film; a week's conversion test before the run."),
     dict(r="Li film thickness and homogeneity known only to ~50 % (whatever film is made)", l="high", i="med",

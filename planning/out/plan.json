@@ -1,5 +1,5 @@
 {
- "updated": "2026-11-27",
+ "updated": "2026-12-04",
  "deadline": "2026-12-10T23:59:00+01:00",
  "pac": [
   "2027-01-25",
@@ -580,7 +580,7 @@
    "due": "2027-01-31",
    "who": "Dylan",
    "status": "todo",
-   "t": "Thicker liquid cells: Geant4 scan 2 / 2+2 in series / 4 / 5 cm (PF: '4 cm in parallel or 2 cm in series'); expose the LS dimensions on the MX17_Full_Geant command line (slot1_feasibility/LIQUID_CELLS.md §2)"
+   "t": "(Folded into S14, 4 Dec: the liquid study says depth first, 6–8 cm.) Thicker liquid cells: Geant4 scan 2 / 2+2 in series / 4 / 5 cm (PF: '4 cm in parallel or 2 cm in series'); expose the LS dimensions on the MX17_Full_Geant command line (slot1_feasibility/LIQUID_CELLS.md §2)"
   },
   {
    "id": "S7",
@@ -588,7 +588,7 @@
    "due": "2027-02-28",
    "who": "Dylan",
    "status": "todo",
-   "t": "Wider liquid cells to replace the big plastics, within the 70 L (PF, 26 Nov): oversized-cell Geant4 run at 35/41/47 cm (60–80 cm sides need 27–56 L for 2 arms, ~53 L for 4 arms at 60 × 60 × 3 cm); trigger leg, light collection, PMTs (LIQUID_CELLS.md §3)"
+   "t": "(Folded into S14, 4 Dec: 55 × 55 cm right behind the SiPM wall covers the cone; liquid/LIQUID_PLAN.md §5–6.) Wider liquid cells to replace the big plastics, within the 70 L (PF, 26 Nov): oversized-cell Geant4 run at 35/41/47 cm (60–80 cm sides need 27–56 L for 2 arms, ~53 L for 4 arms at 60 × 60 × 3 cm); trigger leg, light collection, PMTs (LIQUID_CELLS.md §3)"
   },
   {
    "id": "S8",
@@ -596,7 +596,7 @@
    "due": "2026-12-05",
    "who": "Dylan",
    "status": "todo",
-   "t": "Ask PF: how much liquid (70 L, PF 26 Nov), which liquid, who remakes the cans and when, how many PMTs; '4 cm in parallel / 2 cm in series': per arm or in total?"
+   "t": "Ask PF: how much liquid (70 L, PF 26 Nov; e-mails re-read 4 Dec), which liquid (the JUNO liquid, LAB + PPO + bis-MSB, per the n_TOF run report: confirm), where it is now and how much sat in the n_TOF cans, nitrogen and storage, more of the same batch for four arms, who builds acrylic bars, how many PMTs; '4 cm in parallel / 2 cm in series': per arm or in total? (liquid/LIQUID_PLAN.md §9)"
   },
   {
    "id": "S9",
@@ -607,7 +607,7 @@
    "dep": [
     "S8"
    ],
-   "t": "Remake 2 liquid-cell cans (45 × 45 × 2 cm baseline, or the S6/S7 design) and fill them"
+   "t": "Build the liquid calorimeter for slot 1 (liquid/LIQUID_PLAN.md §5, §7): 2–3 clear acrylic bars per arm, 55 × 55 × 8 cm per arm (48 L), a PMT on each end window, no PMT on top, a riser per bar; fill with nitrogen-bubbled liquid from the unused shipment. Not new CFRP cans: the n_TOF cans gave ~1 pe/MeV"
   },
   {
    "id": "S10",
@@ -634,7 +634,26 @@
    "due": "2027-02-28",
    "who": "Dylan",
    "status": "todo",
-   "t": "Energy measurement behind the arms: plastic or the JUNO liquid we have, no crystals (Dylan, 4 Dec; crystals cost 50–80 k€ per arm). Find the best energy resolution for a reasonable cost: a light-yield target in pe/MeV (toy: 10 pe/MeV gives 0.40 MeV on the pair mass, 21 gives 0.34, 41 gives 0.28–0.32), split plates, PMT coverage, a reflective vessel for the liquid, and a Geant4 run for the energy lost before the scintillator (fresh_look/FRESH_LOOK.md §5.4.1, Table 7; with S6, S7)"
+   "t": "Energy measurement behind the arms: plastic or the JUNO liquid we have, no crystals (Dylan, 4 Dec; crystals cost 50–80 k€ per arm). Find the best energy resolution for a reasonable cost: a light-yield target in pe/MeV (toy: 10 pe/MeV gives 0.40 MeV on the pair mass, 21 gives 0.34, 41 gives 0.28–0.32), split plates, PMT coverage, a reflective vessel for the liquid, and a Geant4 run for the energy lost before the scintillator (fresh_look/FRESH_LOOK.md §5.4.1, Table 7; with S6, S7). Liquid answer (4 Dec, liquid/LIQUID_PLAN.md, toys): use the liquid, 8 cm deep right behind the SiPM wall in acrylic bars read at both ends; 11 pe/MeV with the plastics' 8 × 2\" PMTs, 23 with 12 × 3\" (n_TOF scale); depth matters more than light (2 cm costs ×4–6 in days)"
+  },
+  {
+   "id": "S13",
+   "ws": "scint",
+   "due": "2027-02-15",
+   "who": "Pierfrancesco / Dylan",
+   "status": "todo",
+   "dep": [
+    "S8"
+   ],
+   "t": "Liquid bench (liquid/LIQUID_PLAN.md §8): (1) a sample of each shipment: light yield against a fresh reference, absorbance at 430 nm; (2) one prototype acrylic bar 18 × 55 × 8 cm (8 L) with two PMTs: single-pe amplitude, muon peak (~14 MeV flat), Cs-137 or Bi-207 Compton edge, position scan. Target ≥ 10 pe/MeV per bar (two ends summed); first with the borrowed 2\" PMTs, then a 3\" if one can be borrowed"
+  },
+  {
+   "id": "S14",
+   "ws": "scint",
+   "due": "2027-02-28",
+   "who": "Dylan",
+   "status": "todo",
+   "t": "Geant4 of the liquid calorimeter (replaces S6, S7): liquid bars 55 × 55 × 8 cm right behind the SiPM wall, no small plastics, wall-only PAIR, energy sum from the liquid; 2 / 5 / 8 cm against pass 4. The toy says ×5–7 fewer days than the 2 cm 'liquid working' case and was ~×2 optimistic where Geant4 checked it (liquid/LIQUID_PLAN.md §5)"
   },
   {
    "id": "T1",
@@ -1220,7 +1239,7 @@
    "tasks": [
     "S1"
    ],
-   "note": "The n_TOF PMTs went back to their lender. Borrow again or find others that fit; buying is the expensive fallback.",
+   "note": "The n_TOF PMTs went back to their lender. Borrow again or find others that fit; buying is the expensive fallback. With the liquid plan of 4 Dec these 8 × 2″ PMTs read the liquid bars instead (two bars per arm, liquid/LIQUID_PLAN.md §5).",
    "detail": "Fast 2″ tubes. Ask whether the original lender can lend them again (question for Pierfrancesco).",
    "cash": 0,
    "fallback": 12000,
@@ -1231,16 +1250,16 @@
   },
   {
    "id": "ls",
-   "part": "Liquid cells 45 × 45 × 2 cm, new cans",
-   "qty": "2",
+   "part": "Liquid calorimeter: acrylic bars, 55 × 55 × 8 cm per arm",
+   "qty": "4–6 bars",
    "grp": "Scintillators",
    "status": "make",
    "org": "MX17 collaboration",
-   "src": "liquid from the n_TOF set-up (70 L, PF 26 Nov); cans remade",
+   "src": "the JUNO liquid from the n_TOF set-up (70 L, PF 26 Nov); new acrylic bars (the n_TOF cans gave ~1 pe/MeV)",
    "who": "Pierfrancesco / Dylan",
    "state": "to make",
    "need": "2027-04-01",
-   "b": "New cans for the 2 liquid cells",
+   "b": "Acrylic bars for the liquid (2–3 per arm, 55 × 55 × 8 cm per arm)",
    "inv": [
     {
      "id": "ls",
@@ -1250,7 +1269,7 @@
      "where": "(ask)",
      "cond": "unknown",
      "avail_l": "ours to take",
-     "note": "Unusable at n_TOF from pile-up (γ-flash); untested at low rates. PF (20 Nov 2026): the liquid is there (~60 L, ask), the cans must be remade, PMTs are short."
+     "note": "JUNO liquid scintillator (LAB + PPO + bis-MSB, collected from Germany, n_TOF run report): 70 L (PF, 26 Nov 2026). The 4 n_TOF cells (CFRP cans, 40 µm Al liner, one 1.5\" PMT through a funnel) gave ~1 pe/MeV, so a MIP was ~3 pe against a 16–18 mV threshold; cell C (PMT on top) likely had a bubble at the PMT (lnl_x17/liquid/LIQUID_PLAN.md §2, 4 Dec 2026). The cans are not to be reused; the liquid is: new acrylic bars, PMTs at both ends. Where the liquid is now, and how much sat in the cans: ask PF."
     }
    ],
    "place": [
@@ -1258,19 +1277,20 @@
    ],
    "tasks": [
     "S5",
-    "S6",
-    "S7",
     "S8",
-    "S9"
+    "S9",
+    "S12",
+    "S13",
+    "S14"
    ],
    "note": "In the proposal (PF, 20 Nov: 'the liquid we have, the cans have to be remade'). Without them the days to 3σ go up ×2.8 (260 → 735 beam days). 67–76 % pile-up at n_TOF (γ-flash); LNL rates are far lower.",
-   "detail": "2 PMTs and 2 digitizer channels. Thicker (4 cm, or 2 + 2 in series) and wider cells (in place of the big plastics) to study: slot1_feasibility/LIQUID_CELLS.md.",
-   "cash": 1500,
+   "detail": "Plan of 4 Dec (liquid/LIQUID_PLAN.md, toys): 8 cm deep right behind the SiPM wall in place of the small plastics, 48 L for two arms; a PMT at each end of each bar: 8 PMTs (the plastics' 2″, 11 pe/MeV) or 12 × 3″ (23 pe/MeV); 8–12 digitizer channels. A prototype bar first (S13), Geant4 (S14). The proposal still quotes the simulated 2 cm cells.",
+   "cash": 2500,
    "fallback": 0,
    "tier": "need",
-   "lo": 600,
-   "hi": 3000,
-   "basis": "guess (ask PF: CFRP or Al, LNL workshop)"
+   "lo": 1000,
+   "hi": 5000,
+   "basis": "guess, no quote (cast PMMA, polished, bonded; LNL workshop or a supplier); liquid/LIQUID_PLAN.md §5, §7"
   },
   {
    "id": "dig",
@@ -2010,11 +2030,11 @@
    "tier": "need"
   },
   {
-   "item": "New cans for the 2 liquid cells",
-   "c": 1500,
-   "lo": 600,
-   "hi": 3000,
-   "basis": "guess (ask PF: CFRP or Al, LNL workshop)",
+   "item": "Acrylic bars for the liquid (2–3 per arm, 55 × 55 × 8 cm per arm)",
+   "c": 2500,
+   "lo": 1000,
+   "hi": 5000,
+   "basis": "guess, no quote (cast PMMA, polished, bonded; LNL workshop or a supplier); liquid/LIQUID_PLAN.md §5, §7",
    "tier": "need"
   },
   {
@@ -2182,7 +2202,7 @@
   },
   {
    "who": "Pierfrancesco",
-   "q": "Liquid scintillator: 70 L (PF, 26 Nov). Still open: which liquid, who remakes the cans and by when, how many PMTs? '4 cm in parallel or 2 cm in series': per arm or in total? Wider cells could replace the big plastics (LIQUID_CELLS.md)."
+   "q": "Liquid scintillator: 70 L (PF, 26 Nov). Still open: is it the JUNO liquid (LAB + 2.5 g/L PPO + 3 mg/L bis-MSB)? Where is it now, and how much sat in the n_TOF cans since July? Was it bubbled with nitrogen, stored dark? Can the German group supply ~30 L more of the same batch for four arms? Who can build acrylic bars (LNL workshop)? How many PMTs (2″ or 3″) can you find? The plan (liquid/LIQUID_PLAN.md): 8 cm deep acrylic bars right behind the SiPM wall, read at both ends, in place of the small plastics."
   },
   {
    "who": "Pierfrancesco",
@@ -2307,10 +2327,10 @@
    "m": "n_TOF beam-off muons: σ_t 0.52–0.64 ns per arm (19 Nov). Horizontal pair for the beam days: its days barely depend on σ_t (17.4 d with no TOF, 17.7 at any σ_t; sim2arm tof_scan); the vertical pair goes 17.1 → 18.7 d from 0.3 to 0.7 ns. R4 with the LNL readout."
   },
   {
-   "r": "Liquid-cell cans not remade in time, or PMTs not found",
+   "r": "Liquid calorimeter not built in time, or PMTs not found",
    "l": "med",
    "i": "med",
-   "m": "The proposal assumes them (2.8 × R(ATOMKI) in the 5.9 beam days at 1.10 MeV); without them 4.8 ×, the run stays a feasibility test. Ask now (S8); the n_TOF cans as a fallback if they can be reused."
+   "m": "The proposal assumes working liquid cells (2.8 × R(ATOMKI) in the 5.9 beam days at 1.10 MeV); without them 4.8 ×, the run stays a feasibility test. Ask now (S8); the plastics' 8 × 2″ PMTs are enough for 2 bars per arm (11 pe/MeV, liquid/LIQUID_PLAN.md §5). The n_TOF cans are no fallback: ~1 pe/MeV (§2)."
   },
   {
    "r": "Li film degrades (LiOH) under beam",

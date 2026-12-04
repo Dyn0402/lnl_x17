@@ -685,7 +685,8 @@ Updated 4 Dec after the two decisions at the top. None of it is needed before th
    - Fetch the Geant4 tables with all pairs from EOS and count the pairs with a wall hit in both arms, for two arms
      and with 16 and 20 bars. This replaces the toy factor of 5 to 7.
    - Check that the two-arm logic has a free N1081B section for the second PAIR, and add it to bench test T1.
-2. **The best energy resolution for a reasonable cost, with plastic or the JUNO liquid (`plan.py` S12).**
+2. **The best energy resolution for a reasonable cost, with plastic or the JUNO liquid (`plan.py` S12).** The liquid part is
+   answered in `liquid/LIQUID_PLAN.md` (4 Dec): 8 cm deep acrylic bars, 11–26 pe/MeV on the n_TOF scale.
    - Fix a target in photoelectrons per MeV. The toy says that 20 to 40 pe/MeV is where most of the gain is (Table 7).
    - Compare the designs that reach it: a 5 cm plate with two PMTs, the plate split in two bars, a liquid cell with
      a reflective vessel and good PMT coverage. The light-collection numbers are in

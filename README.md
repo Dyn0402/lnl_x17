@@ -62,6 +62,10 @@ and the page; it does not duplicate those studies.
   ATOMKI-size signal would show at 0.7–1.4σ: a limit, not a 3σ test. Plan: cosmic nights with the arms **vertical** before the
   beam (the veto test), **horizontal** for the beam days, opposite arms (turning them in costs time), 441 keV for one day
   (~600 pairs/day, not 6–12k), ½ day adjacent for external conversions. Bring the liquid cells (×2–4 in days).
+- **The liquid (4 Dec, `liquid/LIQUID_PLAN.md`, toys):** 70 L of the JUNO liquid (LAB). The n_TOF cells gave ~1 pe/MeV
+  (Al liner in a 2 cm slab, one 1.5" PMT through a funnel), so a muon sat at the threshold. Use the liquid for the energy,
+  8 cm deep, in clear acrylic bars right behind the SiPM wall, read at both ends: 48 L for two arms, 11 pe/MeV with the
+  plastics' 2" PMTs, 23 with 12 × 3". Thin cells cost ×4–6 in days. Next: liquid sample + one prototype bar (S13), Geant4 (S14).
 - **Liquid cells in (PF, 20 Nov):** the proposal assumes two 45 × 45 × 2 cm cells in new cans (2.35 × R(ATOMKI) in 5 d with the built
   hemisphere, 4.3 × without). Thicker (4 cm, 2 + 2 in series) and wider cells from ~60 L: `slot1_feasibility/LIQUID_CELLS.md`, S6–S8.
 - ~~AN2000, not CN~~ (superseded 25 Nov): the CN starts at 0.8 MV; 441 keV only with an H₂⁺ beam (CN_BEAM.md §2).
@@ -72,6 +76,7 @@ and the page; it does not duplicate those studies.
 | path | what |
 |---|---|
 | `slot1_feasibility/PLAN.md` | the feasibility study: set-up, beam days, reach, timeline, budget, risks |
+| `liquid/LIQUID_PLAN.md` | the JUNO liquid (4 Dec): why the n_TOF cells failed (~1 pe/MeV), depth and light against beam time, the builds for 70 L, the bench test; toys in `liquid/toy/` |
 | `slot1_feasibility/LIQUID_CELLS.md` | the liquid cells: 2 × 2 cm baseline (20 Nov), thicker or wider ones from ~60 L |
 | `slot1_feasibility/LI_THICKNESS.md` | the Li film known to ±50 % (25 Nov): yields, LiOH, reach for 17 film scenarios (§8 with L19), the in-beam thickness from the 1.10 MeV / 441 keV yield ratio; `sim2arm/li_thickness.py` |
 | `slot2_physics/PLAN.md` | the full experiment, outline and hand-over |

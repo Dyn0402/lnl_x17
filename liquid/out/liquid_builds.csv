@@ -1,0 +1,13 @@
+label,slot,arms,depth_cm,pe_per_MeV,rms_face,sigma_t_5MeV_ns,litres,pmt_per_arm,pmt_total,days_rel
+"thin 55x55x2, one cell, 2"" at both ends",1,2,2,5.4,0.052,0.63,12.1,2,4,4.657
+"thin 55x55x2, 2 bars, 2"" at both ends",1,2,2,10.0,0.074,0.41,12.1,4,8,4.472
+"55x55x4, one cell, 3"" at both ends",1,2,4,6.6,0.059,0.56,24.2,2,4,2.321
+"55x55x8, 2 bars, the plastics' 2"" PMTs",1,2,8,10.8,0.091,0.63,48.4,4,8,0.965
+"55x55x8, 2 bars, 3"" PMTs",1,2,8,18.9,0.097,0.39,48.4,4,8,0.726
+"55x55x8, 3 bars, 3"" PMTs",1,2,8,22.6,0.113,0.38,48.4,6,12,0.681
+"55x55x8, 4 bars, 3"" PMTs",1,2,8,25.6,0.115,0.3,48.4,8,16,0.661
+"55x55x8, white can, 9 x 3"" on the back",1,2,8,27.1,0.144,0.67,48.4,9,18,0.651
+"4 arms: 55x55x5, 3 bars, 2"" PMTs",2,4,5,17.3,0.093,0.43,60.5,6,24,0.904
+"4 arms: 55x55x5, 3 bars, 3"" PMTs",2,4,5,24.1,0.106,0.3,60.5,6,24,0.786
+"4 arms: 55x55x8, 4 bars, 3"" (+30 L liquid)",2,4,8,25.6,0.115,0.3,96.8,8,32,0.675
+"n_TOF cells as built (1 pe/MeV, 2 cm; face only 45 x 45)",1,2,2,0.9,0.38,,8.0,1,2,5.895

@@ -1,5 +1,10 @@
 # Liquid scintillator cells: baseline for slot 1, and wider or thicker ones
 
+> **Superseded in part on 2026-12-04 by `../liquid/LIQUID_PLAN.md`:** the n_TOF cells gave ~1 pe/MeV (light collection,
+> not the liquid); the plan is now 8 cm deep acrylic bars right behind the SiPM wall, read at both ends (48 L for two arms).
+> The liquid is LAB (flash point ~143 °C), so the safety point 4 of §3 is much smaller than feared. §1 (the proposal
+> baseline) and §4.1 (Geant4 R11) still hold.
+
 Written 2026-11-20 after Pierfrancesco's e-mail (`../correspondence/2026-11-20_mastinu_target_liquid.md`): the liquid is
 there, the cans must be remade, and the PMTs are short. Everything below except §1 is a **scaling estimate** until a
 Geant4 run replaces it (task S7).
