@@ -1,8 +1,9 @@
 # fresh_look: other ways to make the LNL X17 measurement
 
 Started 2026-12-04 (Dylan: "take a fresh look at this experiment"). A broad survey of detector set-ups for
-⁷Li(p,e⁺e⁻)⁸Be, with no budget limit and close to what we have. It is a study, not a plan: nothing here is in
-`planning/plan.py`, and the PAC proposal is unchanged.
+⁷Li(p,e⁺e⁻)⁸Be, with no budget limit and close to what we have. It is a study. Two decisions came out of it on 4 Dec and are in
+`planning/plan.py` (S10 to S12): the PAIR trigger goes wall-only, and the energy is measured with plastic or the JUNO
+liquid. The PAC proposal is unchanged.
 
 **Read `FRESH_LOOK.md`.** Every number computed here is a scaling estimate (toy model, textbook formulas). No Geant4.
 

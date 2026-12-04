@@ -1,28 +1,61 @@
 # Handoff
 
-## A fresh look at the measurement: other detector set-ups — updated 2026-12-04 (dylan-MS-7C84)
+## A fresh look at the measurement: wall-only PAIR trigger and the energy resolution — updated 2026-12-04 (dylan-MS-7C84)
 
-Dylan asked for a broad look at other ways to make the measurement, with no budget limit and close to what we have.
-It is in `fresh_look/` (read `fresh_look/FRESH_LOOK.md`). It is a study with scaling estimates (a toy and textbook
-formulas, no Geant4). It changes nothing in the proposal, `plan.py` or the page. The proposal state is the section below.
+**Resume:** fresh look done; decided: wall-only PAIR trigger, plastic or JUNO liquid for the energy. Next: plan.py S11 (wall checks) and S12 (resolution vs cost).
 
-1. **What it finds.**
-   - The design is limited by the trigger acceptance and the energy measurement, not by the opening angle.
-   - With no budget limit, the detector is a helium TPC in a 0.25 T solenoid (pair mass σ about 0.1 MeV, S/B above 50 %).
-     Melbourne proposed it in 2023 and it is not built.
-   - Close to what we have: a trigger on the SiPM walls alone (about ×7 pairs in slot 1, at no cost, open point the
-     478 keV singles), crystal walls on loan instead of big plastics (n_TOF BaF₂ calorimeter or PADME BGO), deep field
-     cages on our readout planes in a 0.1 to 0.3 T field. A field around the arms as they are does not work.
-   - Different in kind: a ⁷Li beam on hydrogen with the ⁸Be recoil as the observable (inclusive, no earlier proposal
-     found, a long shot), γγ with the n_TOF calorimeter, a boron target, LNGS.
-2. **Not done, in order (FRESH_LOOK.md §7).**
-   - Check the wall-only trigger on the Geant4 tables with all pairs (EOS, `x17_facility_search/lnl/fetch_sel.sh`) and
-     on the n_TOF beam-off data (single-bar cosmic peak, wall singles).
-   - Ask: n_TOF about the BaF₂ crystals, PF about 12 cm and the clover group, PADME about the BGO. Nothing was sent.
-   - One Geant4 run with a crystal wall in place of the big plastic.
-3. **Caveats.** The toy has internal pairs only and is optimistic by about ×2 where a full simulation exists. The four
-   reports in `fresh_look/research/` were written by search agents and not re-read against the papers. Several ATOMKI
-   claims in them are from 2026 slides only.
+**Goal:** Dylan asked for a broad look at other ways to make the measurement, with no budget limit and close to what
+we have. The study is `fresh_look/FRESH_LOOK.md`. Every number in it is a scaling estimate (toys and textbook
+formulas, no Geant4). The proposal is unchanged. Its state is the section below.
+
+**Done (4 Dec):**
+- `fresh_look/`: the write-up, 6 figures, 5 scripts in `toy/`, 4 literature reports in `research/`.
+- Findings: the design is limited by the trigger acceptance and the energy measurement, not by the opening angle.
+  With no budget limit the detector is a helium TPC in a 0.25 T solenoid (Melbourne proposed it, not built). A field
+  around the arms as they are does not work (3 cm drift gap).
+- **Decision 1 (Dylan): the PAIR trigger goes wall-only.** PAIR = wall OR of one arm AND wall OR of the other arm.
+  The planned PAIR runs in parallel. SINGLE keeps wall AND plastic. One wall threshold at 0.35 to 0.40 MeV, no upper
+  threshold (the 478 keV Compton edge is 0.311 MeV, the leptons start at 0.45 MeV). Estimate: ×5 X17 pairs in slot 1
+  with the 16 bars read, ×7 with 20. Randoms from the 478 keV line below 1 Hz (§5.1.1, `toy/wall_trigger.py`).
+  Recorded in `planning/plan.py` S10 and in `x17_facility_search/daq_trigger/PLAN.md` §3.4.
+- **Decision 2 (Dylan): plastic or the JUNO liquid we have for the energy, no crystals.** New crystals cost 50 to
+  80 k€ per arm (from memory, no quote), and a loan of the n_TOF BaF₂ calorimeter as loose crystals is unlikely. The
+  toy says that most of the crystal gain is light yield: 10 pe/MeV gives 0.40 MeV on the pair mass, 21 gives 0.34,
+  41 gives 0.28 to 0.32, crystals 0.26 (§5.4.1 Table 7, `toy/calo_scan.py`). `plan.py` S12.
+- Page rebuilt and deployed with S10 to S12.
+
+**In progress / where it stopped:** nothing half-done. No jobs are running. Nothing was sent to anyone.
+
+**Next steps:**
+1. S11, the wall checks: the light yield of a wall segment (pe/MeV) and its cosmic peak width from the n_TOF data;
+   the pair acceptance with a wall-only leg from the Geant4 tables with all pairs (EOS,
+   `x17_facility_search/lnl/fetch_sel.sh`; the local `sel_v3` copy keeps only rows with a plastic leg); a free N1081B
+   section for the second PAIR in the two-arm logic.
+2. S12, the best energy resolution for a reasonable cost: a pe/MeV target (20 to 40 is where the gain is), plate with
+   2 PMTs against split plate against a liquid cell with a reflective vessel, and a Geant4 run for the energy lost
+   before the scintillator (the toy only assumes this tail).
+3. Dylan's call: whether the proposal (deadline 10 Dec) mentions the wall-only trigger. It still quotes 0.8 % and
+   all its rates use the wall AND plastic leg. The ×5 is a toy number until step 1.
+4. Open ideas, not decided (§7 item 4): γγ with the n_TOF calorimeter as it is, a boron target, the
+   inverse-kinematics note, the LNL clover group, idle INFN crystals (MEDEA, HECTOR BaF₂, PADME BGO).
+
+**Gotchas / decisions:**
+- The first report said ×7 for the wall trigger and "full crystal walls" from the n_TOF calorimeter. Both were too
+  optimistic and are corrected: ×5 with the 16 bars read, and ten n_TOF crystals cover a third of one arm.
+- The toy has internal pairs only and is optimistic by about ×2 where a full simulation exists. Its "big plastics"
+  row uses the 10 pe/MeV of the 2 cm bars.
+- The wall estimate leaves out SiPM dark noise, attenuation along the bar and the ganging of 4 bars. The lepton
+  deposit comes from Geant4 rows that also have a plastic leg.
+- "The JUNO liquid" is Dylan's wording (4 Dec). `plan.py` S8 still asks PF which liquid the 70 L is.
+- The literature reports were written by search agents and not re-read against the papers. Several ATOMKI claims in
+  them are from 2026 slides only. Crystal prices are from memory.
+
+**Key files & commands:**
+- `fresh_look/FRESH_LOOK.md` — the write-up (decisions at the top, §5.1.1 trigger, §5.4.1 energy, §7 next)
+- `~/PycharmProjects/nTof_x17/.venv/bin/python fresh_look/toy/concepts_toy.py` and `fresh_look/toy/calo_scan.py`
+  (need pandas and `x17_facility_search`); `python3 fresh_look/toy/{estimates,wall_trigger,make_figures}.py`
+- `planning/plan.py` S10 to S12; `python3 site/build_page.py`, then dylan-cern-site
+  `python3 scripts/build.py && scripts/deploy-eos.sh`
 
 ## PF's proposal review (3 Dec) applied; reply sent — updated 2026-12-03 (dylan-Yoga)
 

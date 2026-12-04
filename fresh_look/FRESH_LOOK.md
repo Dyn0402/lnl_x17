@@ -8,6 +8,12 @@ we do between the PAC answer and the beam.
 formulas (`toy/`). No Geant4 was run. Numbers from our earlier Geant4 studies are quoted with their section. Numbers
 from the literature are in the four reports in `research/`, each with its reference.
 
+**Decisions (Dylan, 4 Dec).**
+1. The PAIR trigger goes wall-only: a SiPM wall in each of two arms, no plastic required (sections 5.1 and 5.1.1;
+   `planning/plan.py` S10, checks in S11).
+2. The energy is measured with plastic or with the JUNO liquid that we have. We do not pursue crystals. The next
+   question is how to get the best energy resolution for a reasonable cost (section 5.4.1; `planning/plan.py` S12).
+
 ---
 
 ## 0. Summary
@@ -669,25 +675,28 @@ slot 3, with any of the detectors above.
 
 ---
 
-## 7. What we would do next
+## 7. What we do next
 
-In order, and none of it before the PAC deadline.
+Updated 4 Dec after the two decisions at the top. None of it is needed before the PAC deadline.
 
-1. **Check the wall-only trigger (5.1).** Fetch the Geant4 tables with all pairs from EOS and count the pairs with a
-   SiPM bar hit in both arms. Take the single-bar cosmic peak width and the wall singles from the n_TOF beam-off
-   data. This is one or two days of work and no new simulation. If it holds, slot 1 gets about 7 times more pairs.
-2. **Ask three questions.** To n_TOF: are the BaF₂ crystals of the calorimeter free during the shutdown, and may they
-   travel (ask)? To Pierfrancesco: is 12 cm possible around the hemisphere, and would he talk to the clover group
-   with us (ask)? To PADME (through LNF contacts): what happens to the BGO after Run IV (ask)?
-3. **One Geant4 run for slot 2 with a crystal wall** in place of the big plastic (the `--big-plastic` option with a
-   BaF₂ material), to replace the toy numbers of row 7 before any plastic is bought.
-4. **Keep the helium TPC in a solenoid as the answer to "what next" in the slot-2 proposal.** It needs a design study,
-   not a decision now.
-5. **Simulate the two-photon measurement with the n_TOF calorimeter (6.2).** If the backgrounds are small, this is a
-   second LNL measurement that uses equipment of our own collaboration and tests a claim that nobody has checked.
-6. **Add a boron target to the slot-2 programme (6.3)** after one Geant4 run for ¹²C.
-7. **Write the inverse-kinematics idea (6.1) up as a short note** and show it to a group that runs a large-acceptance
-   spectrometer. The literature check found no earlier proposal.
+1. **The wall-only PAIR trigger (decided; `plan.py` S11).**
+   - Take the light yield of a wall segment (pe/MeV) and the width of its cosmic peak from the n_TOF data. This
+     fixes the threshold and the fraction of pairs kept (section 5.1.1).
+   - Fetch the Geant4 tables with all pairs from EOS and count the pairs with a wall hit in both arms, for two arms
+     and with 16 and 20 bars. This replaces the toy factor of 5 to 7.
+   - Check that the two-arm logic has a free N1081B section for the second PAIR, and add it to bench test T1.
+2. **The best energy resolution for a reasonable cost, with plastic or the JUNO liquid (`plan.py` S12).**
+   - Fix a target in photoelectrons per MeV. The toy says that 20 to 40 pe/MeV is where most of the gain is (Table 7).
+   - Compare the designs that reach it: a 5 cm plate with two PMTs, the plate split in two bars, a liquid cell with
+     a reflective vessel and good PMT coverage. The light-collection numbers are in
+     `x17_facility_search/trigger_scint/TRIGGER_OPTIONS.md` §8 and `slot1_feasibility/LIQUID_CELLS.md`.
+   - Run Geant4 for the energy that a lepton loses before the scintillator (Micromegas stack, SiPM wall, edges).
+     Above about 40 pe/MeV this tail sets the resolution, and the toy only assumes it.
+3. **Keep the helium TPC in a solenoid as the answer to "what next" in the slot-2 proposal.** It needs a design
+   study, not a decision now.
+4. **Open ideas, not decided:** the two-photon measurement with the n_TOF calorimeter as it is (6.2), a boron target
+   in slot 2 (6.3), a short note on the inverse-kinematics idea (6.1), a talk with the LNL clover group (5.7), and
+   the question to INFN about idle crystals (5.4.1) if the plastic or liquid route falls short.
 
 ---
 
