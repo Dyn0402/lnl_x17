@@ -1,33 +1,65 @@
 # Handoff
 
-## The JUNO liquid: diagnosis of the n_TOF cells and a plan for the 70 L — 2026-12-04 (dylan-MS-7C84)
+## The JUNO liquid: n_TOF diagnosis and a plan for the 70 L — updated 2026-12-04 (dylan-MS-7C84)
 
-**Resume:** `liquid/LIQUID_PLAN.md` done (toys only). Next: Dylan's call on dropping the thin layer; ask PF (S8); bench (S13); Geant4 (S14).
+**Resume:** liquid study done (toys): 8 cm acrylic bars behind the SiPM wall. Next: Dylan's call, then ask PF (S8), bench S13, Geant4 S14.
+
+**Goal:** Dylan asked (4 Dec) to confirm the 70 L with Pierfrancesco's e-mails and to work out how best to use the JUNO
+liquid, including why the n_TOF liquid modules failed. Write-up: `liquid/LIQUID_PLAN.md`. Every number after its §1 is a
+scaling estimate (no Geant4). The proposal is unchanged.
 
 **Done (4 Dec):**
-- 70 L confirmed in the CERN mail (PF, 26 Nov: "70 l"). No e-mail names the liquid; the n_TOF run report says "the JUNO
-  liquid", collected from Germany (LAB + PPO + bis-MSB is the JUNO recipe: to confirm).
-- Diagnosis: a fit of the C4 muon-efficiency profiles gives ~1 pe/MeV (0.5–1.3) at the cell centre, 4.5–6 mV/pe, so a
-  muon made 2–4 pe against a ~3 pe threshold. The ray-trace reproduces 0.9 pe/MeV from the geometry alone (Al liner, no
-  TIR, 2 cm slab, one 1.5" PMT through a funnel). A white liner does not help a thin cell; clear acrylic + 2" guides at
-  both ends gives ×8. Cell C: bubble at its top PMT.
-- Use: energy, not trigger (PAIR is wall-only; R11) or timing (1 → 0.6 ns TOF changes nothing in Geant4). Depth first:
-  6 cm of LAB stops 98 % of the X17 leptons; 2 cm costs ×4–6 in days at any light yield.
-- Slot 1 build: 55 × 55 × 8 cm per arm right behind the SiPM wall (in place of the small plastics), 48 L, 2–4 acrylic
-  bars read at both ends: 11 pe/MeV with the plastics' 8 × 2" PMTs, 23 with 12 × 3" (n_TOF scale). Slot 2: 5 cm on four
-  arms (61 L) or buy ~30 L more.
-- plan.py: S8, S9, S12 updated; S6/S7 folded into the new S14 (Geant4); S13 (liquid sample + prototype bar); budget line
-  "Acrylic bars"; risk and question updated. Page rebuilt and deployed. Inventory `ls` note corrected (x17_facility_search).
+- 70 L confirmed in the CERN mail (PF, 26 Nov: "70 l"). No e-mail names the liquid. The n_TOF run report calls it "the
+  JUNO liquid", collected from Germany. LAB + 2.5 g/L PPO + 3 mg/L bis-MSB is the JUNO recipe (to confirm with PF).
+  LAB's flash point is ~143 °C, so the LNL safety point is small.
+- Diagnosis (§2): a fit of the nTof_x17 C4 muon-efficiency profiles (cells A, D) gives ~1 pe/MeV (0.5–1.3) at the cell
+  centre and 4.5–6 mV/pe. A muon made 2–4 pe against a ~3 pe threshold. A ray-trace reproduces 0.9 pe/MeV from the
+  geometry alone: Al liner in contact with the liquid (no total internal reflection), 2 cm slab, one 1.5" PMT through a
+  funnel. A white liner does not help a thin cell (0.7). Clear acrylic walls + 2" guides at both ends give ×8. Cell C
+  (PMT on top) looks like a bubble at the PMT.
+- Use (§3): the energy, not the trigger (PAIR is wall-only; Geant4 R11 says a liquid leg adds background) and not the
+  timing (1 → 0.6 ns TOF changes the Geant4 days by < 10 %). Liquid working vs none is ×1.7–2.5 in Geant4.
+- Depth (§4): 6 cm of LAB stops 98 % of the X17 leptons. In the pair toy, 2 cm costs ×4–6 in days at any light yield;
+  10 → 20 pe/MeV gains ×0.71, 20 → 40 only ×0.85 more.
+- Builds (§5–6): slot 1 = 55 × 55 × 8 cm per arm right behind the SiPM wall (in place of the small plastics), 48 L,
+  acrylic bars read at both ends: 2 bars with the plastics' 8 × 2" PMTs → 11 pe/MeV, 0.96 relative days; 3 bars with
+  12 × 3" → 23 pe/MeV, 0.68; n_TOF cells as built 5.9. Slot 2: 5 cm on four arms (61 L, ×1.15 days vs 8 cm) or buy ~30 L.
+- Recorded: `planning/plan.py` (S6/S7 folded into the new S14 Geant4; S13 liquid bench; S8, S9, S12 updated; budget line
+  "Acrylic bars"; question and risk), page rebuilt and deployed (dylan-cern-site 08abf1d); inventory `ls` note corrected
+  (x17_facility_search 0bd36eb); pointers in README, `slot1_feasibility/LIQUID_CELLS.md` (top note), FRESH_LOOK §7.
 
-**Gotchas:**
-- The raw ray-trace is ×25 optimistic for the n_TOF hardware; every pe/MeV is scaled by 0.04 (bar 0.031, cells 0.040 and
-  0.074). The plastic bars' "10 pe/MeV" is an upper bound on a from the MIP width, not a pe count.
-- The pair toy has no cosmics and was ~×2 optimistic where Geant4 exists; the ×5–7 against "liquid working" is a toy number.
-- Nothing was sent to anyone. PF also asked today (09:33) for a material/cost table for the initial two-detector test;
-  the liquid lines for it are in LIQUID_PLAN.md §9.
+**In progress / where it stopped:** nothing half-done. No jobs running. Nothing was sent to anyone.
 
-**Key files:** `liquid/LIQUID_PLAN.md`; `liquid/toy/{optics_liquid,fit_ntof_cell,depth_scan,builds,make_figures}.py`
-(nTof_x17 venv python); `liquid/out/`.
+**Next steps:**
+1. Dylan's call: drop the thin, wide layer and put the liquid (8 cm) in place of the small plastics? Mention the new
+   cells in the proposal (deadline 10 Dec), or keep the simulated 2 cm "liquid working" text as is?
+2. Ask Pierfrancesco (S8; the question text is in plan.py QUESTIONS): the recipe, where the liquid is and how much sat in
+   the n_TOF cans, nitrogen and storage, ~30 L more of the same batch, who builds acrylic bars, which PMTs he has.
+3. PF asked today (4 Dec, 09:33) for a material/cost table for the initial two-detector test. Liquid lines for it:
+   LIQUID_PLAN.md §9 (acrylic bars, 8 borrowed 2" or 12 × 3" PMTs + bases + HV, 8–12 digitizer channels).
+4. S13 bench: a sample of each shipment (light yield vs a reference, absorbance at 430 nm), then one prototype bar
+   18 × 55 × 8 cm with two PMTs; target ≥ 10 pe/MeV per bar (two ends summed).
+5. S14 Geant4: liquid bars 55 × 55 × 8 behind the SiPM wall, no small plastics, wall-only PAIR, energy from the liquid;
+   2 / 5 / 8 cm vs pass 4. Needs the LS dimensions on the MX17_Full_Geant command line (old S6 note); lxplus only.
+
+**Gotchas / decisions:**
+- The raw ray-trace is ~×25 optimistic for the n_TOF hardware. Every pe/MeV in the note is scaled by K = 0.04 (anchors:
+  plastic bar 0.031, cells 0.040 and 0.074). Comparisons between designs do not depend on K; a bench test replaces it.
+- The plastic bars' "10 pe/MeV" (FEASIBILITY_SIM §14) is an upper bound on a from the MIP width, not a pe count.
+- The pair toy has internal pairs only (no cosmics) and was ~×2 optimistic where Geant4 exists: the "×5–7 fewer days
+  than liquid working" is a toy number.
+- Thin cells: diffuse (white) walls are worse than specular in a thin slab; fishtail guides are worse than a PMT on the
+  end window (12 vs 26 pe/MeV for 4 bars), since the missed light gets another chance.
+- The C4 data come from `/media/dylan/data/x17/calorimetry/c4/profiles.csv` (desktop only; nTof_x17 liquid_salvage.py).
+- Not done: the x17-board (n_TOF analysis board) has no entry for the ~1 pe/MeV result; add one if Dylan wants it there.
+
+**Key files & commands:**
+- `liquid/LIQUID_PLAN.md` — the write-up (§0 summary, §2 diagnosis, §4 depth, §5–6 builds, §7 construction, §8 bench)
+- `liquid/toy/optics_liquid.py` (ray-trace, 1 min) → `fit_ntof_cell.py` (1 min) → `depth_scan.py` (10 min) →
+  `builds.py` → `make_figures.py`; all with `~/PycharmProjects/nTof_x17/.venv/bin/python` (pandas), run from the repo root
+  or `liquid/toy/`. Outputs and figures in `liquid/out/`.
+- `planning/plan.py` S8, S9, S12–S14; `python3 site/build_page.py`, then dylan-cern-site
+  `python3 scripts/build.py && scripts/deploy-eos.sh`.
 
 ## A fresh look at the measurement: wall-only PAIR trigger and the energy resolution — updated 2026-12-04 (dylan-MS-7C84)
 
