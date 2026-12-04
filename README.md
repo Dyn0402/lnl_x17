@@ -88,6 +88,7 @@ and the page; it does not duplicate those studies.
 | `planning/figures.py` | the reach figure of the page (`proposal/latex/figures/limit_vs_days.*`; no longer in the proposal) |
 | `site/template.html`, `site/build_page.py` | the page: build, copy into dylan-cern-site |
 | `correspondence/` | short summaries of the e-mails that set decisions |
+| `fresh_look/FRESH_LOOK.md` | a fresh look (4 Dec): other ways to make the measurement. 13 detector concepts on one toy footing, the no-budget detector (helium TPC in a solenoid), ideas close to our hardware (SiPM-wall trigger, crystal walls on loan, deep field cages), ideas different in kind (inverse kinematics, γγ with the n_TOF BaF₂ calorimeter, boron target, LNGS). A study with scaling estimates, not in `plan.py`; four literature reports in `fresh_look/research/` |
 
 ## Update the page
 

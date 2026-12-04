@@ -1,5 +1,29 @@
 # Handoff
 
+## A fresh look at the measurement: other detector set-ups — updated 2026-12-04 (dylan-MS-7C84)
+
+Dylan asked for a broad look at other ways to make the measurement, with no budget limit and close to what we have.
+It is in `fresh_look/` (read `fresh_look/FRESH_LOOK.md`). It is a study with scaling estimates (a toy and textbook
+formulas, no Geant4). It changes nothing in the proposal, `plan.py` or the page. The proposal state is the section below.
+
+1. **What it finds.**
+   - The design is limited by the trigger acceptance and the energy measurement, not by the opening angle.
+   - With no budget limit, the detector is a helium TPC in a 0.25 T solenoid (pair mass σ about 0.1 MeV, S/B above 50 %).
+     Melbourne proposed it in 2023 and it is not built.
+   - Close to what we have: a trigger on the SiPM walls alone (about ×7 pairs in slot 1, at no cost, open point the
+     478 keV singles), crystal walls on loan instead of big plastics (n_TOF BaF₂ calorimeter or PADME BGO), deep field
+     cages on our readout planes in a 0.1 to 0.3 T field. A field around the arms as they are does not work.
+   - Different in kind: a ⁷Li beam on hydrogen with the ⁸Be recoil as the observable (inclusive, no earlier proposal
+     found, a long shot), γγ with the n_TOF calorimeter, a boron target, LNGS.
+2. **Not done, in order (FRESH_LOOK.md §7).**
+   - Check the wall-only trigger on the Geant4 tables with all pairs (EOS, `x17_facility_search/lnl/fetch_sel.sh`) and
+     on the n_TOF beam-off data (single-bar cosmic peak, wall singles).
+   - Ask: n_TOF about the BaF₂ crystals, PF about 12 cm and the clover group, PADME about the BGO. Nothing was sent.
+   - One Geant4 run with a crystal wall in place of the big plastic.
+3. **Caveats.** The toy has internal pairs only and is optimistic by about ×2 where a full simulation exists. The four
+   reports in `fresh_look/research/` were written by search agents and not re-read against the papers. Several ATOMKI
+   claims in them are from 2026 slides only.
+
 ## PF's proposal review (3 Dec) applied; reply sent — updated 2026-12-03 (dylan-Yoga)
 
 **Resume:** PF's review is in the proposal and on Overleaf; reply sent. Next: his answers (days/form of request, new target).

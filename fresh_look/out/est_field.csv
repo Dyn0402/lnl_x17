@@ -1,0 +1,12 @@
+B [T],radius of an 8.6 MeV/c lepton [cm],half bend angle [deg],segment resolution [deg],sigma_p/p [%],case
+0.05,57.333333333333336,11.26510240649358,15.0,135.3541211082826,existing 3 cm drift gap: vertex + hit + segment direction
+0.05,57.333333333333336,11.26510240649358,3.0,36.05275509450731,existing 3 cm drift gap: vertex + hit + segment direction
+0.1,28.666666666666668,22.997917705414046,15.0,66.30069969625046,existing 3 cm drift gap: vertex + hit + segment direction
+0.1,28.666666666666668,22.997917705414046,3.0,17.659771783610097,existing 3 cm drift gap: vertex + hit + segment direction
+0.2,14.333333333333334,51.388510358566315,15.0,29.67157492572777,existing 3 cm drift gap: vertex + hit + segment direction
+0.2,14.333333333333334,51.388510358566315,3.0,7.903283736812114,existing 3 cm drift gap: vertex + hit + segment direction
+0.1,28.666666666666668,nan,nan,9.319514357863252,"new deep-drift TPC, 20 cm of track in Ar-based"
+0.3,9.555555555555555,nan,nan,3.106504785954417,"new deep-drift TPC, 20 cm of track in Ar-based"
+0.1,28.666666666666668,nan,nan,2.9231610679828486,"new deep-drift TPC, 20 cm of track in He/iC4H10 90/10"
+0.3,9.555555555555555,nan,nan,0.9743870226609497,"new deep-drift TPC, 20 cm of track in He/iC4H10 90/10"
+0.5,5.733333333333333,nan,nan,0.7148494008458467,"new deep-drift TPC, 15 cm of track in He/iC4H10 90/10"

@@ -1,0 +1,5 @@
+hydrogen target,alpha scattering angle [mrad],transverse momentum kick per alpha [MeV/c]
+"CH2 foil, 6e19 H/cm2 (full resonance width)",9.278166562254864,1.4659503168362684
+"H2 gas, 6e19 H/cm2",2.513730757538083,0.39716945969101713
+"H2 gas jet, 6e18 H/cm2",0.6537058692694309,0.10328552734457007
+"H2 gas jet, 1e18 H/cm2",0.22472614203786748,0.03550673044198306
