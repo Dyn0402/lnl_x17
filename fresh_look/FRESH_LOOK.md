@@ -28,8 +28,9 @@ We asked how else the measurement could be made. The answer has four parts.
      more X17 pairs in slot 1 (0.8 % → 6 to 10 %, toy). The open point is the singles rate of the walls from the
      478 keV photons.
    - *Borrow a calorimeter instead of buying plastics.* The 40 BaF₂ crystals of the n_TOF calorimeter or the 616 BGO
-     crystals of PADME are each enough for full walls behind the arms. Crystal walls give a pair mass resolution of
-     roughly 0.26 MeV where the big plastics give 0.40 MeV (toy).
+     crystals of PADME are each enough to cover two arms in large part, and about a third of each arm for four arms (corrected 4 Dec,
+     section 5.4). Crystal walls that cover the arms fully give a pair mass resolution of roughly 0.26 MeV where the
+     big plastics give 0.40 MeV (toy).
    - *New deep field cages on our Micromegas readout planes, in a 0.1 to 0.3 T field.* This is a new construction.
      It turns the arms into spectrometers (pair mass resolution roughly 0.23 MeV, toy).
 
@@ -315,7 +316,7 @@ cost. The costs are rough estimates.
 
 | # | idea | gain (toy) | cost | what must be checked first |
 |---|---|---|---|---|
-| 5.1 | trigger on the SiPM walls alone | × 7 pairs in slot 1 | none | wall singles from 478 keV photons |
+| 5.1 | trigger on the SiPM walls alone | × 5 pairs in slot 1 with the 16 bars read today, × 7 with all 20 | none (20 bars: about 10 k€) | wall singles from 478 keV photons |
 | 5.2 | move the two arms in to 12 cm | × 1.6 pairs | mechanics | clearance at the holder, singles rate |
 | 5.3 | helium bag between tube and Micromegas | opening angle 4.6° → about 4.0° | < 1 k€ | nothing |
 | 5.4 | crystal walls on loan, instead of big plastics | mass 0.40 → 0.26 MeV, S/B 15 → 27 % | transport, PMT bases, readout | availability (ask), response to electrons |
@@ -336,6 +337,13 @@ that also hit a plastic or a liquid cell keep their energy sum. The other pairs 
 slot 1 this means 7 times more pairs for the comparison with Geant4, for the 441 keV calibration and for the
 acceptance from event mixing. With four arms it gives the acceptance of the big plastics without buying them, but
 without the energy sum (row 5 of Table 4).
+
+**Two remarks (added 4 Dec).** First, the toy assumes that all 20 bars of each wall are read. Today 16 of 20 are read
+(inventory, `walls`). The earlier Geant4 trigger study has both cases for four arms: both leptons in a Micromegas and
+in a wall is 16.6 % of the X17 pairs with 20 bars and 11.8 % with 16 bars (`trigger_scint/TRIGGER_OPTIONS.md` §0,
+item 4). The toy gives 17.1 % for the same case with 20 bars, so the two agree. With 16 bars the gain for slot 1 is
+therefore about 5 and not 7. Second, the plastic is not removed. It is only no longer required in the trigger. It is
+still recorded, and a pair that hits it keeps its energy sum.
 
 **The open point.** The bars are 3 mm thick, so a lepton leaves only about 0.6 MeV in a bar (median of the Geant4
 table `sel_v3`). At 1.10 MeV the target emits 1.0 × 10⁷ photons per second of 478 keV. The Compton edge of a
@@ -375,13 +383,21 @@ the acceptance job for free.
 
 | crystals | number and size | enough for | status |
 |---|---|---|---|
-| n_TOF Total Absorption Calorimeter | 40 BaF₂, 14 cm diameter × 15 cm | four walls of 10, about 39 × 39 cm each | used at n_TOF in 2024; free when n_TOF has no beam (ask) |
-| PADME calorimeter | 616 BGO, 2.1 × 2.1 × 23 cm | two walls of 37 × 37 cm | in use until Nov 2025; plans after Run IV not found (ask) |
+| n_TOF Total Absorption Calorimeter | 40 BaF₂, tapered, cut from cylinders of 14 cm diameter × 15 cm | about 0.5 m² in total with the wide faces forward: 35 × 35 cm per arm for four arms, 50 × 50 cm for two | used at n_TOF in 2024; free when n_TOF has no beam (ask) |
+| PADME calorimeter | 616 BGO, 2.1 × 2.1 × 23 cm | 0.27 m² in total: two walls of 37 × 37 cm | in use until Nov 2025; plans after Run IV not found (ask) |
 | GASP / EUROBALL BGO shields at LNL | BGO pieces of about 19 cm | unknown | re-used once for GALILEO; free stock not found (ask) |
 | HECTOR+, PARIS | large LaBr₃, phoswich clusters | a few crystals | travelling arrays, small area |
 
 The n_TOF calorimeter is the best fit. It belongs to our own collaboration, it has only 40 channels, and its crystals
-are individual capsules that can be stacked as walls. Its resolution is 6 % at 6.1 MeV.
+are individual capsules, each with its own photomultiplier. Its resolution is 6 % at 6.1 MeV.
+
+**How much of an arm they cover (corrected 4 Dec).** A wall behind the SiPM wall sits about 36 cm from the beam axis.
+At that distance the shadow of the Micromegas active area is about 64 × 58 cm. Ten n_TOF crystals with their wide
+faces forward cover about 35 × 35 cm, which is a third of the shadow. Twenty crystals cover about two thirds. The
+crystals are also tapered, because they were cut to form a sphere of 10 cm inner radius, so they do not stack into a
+flat wall without gaps at the back. Therefore the n_TOF crystals fit two arms better than four. A wall directly
+behind the Micromegas (26 cm, shadow 46 × 42 cm), in place of the small plastics and behind a SiPM wall moved
+forward, would need fewer crystals. The toy row 7 assumes a wall that covers the full shadow.
 
 **What it gives.** The toy gives a mass resolution of 0.26 MeV and S/B = 27 %, against 0.40 MeV and 15 % for the big
 plastics. The toy assumes 4 % on the energy of an 8.5 MeV lepton and a 20 % tail.
