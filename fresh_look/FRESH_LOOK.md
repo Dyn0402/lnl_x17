@@ -316,7 +316,7 @@ cost. The costs are rough estimates.
 
 | # | idea | gain (toy) | cost | what must be checked first |
 |---|---|---|---|---|
-| 5.1 | trigger on the SiPM walls alone | × 5 pairs in slot 1 with the 16 bars read today, × 7 with all 20 | none (20 bars: about 10 k€) | wall singles from 478 keV photons |
+| 5.1 | trigger on the SiPM walls alone | × 5 pairs in slot 1 with the 16 bars read today, × 7 with all 20 | one logic section and a threshold setting (20 bars: about 10 k€) | light yield of a wall segment (5.1.1) |
 | 5.2 | move the two arms in to 12 cm | × 1.6 pairs | mechanics | clearance at the holder, singles rate |
 | 5.3 | helium bag between tube and Micromegas | opening angle 4.6° → about 4.0° | < 1 k€ | nothing |
 | 5.4 | crystal walls on loan, instead of big plastics | mass 0.40 → 0.26 MeV, S/B 15 → 27 % | transport, PMT bases, readout | availability (ask), response to electrons |
@@ -358,6 +358,59 @@ of plastic), almost all of them below the Compton edge. The checks are:
 On the 441 keV day the beam is below the 546 keV threshold of ⁷Li(p,p′γ), so there are no 478 keV photons and the
 wall trigger can be used with a low threshold. An aerogel Cherenkov layer with n = 1.03 would be a trigger that is
 blind to 478 keV photons by construction (electron threshold 1.6 MeV), at the cost of a new detector.
+
+### 5.1.1 Threshold, rate and what changes in the trigger (added 4 Dec, estimate)
+
+Dylan asked whether this trigger needs an upper and a lower threshold, and whether the rate stays under control.
+`toy/wall_trigger.py` answers with three inputs: the 478 keV scatter rate in a wall (3 × 10⁴ per second,
+`slot1_feasibility/GAMMA_478_ESTIMATE.md` §3.2), the energy that a lepton leaves in a wall in Geant4 (`sel_v3`), and
+an assumed light yield of a wall segment. Figure 6 shows the result.
+
+![Figure 6](figures/wall_trigger.png)
+
+*Figure 6. Left: the energy left in the 3 mm wall by Compton electrons of 478 keV photons and by the leptons of a pair
+(Geant4), before any resolution. Centre: the fraction of pairs that pass the wall threshold, for four light yields.
+Right: the random two-wall coincidences from the 478 keV line at 1.10 MeV and 1 µA. The green band is the range of
+useful thresholds.*
+
+1. **One threshold is enough.** The Compton electrons of the 478 keV line end at 0.311 MeV. The leptons start at
+   about 0.45 MeV (5 % of the legs are below 0.46 MeV, the median is 0.60 MeV). Everything that we want to reject is
+   below the leptons, so no upper threshold is needed. The threshold has to move from ½ MIP (0.30 MeV, the n_TOF
+   setting) to about 0.35 to 0.40 MeV.
+2. **The pair rate does not blow up.** Table 6 gives the numbers. Even at the n_TOF setting of 0.30 MeV the randoms
+   are 0.1 to 0.4 Hz for two walls. The planned trigger rate at 1 µA is about 100 Hz (`daq_trigger/PLAN.md` §2.2).
+   The scatter rate is uncertain by a factor 2, which is a factor 4 on the randoms. Four arms have six wall pairs, so
+   the randoms are 6 times larger. In every case they stay below a few Hz.
+3. **The single-arm trigger must keep the plastic.** A wall alone counts 1 to 3 kHz at these thresholds. The
+   prescaled SINGLE trigger would be swamped by 478 keV electrons. Therefore only the PAIR trigger drops the plastic.
+4. **What is not known is the light yield.** With 50 photoelectrons per MeV or more, a threshold of 0.35 MeV keeps
+   94 % of the pairs. With 20 photoelectrons per MeV it keeps 79 %, and the gain of the wall trigger shrinks
+   accordingly. The width of the cosmic peak in one segment of the n_TOF data gives this number.
+
+*Table 6. Wall-only pair trigger at 1.10 MeV and 1 µA, two arms, 16 bars read, ±20 ns (estimate).*
+
+| segment light yield | threshold | 478 keV singles per wall | random pairs | pairs kept |
+|---|---|---|---|---|
+| 20 pe/MeV | 0.30 MeV | 3.0 kHz | 0.35 Hz | 88 % |
+| 20 pe/MeV | 0.40 MeV | 1.0 kHz | 0.04 Hz | 68 % |
+| 50 pe/MeV | 0.30 MeV | 2.6 kHz | 0.28 Hz | 98 % |
+| 50 pe/MeV | 0.35 MeV | 1.4 kHz | 0.07 Hz | 94 % |
+| 50 pe/MeV | 0.40 MeV | 0.4 kHz | 0.006 Hz | 84 % |
+| 150 pe/MeV | 0.35 MeV | 0.5 kHz | 0.01 Hz | 99 % |
+| 150 pe/MeV | 0.40 MeV | 0.05 kHz | < 0.001 Hz | 94 % |
+
+**What changes in the trigger.** In the planned chain (`daq_trigger/PLAN.md` §3.3) board M1 discriminates the wall
+segment sums, M2 the plastics, M3 makes the leg (wall AND plastic within 20 ns) and M4 makes Singles and Doubles. The
+wall-only PAIR is one more coincidence: the wall OR of one arm AND the wall OR of the other arm, taken from M1. This
+is one section of an N1081B and a second M1 threshold setting. It can run in parallel with the planned PAIR, and
+the trigger word records which one fired. We see no new module in it, but this must be checked against the number of
+free sections for the two-arm set-up.
+
+**Limits of this estimate.** The lepton deposit comes from Geant4 rows that also have a plastic leg. Leptons that
+miss the plastics cross the wall at larger angles and leave somewhat more energy. The SiPM dark noise, the light
+attenuation along a 50 cm bar and the ganging of four bars per segment are not in the estimate. The n_TOF walls ran
+at ½ MIP, so the dark noise is not expected to be the problem. The singles from cosmic rays (about 40 Hz per wall) and
+from real charged particles add less than 0.01 Hz of randoms.
 
 ### 5.2 Move the two arms in
 
@@ -405,6 +458,59 @@ plastics. The toy assumes 4 % on the energy of an 8.5 MeV lepton and a 20 % tail
 **The open points.** The response of BaF₂ or BGO to 5 to 12 MeV electrons behind 3 % X₀ of Micromegas is not in the
 literature that we found. High-Z crystals are also efficient photon detectors, so the wall must not be in the trigger
 alone. A Geant4 run with a crystal wall in place of the plastic would answer both.
+
+### 5.4.1 What crystals cost, and the other options (added 4 Dec)
+
+**Cost.** We have no quote. Large BaF₂, BGO and CsI crystals cost a few euros per cm³ (order of magnitude, from
+memory of calorimeter projects; NaI is cheaper, LYSO and LaBr₃ are ten times more). The 40 n_TOF crystals are about
+58 litres of BaF₂ (a shell from 10 to 25 cm radius), so their replacement value is a few hundred k€ with their
+photomultipliers. A new crystal wall of 46 × 42 × 8 cm behind one arm is 15 litres, which is 50 to 80 k€ per arm
+before the photosensors. The big plastics are about 22 k€ for four arms. **Therefore we cannot buy crystal walls, and
+a loan of the n_TOF calorimeter as loose crystals is unlikely.** It is a calibrated instrument that n_TOF uses, and it
+would have to be taken out of its honeycomb.
+
+**Crystals that INFN owns and that may be idle (ask).** A loan inside INFN for an experiment at an INFN laboratory is
+the usual route. The PADME calorimeter itself is made of re-cut L3 crystals.
+
+| crystals | owner | what we know |
+|---|---|---|
+| MEDEA, 180 BaF₂ modules of 20 cm | INFN-LNS | no experiment found since 2018; about 1 m² of crystal face, enough for four arms |
+| HECTOR, 8 BaF₂ of about 14 × 17 cm | INFN Milano | a travelling array; no recent campaign found; enough for one wall of 35 × 35 cm |
+| PADME, 616 BGO of 2.1 × 2.1 × 23 cm | INFN-LNF | in use to Nov 2025; 0.27 m² |
+| BGO of the GASP and EUROBALL shields | LNL | re-cut and re-used once at LNL; free stock not found |
+| other L3 BGO | INFN Roma / LNF | a Roma study gave about 150 $ per crystal to re-machine them; stock not found |
+
+**The other route is a better plastic.** `toy/calo_scan.py` repeats the toy for four arms with full-size walls and
+changes only the energy response. The stochastic term a is 1/√(photoelectrons per MeV). The 2 cm bars as measured
+have 10 pe/MeV, a = 0.32 (`lnl/FEASIBILITY_SIM.md` §14). The big-plastics row of Table 4 uses this value. The planned
+5 cm plate with two PMTs is expected at 21 pe/MeV, and at 41 pe/MeV if it is split in two bars
+(`trigger_scint/TRIGGER_OPTIONS.md` §8). The "tail" is the fraction of leptons that lose up to half of their energy
+before or outside the scintillator.
+
+*Table 7. Pair mass resolution against the energy response (toy, four arms, full-size walls).*
+
+| energy response | σ_E at 8.5 MeV | tail | pair mass width | S/B in the peak | beam time, relative |
+|---|---|---|---|---|---|
+| 10 pe/MeV (2 cm bars, Table 4 row 6) | 1.0 MeV | 30 % | 0.40 MeV | 15 % | × 1 |
+| 21 pe/MeV (5 cm plate, 2 PMTs) | 0.73 MeV | 30 % | 0.34 MeV | 20 % | × 0.73 |
+| 41 pe/MeV (plate split in two) | 0.50 MeV | 30 % | 0.32 MeV | 21 % | × 0.55 |
+| 41 pe/MeV | 0.50 MeV | 20 % | 0.28 MeV | 25 % | × 0.47 |
+| 70 pe/MeV (crystal class, Table 4 row 7) | 0.39 MeV | 20 % | 0.26 MeV | 27 % | × 0.43 |
+| 150 pe/MeV | 0.29 MeV | 20 % | 0.24 MeV | 29 % | × 0.40 |
+
+We read two things from Table 7.
+
+1. **Most of the gain of the crystals comes from the light yield, and a well-built plastic has it.** A plate with
+   21 to 41 pe/MeV gives 0.32 to 0.34 MeV. The crystals give 0.26 MeV. The step from the 2 cm bars to a good plate is
+   larger than the step from a good plate to crystals.
+2. **Beyond about 40 pe/MeV the tail matters more than the light.** The tail is energy lost in the Micromegas, the
+   SiPM wall and the edges. A plastic radiates little (2.6 % at 8 MeV against 20 to 28 % for the crystals), so the
+   plastic may have the smaller tail. The toy does not know this. Geant4 does.
+
+**Therefore the cheap version of the crystal idea is to specify the big plastics for light yield:** split plates,
+more photocathode, and a measured number of photoelectrons per MeV in the order. The wider liquid cells that
+Pierfrancesco suggested (`planning/plan.py`, task on the 70 L) are the same idea with liquid. A liquid cell reaches a
+high light yield if the vessel is reflective and the PMT coverage is good.
 
 ### 5.5 A magnetic field around the arms as they are: ruled out
 
@@ -605,6 +711,8 @@ In order, and none of it before the PAC deadline.
 | `toy/concepts_toy.py` | the toy of section 3 → `out/concepts.csv`, `out/concept_spectra.csv` (nTof_x17 venv, about 1 min) |
 | `toy/estimates.py` | the hand estimates of sections 1, 5 and 6 → `out/est_*.csv` |
 | `toy/make_figures.py` | the figures → `figures/` |
+| `toy/wall_trigger.py` | the wall-only trigger: threshold, efficiency, randoms (section 5.1.1) → `out/wall_trigger.csv`, `figures/wall_trigger.png` |
+| `toy/calo_scan.py` | pair mass resolution against the energy response (Table 7) → `out/calo_scan.csv` |
 | `research/01_x17_experiments.md` | how every other group measures X17 in nuclear transitions |
 | `research/02_detector_technologies.md` | detector technologies for 3 to 15 MeV pairs |
 | `research/03_reactions_and_methods.md` | other reactions, channels and methods |

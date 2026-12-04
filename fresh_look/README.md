@@ -13,6 +13,8 @@ Started 2026-12-04 (Dylan: "take a fresh look at this experiment"). A broad surv
 | `toy/concepts_toy.py` | the toy that compares the concepts → `out/concepts.csv`, `out/concept_spectra.csv` |
 | `toy/estimates.py` | hand estimates (scattering, mass terms, field, Helmholtz coils, inverse kinematics) → `out/est_*.csv` |
 | `toy/make_figures.py` | the figures from those tables |
+| `toy/wall_trigger.py` | the wall-only pair trigger: threshold, pair efficiency and 478 keV randoms (FRESH_LOOK §5.1.1) |
+| `toy/calo_scan.py` | pair mass resolution against the light yield of the calorimeter (FRESH_LOOK §5.4.1, Table 7) |
 | `research/01_x17_experiments.md` | how every other group measures X17 in nuclear transitions (detectors, status Dec 2026) |
 | `research/02_detector_technologies.md` | detector technologies for 3 to 15 MeV e⁺e⁻ pairs |
 | `research/03_reactions_and_methods.md` | other reactions, decay channels and methods; the literature check of the inverse-kinematics idea |
