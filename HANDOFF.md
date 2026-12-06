@@ -1,6 +1,6 @@
 # Handoff
 
-## The item list of the two-arm test — updated 2026-12-06 (dylan-MS-7C84)
+## The item list of the two-arm test — updated 2026-12-06 (dylan-Yoga)
 
 **Resume:** item list and page are live. Next: Dylan's three decisions, then send the link to Pierfrancesco.
 
@@ -49,6 +49,15 @@ LEMO cables, on the site, organised in sections, with collaborator comments. Pie
 - Prices marked "guess" have no quote (acrylic bars, housings, stand, adapters). Travel and insurance are not priced.
 - lxplus was not reachable by ssh on 6 Dec (the shared connection was down and a new login needs the 2FA). The three
   pages were copied with `xrdcp` to `root://eosuser.cern.ch//eos/user/d/dneff/www/facilities/` using the Kerberos ticket.
+
+**Key files & commands:**
+- `planning/test_items.py` — the items, the connection table (`cable(...)` rows), `DEFAULT_CONFIG`, the open questions.
+- `planning/test_items_core.py` — `item()` and `cable()`; the checks on prices and states.
+- `planning/plan.py` — `budget_from_items()` links the BUDGET lines to the item list by HARDWARE id (`hw`, `cash_hw`).
+- `site/items_template.html` — the page; `site/build_page.py` builds it and copies it into dylan-cern-site.
+- `planning/audit_2026-12-06/` — the three audit reports (the source of the counts).
+- `python3 planning/plan.py && python3 site/build_page.py` — rebuild; then in dylan-cern-site
+  `python3 scripts/build.py && scripts/deploy-eos.sh` (needs the lxplus connection), commit and push `master`.
 
 ## The JUNO liquid: n_TOF diagnosis and a plan for the 70 L — updated 2026-12-04 (dylan-MS-7C84)
 
