@@ -1,0 +1,720 @@
+"""The item list of the two-arm test at LNL (slot 1): every item, its count, who provides it, its state and its cost.
+
+    python3 planning/test_items.py      # checks the list, prints the totals, writes planning/out/test_items.json and .csv
+
+This is the detailed list behind plan.py HARDWARE and BUDGET. plan.py keeps one line per piece of hardware; here each of
+those lines is split into what must be collected, down to the cables. An item's `hw` names its plan.py HARDWARE id, and
+plan.py takes the cash of its BUDGET lines from here (plan.py `budget_from_items`), so the two cannot drift apart.
+
+The page is built from this file by site/build_page.py (site/items_template.html -> facilities/lnl-test-items.html).
+
+Audit of 6 Dec 2026. The counts come from the n_TOF as-built configuration (nTof_x17_DAQ run_config_beam.json,
+n1081b_module_map.py), x17_facility_search (daq_trigger/PLAN.md, slow_control/, inventory/, budget/items.py) and
+liquid/LIQUID_PLAN.md. The three audit reports are in planning/audit_2026-12-06/. Rules:
+  - a count shows its arithmetic in `calc`;
+  - a price names its basis; "guess" means no quote and no catalogue price;
+  - a fact nobody has written down is an open question (`ask`), not a number.
+CHF -> EUR at 1.07 (as plan.py BUDGET).
+"""
+from __future__ import annotations
+
+import csv
+import json
+from pathlib import Path
+
+import test_items_core as K
+from test_items_core import item, cable, cable_count, with_spares
+
+HERE = Path(__file__).resolve().parent
+OUT = HERE / "out"
+UPDATED = "2026-12-06"
+CHF = 1.07
+
+# The comment backend of the general budget page (x17_facility_search/budget/feedback_apps_script.gs). This page writes
+# its comments into the same sheet with item ids that start with "lnl:"; the budget page ignores those rows.
+FEEDBACK_ENDPOINT = "https://script.google.com/macros/s/AKfycby6urhEQy27p2JtRg2o4W60exJZgpk1ALF-YGcUrHJQE2rBKHbfvmI3SJwzo_kET3Gt/exec"
+
+# ----------------------------------------------------------------------------------------------
+# The set-ups. They differ only in what sits behind the SiPM walls and in what that needs (PMTs, HV, cables, channels).
+CONFIGS = [
+    dict(id="plast", name="Small plastics",
+         desc="Two small plastic scintillators (20 × 30 × 2 cm) behind each SiPM wall, one PMT each: 4 PMTs. No liquid. "
+              "This is the n_TOF arrangement and the fallback if the liquid calorimeter is not built."),
+    dict(id="liq2", name="Liquid, 2 bars per arm",
+         desc="The plan of 4 Dec: a liquid calorimeter 55 × 55 × 8 cm behind each wall, in place of the small plastics, made of "
+              "2 acrylic bars per arm with a PMT at each end: 8 PMTs (2″), 48 L of liquid."),
+    dict(id="liq3", name="Liquid, 3 bars per arm",
+         desc="The same calorimeter with 3 bars per arm and 3″ PMTs: 12 PMTs, 48 L of liquid. About twice the light (toy estimate)."),
+]
+DEFAULT_CONFIG = "liq2"
+K.CONFIG_IDS[:] = [c["id"] for c in CONFIGS]
+P, L2, L3 = K.CONFIG_IDS
+
+SECTIONS = [
+    dict(id="mm", name="Micromegas chambers", blurb="The two trackers, their repair and their readout cards"),
+    dict(id="dream", name="DREAM readout", blurb="Front-end units, trigger module, cables and the DAQ PC, on loan from CEA"),
+    dict(id="walls", name="SiPM walls", blurb="The two scintillator walls, their bias and their signal outputs"),
+    dict(id="calo", name="Energy detectors and PMTs", blurb="Small plastics or the liquid calorimeter behind the walls, and the γ monitor"),
+    dict(id="trig", name="Trigger logic", blurb="NIM modules that form SINGLE, PAIR and the busy veto"),
+    dict(id="daq", name="Digitizers, computing and network", blurb="Scintillator digitizers, network and remote power"),
+    dict(id="cab", name="Signal cables and connectors", blurb="LEMO cables by length, Ts, terminators and adapters; counted in the Cabling tab"),
+    dict(id="power", name="High and low voltage", blurb="HV channels and cables for the chambers and PMTs, the DREAM supply"),
+    dict(id="gas", name="Gas supply, panel and lines", blurb="Premix bottles, regulators, flow control, tubes and fittings"),
+    dict(id="slow", name="Slow control and sensors", blurb="Water, pressure and temperature of the gas and of the hall"),
+    dict(id="target", name="Target and beam line", blurb="Li films, the holder, the line end and the beam current"),
+    dict(id="mech", name="Stand and mechanics", blurb="The two-arm stand that rolls by 90°, mounts and alignment"),
+    dict(id="bench", name="Bench tests before the run", blurb="What the gas test, the cosmic bench and the liquid prototype need on top"),
+    dict(id="log", name="Shipping, safety and consumables", blurb="Transport, access and safety items, tools and small parts"),
+]
+
+# Providers, in the order of the 'Who brings what' view.
+MX17, CEA, LNL, INFN, NTOF, POOL, STORE, BUY, MAKE = (
+    "MX17 collaboration (in hand)", "CEA Saclay (Stephan)", "INFN LNL (Pierfrancesco)", "INFN, other groups",
+    "CERN n_TOF", "CERN electronics pool (rental)", "CERN stores", "To buy", "To make (our own work)")
+ORGS = [LNL, CEA, NTOF, POOL, INFN, STORE, BUY, MAKE, MX17]
+
+# ==============================================================================================
+# 1. Micromegas chambers
+item("mmA", "mm", "Micromegas A (det3)", spec="40 × 36 cm active, 30 mm drift, resistive bulk; at CEA Saclay",
+     qty=1, unit="chamber", how="have", org=MX17, frm="MX17 collaboration, kept at CEA", who="Dylan", state="in hand", need="2027-04-01", hw="mmA",
+     calc="1 chamber per arm × 2 arms = 2 (A and B)",
+     note="The tracker of arm 1. Best chamber: 92.9 % efficiency within 5 mm on the cosmic bench. It runs as it is.")
+item("mmB", "mm", "Micromegas B (det2)", spec="as A; its drift connection must be repaired first",
+     qty=1, unit="chamber", how="have", org=MX17, frm="MX17 collaboration, kept at CEA", who="Dylan / Stephan", state="in hand", need="2027-03-31", hw="mmB",
+     note="The tracker of arm 2. 91.3 % on the bench. Its drift was disconnected at n_TOF (next line).")
+item("mmB_fix", "mm", "Repair of B's drift connection", spec="likely one electrical connection on the drift cathode",
+     qty=1, unit="repair", how="buy", org=CEA, frm="CEA Saclay workshop", who="Stephan", state="to ask", need="2027-03-31", hw="mmB",
+     lump=(300, 0, 1000), pconf="guess", basis="x17_facility_search budget/items.py driftfix (guess)",
+     note="Needed: without it arm 2 has no drift field.", ask="What exactly is broken, and can it be done in February 2027?")
+item("m1_cern", "mm", "M1 multiplexing cards, CERN design", spec="~450 × 50 mm, pogo pins to the chamber, 4 MEC8 outputs each",
+     qty=4, unit="cards", how="have", org=MX17, frm="MX17 collaboration, at CEA", who="Dylan", state="in hand", need="2027-04-01", hw="m1",
+     calc="4 cards per chamber; these 4 go on A", note="The clean cards that ran on A at n_TOF.")
+item("m1_ital", "mm", "M1 multiplexing cards, Italian", spec="same function; noisier at n_TOF",
+     qty=6, unit="cards", how="have", org=MX17, frm="MX17 collaboration, at CEA", who="Dylan", state="in hand", need="2027-04-01", hw="m1",
+     calc="4 on B + 2 spares, of the 20 at CEA", note="B keeps its Italian cards for this test. The cosmic bench measures their noise.")
+item("win", "mm", "New aluminised-mylar drift windows", spec="aluminised mylar only (the Al is the cathode), no 9 µm Cu",
+     qty=2, unit="windows", how="buy", org=CEA, frm="CEA Saclay", who="Stephan", state="to ask", prio="upgrade", need="2027-03-31", hw="win",
+     lump=(1250, 500, 2500), pconf="estimate", basis="budget/items.py windows: €2.5k for four, × 2/4",
+     calc="1 per chamber × 2", note="Less material per crossing and a better water barrier. Not needed for the test.",
+     ask="Largest overpressure the windows may see (sets the relief bubbler of the gas panel)?")
+item("m1_new", "mm", "New CERN-design M1 cards for B", spec="produced to order", qty=4, unit="cards", how="buy", org=BUY, frm="CERN design, produced to order",
+     who="Dylan", state="to decide", prio="upgrade", need="2027-03-31", hw="m1new", each=(2000, 1500, 2500), pconf="estimate",
+     basis="budget/items.py m1: 12 cards €24k", note="Removes the noise of B's Italian cards. A step toward the full experiment.")
+
+# ==============================================================================================
+# 2. DREAM readout (CEA)
+item("feu", "dream", "DREAM front-end units (FEU)", spec="512 channels each (8 connectors × 64), 1 GbE copper link",
+     qty=4, unit="FEUs", how="borrow", org=CEA, frm="CEA Saclay common pool", who="Stephan", state="to ask", need="2027-04-01", hw="dream",
+     calc="2 chambers × 2 planes (X, Y) × 1 FEU per plane = 4 (n_TOF run config: A on FEU 3 + 4, B on FEU 5 + 6)",
+     note="Half of the n_TOF system. They went back into CEA's common pool, so they must be asked for again.",
+     ask="Loan dates: bench from April, beam in June–July 2027.")
+item("feu_spare", "dream", "Spare FEU", qty=1, unit="FEU", how="borrow", org=CEA, frm="CEA Saclay common pool", who="Stephan", state="to ask", prio="spare",
+     need="2027-06-01", hw="dream", note="FEU 3 dropped out at n_TOF on 24 July. With 4 FEUs, one loss blinds half a chamber.")
+item("feu_cab", "dream", "FEU ↔ M1 signal cables", spec="MEC8 at the M1 end; 1.5 m (as on A and B at n_TOF)",
+     qty=36, unit="cables", how="borrow", org=CEA, frm="CEA Saclay common pool", who="Stephan", state="to ask", need="2027-04-01", hw="dream",
+     calc="2 chambers × (8 X + 8 Y connectors) = 32, + 4 spares", fb_each=400, fb_basis="budget/items.py dreamcab: €400 each (placeholder, 250–550)",
+     note="At n_TOF A, B and C used 1.5 m cables and D used 2 m. The FEUs must therefore sit within 1.5 m of the chambers on the LNL stand.",
+     ask="Cable part number, and how many spares can come?")
+item("tcm", "dream", "DREAM trigger and clock module (TCM)", qty=1, unit="module", how="borrow", org=CEA, frm="CEA Saclay, kept for MX17", who="Stephan",
+     state="agreed", conf="kept for us", need="2027-04-01", hw="dream", note="Takes the trigger, gives the busy. One input port per FEU.")
+item("tcm_links", "dream", "TCM ↔ FEU links", spec="type and length not written down", qty=4, unit="links", how="borrow", org=CEA, frm="CEA Saclay, with the FEUs",
+     who="Stephan", state="to ask", need="2027-04-01", hw="dream", calc="1 per FEU × 4",
+     note="Trigger and clock to each FEU.", ask="Which cable is it, and does it come with the loan?")
+item("feu_crate", "dream", "FEU housing / the large NIM module kept with DREAM", qty=1, unit="crate", how="borrow", org=CEA, frm="CEA Saclay, kept for MX17",
+     who="Stephan", state="agreed", conf="kept for us", need="2027-04-01", hw="dream",
+     note="Kept at CEA with the TCM and the network card.",
+     ask="Is the 'large NIM module' the FEU housing, or a NIM bin with free slots for our trigger modules?")
+item("busy", "dream", "LEMO connector on the TCM busy output", spec="LEMO 00 panel socket, soldered on", qty=1, unit="connector", how="make", org=MAKE,
+     frm="our own work", who="Dylan", state="to make", need="2027-04-30", hw="busy", lump=(15, 5, 40), pconf="guess", basis="one connector",
+     note="The TCM has a busy signal but no connector. The busy vetoes the trigger so that DREAM and the digitizer record the same events.",
+     ask="Level, polarity and delay of the busy: to measure on the bench (test T2).")
+item("pc", "dream", "DAQ PC (DREAM and run control)", spec="CEA's MX17 PC, with the 10 GbE card (TP-Link TX401) fitted in July 2026",
+     qty=1, unit="PC", how="borrow", org=CEA, frm="CEA Saclay, kept for MX17", who="Stephan", state="agreed", conf="agreed", need="2027-04-01", hw="pc",
+     fb=4000, fb_basis="budget/items.py daqpc: €2–6k", note="Runs DREAM and the run control, as at n_TOF.",
+     ask="Is the TX401 card still in the PC? How is a PC registered on the LNL network?")
+
+# ==============================================================================================
+# 3. SiPM walls
+item("walls", "walls", "SiPM walls", spec="20 EJ-212 bars 3 × 26 × 500 mm each, SiPM arrays at both ends; 16 bars read",
+     qty=2, unit="walls", how="borrow", org=INFN, frm="INFN (bars bought by INFN Torino)", who="Pierfrancesco", state="agreed", conf="agreed",
+     need="2027-04-01", hw="walls", calc="1 wall per arm × 2, of the 4 that exist",
+     note="The trigger and the time of flight between the arms. Pierfrancesco confirmed on 18 Nov that they can be used.",
+     ask="Where are the walls now?")
+item("wall_boards", "walls", "Wall summing and interface boards", spec="gang 16 bars into 8 LEMO outputs per wall (4 segments × top and bottom)",
+     qty=2, unit="sets", how="borrow", org=INFN, frm="INFN, with the walls", who="Pierfrancesco", state="agreed", conf="agreed", need="2027-04-01", hw="walls",
+     calc="1 set per wall", note="They make the 8 signals per wall that go to the digitizer and the trigger.",
+     ask="Are the boards passive, or do they need ±6 V?")
+item("wall_bias", "walls", "SiPM bias supply", spec="~54 V, ~0.2 mA per wall, stable", qty=1, unit="supply", how="borrow", org=INFN, frm="INFN Roma (lent it for n_TOF)",
+     who="Pierfrancesco", state="to ask", conf="likely", need="2027-03-01", hw="walls", calc="one supply feeds both walls (2 × ~0.2 mA)",
+     fb=750, fb_basis="EA-PS 3080-05 C, €700–1,000 (budget/items.py lvsipm)",
+     note="Pierfrancesco (budget page, 21 Oct): the supply came from Rome and can probably be had again.", ask="Which supply was it, and can Rome lend it for February–July 2027?")
+item("wall_bias_cab", "walls", "Bias cables, supply to wall", spec="connector not written down", qty=3, unit="cables", how="borrow", org=INFN, frm="INFN, with the walls",
+     who="Pierfrancesco", state="to ask", need="2027-03-01", hw="walls", calc="1 per wall × 2, + 1 spare", ask="Connector type and length?")
+item("wall_support", "walls", "Support sheet under the bars", spec="foam, or a 0.5 mm Al or CFRP skin", qty=2, unit="sheets", how="make", org=MAKE, frm="LNL workshop or us",
+     who="Dylan / Pierfrancesco", state="to decide", need="2027-06-01", hw="walls", lump=(250, 100, 400), pconf="guess", basis="no quote",
+     calc="1 per wall", note="For the cosmic week the arms are one above the other and the bars lie flat. A bar held only at its ends sags 0.9–4.4 mm "
+     "(x17_facility_search mechanics/BRAINSTORM.md §3.2).", ask="How are the bars held in their enclosure now?")
+item("wall_dark", "walls", "Read all 20 bars per wall", spec="light the 4 unread bars of each wall", qty=8, unit="bars", how="make", org=INFN, frm="INFN (C. Cisbani's boards)",
+     who="Pierfrancesco", state="to decide", prio="upgrade", need="2027-03-01", hw="", lump=(1000, 0, 2500), pconf="guess", basis="budget/items.py sipmcomp: €0–2.5k",
+     calc="2 walls × 4 bars", note="With the wall-only PAIR trigger, 20 bars give about 7 times the X17 pairs of the old trigger, against 5 times with 16 bars (toy estimate).")
+
+# ==============================================================================================
+# 4. Energy detectors and PMTs
+item("plast", "calo", "Small plastic scintillators", spec="20 × 30 × 2 cm PVT, wrapped, with their light guides", qty={P: 4}, unit="plastics", how="borrow", org=INFN,
+     frm="INFN", who="Pierfrancesco", state="agreed", conf="agreed", need="2027-04-01", hw="plast", only="small plastics only",
+     calc="2 per arm × 2 arms, of the 8 that exist", note="Trigger leg and energy behind the walls, as at n_TOF. Not needed if the liquid calorimeter takes their place.")
+item("pmt2", "calo", "2″ PMTs with bases", spec="fast 2″ tubes, negative HV, 1.2–1.5 kV at n_TOF; model not written down", qty={P: 4, L2: 8}, unit="PMTs", how="borrow", org=INFN,
+     frm="the lender of the n_TOF plastics' PMTs", who="Pierfrancesco", state="to find", need="2027-04-01", hw="pmt",
+     calc="small plastics: 1 per plastic × 4. Liquid: 2 bars × 2 ends × 2 arms = 8. Two of them are needed by mid-February for the prototype bar",
+     fb_each=2200, fb_basis="x17_facility_search trigger_scint/costs.py: €1,600–3,000 per 2″ tube with divider (model, no quote)",
+     note="The 8 tubes of the n_TOF plastics went back to their lender. Pierfrancesco (budget page, 16 Oct): they can be borrowed again.",
+     ask="Who is the lender, which model are the tubes, and do bases, mu-metal shields and HV come with them?")
+item("pmt3", "calo", "3″ PMTs with bases and mu-metal", spec="R6091 or ET 9305 class", qty={L3: 12}, unit="PMTs", how="buy", org=BUY, frm="Hamamatsu or ET Enterprises",
+     who="Dylan / Pierfrancesco", state="to decide", need="2027-04-01", hw="pmt", only="3 bars per arm only", each=(3300, 2300, 4300), pconf="estimate",
+     basis="trigger_scint/costs.py PMT 3″ (model, no quote)", calc="3 bars × 2 ends × 2 arms = 12",
+     note="About twice the light of the 2″ tubes (23 against 11 pe/MeV in the toy). The largest single cost of this set-up.",
+     ask="Does anybody have 3″ tubes to lend? One is wanted for the prototype bench.")
+item("liquid", "calo", "Liquid scintillator", spec="LAB-based, from the German JUNO group; 70 L exist", qty={L2: 61, L3: 53}, unit="litres", how="have", org=LNL,
+     frm="the n_TOF liquid (70 L, Pierfrancesco 26 Nov)", who="Pierfrancesco", state="to ask", need="2027-02-15", hw="ls",
+     calc="4 or 6 bars = 48.4 L, + ~5 L for risers and filling losses, + 7.9 L for the prototype bar when it is an extra bar (2 bars per arm)",
+     note="Enough on paper. Two doubts: 16–26 L sat in the n_TOF cans since July and should not be reused, and the June handling procedure names plain LAB with no fluor.",
+     ask="Where is the liquid, how much never sat in a can, was it kept dark and under nitrogen, and is it LAB + PPO + bis-MSB or plain LAB?")
+item("fluor", "calo", "Fluors, only if the liquid is plain LAB", spec="PPO 2.5 g/L and bis-MSB 3 mg/L (JUNO recipe)", qty={L2: 1, L3: 1}, qty_txt="150 g + 0.2 g", unit="PPO + bis-MSB",
+     how="buy", org=BUY, frm="chemical supplier, or the German group", who="Pierfrancesco", state="to decide", need="2027-04-01", hw="ls",
+     calc="2.5 g/L × 61 L ≈ 150 g of PPO; 3 mg/L × 61 L ≈ 0.2 g of bis-MSB", note="Plain LAB gives far less light. Not needed if the liquid already has its fluors.")
+item("bars", "calo", "Acrylic bars for the liquid", spec="clear cast PMMA, polished, bonded; inside 27.5 × 55 × 8 cm (2 per arm) or 18.3 × 55 × 8 cm (3 per arm); "
+     "PMT window at each end, riser and fill port", qty={L2: 4, L3: 6}, unit="bars", how="make", org=LNL, frm="LNL workshop or a plastics supplier", who="Pierfrancesco",
+     state="to make", need="2027-04-01", hw="ls", lump=(2500, 1000, 5000), pconf="guess", basis="no quote. Material alone is ~€250–450 (about 2 m² of 10 mm cast sheet); the rest is machining, polishing and bonding",
+     calc="bars per arm × 2 arms; 55 × 55 × 8 cm of liquid per arm",
+     note="Clear walls keep the light by total internal reflection: the n_TOF cans (aluminium liner, one PMT) collected about 1 pe/MeV (liquid/LIQUID_PLAN.md).",
+     ask="Who builds, bonds and leak-tests them? Front wall 10 mm (LIQUID_PLAN) or 3 mm (the newer Geant4 study in nTof_x17/ntof_liquid_study says a 10 mm wall stops most 3 MeV electrons)?")
+item("wrap", "calo", "Wrap for the bars", spec="Tyvek or ESR reflector outside an air gap, then black film", qty={L2: 2.1, L3: 1.9}, unit="m²", how="buy", org=BUY, frm="to order",
+     who="Dylan", state="to order", need="2027-02-15", hw="ls", lump={L2: (315, 130, 630), L3: (285, 115, 570)}, pconf="estimate",
+     basis="trigger_scint/costs.py: €60–300 per m², reflector and black film", calc="the outer area of the bars, plus the prototype bar")
+item("housing", "calo", "Light-tight housing for the bars and PMTs", spec="one box per arm; the PMTs stick out 15–20 cm at both ends", qty={L2: 2, L3: 2}, unit="boxes", how="make",
+     org=MAKE, frm="LNL workshop or us", who="Dylan / Pierfrancesco", state="to make", need="2027-04-01", hw="ls", each=(800, 300, 2000), pconf="estimate",
+     basis="trigger_scint/costs.py: €300–2,000 per housing", calc="1 per arm × 2", note="It also carries the PMTs, so that no PMT hangs on a glued acrylic joint.")
+item("grease", "calo", "Optical grease", spec="EJ-550, 150 g tube", qty={L2: 1, L3: 1}, unit="tube", how="buy", org=BUY, frm="TNE (Eljen in Italy); INFN Torino may have some left",
+     who="Pierfrancesco", state="to ask", need="2027-02-15", hw="ls", lump=(590, 0, 600), pconf="quote", basis="TNE offer 00200-A/2026: €440 + €150 shipping",
+     calc="one tube covers 8–14 PMT couplings and the bench", ask="Is there grease left from the wall bars in Torino?")
+item("n2kit", "calo", "Nitrogen bubbling kit", spec="N₂ bottle, regulator, PTFE line, frit", qty={L2: 1, L3: 1}, unit="kit", how="buy", org=LNL, frm="LNL for the nitrogen; the rest to order",
+     who="Pierfrancesco", state="to ask", need="2027-05-01", hw="ls", lump=(350, 200, 500), pconf="guess", basis="no quote",
+     note="Bubbling nitrogen removes the oxygen before filling: about 11 % more light (LIQUID_PLAN §7.5).", ask="Is nitrogen available in the lab where the bars are filled?")
+item("fillkit", "calo", "Filling kit and storage containers", spec="pump or funnel, PTFE or FEP tubing, sealed dark containers", qty={L2: 1, L3: 1}, unit="kit", how="buy", org=BUY, frm="to order",
+     who="Pierfrancesco / Dylan", state="to order", need="2027-05-01", hw="ls", lump=(250, 100, 400), pconf="guess", basis="no quote", ask="In what containers is the liquid now?")
+item("trays", "calo", "Retention trays", spec="sized for one arm's 24 L", qty={L2: 3, L3: 3}, unit="trays", how="buy", org=BUY, frm="to order or make", who="Dylan",
+     state="to order", need="2027-05-01", hw="ls", each=(200, 100, 300), pconf="guess", basis="no quote", calc="1 under each arm + 1 for the bench",
+     note="A leak would drip onto the target, the lower arm and the electronics.", ask="LNL rule for ~50 L of LAB in a laboratory and in the hall?")
+
+# ==============================================================================================
+# 8. High and low voltage  (the wall bias is with the walls)
+item("hv_mm", "power", "HV channels for the Micromegas", spec="2 negative to ≥ 1.2 kV (drift), 2 positive to ≤ 0.8 kV (resistive strips); µA read-back; CAEN, for caen_hv_py",
+     qty=4, unit="channels", how="borrow", org=LNL, frm="LNL pool (a CAEN unit)", who="Pierfrancesco", state="to ask", need="2027-04-01", hw="hv",
+     calc="2 chambers × (1 drift + 1 resist) = 4. The mesh is at ground (n_TOF run config)", fb=6260,
+     fb_basis="CAEN DT1471ET, 4 channels, offer 26OFC.01101; or rent an N1470 from the CERN pool at 43 CHF/month",
+     note="The drift needs 1000–1200 V in the new premixes. The plan said '≤ 600 V, drift + mesh', which was wrong on both points.",
+     ask="Which HV unit does LNL have: model, number of channels, polarity per channel, connector?")
+item("hv_pmt", "power", "HV channels for the PMTs", spec="negative, up to 2 kV, ≥ 250 µA", qty={P: 5, L2: 9, L3: 13}, unit="channels", how="borrow", org=LNL, frm="LNL pool, or with the PMTs",
+     who="Pierfrancesco", state="to ask", need="2027-04-01", hw="hv", calc="1 per PMT (4, 8 or 12) + 1 for the γ monitor",
+     fb={P: 9560, L2: 14340, L3: 19120}, fb_basis="CAEN N1470 (4 channels) €4,780 each, offer 26OFC.01101: 2, 3 or 4 units. Renting them from the CERN pool costs 43 CHF/month each",
+     note="Two channels are needed by mid-February for the prototype bar.", ask="Does the PMT lender also lend the HV? How many free negative channels does LNL have?")
+item("shv_mm", "power", "SHV cables for the Micromegas", spec="SHV–SHV, ~10 m (the length depends on the rack position)", qty=6, unit="cables", how="borrow", org=LNL,
+     frm="Pierfrancesco's own cables", who="Pierfrancesco", state="to ask", conf="likely", need="2027-04-01", hw="hv", calc="4 channels + 2 spares",
+     fb_each=64, fb_basis="SHV–SHV RG58 10 m, €64 (DigiKey, budget/quotes/catalog_2026-10-30.md)",
+     note="Pierfrancesco (budget page, 21 Oct): the SHV cables used with DREAM are his.", ask="Is the HV connector on the chambers' HV box SHV, and is its filter still fitted?")
+item("shv_pmt", "power", "SHV cables for the PMTs", spec="SHV–SHV, ~10 m", qty={P: 6, L2: 10, L3: 14}, unit="cables", how="borrow", org=LNL, frm="LNL", who="Pierfrancesco",
+     state="to ask", conf="likely", need="2027-04-01", hw="hv", calc="1 per PMT + 1 for the γ monitor + 1 spare", fb_each=64,
+     fb_basis="SHV–SHV RG58 10 m, €64 (catalogue)", note="Pierfrancesco (21 Oct): 'the other [cables] can be found'.")
+item("lv", "power", "Low-voltage supply for DREAM", spec="Delta Elektronika SM3545-D, 0–35 V / 45 A, run at 5.4 V", qty=1, unit="supply", how="rent", org=POOL,
+     frm="CERN electronics pool, CEP-0127", who="Dylan", state="to ask", conf="hopefully", need="2027-04-01", hw="lv", cash_hw="cernrent",
+     lump=(53, 53, 107), pconf="rental", basis="24.88 CHF/month × 2 months (4 months at the high end)", calc="4 FEUs × ~5 A + TCM ~5 A ≈ 25 A",
+     fb=1850, fb_basis="TDK-Lambda GEN6-100/LN, €1,850 (Datatec, 30 Oct 2026)", note="The same supply as at n_TOF, to keep the noise conditions we know.",
+     ask="May a rented supply leave CERN for LNL?")
+item("lv_cab", "power", "DREAM power cables and fuses", spec="supply to each FEU and to the TCM; connector and gauge not written down", qty=6, unit="cables", how="borrow", org=CEA,
+     frm="CEA, with the FEUs (or n_TOF's)", who="Stephan / Dylan", state="to find", need="2027-04-01", hw="lv", calc="4 FEUs + 1 TCM, + 1 spare",
+     lump=(100, 0, 200), pconf="guess", basis="fuses and wire if they must be made", ask="Who owns the n_TOF 5 V cables? Do the FEUs have their own protection?")
+item("mains", "power", "Mains distribution", spec="power strips and plug adapters for Italian sockets", qty=1, unit="set", how="buy", org=BUY, frm="to order", who="Dylan",
+     state="to order", need="2027-06-01", hw="", lump=(100, 50, 200), pconf="guess", basis="no quote",
+     calc="NIM bin, LV supply, HV, digitizers, PC, switch, logger: about 10 outlets", ask="Which sockets and how many circuits are there at the line end?")
+
+# ==============================================================================================
+# 9. Gas supply, panel and lines
+item("gas_run", "gas", "Premix bottles for the LNL run", spec="Ar/CO₂/iC₄H₁₀ 93/5/2 (5.5 m³, CHF 547) or Ar/CH₄/CO₂ 93/5/2 (10 m³, CHF 582); non-flammable",
+     qty=3, unit="bottles", how="buy", org=STORE, frm="CERN gas store, shipped as ADR class 2.2; or an Italian supplier through LNL", who="Dylan / LNL", state="to order",
+     need="2027-06-01", hw="gas", lump=(1756, 1171, 2341), pconf="catalogue", basis="CERN store prices (gas/GAS_STUDY.md §10): 3 × CHF 547; low 2 bottles, high 4",
+     calc="2 chambers × 2–5 L/h = 4–10 L/h, × ~770 h of gas at LNL (14 June to mid-July) = 3–8 m³, + one day of flushing: 2 bottles of 5.5 m³ + 1 spare",
+     note="The gas is chosen after the bench test (M5). With the methane premix, 2 bottles of 10 m³ are enough.",
+     ask="Valve outlet and fill pressure of these two bottles (they decide the regulator)? May the bottles go to Italy? Does LNL stock an argon premix?")
+item("gas_reg", "gas", "Two-stage pressure regulators", spec="outlet ~2 bar, high-pressure gauge port; inlet to match the bottle valve", qty=2, unit="regulators", how="buy", org=BUY,
+     frm="to order", who="Dylan", state="to order", need="2027-04-01", hw="gas", each=(564, 500, 650), pconf="catalogue", basis="HPT601, £490 (budget/items.py gas)",
+     calc="a change-over pair, so that a bottle can be swapped with the gas flowing", ask="Bottle valve outlet (above). Does LNL lend regulators?")
+item("gas_gauge", "gas", "Logged bottle-pressure gauges", spec="WIKA A-10, 0–250 bar", qty=2, unit="gauges", how="buy", org=BUY, frm="to order", who="Dylan", state="to order",
+     need="2027-04-01", hw="gas", each=(200, 140, 260), pconf="catalogue", basis="x17_facility_search slow_control/SENSOR_OPTIONS.md §3.4", calc="1 per regulator",
+     note="They show the consumption and when to change a bottle.")
+item("gas_mfc", "gas", "Mass-flow controller", spec="0–200 mL/min (0–12 L/h), argon premix; Vögtlin red-y, Sensirion SFC5500 or Alicat", qty=1, unit="controller", how="buy", org=BUY,
+     frm="to order", who="Dylan", state="to order", need="2027-04-01", hw="gas", lump=(1200, 800, 2000), pconf="estimate", basis="slow_control/GAS_PANEL.md §6.1",
+     note="Sets and logs the total flow. The n_TOF controllers belonged to the CERN gas group and cannot come.", ask="Does LNL have a flow controller to lend?")
+item("gas_rota", "gas", "Needle valve and rotameter per chamber", spec="rotameter 0–10 L/h class (RS 198-2903)", qty=3, unit="sets", how="buy", org=BUY, frm="to order", who="Dylan",
+     state="to order", need="2027-04-01", hw="gas", each=(164, 60, 200), pconf="catalogue", basis="rotameter €114 (budget/items.py gas) + needle valve", calc="1 per chamber × 2, + 1 spare",
+     note="The chambers are fed in parallel; these split the flow.")
+item("gas_bypass", "gas", "Flushing bypass", spec="needle valve + 0–60 L/h rotameter around the flow controller", qty=1, unit="set", how="buy", org=BUY, frm="to order", who="Dylan",
+     state="to order", need="2027-04-01", hw="gas", lump=(150, 100, 200), pconf="estimate", basis="slow_control/GAS_PANEL.md §7", note="To flush at ~30 L/h after the chambers were open.")
+item("gas_dryer", "gas", "Molecular-sieve dryer, type 3A", spec="3A cartridge (not 13X or 5A, which take up isobutane)", qty=1, unit="trap", how="buy", org=BUY, frm="Restek or Agilent",
+     who="Dylan", state="to order", need="2027-04-01", hw="gas", lump=(300, 250, 400), pconf="catalogue", basis="slow_control/SENSOR_OPTIONS.md §5",
+     note="Above 0.5 % water no candidate gas keeps the drift velocity steady (gas/GAS_STUDY.md §6).")
+item("gas_bubbler", "gas", "Bubblers", spec="one relief bubbler on the inlet (10–20 hPa), one oil bubbler on the exhaust", qty=2, unit="bubblers", how="buy", org=BUY, frm="to order or make",
+     who="Dylan", state="to order", need="2027-04-01", hw="gas", each=(100, 50, 150), pconf="estimate", basis="slow_control/SENSOR_OPTIONS.md §3.4",
+     note="The first protects the windows, the second stops air diffusing back.")
+item("gas_valves", "gas", "Chamber valves and inline filters", spec="an on/off valve and a filter on each inlet and each outlet", qty=8, unit="parts", how="have", org=MX17,
+     frm="on the chambers at n_TOF; owner not written down", who="Dylan / Stephan", state="to find", need="2027-04-01", hw="gas", calc="2 chambers × (2 valves + 2 filters)",
+     ask="Do they stay with the chambers, or were they n_TOF line parts? Which fitting is on the chamber (6 mm or ¼″)?")
+item("gas_tube", "gas", "Low-permeation tube", spec="Synflex 1300 type (aluminium barrier), 6 mm or ¼″", qty=25, unit="m", how="buy", org=BUY, frm="to order", who="Dylan", state="to order",
+     need="2027-04-01", hw="gaslines", lump=(70, 32, 108), pconf="catalogue", basis="~€2.7/m (slow_control/SENSOR_OPTIONS.md §8)",
+     calc="panel to 2 chambers and 2 chambers to the exhaust = 4 runs of 3–10 m: 12–40 m. The LNL layout is not known yet",
+     note="n_TOF and the SPS ran with ~1.5 % water, mostly through the plastic lines.", ask="Distance from the bottles to the stand at the CN line?")
+item("gas_cu", "gas", "Copper tube for the fixed runs", spec="annealed copper, 6 mm or ¼″", qty=8, unit="m", how="buy", org=BUY, frm="to order", who="Dylan", state="to order",
+     need="2027-04-01", hw="gaslines", lump=(40, 10, 80), pconf="catalogue", basis="€3–6/m (SENSOR_OPTIONS §8)", calc="bottle to panel 1–3 m + exhaust to the vent 2–10 m")
+item("gas_fit", "gas", "Compression fittings and short jumpers", spec="brass compression with tube inserts; a few PFA jumpers", qty=40, unit="fittings", how="buy", org=BUY, frm="to order",
+     who="Dylan", state="to order", need="2027-04-01", hw="gaslines", lump=(330, 185, 490), pconf="catalogue", basis="€5–10 each (SENSOR_OPTIONS §8) + PFA tube",
+     calc="panel ~10 ends + 2 chambers × 6 + exhaust 6 + bypass 4 + relief 2 + tees ~5 = ~39")
+item("gas_leak", "gas", "Leak-test kit", spec="leak-detection spray; pressure-hold test with the chamber valves", qty=1, unit="kit", how="buy", org=BUY, frm="to order", who="Dylan",
+     state="to order", need="2027-04-01", hw="gas", lump=(20, 10, 40), pconf="guess", basis="no quote", note="Leaks were the problem of the May 2026 test.")
+item("gas_site", "gas", "Bottle stand, restraint and exhaust point in the hall", spec="chain or bracket for 2–3 bottles; a vent to the hall extraction", qty=1, unit="place", how="borrow", org=LNL,
+     frm="LNL", who="Pierfrancesco", state="to ask", need="2027-06-01", hw="gas", note="Part of the gas safety file (task L2).",
+     ask="What does LNL need for bottles in the hall: storage, exhaust, an oxygen-deficiency monitor?")
+
+# ==============================================================================================
+# 10. Slow control and sensors
+item("sc_logger", "slow", "Sensor logger", spec="Raspberry Pi 5 with case, SSD, PoE and bus adapters", qty=1, unit="logger", how="buy", org=BUY, frm="to order", who="Dylan", state="to order",
+     need="2027-03-01", hw="slow", lump=(250, 200, 300), pconf="catalogue", basis="slow_control/SENSOR_OPTIONS.md §4", note="One clock for all the sensors, synchronised to the DAQ PC.")
+item("sc_cells", "slow", "Gas cells: water and pressure", spec="SHT85 + BMP585 in a stainless ¼″ cell", qty=3, unit="cells", how="make", org=MAKE, frm="our own build", who="Dylan",
+     state="to make", need="2027-03-01", hw="slow", each=(125, 100, 150), pconf="estimate", basis="slow_control/SENSOR_OPTIONS.md §3.2", calc="1 on the inlet + 1 on each chamber outlet",
+     note="The water in the gas is the quantity that decides whether the chambers are stable. Used first in the bench test.",
+     ask="The SHT85 must be checked in a gas with 5 % CO₂.")
+item("sc_flow", "slow", "Flow reading per chamber", spec="small flow sensor in each exhaust cell", qty=2, unit="sensors", how="make", org=MAKE, frm="our own build", who="Dylan", state="to make",
+     prio="upgrade", need="2027-04-30", hw="slowup", each=(45, 40, 60), pconf="estimate", basis="slow_control/GAS_PANEL.md §3", calc="1 per chamber")
+item("sc_hall", "slow", "Hall temperature, humidity and pressure", spec="Yocto-Meteo-V2 (USB)", qty=2, unit="sensors", how="buy", org=BUY, frm="to order", who="Dylan", state="to order",
+     prio="upgrade", need="2027-04-30", hw="slowup", each=(65, 60, 75), pconf="catalogue", basis="SENSOR_OPTIONS §3.1", note="The hall humidity drove the water in the gas at n_TOF.")
+item("sc_pt100", "slow", "Chamber temperature", spec="Pt100, 4-wire, with a MAX31865 reader", qty=2, unit="sensors", how="buy", org=BUY, frm="to order", who="Dylan", state="to order",
+     prio="upgrade", need="2027-04-30", hw="slowup", each=(65, 55, 80), pconf="catalogue", basis="SENSOR_OPTIONS §3.1", calc="1 per chamber")
+item("sc_o2", "slow", "Trace-oxygen cell", spec="galvanic cell that tolerates CO₂ (AII XLT-12-333 class), flow cell, amplifier", qty=1, unit="cell", how="buy", org=BUY, frm="to order",
+     who="Dylan", state="to decide", prio="upgrade", need="2027-04-30", hw="slowup", lump=(1000, 800, 1200), pconf="estimate", basis="SENSOR_OPTIONS §3.3",
+     note="200 ppm of oxygen attaches 22–46 % of the drifting electrons (GAS_STUDY §6). It also tells a leak from permeation.")
+item("sc_ref", "slow", "Water reference", spec="home-made humidity generator (ice bath, diluted at a measured ratio)", qty=1, unit="set", how="make", org=MAKE, frm="our own build", who="Dylan",
+     state="to make", prio="upgrade", need="2027-03-01", hw="slowup", lump=(200, 100, 300), pconf="estimate", basis="slow_control/GAS_PANEL.md §6.2", note="Anchors the scale of the SHT85 cells.")
+
+# ==============================================================================================
+# 11. Target and beam line
+item("holder", "target", "Cu hemisphere target holder", spec="R 11 mm, 300 µm Cu, rim, on the grey tube flange", qty=1, unit="holder", how="borrow", org=LNL, frm="LNL, already built",
+     who="Pierfrancesco", state="in hand", conf="agreed", need="2027-06-01", hw="holder", note="Backing, beam stop and current pick-up in one.", ask="Does it fit the end of the chosen CN line?")
+item("films", "target", "Li target films", spec="metallic Li, 10–12 µm, pressed onto the Cu", qty=4, unit="films", how="make", org=LNL, frm="LNL CN target laboratory", who="Pierfrancesco",
+     state="to make", need="2027-06-01", hw="tgt", calc="1 for the LiOH test week + 1 per week of beam + spares for a film found too thin on day 1: at least 4 (estimate)",
+     note="Pierfrancesco (budget page, 21 Oct): made at LNL it is free.", ask="How many films, and can their thickness be mapped before the run (RBS, NRA, PIGE or weighing)?")
+item("backings", "target", "Spare Cu hemispheres", spec="one backing per film, if a used one cannot be pressed again", qty=3, unit="holders", how="make", org=LNL, frm="LNL workshop",
+     who="Pierfrancesco", state="to ask", need="2027-06-01", hw="tgt", calc="number of films − 1", ask="Does each film need its own Cu backing?")
+item("transfer", "target", "Argon transfer container", spec="glovebox to beam line, without air", qty=1, unit="container", how="borrow", org=LNL, frm="LNL CN target laboratory",
+     who="Pierfrancesco", state="to ask", need="2027-06-01", hw="tgt", note="Lithium turns into LiOH in air.")
+item("line", "target", "CN beam-line end and floor space", spec="a −15°, 0° or +15° line; ~1.5 × 1.5 m of floor; beam height ~1.2 m", qty=1, unit="line", how="borrow", org=LNL,
+     frm="LNL Accelerator Division", who="Pierfrancesco", state="to ask", need="2027-06-14", hw="line", note="Only the small-angle lines take the full current.",
+     ask="Which line, and where do the racks and the control room sit (all cable lengths depend on it)?")
+item("current", "target", "Target current integrator", spec="the insulated target is the Faraday cup", qty=1, unit="read-out", how="borrow", org=LNL, frm="LNL", who="Pierfrancesco",
+     state="to ask", need="2027-06-01", hw="line", note="The γ yield per µC is the alarm for a film that is turning into LiOH.", ask="How is the current measured on a closed target, and is there electron suppression?")
+item("pipe_stand", "target", "Beam-pipe support moved upstream", spec="from ~17 cm to ≥ 27 cm from the target (≥ ~50 cm with liquid bars along the beam)", qty=1, unit="support", how="make", org=LNL,
+     frm="LNL workshop", who="Pierfrancesco", state="to ask", need="2027-06-01", hw="line", lump=(300, 100, 500), pconf="guess", basis="no quote",
+     note="On the photographed line the pipe's floor stand goes through the lower arm (lnl/target/TARGET_OPTIONS.md §18).")
+item("fastvalve", "target", "Fast-closing valve upstream of the target", spec="with its vacuum sensor", qty=1, unit="valve", how="borrow", org=LNL, frm="LNL Accelerator Division",
+     who="Pierfrancesco", state="to ask", need="2027-06-01", hw="line", fb=7500, fb_basis="budget/items.py fastvalve: €5–10k (estimate)",
+     note="The 300 µm target wall is the vacuum wall and the beam stop. A crack must not vent the accelerator.", ask="Does the CN line have a fast valve?")
+item("gmon", "target", "γ-yield monitor", spec="Pierfrancesco's BaF₂, 2 cm thick, with its PMT; or a NaI(Tl) ≥ 3″ × 3″", qty=1, unit="detector", how="borrow", org=LNL, frm="Pierfrancesco",
+     who="Pierfrancesco", state="to ask", need="2027-06-01", hw="gmon", note="Normalises every pair rate and gives the film thickness from the γ yield at 1.10 MeV and 441 keV.",
+     ask="Diameter of the BaF₂ and its PMT, or the size of the NaI?")
+item("gmon_mount", "target", "Mount for the γ monitor", spec="axis horizontal, ~20 cm from the target, fixed to the line and not to the arms", qty=1, unit="mount", how="make", org=MAKE,
+     frm="LNL workshop or us", who="Dylan", state="to make", need="2027-06-01", hw="gmon", lump=(200, 100, 300), pconf="guess", basis="no quote",
+     note="It must stay in place when the stand rolls.")
+item("alcap", "target", "Lighter Al end piece", spec="Al ogive with a Cu liner, or a flat Al cap at 45°", qty=1, unit="holder", how="make", org=LNL, frm="LNL workshop", who="Pierfrancesco",
+     state="to decide", prio="upgrade", need="2027-06-01", hw="", lump=(2000, 1000, 4000), pconf="estimate", basis="lnl/target/TARGET_REVIEW.md §4.8: €1–4k",
+     note="In simulation it cuts the days to 3σ by about 7 (sim2arm/R10_AL_OGIVE.md).", ask="Can one exist before June 2027?")
+
+# ==============================================================================================
+# 12. Stand and mechanics
+item("stand", "mech", "Two-arm stand", spec="two opposite arms with their faces at ±204 mm from the beam; rolls 90° about the beam; every support ≥ 27 cm from the target",
+     qty=1, unit="stand", how="make", org=LNL, frm="LNL mechanics, or aluminium profile built by us", who="Pierfrancesco", state="to decide", need="2027-05-17", hw="stand",
+     lump=(4000, 1500, 8000), pconf="estimate", basis="budget/items.py mech: Al profile in-house €1.5–4k, adapt an LNL frame €1.5–8k, new €4–15k",
+     note="The n_TOF stand stays at CERN and held the arms vertically. Pierfrancesco (budget page, 21 Oct): the mechanics must be redone and could be done at LNL. "
+     "It needs a rotation lock for the two positions and a rated lifting point.", ask="Who designs and builds it, and by when? Seismic and overhead-load rules at LNL?")
+item("frames", "mech", "Arm frames for the liquid bars", spec="carry ~33 kg per arm (21 kg of liquid + 11–13 kg of acrylic) and 4–6 PMTs", qty={L2: 2, L3: 2}, unit="frames", how="make", org=LNL,
+     frm="LNL mechanics", who="Pierfrancesco", state="to decide", need="2027-05-17", hw="stand", each=(1250, 500, 2250), pconf="estimate",
+     basis="budget/items.py frames: €2–9k for four", calc="1 per arm × 2", note="Each arm then weighs 40–45 kg, about 2.5 times the n_TOF arm, and one of them is overhead in the cosmic week.")
+item("plast_mount", "mech", "Mounts for the small plastics", spec="2 plastics behind each wall", qty={P: 2}, unit="sets", how="make", org=LNL, frm="LNL mechanics", who="Pierfrancesco",
+     state="to decide", need="2027-05-17", hw="stand", only="small plastics only", lump=(300, 100, 600), pconf="guess", basis="no quote", calc="1 set per arm × 2")
+item("survey", "mech", "Survey of the arms and the target", spec="in the final orientation and under load; target position under vacuum", qty=2, unit="surveys", how="borrow", org=LNL,
+     frm="LNL survey service", who="Pierfrancesco", state="to ask", need="2027-06-20", hw="stand", calc="1 per orientation of the stand",
+     note="The opening angle depends on where the arms are with respect to the target.", ask="Does LNL have a survey team or a laser tracker?")
+
+# ==============================================================================================
+# 13. Bench tests before the run
+item("gas_bench", "bench", "Premix bottles for the gas bench test", spec="one bottle of each candidate premix", qty=2, unit="bottles", how="buy", org=STORE,
+     frm="CERN gas store, or a French supplier through CEA", who="Dylan / Stephan", state="to order", need="2027-03-01", hw="gas", lump=(1208, 1100, 1300), pconf="catalogue",
+     basis="CHF 547 + CHF 582 (gas/GAS_STUDY.md §10)", note="Chamber A on cosmics in the two premixes, drift at 1000–1200 V (task M5). It decides the gas.",
+     ask="Can the CEA bench run our premix, and can CERN-store bottles go to Saclay? A regulator there?")
+item("gas_cosmic", "bench", "Gas for the cosmic bench and the full-chain test", spec="the chosen premix", qty=1, unit="bottle", how="buy", org=STORE, frm="CERN gas store, or CEA's own gas",
+     who="Dylan / Stephan", state="to decide", need="2027-04-01", hw="gas", lump=(585, 0, 1756), pconf="catalogue", basis="0 to 3 bottles at CHF 547",
+     note="Cosmic bench in April–May and the full chain from 17 May: ~1,600 h. Nothing to buy if CEA runs them on its own gas.", ask="Which gas runs on the CEA cosmic bench?")
+item("proto_bar", "bench", "Prototype acrylic bar", spec="18 × 55 × 8 cm (7.9 L), two PMTs", qty={L2: 1, L3: 1}, unit="bar", how="make", org=LNL, frm="as the production bars",
+     who="Pierfrancesco", state="to make", need="2027-02-15", hw="ls", lump={L2: (550, 300, 800), L3: (0, 0, 0)}, pconf="guess", basis="no quote",
+     note="Measures the light per MeV before the bars are built: target ≥ 10 pe/MeV with the two ends summed. With 3 bars per arm it becomes one of the six bars.")
+item("bench_led", "bench", "LED pulser", spec="for the single-photoelectron amplitude", qty={L2: 1, L3: 1}, unit="pulser", how="borrow", org=LNL, frm="LNL", who="Pierfrancesco", state="to ask",
+     need="2027-02-15", hw="ls", fb=300, fb_basis="guess, €100–500")
+item("bench_cuvette", "bench", "Sample cell on a PMT", spec="small cuvette for a sample of each shipment and a fresh reference", qty={L2: 1, L3: 1}, unit="cell", how="make", org=LNL, frm="LNL laboratory",
+     who="Pierfrancesco", state="to ask", need="2027-02-15", hw="ls", lump=(125, 50, 200), pconf="guess", basis="no quote",
+     note="Light yield of each shipment against a reference, and the absorbance at 430 nm on a spectrophotometer (LNL or Padova).", ask="Who can supply a fresh reference sample?")
+item("sources", "bench", "Radioactive check sources", spec="Cs-137 and Bi-207 (Compton edges)", qty=2, unit="sources", how="borrow", org=LNL, frm="LNL", who="Pierfrancesco", state="to ask",
+     need="2027-02-15", hw="", note="Energy scale of the prototype bar, the plastics and the γ monitor.", ask="Who at LNL lends them, and what paperwork does radioprotection ask?")
+item("scope", "bench", "Oscilloscope", spec="≥ 500 MHz, 4 channels", qty=1, unit="scope", how="borrow", org=LNL, frm="LNL", who="Pierfrancesco", state="to ask", need="2027-02-15", hw="",
+     note="For the bench, and at the beam line for the trigger timing.")
+
+# ==============================================================================================
+# 14. Shipping, safety and consumables
+item("ship", "log", "Transport to LNL and back", spec="from CEA Saclay (chambers, DREAM, PC) and from CERN (NIM modules, LV, cables)", qty=1, unit="return trip", how="buy", org=BUY,
+     frm="van hire or a carrier", who="Dylan", state="to order", need="2027-06-01", hw="ship", lump=(2000, 1000, 4000), pconf="estimate",
+     basis="budget/items.py transport: van hire €49–86/day; a pallet France → Italy €134", note="Pierfrancesco (21 Oct): LNL has a carrier, but its prices are high.",
+     ask="Does this also cover the gas bottles (ADR class 2.2) and the liquid?")
+item("customs", "log", "Export papers for the CERN items", spec="CERN to Italy crosses the Swiss border", qty=1, unit="file", how="make", org=MAKE, frm="our own paperwork, with CERN logistics",
+     who="Dylan", state="to ask", need="2027-05-15", hw="ship", note="Pool modules, the LV supply and n_TOF's cables leave CERN for about two months.",
+     ask="What does CERN need for rented and borrowed equipment to go to Italy and come back?")
+item("insurance", "log", "Insurance of the borrowed equipment", spec="DREAM is valued at ~€72k for the full system", qty=1, unit="policy", how="buy", org=BUY, frm="INFN or CEA (ask)",
+     who="Dylan / Pierfrancesco", state="to decide", need="2027-05-15", hw="ship", ask="Who insures DREAM, the pool modules and the PMTs in transit and at LNL?")
+item("access", "log", "LNL access for each person", spec="registration ≥ 15 days ahead, radioprotection training certificate, dosimeter", qty=1, qty_txt="each", unit="person", how="make",
+     org=MAKE, frm="our own paperwork, with the LNL radioprotection service", who="everyone on shift", state="to make", need="2027-05-30", hw="",
+     note="The shift list goes to radioprotection at least 3 days before the beam.")
+item("safety_file", "log", "Safety file and data sheets", spec="LNL safety data sheet for a new experiment; data sheets of the gas and of LAB (and its fluors)", qty=1, unit="file", how="make",
+     org=MAKE, frm="our own paperwork", who="Pierfrancesco / Dylan", state="to make", need="2027-04-30", hw="", note="Reviewed by LNL before the PAC and again before the run (tasks L2, L3).")
+item("spill", "log", "Spill kit", spec="absorbent pads, gloves, sealed waste bag", qty={L2: 1, L3: 1}, unit="kit", how="buy", org=BUY, frm="to order", who="Dylan", state="to order",
+     need="2027-05-01", hw="ls", lump=(100, 50, 150), pconf="guess", basis="no quote")
+item("ground", "log", "Grounding kit", spec="copper braid chamber to rack, thin braid around each HV cable, bolted straps for the stand, clip-on ferrites", qty=1, unit="kit", how="buy", org=BUY,
+     frm="to order", who="Dylan", state="to order", need="2027-04-01", hw="", lump=(150, 80, 300), pconf="guess", basis="no quote",
+     note="At n_TOF the braid lowered the pedestal noise, and anodised stand bars left half of the structure ungrounded (logbooks of February and May 2026).")
+item("consum", "log", "Consumables", spec="Kapton tape, aluminium foil, black tape, isopropanol, cable labels and ties", qty=1, unit="lot", how="buy", org=BUY, frm="to order", who="Dylan",
+     state="to order", need="2027-04-01", hw="", lump=(300, 150, 500), pconf="guess", basis="no quote", calc="labels for 36 FEU cables, ~16 HV cables and ~130 signal cables")
+item("tools", "log", "Tools", spec="multimeter, spirit or laser level, hand tools", qty=1, unit="set", how="have", org=MX17, frm="Dylan's and LNL's", who="Dylan", state="in hand", need="2027-06-01", hw="")
+item("travel", "log", "Travel and subsistence", spec="installation (from 14 June), the cosmic week, 9 beam days around the clock, the bench tests", qty=1, unit="budget", how="buy", org=BUY,
+     frm="each institute", who="Dylan / Pierfrancesco", state="to decide", need="2027-05-01", hw="", note="No file budgets it yet.", ask="Who pays the travel, and how many people are on shift?")
+
+# ==============================================================================================
+# 5. Trigger logic. Rental fees: CERN electronics-pool catalogue, read 25 Nov 2026 (x17_facility_search inventory/CERN_EPOOL.md),
+#    2 months at the central value (mid-June to mid-August 2027) and 4 months at the high end, × 1.07 €/CHF.
+def rent(chf_month):
+    return tuple(round(chf_month * m * CHF) for m in (2, 2, 4))
+
+
+item("n1081", "trig", "CAEN N1081B programmable logic units", spec="4 sections each; a section has 6 inputs and 4 outputs and runs one function; double-width NIM",
+     qty=5, unit="units", how="rent", org=POOL, frm="CERN electronics pool, CEP-0594 (5 in stock on 25 Nov)", who="Dylan", state="to ask", conf="hopefully",
+     need="2027-04-01", hw="n1081", cash_hw="cernrent", each=rent(70.30), pconf="rental", basis="70.30 CHF/month each",
+     fb_each=6980, fb_basis="CAEN offer 26OFC.01101, €6,980 each",
+     calc="17 sections in use: 2 wall ORs, 2 plastic or liquid ORs, 2 legs, SINGLE, PAIR, wall-only PAIR, prescaler, master OR with veto, busy OR, clock, "
+          "master fan-out, 3 scaler sections. 17 / 4 → 5 units (3 spare sections); 4 units if one scaler section is dropped",
+     note="The plan said 2 units. Two units have 8 sections, and the n_TOF logic for two arms with the wall-only PAIR, the prescaler, the busy and the "
+          "scalers needs 17 (audit of 6 Dec, Cabling tab). n_TOF ran 6 units for four arms.",
+     ask="Decision: 5 units, or a cut-down logic on 3–4? May all 5 pool units go to LNL for two months?")
+item("n1081_spare", "trig", "Spare N1081B", qty=1, unit="unit", how="borrow", org=NTOF, frm="n_TOF's own units, the LNL pool or a CAEN loan (the CERN pool has only 5)",
+     who="Dylan / Pierfrancesco", state="to ask", prio="spare", need="2027-06-01", hw="n1081",
+     note="At n_TOF one input died and one unit went offline for three days.")
+item("timer", "trig", "Dual timer", spec="CAEN N93B", qty=1, unit="unit", how="rent", org=POOL, frm="CERN electronics pool, CEP-4869", who="Dylan", state="to ask", conf="hopefully",
+     need="2027-04-01", hw="timer", cash_hw="cernrent", each=rent(14.96), pconf="rental", basis="14.96 CHF/month", fb=2720, fb_basis="CAEN offer, €2,720",
+     note="The hold gate after each trigger, ORed with DREAM's busy. It is also the fixed 330–350 µs busy if the TCM busy line cannot be used.")
+item("fifo", "trig", "Linear fan-in/fan-outs", spec="LeCroy 428F (4 sections) or CAEN N625", qty={P: 3, L2: 4, L3: 5}, unit="units", how="rent", org=POOL,
+     frm="CERN electronics pool, CEP-4546 (16 in stock)", who="Dylan", state="to ask", conf="hopefully", need="2027-04-01", hw="fifo", cash_hw="cernrent",
+     each=rent(14.76), pconf="rental", basis="14.76 CHF/month each", fb_each=2290, fb_basis="CAEN N625, €2,290 each (offer 26OFC.01101)",
+     calc="1 per wall (sums the top and bottom end of each of the 4 segments) × 2, + 1 per 4 PMTs (a copy to the digitizer and one to the trigger): 1, 2 or 3",
+     note="The PMTs go through a FIFO because a T split halved the plastic amplitude at n_TOF.")
+item("nimbin", "trig", "NIM bins with supply and fan tray", spec="12 slots, 300 W", qty=2, unit="bins", how="rent", org=POOL, frm="CERN electronics pool: UEN01 + UEP22M + UEL02M",
+     who="Dylan", state="to ask", conf="hopefully", need="2027-04-01", hw="nimbin", cash_hw="cernrent", each=rent(12.18 + 27.40 + 6.09), pconf="rental",
+     basis="12.18 + 27.40 + 6.09 CHF/month each", fb_each=5110, fb_basis="CAEN NIM8303, €5,110 (offer 26OFC.01101)",
+     calc="5 N1081B × 2 slots + 1 timer + 3–5 FIFOs = 14–16 slots, more than the 12 of one bin",
+     ask="Is the large NIM module kept with DREAM at CEA a bin we could use as the second one? Does the 300 W supply give 7.5 A at 12 V for 5 N1081Bs?")
+item("rack", "trig", "Rack or table next to the stand", spec="for 2 NIM bins, the digitizers, HV and LV; within ~3 m of the detectors", qty=1, unit="rack", how="borrow", org=LNL,
+     frm="LNL", who="Pierfrancesco", state="to ask", need="2027-06-14", hw="",
+     note="With the rack within ~3 m, n_TOF's 16 ns cables reach the detectors and only network cables go to the control room.",
+     ask="Can the electronics sit next to the stand during beam?")
+
+# ==============================================================================================
+# 6. Digitizers, computing and network
+item("dig", "daq", "Digitizer channels for the scintillators", spec="≥ 500 MS/s; one CAEN V1742 (32 channels, 5 GS/s) or four 8-channel desktop units",
+     qty={P: 25, L2: 29, L3: 32}, unit="channels", how="borrow", org=LNL, frm="LNL pool and INFN groups", who="Pierfrancesco", state="to find", need="2027-04-01", hw="dig",
+     calc="16 wall ends + 4, 8 or 12 PMTs + 1 γ monitor + 4 trigger-word bits (3 bits with 12 PMTs, to stay within 32)",
+     fb={P: 1065, L2: 1065, L3: 1065}, fb_basis="4 × CAEN DT5730SB (8 channels, 500 MS/s) rented from the CERN pool: 124.38 CHF/month each × 2 months. To buy: V1742 €9,500 (CAEN offer)",
+     note="Pierfrancesco (budget page, 21 Oct): he has one 8-channel 500 MS/s desktop unit, some tens of channels are in the n_TOF group, one more is in Torino and maybe one in Rome.",
+     ask="Which digitizers can be found, and what are their input connectors (MCX or LEMO) and input ranges?")
+item("vme", "daq", "VME crate and optical bridge", spec="CAEN VME8004B + A4818; only for a VME digitizer such as the V1742", qty=1, unit="set", how="borrow", org=LNL, frm="LNL pool",
+     who="Pierfrancesco", state="to ask", need="2027-04-01", hw="vme", fb=250, fb_basis="CERN pool VME64x tower + bridge, ~106 CHF/month; to buy €4,760 (CAEN offer)",
+     note="Not needed with desktop digitizers.")
+item("dig_link", "daq", "Digitizer read-out link", spec="optical fibre with the A4818, or one USB cable per desktop unit", qty=1, unit="set", how="borrow", org=LNL, frm="with the digitizer",
+     who="Pierfrancesco", state="to ask", need="2027-04-01", hw="dig", note="USB reaches only a few metres. If the PC sits in the control room the link must be optical, or a small PC sits at the rack.",
+     ask="Distance from the rack to the control room?")
+item("gmon_daq", "daq", "Self-triggered channel for the γ monitor", spec="CAEN DT5720B with pulse-shape firmware, or a scaler input on its own threshold", qty=1, unit="channel", how="rent",
+     org=POOL, frm="CERN electronics pool, CEP-0540 (5 in stock)", who="Dylan", state="to decide", need="2027-06-01", hw="gmon", cash_hw="cernrent", each=rent(54.08), pconf="rental",
+     basis="54.08 CHF/month",
+     note="The monitor counts ~7 γ per second at 1.10 MeV. A channel of the digitizer that is read only on a pair trigger records almost none of them, "
+          "so the monitor needs its own trigger. One N1081B scaler input is already reserved for it.",
+     ask="Is the γ count from a scaler enough, or do we want the spectrum (478 keV line, 17.6 against 18.15 MeV)?")
+item("switch", "daq", "Network switch", spec="≥ 16 ports, jumbo frames; a 10 GbE uplink for raw DREAM data", qty=1, unit="switch", how="have", org=MX17, frm="Dylan's own", who="Dylan",
+     state="in hand", need="2027-04-01", hw="switch", calc="4 FEUs + TCM + PC + 5 N1081B + HV + logger + 2 PDUs + uplink = 16 ports",
+     ask="Is it the 10 GbE switch used at n_TOF from 22 July? Its model was never written down.")
+item("eth", "daq", "Network cables", spec="1 Cat6a uplink to the PC + Cat5e/6 patch cables", qty=20, unit="cables", how="buy", org=BUY, frm="to order", who="Dylan", state="to order",
+     need="2027-04-01", hw="", lump=(100, 50, 150), pconf="guess", basis="no quote", calc="16 ports + 4 spares; the uplink length depends on the control-room distance")
+item("pdu", "daq", "Switched power distribution units", spec="NETIO PowerPDU 4KS class, switched over the network", qty=2, unit="units", how="buy", org=BUY, frm="to order", who="Dylan",
+     state="to order", prio="upgrade", need="2027-04-30", hw="pdu", each=(290, 290, 400), pconf="catalogue", basis="x17_facility_search daq_trigger/PLAN.md §7.2",
+     calc="1 per NIM bin, also switching the DREAM supply", note="The N1081B servers hang after a bad disconnect. At n_TOF somebody had to go and power-cycle them.")
+item("ups", "daq", "Uninterruptible supply for the PC", qty=1, unit="unit", how="buy", org=BUY, frm="to order, or LNL's", who="Dylan", state="to decide", prio="upgrade",
+     need="2027-06-01", hw="", lump=(750, 500, 1000), pconf="guess", basis="daq_trigger/PLAN.md §11")
+item("pulser", "daq", "Pulse generator", spec="analog pulses for the FIFO and digitizer checks", qty=1, unit="unit", how="borrow", org=LNL, frm="LNL", who="Pierfrancesco",
+     state="to ask", need="2027-04-01", hw="", note="Logic test pulses come from an N1081B section.")
+
+# ==============================================================================================
+# The connection table (Cabling tab). Kinds are length classes at ~5 ns per metre of LEMO 00 coax.
+CABLE_KINDS = [
+    dict(id="det", name="LEMO 00 cable, 16 ns (3.2 m): detector to rack", item="lemo16"),
+    dict(id="5ns", name="LEMO 00 cable, 5 ns (1 m): NIM bin to digitizer", item="lemo5"),
+    dict(id="2ns", name="LEMO 00 cable, 2 ns (40 cm): between modules in a bin", item="lemo2"),
+    dict(id="1ns", name="LEMO 00 cable, 1 ns (20 cm): between sections of one module", item="lemo1"),
+]
+PM = {P: 4, L2: 8, L3: 12}                      # PMTs behind the walls
+WORD = {P: 4, L2: 4, L3: 3}                     # trigger-word bits (3 with 12 PMTs: 32 digitizer channels)
+DIG = "LEMO 00 → digitizer input (MCX on CAEN units: to check)"
+G1, G2, G3, G4, G5 = ("SiPM walls to the digitizer and the trigger", "PMTs to the digitizer and the trigger", "γ monitor",
+                      "Trigger logic, between N1081B sections", "Master trigger, busy and trigger word")
+cable(G1, "wall end (8 per wall)", "wall, ganged LEMO outputs", "T split at the rack", 16, "det", conn="LEMO (series to check) → LEMO 00", matched=True,
+      note="All 16 the same length: the top and bottom ends of a segment are summed.")
+cable(G1, "wall end, copy 1", "T split", "digitizer inputs 0–15", 16, "5ns", conn=DIG, matched=True)
+cable(G1, "wall end, copy 2", "T split", "428F inputs (top and bottom of a segment into one section)", 16, "2ns", matched=True)
+cable(G1, "segment sum (4 per wall)", "428F outputs", "N1081B wall OR, arm 1 and arm 2", 8, "2ns", note="Equal within an arm.")
+cable(G2, "PMT anode", "PMT base", "PMT fan-in/fan-out input", PM, "det", conn="BNC on the base (as at n_TOF, to check) → LEMO 00", matched=True, note="Equal within an arm.")
+cable(G2, "PMT, copy 1", "fan-in/fan-out output", "digitizer inputs 16–", PM, "5ns", conn=DIG, matched=True)
+cable(G2, "PMT, copy 2", "fan-in/fan-out output", "N1081B plastic or liquid OR, arm 1 and arm 2", PM, "2ns",
+      note="With 12 PMTs each arm has 6 signals for 4 inputs: two OR sections per arm, chained inside the module.")
+cable(G3, "γ monitor", "PMT base", "T split at the rack", 1, "det", conn="to check → LEMO 00")
+cable(G3, "γ monitor, copy 1", "T split", "digitizer (or its own self-triggered unit)", 1, "5ns", conn=DIG)
+cable(G3, "γ monitor, copy 2", "T split", "N1081B scaler input, own threshold", 1, "2ns")
+cable(G4, "wall OR → leg", "wall OR, each arm", "leg AND, each arm", 2, "1ns", note="Timing set by the input delay (+20 ns), not by the cable.")
+cable(G4, "wall OR → wall-only PAIR", "wall OR, each arm", "wall-only PAIR AND", 2, "2ns", matched=True)
+cable(G4, "wall OR → scaler", "wall OR, each arm", "scaler section A", 2, "2ns")
+cable(G4, "plastic/liquid OR → leg", "plastic or liquid OR, each arm", "leg AND, each arm", 2, "1ns")
+cable(G4, "plastic/liquid OR → scaler", "plastic or liquid OR, each arm", "scaler section A", 2, "2ns")
+cable(G4, "leg → SINGLE", "leg AND, each arm", "SINGLE OR", 2, "2ns")
+cable(G4, "leg → PAIR", "leg AND, each arm", "PAIR AND (50 ns)", 2, "2ns", matched=True)
+cable(G4, "leg → scaler", "leg AND, each arm", "scaler section B", 2, "2ns")
+cable(G4, "SINGLE → prescaler", "SINGLE OR (2 outputs)", "prescaler ÷P (2 inputs, for 2 divided outputs)", 2, "1ns", note="Two divided outputs from two inputs: to check on the bench (test T1).")
+cable(G4, "SINGLE → scaler", "SINGLE OR", "scaler section B", 1, "2ns")
+cable(G4, "PAIR", "PAIR AND", "master OR; scaler section B", 2, "2ns")
+cable(G4, "wall-only PAIR", "wall-only PAIR AND", "master OR; scaler section C", 2, "2ns")
+cable(G4, "SINGLE ÷ P", "prescaler", "master OR", 1, "1ns")
+cable(G4, "1 Hz clock", "clock generator", "master OR; scaler section C", 2, "2ns", note="The n_TOF notes say a 150 ms period silently disabled this output: check 1 Hz on the bench.")
+cable(G5, "trigger word", "PAIR, wall-only PAIR, SINGLE ÷ P, clock (stretched to 200 ns)", "digitizer inputs", WORD, "5ns", conn=DIG,
+      note="An attenuator may be needed if the digitizer range is below the NIM level.")
+cable(G5, "master trigger", "master OR", "DREAM TCM trigger input", 1, "det", note="Length set by where the TCM sits. Not timing-critical.")
+cable(G5, "master trigger", "master OR", "digitizer TRG-IN", 1, "5ns")
+cable(G5, "master trigger", "master OR", "fan-out section", 1, "1ns")
+cable(G5, "fast trigger", "fan-out", "V1742 TR0 and TR1 (timing reference)", 2, "5ns", matched=True, note="Only with a V1742. Desktop units take 4 TRG-IN copies instead.")
+cable(G5, "hold-gate start", "fan-out", "N93B start", 1, "2ns")
+cable(G5, "accepted triggers", "fan-out", "scaler section C", 1, "2ns")
+cable(G5, "DREAM busy", "TCM busy output (LEMO to fit)", "busy OR", 1, "det")
+cable(G5, "hold gate", "N93B output", "busy OR", 1, "2ns")
+cable(G5, "digitizer busy", "digitizer busy output", "busy OR", 1, "5ns", note="Optional: DREAM's busy is the longer one.")
+cable(G5, "busy → veto", "busy OR", "master OR, veto input", 1, "1ns")
+
+NTOF_STOCK = {"det": 60, "5ns": 60, "2ns": 20, "1ns": 20}     # Dylan's estimate of 25 Nov (inventory lemo_ntof), not a count
+SPLITS = {c: 17 for c in K.CONFIG_IDS}                         # 16 wall ends + the γ monitor
+TERMS = {P: 12, L2: 14, L3: 16}                                # estimate: unused fan-out outputs
+MCX = {c: 16 + PM[c] + 1 + WORD[c] for c in K.CONFIG_IDS}      # digitizer inputs in use
+BNC = {c: PM[c] + 1 for c in K.CONFIG_IDS}                     # PMT bases + γ monitor
+
+# The N1081B sections (Cabling tab). Board.section, function, job.
+LOGIC = [
+    ("1.A / 1.B", "OR", "Wall OR of arm 1 / arm 2: the 4 segment sums of a wall, discriminated at 0.35–0.40 MeV"),
+    ("1.C / 1.D", "OR", "Plastic or liquid OR of arm 1 / arm 2: its 2 or 4 PMTs, discriminated"),
+    ("2.A / 2.B", "AND", "Leg of arm 1 / arm 2: wall AND plastic (or liquid) within 20 ns"),
+    ("2.C", "OR", "SINGLE = leg 1 OR leg 2"),
+    ("2.D", "AND", "PAIR = leg 1 AND leg 2 within 50 ns (never prescaled)"),
+    ("3.A", "AND", "Wall-only PAIR = wall OR 1 AND wall OR 2 within ±20 ns (decided 4 Dec)"),
+    ("3.B", "SCALER ÷ P", "Prescaler of SINGLE"),
+    ("3.C", "OR + VETO", "Master trigger = PAIR OR wall-only PAIR OR SINGLE ÷ P OR clock, vetoed by BUSY"),
+    ("3.D", "OR", "BUSY = DREAM busy OR hold gate (N93B) OR digitizer busy"),
+    ("4.A", "PULSE GEN", "1 Hz clock (test pulser in test runs)"),
+    ("4.B", "FANOUT", "Master trigger copies: digitizer fast triggers, N93B start, accepted-trigger scaler"),
+    ("4.C / 4.D / 5.A", "COUNTER", "12 scalers: wall and plastic ORs, legs, SINGLE, PAIR, wall-only PAIR, clock, accepted, γ monitor"),
+    ("5.B / 5.C / 5.D", "spare", "Spare sections (two of them hold the extra liquid ORs with 12 PMTs)"),
+]
+DIGMAP = [
+    ("0–7", "wall of arm 1: segments 1–4, top and bottom", "same", "same"),
+    ("8–15", "wall of arm 2", "same", "same"),
+    ("16–19", "4 plastics", "liquid arm 1: 2 bars × 2 ends", "liquid arm 1: bars 1–2"),
+    ("20–23", "γ monitor; 3 spare", "liquid arm 2: 2 bars × 2 ends", "liquid arm 1: bar 3; arm 2: bar 1"),
+    ("24–27", "trigger word (4 bits)", "γ monitor; 3 word bits", "liquid arm 2: bars 2–3"),
+    ("28–31", "4 spare", "1 word bit; 3 spare", "γ monitor; trigger word (3 bits)"),
+    ("in use", "25 of 32", "29 of 32", "32 of 32"),
+]
+
+# ==============================================================================================
+# 7. Signal cables and connectors. The cable counts come from the connection table above, plus 20 % spares (at least 2).
+def _need(kind):
+    return {c: with_spares(n) for c, n in cable_count(kind).items()}
+
+
+def _sp(d):
+    return {c: with_spares(n) for c, n in d.items()}
+
+
+LEMO = dict(how="borrow", org=NTOF, frm="n_TOF: the cables of the 2026 set-up, returned after the run", who="n_TOF (Dylan)", state="to ask", conf="very likely",
+            need="2027-04-01", hw="lemo", fb_each=49, fb_basis="LEMO 00 cable made up, €49 (koax24, budget/quotes/catalog_2026-10-30.md)")
+item("lemo16", "cab", "LEMO 00 cables, 16 ns", spec="~3.2 m; detector to rack", qty=_need("det"), unit="cables", **LEMO,
+     calc="16 wall ends + 4, 8 or 12 PMTs + γ monitor + trigger to the TCM + busy from the TCM, + 20 % spares. n_TOF has about 60",
+     note="They reach only if the rack is within ~3 m of the stand. Otherwise the detector runs are longer BNC cables with adapters at both ends.",
+     ask="Rack position at LNL? No file gives the n_TOF detector-to-rack lengths.")
+item("lemo5", "cab", "LEMO 00 cables, 5 ns", spec="~1 m; NIM bin to digitizer", qty=_need("5ns"), unit="cables", **LEMO,
+     calc="one per digitizer input in use + 4 trigger and busy lines, + 20 % spares. n_TOF has about 60")
+item("lemo2", "cab", "LEMO 00 cables, 2 ns", spec="~40 cm; between modules in a bin", qty=_need("2ns"), unit="cables", **LEMO,
+     calc="16 wall copies into the 428Fs, 8 segment sums, the PMT copies and ~22 logic links, + 20 % spares",
+     note="n_TOF has only about 20 of this length. The links that are not timing-critical can use 5 ns cables; the matched groups must each be one length.",
+     ask="A count of n_TOF's cables by length (the 60 / 60 / 20 / 20 are Dylan's estimate).")
+item("lemo1", "cab", "LEMO 00 cables, 1 ns", spec="~20 cm; between sections of one module", qty=_need("1ns"), unit="cables", **LEMO, calc="9 links inside the N1081Bs, + spares. n_TOF has about 20")
+item("lemo_t", "cab", "LEMO T connectors", spec="one input, two outputs", qty=_sp(SPLITS), unit="Ts", how="borrow", org=NTOF, frm="n_TOF (about 30)", who="n_TOF (Dylan)", state="to ask",
+     conf="very likely", need="2027-04-01", hw="lemo", fb_each=20, fb_basis="€12–30 each", calc="16 wall ends + 1 γ monitor = 17, + 20 % spares",
+     note="Each wall signal goes to the digitizer and to the trigger, as at n_TOF.")
+item("term", "cab", "LEMO 50 Ω terminators", qty=_sp(TERMS), unit="terminators", how="borrow", org=NTOF, frm="n_TOF's small parts (count not known)", who="n_TOF (Dylan)",
+     state="to ask", need="2027-04-01", hw="lemo", fb_each=20, fb_basis="guess, €15–30 each", calc="unused fan-in/fan-out outputs (estimate), + spares. The N1081B inputs are terminated inside")
+item("bnc_lemo", "cab", "BNC → LEMO adapters", spec="for PMT bases with a BNC output", qty=_sp(BNC), unit="adapters", how="borrow", org=NTOF, frm="n_TOF's small parts", who="n_TOF (Dylan)",
+     state="to ask", need="2027-04-01", hw="lemo", fb_each=24, fb_basis="€24 (Farnell, catalogue)", calc="1 per PMT + 1 for the γ monitor, + spares",
+     ask="Which signal connector do the PMT bases have?")
+item("mcx", "cab", "LEMO → MCX adapter cables", spec="for CAEN digitizer inputs, if they are MCX", qty=_sp(MCX), unit="cables", how="buy", org=BUY, frm="to order, or with the digitizers",
+     who="Dylan / Pierfrancesco", state="to decide", need="2027-04-01", hw="adapt", each=(25, 15, 40), pconf="guess", basis="no catalogue price found",
+     calc="one per digitizer input in use, + 20 % spares", note="n_TOF's set probably has none: its digitizers had other inputs.",
+     ask="Input connector of the digitizers that will be used? Do they come with their adapter cables?")
+item("split", "cab", "50 Ω resistive splitters for the wall signals", spec="matched splitters instead of the Ts", qty=20, unit="splitters", how="buy", org=BUY, frm="to order", who="Dylan",
+     state="to decide", prio="upgrade", need="2027-04-01", hw="split", lump=(800, 200, 1700), pconf="catalogue", basis="budget/items.py splitters: €10–84 each",
+     calc="16 wall ends + spares", note="A T reflects; a matched splitter does not. n_TOF's Ts do the job for the test.")
+
+# ==============================================================================================
+# Things nobody has decided or written down yet, shown on the Overview tab.
+OPEN = [
+    ("Dylan", "Which set-up is the baseline of the test: the small plastics as at n_TOF, or the liquid calorimeter in their place (plan of 4 Dec)?"),
+    ("Dylan", "Five N1081B units and two NIM bins (all the functions of the n_TOF logic), or a cut-down logic on three or four units?"),
+    ("Dylan", "The newer Geant4 study of the n_TOF liquid cells (nTof_x17/ntof_liquid_study, 4 Dec) finds ~15 photoelectrons for a muon near the PMT and "
+              "recommends a 3 mm front wall. liquid/LIQUID_PLAN.md used 2–4 photoelectrons and 10 mm walls. The two must be reconciled before the bars are drawn."),
+    ("Pierfrancesco", "Where does the rack sit at the CN line, and how far is the control room? Every cable length on this page assumes a rack within ~3 m of the stand."),
+    ("Pierfrancesco", "The liquid: where it is, how much never sat in a can, and whether it contains PPO and bis-MSB."),
+    ("Pierfrancesco", "The PMTs: who lent the 8 tubes of the plastics, which model they are, and whether HV comes with them."),
+    ("Pierfrancesco", "The HV unit at LNL: 4 channels for the Micromegas (2 negative to 1.2 kV, 2 positive) and 5 to 13 negative channels for the PMTs."),
+    ("Pierfrancesco", "Which digitizers can be found (the test needs 25 to 32 channels), and who builds the stand and the acrylic bars."),
+    ("Stephan (CEA)", "The DREAM loan: 4 FEUs + 1 spare, 36 cables, the TCM links, the power cables. The repair of B's drift. The chambers' gas fittings and HV connectors."),
+    ("CERN electronics pool", "May 5 N1081B, the N93B, 3–5 linear fan-in/fan-outs, 2 NIM bins and the Delta supply go to LNL for about two months?"),
+    ("n_TOF", "A count of the LEMO cables by length, the Ts, terminators and adapters that can be lent; and whether n_TOF's own N1081B units can be lent."),
+    ("CERN gas store", "Valve outlet and fill pressure of the two premix bottles; can they be shipped to Italy and to Saclay?"),
+]
+
+# ==============================================================================================
+LEN = {"det": "16 ns (3.2 m)", "5ns": "5 ns (1 m)", "2ns": "2 ns (40 cm)", "1ns": "1 ns (20 cm)"}
+
+
+def cable_totals() -> dict:
+    """Rows of the totals table of the Cabling tab, by set-up."""
+    out = {}
+    for c in K.CONFIG_IDS:
+        rows = []
+        for k in CABLE_KINDS:
+            n = cable_count(k["id"])[c]
+            rows.append(dict(name=k["name"], used=n, spare=with_spares(n) - n, total=with_spares(n), item=k["item"],
+                             src=f"n_TOF has about {NTOF_STOCK[k['id']]} (estimate)"))
+        n = sum(cable_count(k["id"])[c] for k in CABLE_KINDS)
+        rows.append(dict(name="All LEMO 00 cables", used=n, spare=sum(r["spare"] for r in rows), total=sum(r["total"] for r in rows), item="",
+                         src=f"n_TOF has about {sum(NTOF_STOCK.values())} in all", note="The plan of 25 Nov estimated ~110 for two arms."))
+        for name, d, it, src in [("LEMO T connectors", SPLITS, "lemo_t", "n_TOF has about 30"), ("LEMO 50 Ω terminators", TERMS, "term", "n_TOF, count not known"),
+                                 ("BNC → LEMO adapters", BNC, "bnc_lemo", "n_TOF, count not known"), ("LEMO → MCX adapter cables", MCX, "mcx", "to buy, or with the digitizers")]:
+            rows.append(dict(name=name, used=d[c], spare=with_spares(d[c]) - d[c], total=with_spares(d[c]), item=it, src=src))
+        out[c] = rows
+    return out
+
+
+def hw_sums(cfg: str = DEFAULT_CONFIG) -> tuple[dict, dict]:
+    """For plan.py: cash (central, low, high, [prios], n) by `cash_hw`, and the loan fallback by `hw`, for one set-up."""
+    cash, fb = {}, {}
+    for it in K.ITEMS:
+        p = it["per"][cfg]
+        if not p:
+            continue
+        if p["eur"] or p["hi"]:
+            c = cash.setdefault(it["cash_hw"], [0, 0, 0, set(), 0])
+            c[0] += p["eur"]; c[1] += p["lo"]; c[2] += p["hi"]; c[3].add(it["prio"]); c[4] += 1
+        if p["fallback"]:
+            f = fb.setdefault(it["hw"], [0, 0])
+            f[0] += p["fallback"]; f[1] += 1
+    return cash, fb
+
+
+def totals(cfg: str) -> dict:
+    t = dict(n=0, need=0, need_lo=0, need_hi=0, up=0, up_lo=0, up_hi=0, fb=0, secured=0)
+    for it in K.ITEMS:
+        p = it["per"][cfg]
+        if not p:
+            continue
+        t["n"] += 1
+        t["secured"] += it["state"] in ("in hand", "agreed")
+        k = "need" if it["prio"] == "need" else "up"
+        t[k] += p["eur"]; t[k + "_lo"] += p["lo"]; t[k + "_hi"] += p["hi"]; t["fb"] += p["fallback"]
+    return t
+
+
+def data() -> dict:
+    secs = {s["id"] for s in SECTIONS}
+    ids = [it["id"] for it in K.ITEMS]
+    assert len(ids) == len(set(ids)), "duplicate item id"
+    for it in K.ITEMS:
+        assert it["sec"] in secs, it["id"]
+        assert it["org"] in ORGS, it["id"]
+        assert all(len(it["id"]) <= 30 for it in K.ITEMS)
+    kinds = {k["id"] for k in CABLE_KINDS}
+    assert all(c["kind"] in kinds for c in K.CABLES)
+    assert all(k["item"] in ids for k in CABLE_KINDS)
+    return dict(
+        updated=UPDATED, feedback_endpoint=FEEDBACK_ENDPOINT, configs=CONFIGS, default_config=DEFAULT_CONFIG, sections=SECTIONS, orgs=ORGS,
+        items=[{k: v for k, v in it.items() if k != "cash_hw"} for it in K.ITEMS],
+        cables=[dict(c, len=LEN[c["kind"]]) for c in K.CABLES], cable_totals=cable_totals(), logic=LOGIC, digmap=DIGMAP,
+        open=[dict(who=w, q=q) for w, q in OPEN],
+        tagline="Everything the two-arm feasibility test at the LNL CN accelerator (June–July 2027) needs: each item with its count, who provides it, "
+                "where it stands and what it costs. Audit of 6 December 2026.",
+        config_note="The proposal still describes the small plastics with thin liquid cells. Whether the liquid calorimeter replaces the plastics is not decided yet.",
+        cable_note="One row per group of identical cables, for two arms. Lengths are delays at about 5 ns per metre. The detector runs assume that the rack stands "
+                   "within about 3 m of the detectors: the LNL layout is not known yet, and no file gives the n_TOF lengths. "
+                   "The totals add 20 % spares, at least 2 of each.",
+        budget_note="Cash is what must be paid if every loan and rental comes through. A borrowed item costs nothing here; what it would cost to buy or rent it "
+                    "instead is in the last table. Rentals from the CERN electronics pool are counted for 2 months (4 months at the high end). "
+                    "Prices are without VAT. A price marked 'guess' has no quote and no catalogue price behind it. Travel and insurance are not priced yet.",
+        foot="The counts come from the n_TOF as-built configuration and the studies in x17_facility_search; the three audit reports are in lnl_x17/planning/audit_2026-12-06/.",
+    )
+
+
+def main() -> None:
+    d = data()
+    OUT.mkdir(exist_ok=True)
+    (OUT / "test_items.json").write_text(json.dumps(d, ensure_ascii=False, indent=1), encoding="utf-8")
+    with open(OUT / "test_items.csv", "w", newline="", encoding="utf-8") as f:
+        w = csv.writer(f)
+        w.writerow(["section", "id", "item", "spec", "unit", "how", "from", "contact", "status", "priority"] +
+                   [f"{x}_{c}" for c in K.CONFIG_IDS for x in ("qty", "cash_eur", "low", "high", "if_loan_fails")] + ["price_basis", "needed_by", "count", "open_question"])
+        names = {s["id"]: s["name"] for s in SECTIONS}
+        for s in SECTIONS:
+            for it in K.ITEMS:
+                if it["sec"] != s["id"]:
+                    continue
+                per = [v for c in K.CONFIG_IDS for v in ((it["per"][c][k] for k in ("qty", "eur", "lo", "hi", "fallback")) if it["per"][c] else ("", "", "", "", ""))]
+                w.writerow([names[it["sec"]], it["id"], it["name"], it["spec"], it["unit"], it["how"], it["frm"], it["who"], it["state"], it["prio"]] + per +
+                           [it["basis"], it["need"], it["calc"], it["ask"]])
+    print(f"{len(K.ITEMS)} items in {len(SECTIONS)} sections, {len(K.CABLES)} cable groups. Written: out/test_items.json, out/test_items.csv")
+    for c in CONFIGS:
+        t = totals(c["id"])
+        n = sum(cable_count(k["id"])[c["id"]] for k in CABLE_KINDS)
+        print(f"  {c['name']:24s} {t['n']:3d} items, {t['secured']:2d} secured | needed €{t['need']:,} ({t['need_lo']:,}–{t['need_hi']:,}) | "
+              f"upgrades €{t['up']:,} | if loans fail +€{t['fb']:,} | {n} LEMO cables")
+
+
+if __name__ == "__main__":
+    main()

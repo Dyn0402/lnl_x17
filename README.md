@@ -84,6 +84,7 @@ and the page; it does not duplicate those studies.
 | `proposal/latex/` | the draft in the LNL template: `main.tex` (both parts), text in `abstract_content.tex` + `body_content.tex` (`make`, `make zip`); on [Overleaf](https://www.overleaf.com/project/6afdf0e8d237ac71ebb14b1f) |
 | `proposal/lnl_template/` | the official LNL templates from Indico 50487 |
 | `planning/plan.py` | **single source** of tasks, phases, milestones, hardware, budget, questions, risks → `planning/out/plan.json` |
+| `planning/test_items.py`, `test_items_core.py` | the **item list of the two-arm test** (6 Dec): every item with its count, provider, state and cost for three set-ups (small plastics; liquid with 2 or 3 bars per arm), and the cable-by-cable connection table → `planning/out/test_items.json`, `.csv`. `plan.py` takes its BUDGET numbers from it (`budget_from_items`). The three audit reports behind it are in `planning/audit_2026-12-06/` |
 | `gas/GAS_STUDY.md` | the Micromegas gas: Magboltz study of 18 mixtures × water at ≤ 700–800 V drift, ISO 10156 flammability, recommendation (26 Nov) |
 | `sim2arm/` | the Geant4 two-arm study: `TWO_ARM_STUDY.md`, the fit cut to one arm pair, L15/L16 condor jobs, the slide note |
 | `sim2arm/EPC_L19.md` | external conversions at ×100 statistics (run L19, 26 Nov): 21/day at 1.10 MeV, 74/day at 441 keV, signal-like; 195 d to 3σ, 4.3 × in 46 h; §8 the follow-up checks (cosmics ×2.5, μ 3°, 4 µA). Fits: `run_l19.sh`, `run_l19_full.sh`, `run_l19_all.sh` (the reach grid the page reads), `run_l19_checks.sh` |
@@ -92,6 +93,7 @@ and the page; it does not duplicate those studies.
 | `proposal/figsrc/make_figures.py` | the proposal figures at print size (`proposal/latex/figures/fig_event`, `fig_predictions`, `fig_reach`, the n_TOF photo); `make_ntof_fans.py` redraws the n_TOF run-145 tracks |
 | `planning/figures.py` | the reach figure of the page (`proposal/latex/figures/limit_vs_days.*`; no longer in the proposal) |
 | `site/template.html`, `site/build_page.py` | the page: build, copy into dylan-cern-site |
+| `site/items_template.html` | the item-list page ([lnl-test-items.html](https://dylan-neff.web.cern.ch/facilities/lnl-test-items.html)), built by the same `build_page.py`. Its comments use the Apps Script backend of the general budget page (`x17_facility_search/budget/feedback_apps_script.gs`) with item ids that start with `lnl:` |
 | `correspondence/` | short summaries of the e-mails that set decisions |
 | `fresh_look/FRESH_LOOK.md` | a fresh look (4 Dec): other ways to make the measurement. 13 detector concepts on one toy footing, the no-budget detector (helium TPC in a solenoid), ideas close to our hardware (SiPM-wall trigger, crystal walls on loan, deep field cages), ideas different in kind (inverse kinematics, γγ with the n_TOF BaF₂ calorimeter, boron target, LNGS). A study with scaling estimates; four literature reports in `fresh_look/research/`. Two decisions came out of it (4 Dec): the PAIR trigger goes wall-only (`plan.py` S10, S11) and the energy is measured with plastic or the JUNO liquid, with the best resolution for a reasonable cost as the next question (S12) |
 

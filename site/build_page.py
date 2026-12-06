@@ -3,8 +3,9 @@
     python3 site/build_page.py [--site ~/PycharmProjects/dylan-cern-site]
 
 1. runs planning/plan.py (which reruns two_arm_estimates.py) -> planning/out/plan.json;
-2. writes site/out/lnl-feasibility.html (template + data);
-3. if the site checkout exists: copies it to pages/facilities/lnl-feasibility.html and the proposal
+2. writes site/out/lnl-feasibility.html (template + data) and site/out/lnl-test-items.html (the item list of the
+   two-arm test: site/items_template.html + planning/out/test_items.json, written by planning/test_items.py);
+3. if the site checkout exists: copies both to pages/facilities/ and the proposal
    PDF + LaTeX zip to facilities/lnl/ (served next to the page; the Overleaf project is linked from plan.py LINKS).
 
 Then, in the site repo: python3 scripts/build.py && scripts/deploy-eos.sh (or rsync the three files).
@@ -43,11 +44,19 @@ def main() -> None:
     (OUT / "lnl-feasibility.html").write_text(html, encoding="utf-8")
     print("wrote", OUT / "lnl-feasibility.html")
 
+    # The item list of the two-arm test: planning/test_items.py -> lnl-test-items.html
+    items = json.loads((ROOT / "planning" / "out" / "test_items.json").read_text(encoding="utf-8"))
+    ihtml = (S / "items_template.html").read_text(encoding="utf-8").replace(
+        "/*__DATA__*/null", json.dumps(items, ensure_ascii=False).replace("</", "<\\/"))
+    (OUT / "lnl-test-items.html").write_text(ihtml, encoding="utf-8")
+    print("wrote", OUT / "lnl-test-items.html")
+
     site = Path(a.site).expanduser()
     if not site.is_dir():
         print("no site checkout at", site, "- skipped the copy")
         return
     (site / "pages" / "facilities" / "lnl-feasibility.html").write_text(html, encoding="utf-8")
+    (site / "pages" / "facilities" / "lnl-test-items.html").write_text(ihtml, encoding="utf-8")
     dst = site / "facilities" / "lnl"
     dst.mkdir(parents=True, exist_ok=True)
     pdf = ROOT / "proposal" / "latex" / "proposal.pdf"

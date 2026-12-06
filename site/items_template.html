@@ -1,0 +1,717 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>LNL Two-Arm Test: Items and Budget</title>
+<meta name="description" content="Everything the two-arm MX17 feasibility test at INFN LNL needs: every item with its quantity, who provides it, its status and its cost, the cable-by-cable list, and comments from collaborators.">
+<script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.setAttribute('data-theme',t);}catch(e){}</script>
+<style>
+:root {
+  color-scheme: light;
+  --plane:#f9f9f7; --surface:#fcfcfb; --panel:#ffffff;
+  --ink:#0b0b0b; --ink-2:#52514e; --muted:#898781;
+  --grid:#e1e0d9; --axis:#c3c2b7; --ring:rgba(11,11,11,0.10); --hover:rgba(11,11,11,0.04);
+  --s1:#2a78d6; --s2:#eb6834; --s3:#1baf7a; --s4:#eda100; --s5:#e87ba4; --s6:#008300; --s7:#6250d6; --s8:#e34948;
+  --good:#0ca30c; --warning:#fab219; --serious:#ec835a; --critical:#d03b3b;
+  --good-ink:#0a7a0a; --warn-ink:#8a6200; --serious-ink:#b3501f; --critical-ink:#b72f2f;
+  --accent:#2a78d6; --accent-wash:rgba(42,120,214,0.10); --good-wash:rgba(12,163,12,0.10); --warn-wash:rgba(250,178,25,0.16);
+  --f-body: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  --f-mono: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:where(:not([data-theme="light"])) {
+    color-scheme: dark;
+    --plane:#0d0d0d; --surface:#1a1a19; --panel:#151514;
+    --ink:#ffffff; --ink-2:#c3c2b7; --muted:#898781;
+    --grid:#2c2c2a; --axis:#383835; --ring:rgba(255,255,255,0.10); --hover:rgba(255,255,255,0.05);
+    --s1:#3987e5; --s2:#d95926; --s3:#199e70; --s4:#c98500; --s5:#d55181; --s6:#0ca30c; --s7:#9085e9; --s8:#e66767;
+    --good-ink:#3fc43f; --warn-ink:#fab219; --serious-ink:#ec835a; --critical-ink:#e66767;
+    --accent:#3987e5; --accent-wash:rgba(57,135,229,0.14); --good-wash:rgba(12,163,12,0.16); --warn-wash:rgba(250,178,25,0.14);
+  }
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --plane:#0d0d0d; --surface:#1a1a19; --panel:#151514;
+  --ink:#ffffff; --ink-2:#c3c2b7; --muted:#898781;
+  --grid:#2c2c2a; --axis:#383835; --ring:rgba(255,255,255,0.10); --hover:rgba(255,255,255,0.05);
+  --s1:#3987e5; --s2:#d95926; --s3:#199e70; --s4:#c98500; --s5:#d55181; --s6:#0ca30c; --s7:#9085e9; --s8:#e66767;
+  --good-ink:#3fc43f; --warn-ink:#fab219; --serious-ink:#ec835a; --critical-ink:#e66767;
+  --accent:#3987e5; --accent-wash:rgba(57,135,229,0.14); --good-wash:rgba(12,163,12,0.16); --warn-wash:rgba(250,178,25,0.14);
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; background: var(--plane); color: var(--ink); font-family: var(--f-body); font-size: 15px; line-height: 1.5; }
+a { color: var(--accent); }
+button, input, select, textarea { font: inherit; }
+.wrap { max-width: 1180px; margin: 0 auto; padding: 20px 16px 80px; }
+.crumb { font-size: 13px; color: var(--muted); margin: 0 0 6px; }
+.crumb a { color: var(--muted); }
+h1 { font-size: 26px; line-height: 1.2; margin: 0 0 4px; letter-spacing: -0.01em; }
+h2 { font-size: 18px; margin: 26px 0 10px; }
+h3 { font-size: 15px; margin: 16px 0 6px; }
+.tagline { color: var(--ink-2); margin: 0 0 14px; font-size: 14.5px; max-width: 860px; }
+.head { display: flex; gap: 16px; align-items: flex-start; justify-content: space-between; flex-wrap: wrap; }
+.headbtns { display: flex; gap: 6px; flex-wrap: wrap; }
+.btn { border: 1px solid var(--grid); background: var(--surface); color: var(--ink-2); border-radius: 8px; padding: 5px 11px; font-size: 13px; cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; }
+.btn:hover { border-color: var(--axis); color: var(--ink); }
+.btn.primary { background: var(--accent); border-color: var(--accent); color: #fff; font-weight: 600; }
+.btn.primary:hover { filter: brightness(1.07); color: #fff; }
+.btn.good { border-color: var(--good); color: var(--good-ink); }
+.btn.tiny { padding: 2px 8px; font-size: 12.5px; }
+.muted { color: var(--muted); } .small { font-size: 13px; } .mono { font-family: var(--f-mono); font-size: 12.5px; }
+.num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+/* tabs */
+.tabs { display: flex; gap: 2px; border-bottom: 1px solid var(--grid); overflow-x: auto; scrollbar-width: thin; position: sticky; top: 0; background: var(--plane); z-index: 6; }
+.tab { border: 0; background: none; color: var(--ink-2); font-size: 14px; padding: 10px 12px; cursor: pointer; border-bottom: 2px solid transparent; white-space: nowrap; }
+.tab:hover { color: var(--ink); }
+.tab[aria-selected="true"] { color: var(--ink); border-bottom-color: var(--accent); font-weight: 600; }
+.tab .n { font-size: 11.5px; background: var(--hover); border-radius: 999px; padding: 0 6px; margin-left: 4px; color: var(--ink-2); font-weight: 600; }
+.pane { display: none; padding-top: 14px; }
+.pane.on { display: block; }
+/* cards, tiles */
+.card { background: var(--surface); border: 1px solid var(--grid); border-radius: 12px; padding: 14px 16px; }
+.grid2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(330px, 1fr)); gap: 14px; }
+.tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(165px, 1fr)); gap: 10px; margin: 4px 0 14px; }
+.tile { background: var(--surface); border: 1px solid var(--grid); border-radius: 12px; padding: 11px 14px; }
+.tile .k { font-size: 12.5px; color: var(--muted); }
+.tile .v { font-size: 25px; font-weight: 650; letter-spacing: -0.01em; font-variant-numeric: tabular-nums; line-height: 1.25; }
+.tile .s { font-size: 12.5px; color: var(--ink-2); }
+.note { font-size: 13.5px; color: var(--ink-2); border-left: 3px solid var(--grid); padding: 2px 0 2px 10px; margin: 10px 0; }
+.banner { background: var(--warn-wash); border: 1px solid var(--warning); border-radius: 10px; padding: 9px 13px; font-size: 13.5px; margin: 0 0 14px; }
+/* chips */
+.chip { display: inline-flex; align-items: center; gap: 5px; font-size: 12px; padding: 1px 8px; border-radius: 999px; border: 1px solid var(--grid); color: var(--ink-2); background: var(--surface); white-space: nowrap; }
+.chip .dot { width: 8px; height: 8px; border-radius: 50%; display: inline-block; flex: none; }
+button.chip { cursor: pointer; font-size: 12.5px; padding: 3px 10px; }
+button.chip[aria-pressed="true"] { border-color: var(--accent); color: var(--ink); background: var(--accent-wash); font-weight: 600; }
+.st { font-size: 12.5px; font-weight: 600; white-space: nowrap; display: inline-flex; align-items: center; gap: 4px; }
+.st.ok { color: var(--good-ink); } .st.wait { color: var(--warn-ink); } .st.todo { color: var(--ink-2); } .st.open { color: var(--critical-ink); }
+.offer { display: inline-flex; align-items: center; gap: 4px; font-size: 12px; padding: 1px 8px; border-radius: 999px; background: var(--good-wash); color: var(--good-ink); font-weight: 600; white-space: nowrap; }
+/* toolbar */
+.toolbar { position: sticky; top: 41px; z-index: 5; background: var(--plane); padding: 8px 0 8px; border-bottom: 1px solid var(--grid); margin-bottom: 12px; display: flex; flex-direction: column; gap: 8px; }
+.trow { display: flex; flex-wrap: wrap; gap: 6px 10px; align-items: center; font-size: 13.5px; }
+.trow .lab { color: var(--muted); font-size: 12.5px; min-width: 62px; }
+.seg { display: inline-flex; border: 1px solid var(--grid); border-radius: 8px; overflow: hidden; flex-wrap: wrap; }
+.seg button { border: 0; background: var(--surface); color: var(--ink-2); font-size: 13px; padding: 5px 11px; cursor: pointer; }
+.seg button + button { border-left: 1px solid var(--grid); }
+.seg button[aria-pressed="true"] { background: var(--accent-wash); color: var(--ink); font-weight: 600; }
+input[type=search], input[type=text], input[type=number], select, textarea { background: var(--panel); color: var(--ink); border: 1px solid var(--grid); border-radius: 8px; padding: 5px 9px; font-size: 13.5px; }
+input[type=search] { min-width: 230px; flex: 1 1 230px; max-width: 360px; }
+/* sections and item rows */
+.sec { background: var(--surface); border: 1px solid var(--grid); border-radius: 12px; margin: 0 0 12px; overflow: hidden; }
+.sechead { display: grid; grid-template-columns: 26px minmax(0, 1fr) auto auto; gap: 10px; align-items: center; padding: 10px 14px; cursor: pointer; user-select: none; }
+.sechead:hover { background: var(--hover); }
+.sechead .caret { color: var(--muted); transition: transform .12s; font-size: 12px; }
+.sec.open .sechead .caret { transform: rotate(90deg); }
+.sechead .ttl { font-weight: 650; font-size: 15.5px; }
+.sechead .ttl .blurb { display: block; font-weight: 400; font-size: 12.5px; color: var(--muted); }
+.sechead .sum { font-size: 12.5px; color: var(--ink-2); text-align: right; white-space: nowrap; }
+.sechead .sum b { font-size: 14px; color: var(--ink); font-variant-numeric: tabular-nums; }
+.prog { width: 110px; height: 8px; border-radius: 4px; background: var(--grid); overflow: hidden; display: flex; }
+.prog i { display: block; height: 100%; }
+.prog .p-ok { background: var(--good); } .prog .p-wait { background: var(--warning); }
+.secbody { display: none; border-top: 1px solid var(--grid); }
+.sec.open .secbody { display: block; }
+.ihead, .irow { display: grid; grid-template-columns: minmax(0, 2.6fr) 92px minmax(0, 1.25fr) 112px 96px 58px; gap: 10px; padding: 8px 14px; align-items: start; }
+.ihead { font-size: 11.5px; color: var(--muted); font-weight: 600; text-transform: uppercase; letter-spacing: 0.03em; padding-top: 6px; padding-bottom: 6px; background: var(--hover); }
+.irow { border-top: 1px solid var(--grid); cursor: pointer; font-size: 13.5px; }
+.irow:hover { background: var(--hover); }
+.irow.sel { background: var(--accent-wash); }
+.irow .nm { font-weight: 600; }
+.irow .nm .tag { font-weight: 500; font-size: 11px; border: 1px solid var(--grid); border-radius: 5px; padding: 0 5px; margin-left: 5px; color: var(--ink-2); vertical-align: 1px; white-space: nowrap; }
+.irow .spec { display: block; font-weight: 400; color: var(--muted); font-size: 12.5px; }
+.irow .qty b { font-size: 14.5px; font-variant-numeric: tabular-nums; }
+.irow .qty span { display: block; color: var(--muted); font-size: 12px; }
+.irow .frm > span.src { display: block; color: var(--muted); font-size: 12px; margin-top: 3px; }
+.irow .eur { text-align: right; font-variant-numeric: tabular-nums; }
+.irow .eur span { display: block; color: var(--muted); font-size: 11.5px; }
+.irow .cm { text-align: right; white-space: nowrap; color: var(--muted); font-size: 12.5px; }
+.irow .cm b { color: var(--ink); }
+.idet { border-top: 1px dashed var(--grid); padding: 12px 14px 14px 14px; background: var(--panel); display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 18px; font-size: 13.5px; }
+.idet dl { display: grid; grid-template-columns: 104px minmax(0, 1fr); gap: 5px 12px; margin: 0; }
+.idet dt { color: var(--muted); font-size: 12.5px; } .idet dd { margin: 0; }
+.idet .ask { background: var(--warn-wash); border-radius: 8px; padding: 6px 10px; margin-top: 10px; }
+.idet .acts { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 8px; }
+@media (max-width: 860px) {
+  .ihead { display: none; }
+  .irow { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; }
+  .irow .c-name { flex: 0 0 100%; }
+  .irow .frm { flex: 1 1 60%; min-width: 0; }
+  .irow .cm:empty { display: none; }
+  .irow .eur { text-align: left; } .irow .eur span { display: inline; margin-left: 6px; }
+  .irow .qty span, .irow .frm > span.src { display: inline; margin-left: 6px; }
+  .idet { grid-template-columns: 1fr; }
+  .sechead { grid-template-columns: 20px minmax(0, 1fr) auto; } .sechead .prog { display: none; }
+  .toolbar { position: static; }
+}
+/* comments */
+.cmts { display: flex; flex-direction: column; gap: 6px; margin: 6px 0; }
+.cmt { border: 1px solid var(--grid); border-radius: 10px; padding: 7px 10px; background: var(--surface); font-size: 13.5px; }
+.cmt.mine { border-color: var(--accent); }
+.cmt.done { opacity: 0.55; }
+.cmt.offerc { border-color: var(--good); background: var(--good-wash); }
+.cmt .who { font-size: 12px; color: var(--muted); }
+.cmt .who b { color: var(--ink-2); }
+.cmt .txt { white-space: pre-wrap; overflow-wrap: anywhere; }
+dialog { border: 1px solid var(--grid); border-radius: 14px; background: var(--panel); color: var(--ink); padding: 18px 20px; width: min(560px, calc(100vw - 24px)); box-shadow: 0 14px 50px var(--ring); }
+dialog::backdrop { background: rgba(0,0,0,0.42); }
+dialog h3 { margin: 0 0 4px; font-size: 17px; }
+dialog label { display: flex; flex-direction: column; gap: 3px; font-size: 12.5px; color: var(--ink-2); margin-top: 10px; }
+dialog textarea { min-height: 96px; resize: vertical; }
+dialog .two { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+dialog .acts { display: flex; gap: 8px; align-items: center; justify-content: flex-end; margin-top: 14px; }
+dialog .msg { flex: 1; font-size: 12.5px; color: var(--critical-ink); }
+.hp { position: absolute; left: -5000px; width: 1px; height: 1px; opacity: 0; }
+/* tables */
+table { border-collapse: collapse; width: 100%; font-size: 13.5px; }
+th, td { text-align: left; padding: 6px 8px; border-bottom: 1px solid var(--grid); vertical-align: top; }
+th { font-size: 11.5px; color: var(--muted); font-weight: 600; text-transform: uppercase; letter-spacing: 0.03em; }
+td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
+.tscroll { overflow-x: auto; }
+tr.gh td { background: var(--hover); font-weight: 600; font-size: 12.5px; color: var(--ink-2); }
+tr.tot td { font-weight: 650; border-top: 2px solid var(--axis); }
+/* bars */
+.bars { display: grid; grid-template-columns: minmax(120px, 230px) minmax(0, 1fr) 76px; gap: 7px 10px; align-items: center; font-size: 13px; }
+.bars .lbl { color: var(--ink-2); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.bars .trk { display: flex; gap: 2px; height: 16px; align-items: stretch; }
+.bars .trk i { display: block; min-width: 2px; }
+.bars .trk i:last-child { border-radius: 0 4px 4px 0; }
+.bars .val { font-variant-numeric: tabular-nums; text-align: right; }
+.legend { display: flex; flex-wrap: wrap; gap: 6px 12px; margin: 4px 0 10px; font-size: 12.5px; color: var(--ink-2); }
+.legend span { display: inline-flex; align-items: center; gap: 5px; }
+.legend i { width: 10px; height: 10px; border-radius: 2px; display: inline-block; }
+.tip { position: fixed; pointer-events: none; background: var(--panel); color: var(--ink); border: 1px solid var(--grid); box-shadow: 0 4px 16px var(--ring); border-radius: 8px; padding: 7px 10px; font-size: 12.5px; max-width: 320px; z-index: 50; display: none; }
+/* who brings what */
+.prov { margin-bottom: 12px; }
+.prov h3 { margin: 0; font-size: 15.5px; }
+.prov ul { margin: 8px 0 0; padding: 0; list-style: none; }
+.prov li { padding: 6px 0; border-top: 1px solid var(--grid); display: grid; grid-template-columns: 74px minmax(0, 1fr) auto; gap: 10px; font-size: 13.5px; cursor: pointer; }
+.prov li:hover { background: var(--hover); }
+.prov li .q { font-weight: 650; font-variant-numeric: tabular-nums; }
+.foot { margin-top: 40px; font-size: 12px; color: var(--muted); }
+.empty { padding: 26px; text-align: center; color: var(--muted); }
+mark { background: var(--warn-wash); color: inherit; border-radius: 3px; }
+@media print {
+  .tabs, .toolbar, .headbtns, .acts, .btn, dialog { display: none !important; }
+  .pane { display: block !important; } .secbody { display: block !important; }
+  html, body { background: #fff; font-size: 12px; } .sec, .card { break-inside: avoid; }
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <p class="crumb"><a href="./">Facilities</a> › <a href="lnl.html">LNL</a> › <a href="lnl-feasibility.html">Feasibility run</a> › Items and budget</p>
+  <div class="head">
+    <div>
+      <h1>LNL Two-Arm Test: Items and Budget</h1>
+      <p class="tagline" id="tagline"></p>
+    </div>
+    <div class="headbtns">
+      <button class="btn primary" data-c="general">＋ General comment</button>
+      <button class="btn" data-c="new">＋ Suggest a missing item</button>
+      <button class="btn" id="csvbtn" title="Download the item list for the chosen configuration">↓ CSV</button>
+      <button class="btn" id="printbtn">Print</button>
+      <button class="btn" id="themebtn" aria-label="Switch theme">Theme</button>
+    </div>
+  </div>
+  <div id="banner"></div>
+  <div class="tabs" role="tablist" id="tabs"></div>
+
+  <section class="pane" id="p-overview"></section>
+
+  <section class="pane" id="p-items">
+    <div class="toolbar" id="toolbar"></div>
+    <div id="itemlist"></div>
+  </section>
+
+  <section class="pane" id="p-who"></section>
+  <section class="pane" id="p-cables"></section>
+  <section class="pane" id="p-budget"></section>
+  <section class="pane" id="p-cm">
+    <div class="trow" style="margin-bottom:12px">
+      <button class="btn primary" data-c="general">＋ General comment</button>
+      <button class="btn" data-c="new">＋ Suggest a missing item</button>
+      <span class="small muted" id="cm-state"></span>
+    </div>
+    <div id="cmlist"></div>
+  </section>
+
+  <p class="foot" id="foot"></p>
+</div>
+<div class="tip" id="tip"></div>
+
+<dialog id="cdlg"><form method="dialog" id="cform">
+  <h3 id="c-title">Comment</h3>
+  <p class="small muted" id="c-sub" style="margin:0"></p>
+  <label>Your name <input type="text" name="name" required maxlength="80" autocomplete="name" placeholder="e.g. Pierfrancesco"></label>
+  <div id="c-new" class="two">
+    <label>Section <select name="section"></select></label>
+    <label>Missing item <input type="text" name="item" maxlength="200" placeholder="e.g. 50 Ω terminators"></label>
+  </div>
+  <div id="c-offer" class="two">
+    <label>How many can you provide? <input type="text" name="qty" maxlength="40" placeholder="e.g. 4, or all"></label>
+    <label>Where are they now? <input type="text" name="where" maxlength="120" placeholder="e.g. LNL, my lab"></label>
+  </div>
+  <label><span id="c-lab">Comment</span> <textarea name="comment" maxlength="3800"></textarea></label>
+  <div class="two" id="c-price">
+    <label>Suggested price, EUR (optional) <input type="text" name="price" maxlength="40" placeholder="e.g. 2400 or 2–3k"></label>
+    <label>Source / quote / who to ask (optional) <input type="text" name="source" maxlength="300"></label>
+  </div>
+  <input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+  <div class="acts"><span class="msg" id="c-msg"></span>
+    <button class="btn" type="button" id="c-cancel">Cancel</button><button class="btn primary" type="submit" id="c-send">Send</button></div>
+</form></dialog>
+
+<script>
+const DATA = /*__DATA__*/null;
+const $ = id => document.getElementById(id);
+const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const store = {
+  get(k, d) { try { const v = localStorage.getItem("lnl-items-" + k); return v === null ? d : JSON.parse(v); } catch (e) { return d; } },
+  set(k, v) { try { localStorage.setItem("lnl-items-" + k, JSON.stringify(v)); } catch (e) {} },
+};
+const SEC = Object.fromEntries(DATA.sections.map((s, i) => [s.id, { ...s, i }]));
+const ITEM = Object.fromEntries(DATA.items.map(it => [it.id, it]));
+const HOW = { have: ["In hand", "--s3"], borrow: ["Borrow", "--s1"], rent: ["Rent", "--s7"], buy: ["Buy", "--s2"], make: ["Make", "--s4"] };
+// state -> [class, icon, group]; group: ok (secured) | wait (asked, in progress) | todo
+const STATE = { "in hand": ["ok", "✓"], "agreed": ["ok", "✓"], "asked": ["wait", "…"], "ordered": ["wait", "…"], "in progress": ["wait", "…"],
+  "to ask": ["todo", "○"], "to order": ["todo", "○"], "to make": ["todo", "○"], "to find": ["open", "!"], "to decide": ["open", "?"] };
+const stCls = s => (STATE[s] || ["todo", "○"])[0];
+const PCONF = { quote: "quoted", catalogue: "catalogue price", rental: "rental fee", estimate: "estimate", guess: "guess, no quote", none: "no price yet" };
+
+// ---------------------------------------------------------------- state
+const qs = new URLSearchParams(location.search);
+let cfg = DATA.configs.some(c => c.id === qs.get("cfg")) ? qs.get("cfg") : store.get("cfg", DATA.default_config);
+if (!DATA.configs.some(c => c.id === cfg)) cfg = DATA.default_config;
+let fHow = new Set(), fOpen = false, fUp = true, q = "", openItem = null;
+let collapsed = new Set(store.get("collapsed", []));
+let tab = "overview";
+
+const per = it => it.per[cfg];                     // null when the item is not part of this configuration
+const active = () => DATA.items.filter(it => per(it));
+const eur = n => n == null ? "" : n === 0 ? "€0" : n >= 10000 ? "€" + (n / 1000).toFixed(1).replace(/\.0$/, "") + "k" : "€" + Math.round(n).toLocaleString("en-US");
+const fmtQty = p => (p.qty == null ? "" : String(p.qty));
+
+// ---------------------------------------------------------------- comments (the budget page's Apps Script backend; ids carry an "lnl:" prefix)
+const EP = DATA.feedback_endpoint || "";
+const PFX = "lnl:";
+let COMMENTS = store.get("cm-cache", []);
+let cmState = EP ? "loading" : "off";
+const cmFor = id => COMMENTS.filter(c => c.item_id === PFX + id);
+const parseOffer = c => { const m = /^\[CAN PROVIDE(?:: ([^\]]*))?\]\s*/.exec(c.comment || ""); return m ? { qty: (m[1] || "").trim(), text: c.comment.slice(m[0].length) } : null; };
+const offersFor = id => cmFor(id).filter(c => parseOffer(c) && !c.status);
+const fmtDate = t => { try { return new Date(t).toLocaleDateString(undefined, { day: "numeric", month: "short", year: "numeric" }); } catch (e) { return ""; } };
+function cmHTML(c) {
+  const mine = c.name && c.name === store.get("name", ""), o = parseOffer(c);
+  return `<div class="cmt${c.status ? " done" : ""}${mine ? " mine" : ""}${o ? " offerc" : ""}"><div class="who"><b>${esc(c.name)}</b> · ${fmtDate(c.time)}${c.status ? ` · <i>${esc(c.status)}</i>` : ""}${c.pending ? " · sending…" : ""}</div>
+    ${o ? `<div><span class="offer">✋ can provide${o.qty ? ": " + esc(o.qty) : ""}</span></div>` : ""}
+    <div class="txt">${esc(o ? o.text : c.comment)}</div>${c.price_eur || c.source ? `<div class="who">${c.price_eur ? `price: <b>${esc(c.price_eur)}</b>` : ""}${c.price_eur && c.source ? " · " : ""}${c.source ? `source: ${esc(c.source)}` : ""}</div>` : ""}</div>`;
+}
+async function loadComments() {
+  if (!EP) return;
+  try {
+    const r = await fetch(EP, { cache: "no-store" }); const j = await r.json();
+    if (j.ok) { COMMENTS = j.comments.filter(c => String(c.item_id || "").startsWith(PFX)); store.set("cm-cache", COMMENTS); cmState = "ok"; }
+    else cmState = "error";
+  } catch (e) { cmState = "error"; }
+  renderAll();
+}
+let cmCtx = null;
+function openComment(kind, itemId) {
+  if (!EP) return;
+  cmCtx = { kind, id: itemId || "" };
+  const f = $("cform"); f.reset();
+  f.name.value = store.get("name", "");
+  const it = itemId ? ITEM[itemId] : null;
+  $("c-title").textContent = kind === "general" ? "General comment" : kind === "new" ? "Suggest a missing item" : kind === "offer" ? `I have this: ${it.name}` : `Comment on: ${it.name}`;
+  $("c-sub").textContent = kind === "offer" ? `Needed: ${fmtQty(per(it) || Object.values(it.per).find(Boolean))} ${it.unit || ""}. Say how many you can lend or give, and where they are.`
+    : kind === "item" ? `${SEC[it.sec].name}. A correction, a price, a better source, or a question.`
+    : kind === "new" ? "Something the test needs that is not on the list." : "Anything about the list as a whole.";
+  $("c-new").hidden = kind !== "new"; $("c-new").style.display = kind === "new" ? "" : "none";
+  $("c-offer").style.display = kind === "offer" ? "" : "none";
+  $("c-price").style.display = kind === "offer" || kind === "general" ? "none" : "";
+  f.section.innerHTML = DATA.sections.map(s => `<option value="${esc(s.name)}">${esc(s.name)}</option>`).join("") + '<option value="Other">Other</option>';
+  $("c-lab").textContent = kind === "new" ? "What it is, how many, why it is needed" : kind === "offer" ? "Details (model, condition, when it is free)" : "Comment or correction";
+  $("c-msg").textContent = ""; $("c-send").disabled = false;
+  $("cdlg").showModal();
+  (f.name.value ? (kind === "offer" ? f.qty : kind === "new" ? f.item : f.comment) : f.name).focus();
+}
+async function sendComment(ev) {
+  ev.preventDefault();
+  const f = $("cform"), msg = $("c-msg"), btn = $("c-send"), k = cmCtx.kind;
+  const it = cmCtx.id ? ITEM[cmCtx.id] : null;
+  let text = f.comment.value.trim();
+  if (k === "offer") {
+    const w = f.where.value.trim();
+    text = `[CAN PROVIDE: ${f.qty.value.trim() || "yes"}] ${w ? "Where: " + w + ". " : ""}${text}`.trim();
+  }
+  const d = { kind: k === "offer" ? "item" : k, item_id: PFX + (it ? it.id : k === "new" ? "new" : ""), name: f.name.value.trim(), comment: text,
+    price: k === "offer" || k === "general" ? "" : f.price.value.trim(), source: k === "offer" || k === "general" ? "" : f.source.value.trim(), website: f.website.value,
+    item: it ? it.name : k === "new" ? f.item.value.trim() : "", subsystem: "LNL test: " + (it ? SEC[it.sec].name : k === "new" ? f.section.value : "general") };
+  if (!d.name || (k !== "offer" && !f.comment.value.trim()) || (k === "new" && !d.item)) { msg.textContent = "Please fill in your name and the comment."; return; }
+  store.set("name", d.name);
+  btn.disabled = true; msg.textContent = "Sending…";
+  try {
+    const r = await fetch(EP, { method: "POST", body: JSON.stringify(d) }); const j = await r.json();
+    if (!j.ok) throw new Error(j.error || "rejected");
+    COMMENTS.push({ ...d, price_eur: d.price, time: new Date().toISOString(), status: "", id: j.id });
+    store.set("cm-cache", COMMENTS);
+    $("cdlg").close(); renderAll(); loadComments();
+  } catch (e) {
+    msg.textContent = `Could not send (${e.message}). Your text is still here: try again, or copy it into an e-mail to Dylan.`;
+    btn.disabled = false;
+  }
+}
+
+// ---------------------------------------------------------------- filters
+function matches(it) {
+  const p = per(it); if (!p) return false;
+  if (fHow.size && !fHow.has(it.how)) return false;
+  if (fOpen && stCls(it.state) === "ok") return false;
+  if (!fUp && it.prio !== "need") return false;
+  if (q) {
+    const hay = [it.name, it.spec, it.frm, it.who, it.note, it.calc, it.ask, it.state, SEC[it.sec].name, it.basis].join(" ").toLowerCase();
+    if (!q.toLowerCase().split(/\s+/).every(w => hay.includes(w))) return false;
+  }
+  return true;
+}
+const hl = s => { s = esc(s); if (!q) return s; const w = q.trim().split(/\s+/).filter(x => x.length > 1).map(x => x.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")); return w.length ? s.replace(new RegExp("(" + w.join("|") + ")", "gi"), "<mark>$1</mark>") : s; };
+
+// ---------------------------------------------------------------- sums
+function sums(items) {
+  const o = { n: items.length, ok: 0, wait: 0, need: 0, needLo: 0, needHi: 0, up: 0, upLo: 0, upHi: 0, fb: 0 };
+  for (const it of items) {
+    const p = per(it), c = stCls(it.state);
+    if (c === "ok") o.ok++; else if (c === "wait") o.wait++;
+    if (it.prio === "need") { o.need += p.eur; o.needLo += p.lo; o.needHi += p.hi; } else { o.up += p.eur; o.upLo += p.lo; o.upHi += p.hi; }
+    o.fb += p.fallback || 0;
+  }
+  return o;
+}
+
+// ---------------------------------------------------------------- render: tabs, header
+const TABS = [["overview", "Overview"], ["items", "Items"], ["who", "Who brings what"], ["cables", "Cabling"], ["budget", "Budget"], ["cm", "Comments"]];
+function setTab(t, push) {
+  tab = TABS.some(x => x[0] === t) ? t : "overview";
+  document.querySelectorAll(".pane").forEach(p => p.classList.toggle("on", p.id === "p-" + tab));
+  document.querySelectorAll(".tab").forEach(b => b.setAttribute("aria-selected", b.dataset.t === tab));
+  if (push !== false) history.replaceState(null, "", "#" + tab);
+}
+function renderTabs() {
+  const n = { items: active().length, cm: COMMENTS.length || "" };
+  $("tabs").innerHTML = TABS.filter(([id]) => id !== "cm" || EP).map(([id, name]) =>
+    `<button class="tab" role="tab" data-t="${id}" aria-selected="${id === tab}">${name}${n[id] ? `<span class="n">${n[id]}</span>` : ""}</button>`).join("");
+}
+function cfgSeg() {
+  return `<span class="seg" role="group" aria-label="Configuration">${DATA.configs.map(c =>
+    `<button data-cfg="${c.id}" aria-pressed="${c.id === cfg}" title="${esc(c.desc)}">${esc(c.name)}</button>`).join("")}</span>`;
+}
+
+// ---------------------------------------------------------------- render: overview
+function renderOverview() {
+  const its = active(), s = sums(its);
+  const todo = its.filter(it => stCls(it.state) !== "ok");
+  const asks = its.filter(it => ["to ask", "to find", "to decide"].includes(it.state));
+  const C = DATA.configs.find(c => c.id === cfg);
+  const secRows = DATA.sections.map(sec => { const l = its.filter(it => it.sec === sec.id); return [sec, l, sums(l)]; }).filter(r => r[1].length);
+  const maxE = Math.max(1, ...secRows.map(r => r[2].need + r[2].up));
+  $("p-overview").innerHTML = `
+    <div class="trow" style="margin-bottom:10px"><span class="lab">Set-up</span>${cfgSeg()}<span class="small muted">${esc(C.desc)}</span></div>
+    <div class="tiles">
+      <div class="tile"><div class="k">Line items</div><div class="v">${s.n}</div><div class="s">in ${secRows.length} sections</div></div>
+      <div class="tile"><div class="k">Secured</div><div class="v">${s.ok} <span class="small muted">of ${s.n}</span></div><div class="s">in hand or agreed; ${s.wait} asked</div></div>
+      <div class="tile"><div class="k">Still to ask, find or decide</div><div class="v">${asks.length}</div><div class="s"><a href="#who" data-go="who">see who to ask</a></div></div>
+      <div class="tile"><div class="k">Cash, needed for the test</div><div class="v">${eur(s.need)}</div><div class="s">range ${eur(s.needLo)} to ${eur(s.needHi)}</div></div>
+      <div class="tile"><div class="k">Cash, optional upgrades</div><div class="v">${eur(s.up)}</div><div class="s">range ${eur(s.upLo)} to ${eur(s.upHi)}</div></div>
+      <div class="tile"><div class="k">At risk if every loan fails</div><div class="v">${eur(s.fb)}</div><div class="s">price to buy or rent instead</div></div>
+    </div>
+    <div class="grid2">
+      <div class="card">
+        <h3 style="margin-top:0">How to use this page</h3>
+        <ul class="small" style="margin:0;padding-left:18px;color:var(--ink-2)">
+          <li><b>Items</b> lists everything the test needs, by section. Click a line for the count, the price basis and the open question.</li>
+          <li>If you have an item or can lend it, press <b>✋ I have this</b> on its line. If a number or a price is wrong, press <b>💬 Comment</b>.</li>
+          <li><b>Who brings what</b> is the same list sorted by lender, to check what is asked of you.</li>
+          <li><b>Cabling</b> is the cable-by-cable list behind the LEMO counts.</li>
+          <li>If something is missing, press <b>＋ Suggest a missing item</b>.</li>
+        </ul>
+        <p class="small muted" style="margin:10px 0 0">Comments are visible to everyone who has the link. Your name is remembered in your browser only.</p>
+      </div>
+      <div class="card">
+        <h3 style="margin-top:0">What the three set-ups are</h3>
+        <ul class="small" style="margin:0;padding-left:18px;color:var(--ink-2)">${DATA.configs.map(c => `<li><b>${esc(c.name)}.</b> ${esc(c.desc)}</li>`).join("")}</ul>
+        <p class="small muted" style="margin:10px 0 0">${esc(DATA.config_note || "")}</p>
+      </div>
+    </div>
+    <h2>Progress and cash by section</h2>
+    <div class="card">
+      <div class="legend"><span><i style="background:var(--s1)"></i>cash needed for the test</span><span><i style="background:var(--s4)"></i>optional upgrades</span>
+        <span class="muted">Bars show the central estimate. Hover for the range.</span></div>
+      <div class="tscroll"><table>
+        <thead><tr><th>Section</th><th>Items</th><th>Secured</th><th style="width:38%">Cash</th><th class="num">Central</th><th class="num">If loans fail</th></tr></thead>
+        <tbody>${secRows.map(([sec, l, x]) => `<tr style="cursor:pointer" data-sec="${sec.id}">
+          <td><b>${esc(sec.name)}</b></td><td>${x.n}</td>
+          <td><span class="prog" title="${x.ok} secured, ${x.wait} asked, ${x.n - x.ok - x.wait} to do" style="display:inline-flex;vertical-align:middle"><i class="p-ok" style="width:${100 * x.ok / x.n}%"></i><i class="p-wait" style="width:${100 * x.wait / x.n}%"></i></span> <span class="small muted">${x.ok}/${x.n}</span></td>
+          <td><div class="bars" style="grid-template-columns:1fr"><div class="trk" data-tip="${esc(sec.name)}: needed ${eur(x.need)} (${eur(x.needLo)} to ${eur(x.needHi)}); upgrades ${eur(x.up)} (${eur(x.upLo)} to ${eur(x.upHi)})">
+            ${x.need ? `<i style="background:var(--s1);width:${100 * x.need / maxE}%"></i>` : ""}${x.up ? `<i style="background:var(--s4);width:${100 * x.up / maxE}%"></i>` : ""}</div></div></td>
+          <td class="num">${eur(x.need + x.up)}</td><td class="num muted">${x.fb ? "+" + eur(x.fb) : ""}</td></tr>`).join("")}
+          <tr class="tot"><td>Total</td><td>${s.n}</td><td><span class="small">${s.ok}/${s.n}</span></td><td></td><td class="num">${eur(s.need + s.up)}</td><td class="num">+${eur(s.fb)}</td></tr>
+        </tbody></table></div>
+    </div>
+    <h2>Open questions on the list</h2>
+    <div class="card"><ul class="small" style="margin:0;padding-left:18px">${(DATA.open || []).map(o => `<li><b>${esc(o.who)}:</b> ${esc(o.q)}</li>`).join("") || "<li>None.</li>"}</ul></div>`;
+}
+
+// ---------------------------------------------------------------- render: items
+function renderToolbar() {
+  const its = active();
+  const cnt = k => its.filter(it => it.how === k).length;
+  $("toolbar").innerHTML = `
+    <div class="trow"><span class="lab">Set-up</span>${cfgSeg()}
+      <input type="search" id="q" placeholder="Search items, lenders, notes" aria-label="Search" value="${esc(q)}"></div>
+    <div class="trow"><span class="lab">Show</span>
+      ${Object.entries(HOW).map(([k, [l, c]]) => `<button class="chip" data-how="${k}" aria-pressed="${fHow.has(k)}"><span class="dot" style="background:var(${c})"></span>${l} <span class="muted">${cnt(k)}</span></button>`).join("")}
+      <button class="chip" id="f-open" aria-pressed="${fOpen}">Not secured yet</button>
+      <button class="chip" id="f-up" aria-pressed="${!fUp}">Hide optional upgrades</button>
+      <span style="flex:1"></span>
+      <button class="btn tiny" id="expall">Expand all</button><button class="btn tiny" id="colall">Collapse all</button>
+    </div>`;
+}
+function rowHTML(it) {
+  const p = per(it), [hl_, hc] = HOW[it.how], sc = STATE[it.state] || ["todo", "○"];
+  const cm = cmFor(it.id), of = offersFor(it.id);
+  const tags = (it.prio === "upgrade" ? '<span class="tag">optional upgrade</span>' : it.prio === "spare" ? '<span class="tag">spare</span>' : "") + (it.only ? `<span class="tag">${esc(it.only)}</span>` : "");
+  const cash = it.how === "have" ? `<span class="muted">—</span>` : p.eur ? `<b>${eur(p.eur)}</b>${p.lo !== p.hi ? `<span>${eur(p.lo)} to ${eur(p.hi)}</span>` : ""}` : (p.fallback ? `€0<span>${eur(p.fallback)} if no loan</span>` : it.pconf === "none" ? `<span class="muted">no price</span>` : "€0");
+  let h = `<div class="irow${openItem === it.id ? " sel" : ""}" data-it="${it.id}" id="it-${it.id}">
+    <div class="c-name nm">${hl(it.name)}${tags}<span class="spec">${hl(it.spec || "")}</span></div>
+    <div class="qty"><b>${esc(fmtQty(p))}</b><span>${esc(it.unit || "")}</span></div>
+    <div class="frm"><span class="chip"><span class="dot" style="background:var(${hc})"></span>${hl_}</span><span class="src">${hl(it.frm || "")}${it.who ? " · " + hl(it.who) : ""}</span></div>
+    <div><span class="st ${sc[0]}">${sc[1]} ${esc(it.state)}</span>${of.length ? `<br><span class="offer">✋ ${of.length} offer${of.length > 1 ? "s" : ""}</span>` : ""}</div>
+    <div class="eur">${cash}</div>
+    <div class="cm">${cm.length ? `💬 <b>${cm.length}</b>` : ""}</div></div>`;
+  if (openItem === it.id) h += detHTML(it);
+  return h;
+}
+function detHTML(it) {
+  const p = per(it), cm = cmFor(it.id);
+  const dd = (k, v) => v ? `<dt>${k}</dt><dd>${v}</dd>` : "";
+  return `<div class="idet" data-det="${it.id}"><div><dl>
+      ${dd("Quantity", `<b>${esc(fmtQty(p))}</b> ${esc(it.unit || "")}${it.calc ? `<br><span class="muted">${hl(it.calc)}</span>` : ""}`)}
+      ${dd("Why", hl(it.note))}
+      ${dd("Source", `${HOW[it.how][0]}${it.frm ? ": " + hl(it.frm) : ""}${it.conf ? ` <span class="muted">(${esc(it.conf)})</span>` : ""}`)}
+      ${dd("Contact", hl(it.who))}
+      ${dd("Needed by", esc(it.need || ""))}
+      ${dd("Cash", it.how === "have" ? "none, in hand" : `${eur(p.eur)}${p.lo !== p.hi ? ` (${eur(p.lo)} to ${eur(p.hi)})` : ""} <span class="muted">· ${PCONF[it.pconf] || ""}</span>`)}
+      ${dd("Price basis", hl(it.basis))}
+      ${dd("If the loan fails", p.fallback ? `${eur(p.fallback)}${it.fb_basis ? ` <span class="muted">· ${hl(it.fb_basis)}</span>` : ""}` : "")}
+      ${dd("In the plan", it.hw ? `<a href="lnl-feasibility.html#hardware">Hardware tab</a>, line <span class="mono">${esc(it.hw)}</span>` : "")}
+    </dl>${it.ask ? `<div class="ask"><b>Open question:</b> ${hl(it.ask)}</div>` : ""}</div>
+    <div><b class="small">Comments${cm.length ? ` (${cm.length})` : ""}</b>
+      <div class="cmts">${cm.map(cmHTML).join("") || '<span class="small muted">None yet.</span>'}</div>
+      ${EP ? `<div class="acts"><button class="btn good" data-c="offer" data-it="${it.id}">✋ I have this / can lend it</button><button class="btn" data-c="item" data-it="${it.id}">💬 Comment or correct</button>
+      <button class="btn tiny" data-link="${it.id}" title="Copy a link to this item">🔗 Link</button></div>` : ""}</div></div>`;
+}
+function renderItems() {
+  renderToolbar();
+  const out = [];
+  let shown = 0;
+  for (const sec of DATA.sections) {
+    const all = active().filter(it => it.sec === sec.id); if (!all.length) continue;
+    const l = all.filter(matches); if (!l.length) continue;
+    shown += l.length;
+    const s = sums(all), open = (q || fHow.size || fOpen) ? true : !collapsed.has(sec.id);
+    out.push(`<div class="sec${open ? " open" : ""}" data-sec="${sec.id}" id="sec-${sec.id}">
+      <div class="sechead" data-sechead="${sec.id}"><span class="caret">▶</span>
+        <span class="ttl">${esc(sec.name)} <span class="small muted" style="font-weight:400">· ${l.length === all.length ? all.length : l.length + " of " + all.length} items</span><span class="blurb">${esc(sec.blurb || "")}</span></span>
+        <span class="prog" title="${s.ok} secured, ${s.wait} asked, ${s.n - s.ok - s.wait} to do"><i class="p-ok" style="width:${100 * s.ok / s.n}%"></i><i class="p-wait" style="width:${100 * s.wait / s.n}%"></i></span>
+        <span class="sum"><b>${eur(s.need + s.up)}</b><br>${s.ok}/${s.n} secured</span></div>
+      <div class="secbody"><div class="ihead"><div>Item</div><div>Quantity</div><div>How and from whom</div><div>Status</div><div style="text-align:right">Cash</div><div></div></div>
+        ${l.map(rowHTML).join("")}</div></div>`);
+  }
+  $("itemlist").innerHTML = out.join("") || `<div class="empty">No item matches. <button class="btn tiny" id="clearf">Clear the filters</button></div>`;
+}
+
+// ---------------------------------------------------------------- render: who brings what
+function renderWho() {
+  const its = active().filter(it => it.how !== "buy" || true);
+  const groups = {};
+  for (const it of its) (groups[it.org] = groups[it.org] || []).push(it);
+  const order = DATA.orgs.filter(o => groups[o]);
+  $("p-who").innerHTML = `<div class="trow" style="margin-bottom:12px"><span class="lab">Set-up</span>${cfgSeg()}
+      <span class="small muted">The same items, sorted by who provides them. Click a line to open it in the list.</span></div>` +
+    order.map(o => { const l = groups[o], s = sums(l), opn = l.filter(it => stCls(it.state) !== "ok");
+      return `<div class="card prov"><div class="trow" style="justify-content:space-between"><h3>${esc(o)} <span class="small muted" style="font-weight:400">· ${l.length} items, ${s.ok} secured${s.need + s.up ? ", " + eur(s.need + s.up) + " cash" : ""}</span></h3>
+        <button class="btn tiny" data-copy="${esc(o)}">Copy as text</button></div>
+        <ul>${l.map(it => { const sc = STATE[it.state] || ["todo", "○"]; return `<li data-jump="${it.id}"><span class="q">${esc(fmtQty(per(it)))} <span class="muted small" style="font-weight:400">${esc(it.unit || "")}</span></span>
+          <span><b>${esc(it.name)}</b> <span class="muted">${esc(it.spec || "")}</span>${it.ask ? `<br><span class="small" style="color:var(--warn-ink)">? ${esc(it.ask)}</span>` : ""}</span>
+          <span class="st ${sc[0]}">${sc[1]} ${esc(it.state)}</span></li>`; }).join("")}</ul></div>`; }).join("");
+}
+function copyOrg(o) {
+  const l = active().filter(it => it.org === o);
+  const txt = `${o}: items for the LNL two-arm test (${DATA.configs.find(c => c.id === cfg).name}, list of ${DATA.updated})\n` +
+    l.map(it => `- ${fmtQty(per(it))} ${it.unit || ""} × ${it.name}${it.spec ? " (" + it.spec + ")" : ""} [${it.state}]`).join("\n");
+  navigator.clipboard && navigator.clipboard.writeText(txt);
+}
+
+// ---------------------------------------------------------------- render: cabling
+function renderCables() {
+  const rows = DATA.cables.filter(c => c.n[cfg]);
+  const T = DATA.cable_totals[cfg] || [];
+  const grp = {};
+  for (const c of rows) (grp[c.grp] = grp[c.grp] || []).push(c);
+  $("p-cables").innerHTML = `<div class="trow" style="margin-bottom:12px"><span class="lab">Set-up</span>${cfgSeg()}</div>
+    <p class="note">${esc(DATA.cable_note || "")}</p>
+    <h2 style="margin-top:14px">Totals</h2>
+    <div class="card"><div class="tscroll"><table><thead><tr><th>Cable or part</th><th class="num">In the table</th><th class="num">Spares</th><th class="num">To collect</th><th>Where it comes from</th></tr></thead>
+      <tbody>${T.map(t => `<tr${t.item ? ` style="cursor:pointer" data-jump="${t.item}"` : ""}><td><b>${esc(t.name)}</b>${t.note ? `<br><span class="small muted">${esc(t.note)}</span>` : ""}</td><td class="num">${t.used}</td><td class="num">${t.spare}</td><td class="num"><b>${t.total}</b></td><td class="small">${esc(t.src || "")}</td></tr>`).join("")}</tbody></table></div></div>
+    <h2>Connection table</h2>
+    <div class="card"><div class="tscroll"><table><thead><tr><th>Signal</th><th>From</th><th>To</th><th>Connectors</th><th class="num">Cables</th><th class="num">Length</th><th>Notes</th></tr></thead><tbody>
+      ${Object.entries(grp).map(([g, l]) => `<tr class="gh"><td colspan="4">${esc(g)}</td><td class="num">${l.reduce((a, c) => a + c.n[cfg], 0)}</td><td colspan="2"></td></tr>` +
+        l.map(c => `<tr><td>${esc(c.sig)}</td><td>${esc(c.frm)}</td><td>${esc(c.to)}</td><td class="small">${esc(c.conn)}</td><td class="num"><b>${c.n[cfg]}</b></td>
+          <td class="num">${esc(c.len)}</td><td class="small muted">${c.matched ? "<b style=\"color:var(--ink-2)\">equal lengths.</b> " : ""}${esc(c.note || "")}</td></tr>`).join("")).join("")}
+    </tbody></table></div></div>
+    <div class="grid2" style="margin-top:14px">
+      <div class="card"><h3 style="margin-top:0">The N1081B sections</h3>
+        <p class="small muted" style="margin:0 0 6px">Board.section, as in the connection table. A section has 6 inputs and 4 outputs and runs one function.</p>
+        <div class="tscroll"><table><thead><tr><th>Section</th><th>Function</th><th>Job</th></tr></thead><tbody>
+        ${(DATA.logic || []).map(r => `<tr><td class="mono" style="white-space:nowrap">${esc(r[0])}</td><td class="small" style="white-space:nowrap">${esc(r[1])}</td><td class="small">${esc(r[2])}</td></tr>`).join("")}</tbody></table></div></div>
+      <div class="card"><h3 style="margin-top:0">Digitizer channels</h3>
+        <p class="small muted" style="margin:0 0 6px">For a 32-channel digitizer (one V1742 or four 8-channel units).</p>
+        <div class="tscroll"><table><thead><tr><th>Channels</th><th>${esc(DATA.configs.find(c => c.id === cfg).name)}</th></tr></thead><tbody>
+        ${(DATA.digmap || []).map(r => { const v = r[1 + DATA.configs.findIndex(c => c.id === cfg)]; return `<tr${r[0] === "in use" ? ' class="tot"' : ""}><td class="mono">${esc(r[0])}</td><td class="small">${esc(v === "same" ? r[1] : v)}</td></tr>`; }).join("")}</tbody></table></div></div>
+    </div>`;
+}
+
+// ---------------------------------------------------------------- render: budget
+function renderBudget() {
+  const its = active(), s = sums(its);
+  const C = DATA.configs.find(c => c.id === cfg);
+  const cashItems = its.filter(it => per(it).eur > 0).sort((a, b) => per(b).eur - per(a).eur);
+  const fb = its.filter(it => per(it).fallback > 0).sort((a, b) => per(b).fallback - per(a).fallback);
+  const maxC = Math.max(1, ...cashItems.map(it => per(it).hi || per(it).eur));
+  const cmp = DATA.configs.map(c => { const l = DATA.items.filter(it => it.per[c.id]); const o = { need: 0, up: 0, fb: 0 };
+    for (const it of l) { const p = it.per[c.id]; if (it.prio === "need") o.need += p.eur; else o.up += p.eur; o.fb += p.fallback || 0; } return [c, o]; });
+  const maxCmp = Math.max(1, ...cmp.map(([, o]) => o.need + o.up));
+  $("p-budget").innerHTML = `<div class="trow" style="margin-bottom:10px"><span class="lab">Set-up</span>${cfgSeg()}</div>
+    <div class="tiles">
+      <div class="tile"><div class="k">Needed for the test</div><div class="v">${eur(s.need)}</div><div class="s">${eur(s.needLo)} to ${eur(s.needHi)}</div></div>
+      <div class="tile"><div class="k">Optional upgrades</div><div class="v">${eur(s.up)}</div><div class="s">${eur(s.upLo)} to ${eur(s.upHi)}</div></div>
+      <div class="tile"><div class="k">Both</div><div class="v">${eur(s.need + s.up)}</div><div class="s">${eur(s.needLo + s.upLo)} to ${eur(s.needHi + s.upHi)}</div></div>
+      <div class="tile"><div class="k">At risk if every loan fails</div><div class="v">+${eur(s.fb)}</div><div class="s">${fb.length} loans or rentals</div></div>
+    </div>
+    <p class="note">${esc(DATA.budget_note || "")}</p>
+    <div class="grid2">
+      <div class="card"><h3 style="margin-top:0">The three set-ups compared</h3>
+        <div class="legend"><span><i style="background:var(--s1)"></i>needed</span><span><i style="background:var(--s4)"></i>optional upgrades</span></div>
+        <div class="bars">${cmp.map(([c, o]) => `<span class="lbl" title="${esc(c.name)}">${esc(c.name)}</span>
+          <div class="trk" data-tip="${esc(c.name)}: needed ${eur(o.need)}, upgrades ${eur(o.up)}, at risk if loans fail ${eur(o.fb)}"><i style="background:var(--s1);width:${100 * o.need / maxCmp}%"></i>${o.up ? `<i style="background:var(--s4);width:${100 * o.up / maxCmp}%"></i>` : ""}</div>
+          <span class="val">${eur(o.need + o.up)}</span>`).join("")}</div></div>
+      <div class="card"><h3 style="margin-top:0">Cash by way of getting the item</h3>
+        <div class="bars">${["buy", "make", "rent", "borrow"].map(k => { const v = its.filter(it => it.how === k).reduce((a, it) => a + per(it).eur, 0); return [k, v]; }).map(([k, v], i, a) =>
+          `<span class="lbl">${HOW[k][0]}</span><div class="trk" data-tip="${HOW[k][0]}: ${eur(v)}"><i style="background:var(--s1);width:${100 * v / Math.max(1, ...a.map(x => x[1]))}%"></i></div><span class="val">${eur(v)}</span>`).join("")}</div>
+        <p class="small muted" style="margin:10px 0 0">Borrowed items cost money only for their repair, transport or consumables.</p></div>
+    </div>
+    <h2>Every line that costs money (${esc(C.name)})</h2>
+    <div class="card"><div class="tscroll"><table><thead><tr><th>Item</th><th>Section</th><th class="num">Qty</th><th style="width:26%">Central, with range</th><th class="num">Central</th><th class="num">Low</th><th class="num">High</th><th>Basis</th></tr></thead><tbody>
+      ${["need", "upgrade"].map(pr => { const l = cashItems.filter(it => (it.prio === "need") === (pr === "need")); if (!l.length) return "";
+        const t = l.reduce((a, it) => [a[0] + per(it).eur, a[1] + per(it).lo, a[2] + per(it).hi], [0, 0, 0]);
+        return `<tr class="gh"><td colspan="4">${pr === "need" ? "Needed for the test" : "Optional upgrades"}</td><td class="num">${eur(t[0])}</td><td class="num">${eur(t[1])}</td><td class="num">${eur(t[2])}</td><td></td></tr>` +
+          l.map(it => { const p = per(it); return `<tr style="cursor:pointer" data-jump="${it.id}"><td><b>${esc(it.name)}</b></td><td class="small muted">${esc(SEC[it.sec].name)}</td><td class="num">${esc(fmtQty(p))}</td>
+            <td><div class="trk" style="display:flex;height:14px;position:relative" data-tip="${esc(it.name)}: ${eur(p.eur)} (${eur(p.lo)} to ${eur(p.hi)})"><i style="display:block;border-radius:0 4px 4px 0;background:var(${pr === "need" ? "--s1" : "--s4"});width:${Math.max(0.6, 100 * p.eur / maxC)}%"></i>
+              <i style="position:absolute;top:6px;height:2px;background:var(--ink-2);left:${100 * p.lo / maxC}%;width:${Math.max(0, 100 * (p.hi - p.lo) / maxC)}%"></i></div></td>
+            <td class="num">${eur(p.eur)}</td><td class="num muted">${eur(p.lo)}</td><td class="num muted">${eur(p.hi)}</td><td class="small muted">${PCONF[it.pconf] || ""}</td></tr>`; }).join(""); }).join("")}
+      <tr class="tot"><td colspan="4">Total</td><td class="num">${eur(s.need + s.up)}</td><td class="num">${eur(s.needLo + s.upLo)}</td><td class="num">${eur(s.needHi + s.upHi)}</td><td></td></tr>
+    </tbody></table></div></div>
+    <h2>If a loan or rental falls through</h2>
+    <div class="card"><div class="tscroll"><table><thead><tr><th>Item</th><th>Planned source</th><th>How sure</th><th class="num">Cost instead</th><th>Basis</th></tr></thead><tbody>
+      ${fb.map(it => `<tr style="cursor:pointer" data-jump="${it.id}"><td><b>${esc(it.name)}</b> <span class="muted">× ${esc(fmtQty(per(it)))}</span></td><td class="small">${esc(it.frm || "")}</td><td class="small">${esc(it.conf || it.state)}</td><td class="num">${eur(per(it).fallback)}</td><td class="small muted">${esc(it.fb_basis || "")}</td></tr>`).join("")}
+      <tr class="tot"><td colspan="3">Total</td><td class="num">${eur(s.fb)}</td><td></td></tr></tbody></table></div></div>`;
+}
+
+// ---------------------------------------------------------------- render: comments
+function renderComments() {
+  $("cm-state").textContent = cmState === "loading" ? "loading comments…" : cmState === "error" ? "could not load the comments (offline?); showing the last copy" : "";
+  const gen = COMMENTS.filter(c => c.item_id === PFX && c.kind === "general"), nw = COMMENTS.filter(c => c.item_id === PFX + "new");
+  const out = [];
+  out.push(`<div class="card" style="margin-bottom:12px"><h3 style="margin-top:0">General</h3><div class="cmts">${gen.map(cmHTML).join("") || '<span class="small muted">None yet.</span>'}</div></div>`);
+  out.push(`<div class="card" style="margin-bottom:12px"><h3 style="margin-top:0">Suggested missing items</h3><div class="cmts">${nw.map(c => cmHTML({ ...c, comment: `${c.item} [${String(c.subsystem).replace(/^LNL test: /, "")}]\n${c.comment}` })).join("") || '<span class="small muted">None yet.</span>'}</div></div>`);
+  for (const sec of DATA.sections) {
+    const its = DATA.items.filter(i => i.sec === sec.id && cmFor(i.id).length); if (!its.length) continue;
+    out.push(`<div class="card" style="margin-bottom:12px"><h3 style="margin-top:0">${esc(sec.name)}</h3>` +
+      its.map(it => `<p style="margin:8px 0 2px"><a href="#it-${it.id}" data-jump="${it.id}"><b>${esc(it.name)}</b></a></p><div class="cmts">${cmFor(it.id).map(cmHTML).join("")}</div>`).join("") + "</div>");
+  }
+  const orphan = COMMENTS.filter(c => { const id = String(c.item_id).slice(PFX.length); return id && id !== "new" && !ITEM[id]; });
+  if (orphan.length) out.push(`<div class="card"><h3 style="margin-top:0">On items since renamed or removed</h3><div class="cmts">${orphan.map(c => cmHTML({ ...c, comment: `[${c.item}] ${c.comment}` })).join("")}</div></div>`);
+  $("cmlist").innerHTML = out.join("");
+}
+
+function renderAll() {
+  renderTabs(); renderOverview(); renderItems(); renderWho(); renderCables(); renderBudget(); renderComments();
+  document.querySelectorAll("button[data-c]").forEach(b => { if (!EP) b.style.display = "none"; });
+}
+
+// ---------------------------------------------------------------- actions
+function jump(id) {
+  const it = ITEM[id]; if (!it) return;
+  if (!per(it)) { cfg = Object.keys(it.per).find(k => it.per[k]) || cfg; }
+  fHow.clear(); fOpen = false; fUp = true; q = ""; collapsed.delete(it.sec); openItem = id;
+  setTab("items", false); renderAll(); history.replaceState(null, "", "#it-" + id);
+  const el = $("it-" + id); if (el) el.scrollIntoView({ block: "center" });
+}
+function setCfg(c) { cfg = c; store.set("cfg", c); if (openItem && !per(ITEM[openItem])) openItem = null; renderAll(); }
+document.addEventListener("click", e => {
+  const t = e.target;
+  let b;
+  if ((b = t.closest("button[data-c]"))) { e.preventDefault(); openComment(b.dataset.c, b.dataset.it); return; }
+  if ((b = t.closest("[data-link]"))) { const u = location.origin + location.pathname + "#it-" + b.dataset.link; navigator.clipboard && navigator.clipboard.writeText(u); b.textContent = "✓ Copied"; return; }
+  if ((b = t.closest("[data-copy]"))) { copyOrg(b.dataset.copy); b.textContent = "✓ Copied"; return; }
+  if ((b = t.closest(".tab"))) { setTab(b.dataset.t); return; }
+  if ((b = t.closest("[data-go]"))) { e.preventDefault(); setTab(b.dataset.go); window.scrollTo(0, 0); return; }
+  if ((b = t.closest("[data-cfg]"))) { setCfg(b.dataset.cfg); return; }
+  if ((b = t.closest("[data-how]"))) { const k = b.dataset.how; fHow.has(k) ? fHow.delete(k) : fHow.add(k); renderItems(); return; }
+  if (t.closest("#f-open")) { fOpen = !fOpen; renderItems(); return; }
+  if (t.closest("#f-up")) { fUp = !fUp; renderItems(); return; }
+  if (t.closest("#expall")) { collapsed.clear(); store.set("collapsed", []); renderItems(); return; }
+  if (t.closest("#colall")) { collapsed = new Set(DATA.sections.map(s => s.id)); store.set("collapsed", [...collapsed]); renderItems(); return; }
+  if (t.closest("#clearf")) { fHow.clear(); fOpen = false; fUp = true; q = ""; renderItems(); return; }
+  if ((b = t.closest("[data-jump]"))) { e.preventDefault(); jump(b.dataset.jump); return; }
+  if ((b = t.closest("[data-sechead]"))) { const id = b.dataset.sechead; collapsed.has(id) ? collapsed.delete(id) : collapsed.add(id); store.set("collapsed", [...collapsed]); renderItems(); return; }
+  if ((b = t.closest("tr[data-sec]"))) { collapsed.delete(b.dataset.sec); setTab("items"); renderItems(); const el = $("sec-" + b.dataset.sec); if (el) el.scrollIntoView({ block: "start" }); return; }
+  if (t.closest(".idet")) return;
+  if ((b = t.closest(".irow"))) { openItem = openItem === b.dataset.it ? null : b.dataset.it; renderItems(); return; }
+});
+document.addEventListener("input", e => { if (e.target.id === "q") { q = e.target.value; const pos = e.target.selectionStart; renderItems(); const n = $("q"); n.focus(); n.setSelectionRange(pos, pos); } });
+$("cform").addEventListener("submit", sendComment);
+$("c-cancel").addEventListener("click", () => $("cdlg").close());
+$("printbtn").addEventListener("click", () => window.print());
+$("themebtn").addEventListener("click", () => {
+  const cur = document.documentElement.getAttribute("data-theme") || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+  const next = cur === "dark" ? "light" : "dark"; document.documentElement.setAttribute("data-theme", next);
+  try { localStorage.setItem("theme", next); } catch (e) {}
+});
+$("csvbtn").addEventListener("click", () => {
+  const cols = ["section", "item", "spec", "qty", "unit", "how", "from", "contact", "status", "priority", "cash_eur", "low_eur", "high_eur", "if_loan_fails_eur", "price_basis", "needed_by", "count", "note", "open_question"];
+  const cell = v => { v = String(v == null ? "" : v); return /[",\n]/.test(v) ? '"' + v.replace(/"/g, '""') + '"' : v; };
+  const rows = active().map(it => { const p = per(it); return [SEC[it.sec].name, it.name, it.spec, p.qty, it.unit, it.how, it.frm, it.who, it.state, it.prio, p.eur, p.lo, p.hi, p.fallback || 0, it.basis, it.need, it.calc, it.note, it.ask].map(cell).join(","); });
+  const blob = new Blob(["﻿" + cols.join(",") + "\n" + rows.join("\n")], { type: "text/csv" });
+  const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = `lnl_two_arm_test_items_${cfg}_${DATA.updated}.csv`; a.click();
+});
+const tip = $("tip");
+document.addEventListener("mousemove", e => {
+  const el = e.target.closest && e.target.closest("[data-tip]");
+  if (!el) { tip.style.display = "none"; return; }
+  tip.textContent = el.dataset.tip; tip.style.display = "block";
+  tip.style.left = Math.min(e.clientX + 14, innerWidth - tip.offsetWidth - 8) + "px"; tip.style.top = (e.clientY + 16) + "px";
+});
+
+// ---------------------------------------------------------------- start
+$("tagline").textContent = DATA.tagline;
+$("foot").innerHTML = `Source: <code>lnl_x17/planning/test_items.py</code> (built by <code>site/build_page.py</code>). ${esc(DATA.foot || "")} Updated ${esc(DATA.updated)}.`;
+if (DATA.banner) $("banner").innerHTML = `<div class="banner">${esc(DATA.banner)}</div>`;
+const h = location.hash.slice(1);
+renderAll();
+if (h.startsWith("it-") && ITEM[h.slice(3)]) jump(h.slice(3)); else setTab(h || "overview", false);
+loadComments();
+</script>
+</body>
+</html>

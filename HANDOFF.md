@@ -1,5 +1,55 @@
 # Handoff
 
+## The item list of the two-arm test — updated 2026-12-06 (dylan-MS-7C84)
+
+**Resume:** item list and page are live. Next: Dylan's three decisions, then send the link to Pierfrancesco.
+
+**Goal:** Dylan asked (6 Dec) for a detailed and accurate budget and item list of the two-detector test, down to the
+LEMO cables, on the site, organised in sections, with collaborator comments. Pierfrancesco asked for this table on 4 Dec.
+
+**Done (6 Dec):**
+- Three audits (trigger and cabling; Micromegas, DREAM, gas; scintillators and mechanics) against the n_TOF as-built
+  set-up and x17_facility_search. Reports: `planning/audit_2026-12-06/`.
+- `planning/test_items.py` (+ `test_items_core.py`): 117 items in 14 sections, each with count, provider, state, cash
+  (central, low, high), price basis and what it costs if the loan fails, for three set-ups: small plastics, liquid with
+  2 bars per arm (the default), liquid with 3 bars per arm. A connection table of 35 cable groups gives the LEMO counts.
+- Totals (liquid, 2 bars): 114 items, 12 secured. Cash needed €27.9k (14.4–49.4k), optional upgrades €15.9k, +€134.7k if
+  every loan fails. Small plastics: €18.6k needed. Liquid with 3 bars and 12 × 3″ PMTs: €67.1k needed.
+- LEMO 00 cables (liquid, 2 bars): 124 in use, 150 with 20 % spares: 33 of 16 ns, 40 of 5 ns, 66 of 2 ns, 11 of 1 ns.
+  21 Ts, 17 terminators, 11 BNC adapters, 35 LEMO → MCX adapter cables.
+- Page: https://dylan-neff.web.cern.ch/facilities/lnl-test-items.html (`site/items_template.html`, built by
+  `site/build_page.py`), linked from the Hardware tab of the feasibility page. Tabs: Overview, Items, Who brings what,
+  Cabling, Budget, Comments. Each item has "I have this / can lend it" and "Comment or correct".
+- `plan.py`: BUDGET numbers now come from the item list (`budget_from_items`, asserts that the totals agree). Corrected:
+  5 N1081B and 2 NIM bins (was 2 and 1), HV channels and polarities, PMT counts, digitizer channels, 9 beam days in
+  PHASES and I3, gas cells moved to "need"; new lines for the stand, the HV fallback and the hall sensors.
+
+**In progress / where it stopped:** nothing half-done. No jobs running. Nothing was sent to anyone.
+
+**Next steps:**
+1. Dylan decides: (a) the baseline set-up (small plastics, or liquid with 2 or 3 bars); (b) 5 N1081B and 2 NIM bins, or a
+   cut-down logic on 3–4 units; (c) the γ monitor on a scaler only, or on its own self-triggered digitizer (in the list
+   as a CERN-pool rental). Change `DEFAULT_CONFIG` or the items in `test_items.py`, then `python3 planning/plan.py &&
+   python3 site/build_page.py` and redeploy.
+2. Send the page link to Pierfrancesco (his request of 4 Dec). The questions for him are on the Overview tab.
+3. Reconcile `liquid/LIQUID_PLAN.md` with `nTof_x17/ntof_liquid_study` (4 Dec): the Geant4 study finds ~15 pe for a muon
+   near the PMT (the plan used 2–4) and recommends a 3 mm front wall (the plan has 10 mm).
+4. The open questions of the Overview tab: rack position, digitizer connectors, PMT lender, HV unit, n_TOF cable count.
+
+**Gotchas / decisions:**
+- The comments use the Apps Script backend of the general budget page without a redeploy. The rows of this page carry
+  `item_id` = `lnl:<id>` in the same "Comments" sheet; the general page hides them. An offer is a comment that starts
+  with `[CAN PROVIDE: n]`. A sheet tab of its own would need a `lnl` entry in `PAGES` of `feedback_apps_script.gs` and
+  one redeploy by Dylan. Sending a comment from the new page was not tested end to end (no test row was written).
+- The "2 N1081B" of earlier notes was a scaling from n_TOF's 6 units for four arms. The count by section gives 17
+  sections, and a unit has 4. The CERN pool had exactly 5 units in stock on 25 Nov.
+- Every cable length assumes a rack within ~3 m of the stand. No file gives the n_TOF lengths; n_TOF's stock by length
+  (60 / 60 / 20 / 20) is Dylan's estimate. The 2 ns cables are short by ~46: 5 ns cables fill in where timing allows.
+- MCX digitizer inputs are an assumption (CAEN V1742 and desktop units). The 35 adapter cables are needed only then.
+- Prices marked "guess" have no quote (acrylic bars, housings, stand, adapters). Travel and insurance are not priced.
+- lxplus was not reachable by ssh on 6 Dec (the shared connection was down and a new login needs the 2FA). The three
+  pages were copied with `xrdcp` to `root://eosuser.cern.ch//eos/user/d/dneff/www/facilities/` using the Kerberos ticket.
+
 ## The JUNO liquid: n_TOF diagnosis and a plan for the 70 L — updated 2026-12-04 (dylan-MS-7C84)
 
 **Resume:** liquid study done (toys): 8 cm acrylic bars behind the SiPM wall. Next: Dylan's call, then ask PF (S8), bench S13, Geant4 S14.

@@ -18,7 +18,7 @@ HERE = Path(__file__).resolve().parent
 OUT = HERE / "out"
 OUT.mkdir(exist_ok=True)
 
-UPDATED = "2026-12-04"
+UPDATED = "2026-12-06"
 DEADLINE = "2026-12-10T23:59:00+01:00"   # PAC proposal deadline, CET
 PAC = ("2027-01-25", "2027-01-29")
 
@@ -72,7 +72,7 @@ PHASES = [
     # integration
     dict(ws="run", name="Full chain, 2 arms, cosmics", start="2027-05-17", end="2027-06-11", est=True),
     dict(ws="run", name="Ship + install at LNL, cosmic commissioning", start="2027-06-14", end="2027-07-02", est=True),
-    dict(ws="run", name="8 CN beam days (18 h of beam each) (June–July 2027; allocation ends 30 Jul)", start="2027-07-05", end="2027-07-14", est=True),
+    dict(ws="run", name="9 CN beam days (18 h of beam each; day 1 is the energy calibration) (June–July 2027; allocation ends 30 Jul)", start="2027-07-05", end="2027-07-15", est=True),
     dict(ws="run", name="First results note", start="2027-07-19", end="2027-09-30", est=True),
     # funding
     dict(ws="fund", name="INFN commission request (preventivi; dates: ask)", start="2027-06-01", end="2027-09-30", est=True),
@@ -158,11 +158,11 @@ TASKS = [
          t="Gas choice (gas/GAS_STUDY.md §11–12, 27 Nov): bench test of chamber A on cosmics in the two CERN-store premixes, Ar/CO₂/iC₄H₁₀ 93/5/2 (in the proposal) and Ar/CH₄/CO₂ 93/5/2, with the drift at 1000–1200 V: drift HV hold and discharge rate, gain + spark scan, angle resolution and efficiency against the June 95/5 runs, with the water measured. Decide the gas from it; ~2 bottles, ~1 week (ask CEA)"),
     # --- scint / trigger
     dict(id="S1", ws="scint", due="2027-01-31", who="Pierfrancesco", status="todo",
-         t="Find PMTs for the 4 small plastics + 2 for the liquid cells (PF, 20 Nov: PMTs are short)"),
+         t="Find PMTs: 8 × 2″ for the liquid bars (two by mid-February for the prototype bar), or 4 for the small plastics; ask who lent the n_TOF tubes (PF, 20 Nov: PMTs are short). Item list: lnl-test-items.html"),
     dict(id="S2", ws="scint", due="2027-01-31", who="Pierfrancesco", status="todo",
-         t="Digitizers: ~24 channels (16 wall + 4–6 PMT + trigger word) from LNL pool; else ask CAEN for a test loan"),
+         t="Digitizers: 25–32 channels (16 wall ends + 4–12 PMTs + γ monitor + trigger word) from the LNL pool and INFN groups; else the CERN pool or a CAEN test loan"),
     dict(id="S3", ws="scint", due="2027-02-15", who="Dylan", status="todo",
-         t="Borrow list (25 Nov): LEMO cables + Ts from n_TOF (very likely, returned after the run); 2 N1081B, the N93B, 3–4 linear FIFOs, a NIM bin and the Delta SM3545-D LV rented from the CERN electronics pool and taken to LNL (hopefully); splitters + adapters bought"),
+         t="Borrow list (25 Nov, counts from the audit of 6 Dec): ~150 LEMO cables, 21 Ts, terminators and adapters from n_TOF (very likely, returned after the run); 5 N1081B, the N93B, 3–5 linear FIFOs, 2 NIM bins and the Delta SM3545-D LV rented from the CERN electronics pool and taken to LNL (hopefully); LEMO → MCX adapter cables bought. Every item, by lender: lnl-test-items.html"),
     dict(id="S4", ws="scint", due="2027-04-15", who="Dylan", status="todo",
          t="Bench tests T1, T2, T4 (prescaler, busy lock 1:1, trigger word)"),
     dict(id="S5", ws="scint", due="2026-11-20", who="Dylan", status="done",
@@ -215,7 +215,7 @@ TASKS = [
     dict(id="I2", ws="run", due="2027-07-02", who="all", status="todo",
          t="Ship, install, commission on cosmics at LNL: ≥ 3 nights with the arms VERTICAL (σ_t, μ segment angle, MIP gains, each cosmic veto), then roll to horizontal"),
     dict(id="I3", ws="run", due="2027-07-16", who="all", status="todo",
-         t="8 CN beam days (18 h of beam each, 27 Nov; PF 26 Nov: 24/24 incl. weekends); shift list sent to RP ≥ 3 days ahead"),
+         t="9 CN beam days (18 h of beam each, 27 Nov; day 1 is the accelerator energy calibration, PF 3 Dec; PF 26 Nov: 24/24 incl. weekends); shift list sent to RP ≥ 3 days ahead"),
     # --- funding
     dict(id="F1", ws="fund", due="2026-12-15", who="Pierfrancesco", status="todo",
          t="Which commission and when are the requests due? (Pierfrancesco wrote 'commission II'; INFN preventivi are usually prepared in summer: ask)"),
@@ -281,44 +281,44 @@ HARDWARE = [
          who="Pierfrancesco", conf="agreed", state="agreed", need="2027-04-01", inv=["plast_small"], place=["plast"], tasks=["S1"],
          note="The scintillators are available; their PMTs went back to the lender (next line).",
          detail="Behind the SiPM wall; trigger and energy."),
-    dict(id="pmt", part="PMTs + bases for the plastics", qty="4 (+2 for liquid cells)", grp="Scintillators", status="find", org="INFN / LNL", src="lender to find (INFN / LNL pool)",
-         who="Pierfrancesco", state="to find", need="2027-04-01", b="If the PMTs must be bought: 4–6 fast 2″ PMTs + bases", inv=["pmt_small"], place=["plast"], tasks=["S1"],
+    dict(id="pmt", part="PMTs + bases (liquid bars or small plastics)", qty="8 × 2″ (4 with the small plastics; 12 × 3″ for 3 bars per arm)", grp="Scintillators", status="find", org="INFN / LNL", src="lender to find (INFN / LNL pool)",
+         who="Pierfrancesco", state="to find", need="2027-04-01", b="If the PMTs must be bought: 8 fast 2″ PMTs + bases", inv=["pmt_small"], place=["plast"], tasks=["S1"],
          note="The n_TOF PMTs went back to their lender. Borrow again or find others that fit; buying is the expensive fallback. With the liquid plan of 4 Dec these 8 × 2″ PMTs read the liquid bars instead (two bars per arm, liquid/LIQUID_PLAN.md §5).",
          detail="Fast 2″ tubes. Ask whether the original lender can lend them again (question for Pierfrancesco)."),
     dict(id="ls", part="Liquid calorimeter: acrylic bars, 55 × 55 × 8 cm per arm", qty="4–6 bars", grp="Scintillators", status="make", org="MX17 collaboration", src="the JUNO liquid from the n_TOF set-up (70 L, PF 26 Nov); new acrylic bars (the n_TOF cans gave ~1 pe/MeV)",
-         who="Pierfrancesco / Dylan", state="to make", need="2027-04-01", b="Acrylic bars for the liquid (2–3 per arm, 55 × 55 × 8 cm per arm)", inv=["ls"], place=["ls"], tasks=["S5", "S8", "S9", "S12", "S13", "S14"],
+         who="Pierfrancesco / Dylan", state="to make", need="2027-04-01", b="Liquid calorimeter: acrylic bars, wrap, housings, filling kit, trays, prototype bar", inv=["ls"], place=["ls"], tasks=["S5", "S8", "S9", "S12", "S13", "S14"],
          note="In the proposal (PF, 20 Nov: 'the liquid we have, the cans have to be remade'). Without them the days to 3σ go up ×2.8 (260 → 735 beam days). 67–76 % pile-up at n_TOF (γ-flash); LNL rates are far lower.",
          detail="Plan of 4 Dec (liquid/LIQUID_PLAN.md, toys): 8 cm deep right behind the SiPM wall in place of the small plastics, 48 L for two arms; a PMT at each end of each bar: 8 PMTs (the plastics' 2″, 11 pe/MeV) or 12 × 3″ (23 pe/MeV); 8–12 digitizer channels. A prototype bar first (S13), Geant4 (S14). The proposal still quotes the simulated 2 cm cells."),
     # --- Trigger & DAQ
-    dict(id="dig", part="Digitizers, ~24 channels", qty="1 V1742 or 2 × V1730", grp="Trigger & DAQ", status="find", org="INFN / LNL", src="LNL pool; else the CERN electronics pool (desktop CAEN DT5730SB); else a CAEN loan",
+    dict(id="dig", part="Digitizers, 25–32 channels", qty="1 V1742 or 2 × V1730", grp="Trigger & DAQ", status="find", org="INFN / LNL", src="LNL pool; else the CERN electronics pool (desktop CAEN DT5730SB); else a CAEN loan",
          who="Pierfrancesco / CAEN", state="to find", need="2027-04-01", b="If no LNL digitizer loan: 4 × DT5730SB (32 ch) rented from the CERN pool", place=["vme"], tasks=["S2"],
-         note="16 wall + 4 plastic PMTs (+2 LS) + 2–3 trigger-word + spares. A V1742 (32 ch) covers it. '10–20 channels we could find' (Pierfrancesco).",
+         note="16 wall ends + 4, 8 or 12 PMTs + the γ monitor + 3–4 trigger-word bits: 25 channels with the small plastics, 29 with 8 liquid PMTs, 32 with 12 (audit of 6 Dec). A V1742 (32 ch) covers it. '10–20 channels we could find' (Pierfrancesco).",
          detail="CERN pool options (epool, 25 Nov 2026; x17_facility_search/inventory/CERN_EPOOL.md §4): CAEN DT5730SB desktop, 8 ch, 14 bit, 500 MS/s, 124.38 CHF/month, 5 in stock (4 units = 32 ch, no VME crate needed); CAEN V1720 VME, 8 ch, 12 bit, 250 MS/s, 59.49, only 2 in stock. The pool has no V1742 or V1730. 500 MS/s sampling is 10 times coarser than the V1742; whether it keeps σ_t ≲ 0.5 ns per arm is to check on cosmics (task R4). Price if bought: V1742 €9,500, CAEN offer 26OFC.01101."),
     dict(id="vme", part="VME crate + optical bridge", qty="VME8004B + A4818", grp="Trigger & DAQ", status="borrow", org="INFN / LNL", src="LNL pool",
          who="Pierfrancesco", state="to ask", need="2027-04-01", b="If no VME crate: VME64x tower + bridge from the CERN pool", place=["vme"], tasks=["S2"],
          note="Holds the digitizers; the A4818 links them to the DAQ PC over optical fibre.", detail="Price if bought: CAEN offer."),
-    dict(id="n1081", part="N1081B programmable logic units", qty="2", grp="Trigger & DAQ", status="borrow", org="CERN (n_TOF / pool)",
+    dict(id="n1081", part="N1081B programmable logic units", qty="5 (+1 spare)", grp="Trigger & DAQ", status="borrow", org="CERN (n_TOF / pool)",
          src="CERN electronics pool: rent and take to LNL; else the LNL pool or a CAEN loan", conf="hopefully",
-         who="Dylan / Pierfrancesco / CAEN", state="to ask", need="2027-04-01", b="If no N1081B loan: 2 × N1081B", inv=["n1081b_cern"], place=["nim"], tasks=["S3", "S4"],
-         note="The n_TOF trigger for two arms: legs per arm in 20 ns coincidence, PAIR never prescaled, SINGLE ÷P, 1 Hz clock, trigger word, scalers.",
+         who="Dylan / Pierfrancesco / CAEN", state="to ask", need="2027-04-01", b="If no N1081B rental: 5 × N1081B", inv=["n1081b_cern"], place=["nim"], tasks=["S3", "S4"],
+         note="The n_TOF trigger for two arms: legs per arm in 20 ns coincidence, PAIR never prescaled, the wall-only PAIR, SINGLE ÷P, 1 Hz clock, busy veto, trigger word, scalers. Audit of 6 Dec: these need 17 sections, one function per section (6 inputs, 4 outputs), so 5 units and not 2 (4 at the minimum); n_TOF ran 6 for four arms. The pool had 5 in stock on 25 Nov.",
          detail="Pierfrancesco suggested a CAEN test loan. Our n_TOF tooling (trigger_mode.py, poll_modules) runs on N1081Bs, the reason to stay with them. CERN pool: CEP-0594, 70.30 CHF/month each, SPECIAL category, 5 in stock (epool, 25 Nov 2026)."),
     dict(id="timer", part="Dual timer", qty="1 (N93B)", grp="Trigger & DAQ", status="borrow", org="CERN (n_TOF / pool)",
          src="CERN electronics pool: rent and take to LNL; else the LNL pool", conf="hopefully",
          who="Dylan / Pierfrancesco", state="to ask", need="2027-04-01", b="If no dual timer: N93B", inv=["n93b_cern"], place=["nim"], tasks=["S3"],
          note="Hold gate after each trigger, ORed with DREAM's busy.", detail="CERN pool: CEP-4869, 14.96 CHF/month, 19 in stock (epool, 25 Nov 2026). Price if bought: CAEN offer."),
-    dict(id="fifo", part="Linear fan-in/fan-outs (428F)", qty="3–4", grp="Trigger & DAQ", status="borrow", org="CERN (n_TOF / pool)",
+    dict(id="fifo", part="Linear fan-in/fan-outs (428F)", qty="3 (small plastics), 4 (8 liquid PMTs), 5 (12 PMTs)", grp="Trigger & DAQ", status="borrow", org="CERN (n_TOF / pool)",
          src="CERN electronics pool: rent and take to LNL; else the LNL pool", conf="hopefully",
-         who="Dylan / Pierfrancesco", state="to ask", need="2027-04-01", b="If no FIFO rental: 3 × CAEN N625", inv=["fifo_cern"], place=["nim"], tasks=["S3"],
+         who="Dylan / Pierfrancesco", state="to ask", need="2027-04-01", b="If no FIFO rental: 4 × CAEN N625", inv=["fifo_cern"], place=["nim"], tasks=["S3"],
          note="As at n_TOF: one per wall sums the top and bottom ends of each segment for the trigger; one fans the 4 plastic PMTs (+2 liquid cells) out to the digitizer and the trigger.",
          detail="x17_facility_search budget item 'fifo': 6 at n_TOF for 4 arms, so 3 for two (4 with the liquid cells). The N625 is €2,290 (CAEN offer 26OFC.01101). CERN pool: LeCroy 428F CEP-4546, 14.76 CHF/month, 16 in stock (epool, 25 Nov 2026)."),
-    dict(id="nimbin", part="NIM bin", qty="1–2", grp="Trigger & DAQ", status="borrow", org="CERN (n_TOF / pool)",
+    dict(id="nimbin", part="NIM bins", qty="2", grp="Trigger & DAQ", status="borrow", org="CERN (n_TOF / pool)",
          src="CERN electronics pool with the modules (or the large NIM module kept at CEA, ask); else the LNL pool", conf="hopefully",
-         who="Dylan / Pierfrancesco", state="to ask", need="2027-04-01", b="If no NIM bin rental: 1 × CAEN NIM8303", place=["nim"], tasks=["S3"],
-         note="For the N1081Bs, the timer and the linear FIFOs: 2 × 2 + 1 + 3–4 = 8–9 slots, one 12-slot bin.",
+         who="Dylan / Pierfrancesco", state="to ask", need="2027-04-01", b="If no NIM bin rental: 2 × CAEN NIM8303", place=["nim"], tasks=["S3"],
+         note="For the N1081Bs, the timer and the linear FIFOs: 5 × 2 + 1 + 3–5 = 14–16 slots, so two 12-slot bins (audit of 6 Dec; was 8–9 slots with 2 N1081Bs).",
          detail="Is the 'large NIM module' kept with DREAM at CEA the NIM bin the budget counts on (ask Stephan)? CERN pool (epool, 25 Nov 2026): bin UEN01 CEP-9432 12.18 CHF/month (66 in stock) + 300 W supply UEP22M CEP-9331 27.40 + fan tray UEL02M CEP-9643 6.09; or a compact 5-slot CAEN N8302P + N8315 supply, 7.57 + 15.14."),
-    dict(id="lemo", part="LEMO cables, Ts, adapters (n_TOF's set)", qty="~110 cables, ~20 Ts, ~20 adapters needed", grp="Trigger & DAQ", status="borrow", org="CERN (n_TOF / pool)",
+    dict(id="lemo", part="LEMO cables, Ts, adapters (n_TOF's set)", qty="~150 cables with spares (124 in use), 21 Ts, ~17 terminators, ~11 BNC adapters", grp="Trigger & DAQ", status="borrow", org="CERN (n_TOF / pool)",
          src="n_TOF: the cables and connectors of the 2026 set-up, returned after the run", conf="very likely",
-         who="n_TOF (Dylan)", state="to ask", need="2027-04-01", b="If no n_TOF LEMO loan: ~110 LEMO cables, 20 Ts, 20 adapters", inv=["lemo_ntof", "lemo_t_ntof"], place=["cables"], tasks=["S3"],
+         who="n_TOF (Dylan)", state="to ask", need="2027-04-01", b="If no n_TOF LEMO loan: ~150 LEMO cables, 21 Ts, terminators, adapters", inv=["lemo_ntof", "lemo_t_ntof"], place=["cables"], tasks=["S3"],
          note="n_TOF has about 60 × 16 ns, 60 × 5 ns, 20 × 2 ns and 20 × 1 ns LEMO cables and ~30 LEMO Ts, plus the small connectors and adapters (Dylan's estimate, 25 Nov). We can very likely borrow them if we return them. The Ts also do the split of the wall channels, as at n_TOF.",
          detail="The count agrees with the n_TOF set-up: ~120 N1081B inputs and outputs in use (n1081b_module_map.py) plus the wall, plastic and FIFO links, ~150 cables for 4 arms. Two arms need about 110: 16 wall channels to the splitters, digitizer and FIFOs (~50), the FIFO sums and plastics to the trigger and digitizer (~20), ~30 between the 2 N1081Bs, the timer and DREAM, the trigger word and the clock (~10). 16 ns ≈ 3.2 m, 5 ns ≈ 1 m at ~5 ns/m."),
     dict(id="split", part="50 Ω resistive splitters for the wall channels", qty="~20", grp="Trigger & DAQ", status="buy", org="purchase", src="to order",
@@ -332,7 +332,7 @@ HARDWARE = [
     dict(id="switch", part="Network switch", qty="1", grp="Trigger & DAQ", status="ready", org="MX17 collaboration", src="Dylan's own",
          who="Dylan", state="in hand", need="2027-04-01", inv=["switch"], place=["pc"], tasks=[],
          note="Dylan's (19 Nov 2026).", detail=""),
-    dict(id="pdu", part="Switched PDU (remote power cycles)", qty="1", grp="Trigger & DAQ", status="buy", org="purchase", src="to order",
+    dict(id="pdu", part="Switched PDUs (remote power cycles)", qty="2", grp="Trigger & DAQ", status="buy", org="purchase", src="to order",
          who="Dylan", state="to order", need="2027-04-30", b="Switched PDU (remote power switch)", place=["pdu"], tasks=[],
          note="Low-budget upgrade. N1081B daemons wedge after dirty disconnects; at n_TOF there was no remote reboot.",
          detail="NETIO PowerPDU class (daq_trigger/PLAN.md §7)."),
@@ -343,23 +343,26 @@ HARDWARE = [
          note="4 FEUs at ~5 A + TCM ~5 A. The same supply as at n_TOF keeps the noise conditions we know.",
          detail="Delta Elektronika SM3545-D (0–35 V, 45 A), CERN pool CEP-0127, 24.88 CHF/month, 3 in stock (epool, 25 Nov 2026). Dylan rented one (CEP-01270008) from 25 Mar to 13 Aug 2026 for DREAM at n_TOF. Fallback price: x17_facility_search budget item 'lvfeu' (Datatec, 30 Oct 2026)."),
     dict(id="cernrent", part="CERN electronics-pool rental (NIM modules + LV)", qty="~2 months", grp="Power", status="buy", org="purchase",
-         src="CERN electronics pool", who="Dylan", state="to ask", need="2027-04-01", b="CERN pool rental fee: 2 N1081B, N93B, FIFOs, NIM bin, LV", place=[], tasks=["S3"],
+         src="CERN electronics pool", who="Dylan", state="to ask", need="2027-04-01", b="CERN pool rental fee: 5 N1081B, N93B, FIFOs, 2 NIM bins, LV, γ-monitor digitizer", place=[], tasks=["S3"],
          note="The rental itself: about 285 CHF/month for the set in the CERN epool catalogue (25 Nov 2026), so ~€0.6k for the ~2 months of the LNL run (Dylan, 25 Nov 2026; moved to the June–July run on 25 Nov: shipping in mid-June to the return after the beam in July). Whether rented modules may leave CERN for LNL is still to ask the pool. This covers the feasibility study only. The physics measurement (hoped for winter 2027) will need its own plan for the hardware. The N1081B is a SPECIAL support-category item (5 in stock).",
          detail="About mid-June to mid-August 2027. If the pool modules are also used in the full-chain cosmic test (17 May–11 Jun), the rental grows to ~3 months; with the bench tests from February, ~6 months (the high end of the budget line)."),
-    dict(id="hv", part="HV: Micromegas drift + mesh, PMTs", qty="1 CAEN unit", grp="Power", status="borrow", org="INFN / LNL", src="LNL pool",
-         who="Pierfrancesco", state="to ask", need="2027-04-01", place=["hv"], tasks=[],
-         note="Micromegas ≤ 600 V; PMTs negative. Driven by caen_hv_py.", detail="SiPM bias from the walls' own supplies. CERN pool fallback (epool, 25 Nov 2026): CAEN N1470, 4 channels up to 8 kV, CEP-0422, 43.26 CHF/month, 15 in stock; N470 37.16 (21 in stock)."),
+    dict(id="hv", part="HV: Micromegas drift + resistive strips, PMTs", qty="4 Micromegas channels + 5–13 PMT channels", grp="Power", status="borrow", org="INFN / LNL", src="LNL pool",
+         who="Pierfrancesco", state="to ask", need="2027-04-01", b="If no HV loan from LNL: DT1471ET (Micromegas) + 3 × N1470 (PMTs)", place=["hv"], tasks=[],
+         note="Micromegas: 2 drift channels, negative, 1000–1200 V, and 2 resistive-strip channels, positive, up to ~0.8 kV; the mesh is at ground (n_TOF run config; audit of 6 Dec, was '≤ 600 V, drift + mesh'). PMTs: one negative channel each (4, 8 or 12) + 1 for the γ monitor. Driven by caen_hv_py.", detail="SiPM bias from the walls' own supplies. CERN pool fallback (epool, 25 Nov 2026): CAEN N1470, 4 channels up to 8 kV, CEP-0422, 43.26 CHF/month, 15 in stock; N470 37.16 (21 in stock)."),
     # --- Gas & slow control
     dict(id="gas", part="Gas: non-flammable argon premix bottles (Ar/CO₂/iC₄H₁₀ 93/5/2 or Ar/CH₄/CO₂ 93/5/2, CERN store), regulators, panel", qty="1 panel", grp="Gas & slow control", status="buy", org="purchase", src="to order (via LNL)",
-         who="Dylan / LNL", state="to order", need="2027-04-01", b="Gas: premix bottles, regulators, panel", place=["gas"], tasks=["L2"],
+         who="Dylan / LNL", state="to order", need="2027-04-01", b="Gas: premix bottles (run and bench tests), regulators, flow controller, panel", place=["gas"], tasks=["L2"],
          note="No mixer comes from n_TOF. Gas (gas/GAS_STUDY.md §10–12, 26–27 Nov): the chambers have held 1200 V on the drift (A on the bench, A and C at n_TOF), so the two non-flammable premixes in the CERN store bracket the choice at 1000–1200 V: Ar/CO₂/iC₄H₁₀ 93/5/2 (more quencher, less diffusion; named in the proposal) and Ar/CH₄/CO₂ 93/5/2 (steady v). Both need the water below 0.5 %. Until 26 Nov the plan was a low-quencher premix at ≤ 700 V; 95/5 is flammable. Final choice after the bench test (M5).",
          detail="Non-flammable (ISO 10156): no flammable-gas file, ADR class 2.2 shipping. Bottles in the hall still need the safety file (L2). Flow high enough to flush water; the water level matters more than the mixture (GAS_STUDY.md §6)."),
     dict(id="gaslines", part="Low-permeation gas lines", qty="2 arms", grp="Gas & slow control", status="buy", org="purchase", src="to order",
          who="Dylan", state="to order", need="2027-04-01", b="Low-permeation gas lines", place=["gaslines"], tasks=[],
          note="Critical since 26 Nov (Synflex type or metal): at 0.5–1 % water no candidate gas is stable within the 700–800 V drift limit (gas/GAS_STUDY.md §6). n_TOF and the SPS ran with ~1.5 % water.", detail=""),
-    dict(id="slow", part="Gas and environment sensors (slow control Tier 1)", qty="1 set", grp="Gas & slow control", status="buy", org="purchase", src="to order",
-         who="Dylan", state="to decide", need="2027-04-30", b="Gas and environment sensors (slow control Tier 1)", place=["sensors"], tasks=["I1"],
-         note="Low-budget upgrade: T/p/RH, SHT85 cells on the gas line, logger.", detail="x17_facility_search slow_control/SENSOR_OPTIONS.md §6."),
+    dict(id="slow", part="Gas water and pressure cells + logger (slow control Tier 1)", qty="3 cells, 1 logger", grp="Gas & slow control", status="buy", org="purchase", src="to order",
+         who="Dylan", state="to order", need="2027-03-01", b="Gas and environment sensors (slow control Tier 1)", place=["sensors"], tasks=["I1", "M5"],
+         note="Critical since 6 Dec (was a low-budget upgrade): the water in the gas decides whether the chambers are stable (RISKS). SHT85 + BMP585 cells on the inlet and on each chamber outlet, a logger.", detail="x17_facility_search slow_control/SENSOR_OPTIONS.md §6."),
+    dict(id="slowup", part="Hall and chamber sensors, O₂ cell, water reference", qty="1 set", grp="Gas & slow control", status="buy", org="purchase", src="to order",
+         who="Dylan", state="to decide", need="2027-04-30", b="Hall and chamber sensors, O₂ cell, water reference", place=["sensors"], tasks=["I1"],
+         note="Low-budget upgrade: hall T/p/RH, chamber Pt100s, flow per chamber, a CO₂-tolerant trace-oxygen cell, a humidity reference.", detail="x17_facility_search slow_control/SENSOR_OPTIONS.md §3, §6."),
     # --- Target & beam line
     dict(id="tgt", part="Li target films (pressed on Cu)", qty="several", grp="Target & beam line", status="make", org="INFN / LNL", src="LNL CN target laboratory",
          who="Pierfrancesco", state="to make", need="2027-06-01", place=["target"], tasks=["T1", "T2"],
@@ -373,7 +376,7 @@ HARDWARE = [
          who="Pierfrancesco", state="to ask", need="2027-06-14", place=["beamline"], tasks=["P2", "L3"],
          note="A line ending in ~1.5 × 1.5 m of open floor, beam height, cable path to the control room.", detail="CN (25 Nov: AN2000 probably not available). Full current only on the small-angle lines (−15°, 0°, +15°); larger angles can drop to 30 %. Working days, mainly daytime."),
     dict(id="stand", part="Two-arm stand", qty="1", grp="Target & beam line", status="decide", org="INFN / LNL", src="LNL mechanics (ask)",
-         who="Pierfrancesco", state="to decide", need="2027-06-01", place=["stand"], tasks=["L3", "R3"],
+         who="Pierfrancesco", state="to decide", need="2027-05-17", b="Two-arm stand and arm frames", place=["stand"], tasks=["L3", "R3"],
          note="Two opposite arms, faces at ±204 mm from the beam axis. It should roll 90° about the beam: vertical for the cosmic nights, horizontal for the beam days (sim2arm, 19 Nov).",
          detail="Opposite arms are best (turning them toward 140° costs ×1.1–2.5 in days, run L16). Its material goes into the Geant4 geometry (R3)."),
     dict(id="gmon", part="γ-yield monitor: PF's BaF₂, 2 cm thick (baseline, in the proposal 27 Nov); a NaI(Tl) ≥ 3″×3″ if he finds one", qty="1", grp="Target & beam line", status="borrow", org="INFN / LNL", src="Pierfrancesco: a 2 cm BaF₂, or a NaI(Tl) if not too thick (26 Nov). Either works as a γ₀ counter; a NaI ≥ 3″×3″ is better (slot1_feasibility/GAMMA_MONITOR.md, 27 Nov)",
@@ -400,25 +403,28 @@ TIERS = [
 ]
 BUDGET = [
     dict(item="Repair B's drift window", c=300, lo=0, hi=1000, basis="items.py driftfix (guess)", tier="need"),
-    dict(item="Gas: premix bottles, regulators, panel", c=3000, lo=2000, hi=4500, basis="items.py gas", tier="need"),
-    dict(item="CERN pool rental fee: 2 N1081B, N93B, FIFOs, NIM bin, LV", c=600, lo=550, hi=1400, basis="CERN epool catalogue monthly fees (read 25 Nov 2026): 2 × N1081B 70.30 + N93B 14.96 + 4 × 428F 14.76 + NIM bin UEN01 12.18 + 300 W PS UEP22M 27.40 + fan tray 6.09 + Delta SM3545-D LV 24.88 = 285 CHF/month; × 2 months (the LNL run, Dylan 25 Nov) × 1.07 €/CHF. Low: 3 FIFOs; high: 2 bins and 4 months (also the June–July cosmic test). Whether the modules may go to LNL is still to ask", tier="need"),
-    dict(item="Acrylic bars for the liquid (2–3 per arm, 55 × 55 × 8 cm per arm)", c=2500, lo=1000, hi=5000, basis="guess, no quote (cast PMMA, polished, bonded; LNL workshop or a supplier); liquid/LIQUID_PLAN.md §5, §7", tier="need"),
+    dict(item="Gas: premix bottles (run and bench tests), regulators, flow controller, panel", c=3000, lo=2000, hi=4500, basis="items.py gas", tier="need"),
+    dict(item="CERN pool rental fee: 5 N1081B, N93B, FIFOs, 2 NIM bins, LV, γ-monitor digitizer", c=600, lo=550, hi=1400, basis="CERN epool catalogue monthly fees (read 25 Nov 2026): 2 × N1081B 70.30 + N93B 14.96 + 4 × 428F 14.76 + NIM bin UEN01 12.18 + 300 W PS UEP22M 27.40 + fan tray 6.09 + Delta SM3545-D LV 24.88 = 285 CHF/month; × 2 months (the LNL run, Dylan 25 Nov) × 1.07 €/CHF. Low: 3 FIFOs; high: 2 bins and 4 months (also the June–July cosmic test). Whether the modules may go to LNL is still to ask", tier="need"),
+    dict(item="Liquid calorimeter: acrylic bars, wrap, housings, filling kit, trays, prototype bar", c=2500, lo=1000, hi=5000, basis="guess, no quote (cast PMMA, polished, bonded; LNL workshop or a supplier); liquid/LIQUID_PLAN.md §5, §7", tier="need"),
     dict(item="Shipping CEA/CERN → LNL and back", c=2000, lo=1000, hi=4000, basis="guess", tier="need"),
     dict(item="New aluminised-mylar drift windows, A and B", c=1250, lo=500, hi=2500, basis="items.py windows €2.5k for 4, × 2/4", tier="low"),
     dict(item="Low-permeation gas lines", c=400, lo=250, hi=700, basis="items.py gaslines; critical since 26 Nov (gas/GAS_STUDY.md §8)", tier="need"),
-    dict(item="Gas and environment sensors (slow control Tier 1)", c=2500, lo=2000, hi=3200, basis="items.py slowctl", tier="low"),
+    dict(item="Gas and environment sensors (slow control Tier 1)", c=2500, lo=2000, hi=3200, basis="items.py slowctl", tier="need"),
+    dict(item="Hall and chamber sensors, O₂ cell, water reference", c=1500, lo=1200, hi=2000, basis="slow_control/SENSOR_OPTIONS.md", tier="low"),
+    dict(item="Two-arm stand and arm frames", c=6500, lo=2500, hi=12500, basis="items.py mech, frames", tier="need"),
+    dict(item="If no HV loan from LNL: DT1471ET (Micromegas) + 3 × N1470 (PMTs)", c=20600, lo=20600, hi=20600, basis="CAEN offer", tier="loan"),
     dict(item="50 Ω resistive splitters for the 16 wall channels (instead of Ts)", c=800, lo=200, hi=1700, basis="items.py splitters: 20 × €10–84; n_TOF's Ts do the job for the test", tier="low"),
     dict(item="Switched PDU (remote power switch)", c=290, lo=290, hi=400, basis="items.py pdu", tier="low"),
     dict(item="4 CERN M1 cards for B (B runs its Italian M1s for the test)", c=8000, lo=6000, hi=10000, basis="items.py m1: 12 cards €24k → €2k/card", tier="high"),
     dict(item="If no LNL digitizer loan: 4 × DT5730SB (32 ch) rented from the CERN pool", c=1100, lo=800, hi=2200, basis="epool CEP-0579, 124.38 CHF/month each, 5 in stock (25 Nov 2026); 2 months × 1.07 €/CHF; low 3 units (24 ch), high 4 months. If the pool cannot lend off site: V1742 €9,500 (CAEN offer 26OFC.01101)", tier="loan"),
-    dict(item="If no N1081B loan: 2 × N1081B", c=13960, lo=13960, hi=13960, basis="CAEN offer, €6,980 each", tier="loan"),
-    dict(item="If no FIFO rental: 3 × CAEN N625", c=6870, lo=6870, hi=6870, basis="CAEN offer, €2,290 each", tier="loan"),
-    dict(item="If no NIM bin rental: 1 × CAEN NIM8303", c=5110, lo=4390, hi=5110, basis="CAEN offer €5,110 (12 slots); GANIL tender €4,390", tier="loan"),
+    dict(item="If no N1081B rental: 5 × N1081B", c=13960, lo=13960, hi=13960, basis="CAEN offer, €6,980 each", tier="loan"),
+    dict(item="If no FIFO rental: 4 × CAEN N625", c=6870, lo=6870, hi=6870, basis="CAEN offer, €2,290 each", tier="loan"),
+    dict(item="If no NIM bin rental: 2 × CAEN NIM8303", c=5110, lo=4390, hi=5110, basis="CAEN offer €5,110 (12 slots); GANIL tender €4,390", tier="loan"),
     dict(item="If no LV rental: TDK-Lambda GEN6-100/LN", c=1850, lo=1700, hi=2400, basis="items.py lvfeu: Datatec, 30 Oct 2026", tier="loan"),
-    dict(item="If no n_TOF LEMO loan: ~110 LEMO cables, 20 Ts, 20 adapters", c=5000, lo=3300, hi=6800, basis="items.py splitters: LEMO 00 cable €25–49 made up; T €12–30; LEMO↔BNC adapter €15–40", tier="loan"),
+    dict(item="If no n_TOF LEMO loan: ~150 LEMO cables, 21 Ts, terminators, adapters", c=5000, lo=3300, hi=6800, basis="items.py splitters: LEMO 00 cable €25–49 made up; T €12–30; LEMO↔BNC adapter €15–40", tier="loan"),
     dict(item="If no VME crate: VME64x tower + bridge from the CERN pool", c=250, lo=0, hi=450, basis="epool (25 Nov 2026): Schroff 7-slot VME64x tower CEP-0542 32.45 + V3718 bridge CEP-0606 73.55 CHF/month, × 2–4 months; none needed with desktop digitizers. To buy: VME8004B + A4818 €4,760 (CAEN offer)", tier="loan"),
     dict(item="If no dual timer: N93B", c=2720, lo=2720, hi=2720, basis="CAEN offer", tier="loan"),
-    dict(item="If the PMTs must be bought: 4–6 fast 2″ PMTs + bases", c=12000, lo=6000, hi=24000, basis="guess; Hamamatsu Italia scale", tier="loan"),
+    dict(item="If the PMTs must be bought: 8 fast 2″ PMTs + bases", c=12000, lo=6000, hi=24000, basis="guess; Hamamatsu Italia scale", tier="loan"),
 ]
 
 # ----------------------------------------------------------------------------------------------
@@ -523,6 +529,59 @@ SLOT2 = dict(
 )
 
 
+def budget_from_items(cfg: str | None = None) -> None:
+    """Take the cash of the BUDGET lines from the item list (planning/test_items.py, its default set-up).
+
+    An item's cash goes to the BUDGET line of its HARDWARE id (`cash_hw`), its loan fallback to the 'loan' line of its `hw`.
+    What has no matching line is collected in three generated lines ('Smaller items ...'), so the totals here equal the
+    totals of the item list. A BUDGET line that no item feeds keeps its hand-written value and is reported.
+    """
+    import test_items as TI
+    cfg = cfg or TI.DEFAULT_CONFIG
+    byname = {b["item"]: b for b in BUDGET}
+    line = {x["id"]: byname[x["b"]] for x in HARDWARE if x.get("b")}
+    other = dict(need=dict(item="Smaller items of the item list, needed", tier="need"), low=dict(item="Smaller items of the item list, optional", tier="low"),
+                 loan=dict(item="Loan fallbacks of the item list not in the lines above", tier="loan"))
+    acc: dict[str, list] = {}
+
+    def add(bl, c, lo, hi, name):
+        a = acc.setdefault(bl["item"], [bl, 0, 0, 0, []])
+        a[1] += c; a[2] += lo; a[3] += hi; a[4].append(name)
+
+    for it in TI.K.ITEMS:
+        p = it["per"][cfg]
+        if not p:
+            continue
+        up = it["prio"] == "upgrade"
+        if p["eur"] or p["hi"]:
+            bl = line.get(it["cash_hw"])
+            if bl is None or bl["tier"] == "loan" or (bl["tier"] == "need") == up:
+                bl = other["low" if up else "need"]
+            add(bl, p["eur"], p["lo"], p["hi"], it["name"])
+        if p["fallback"]:
+            bl = line.get(it["hw"])
+            if bl is None or bl["tier"] != "loan":
+                bl = other["loan"]
+            add(bl, p["fallback"], p["fallback"], p["fallback"], it["name"])
+    for k, o in other.items():
+        if o["item"] in acc:
+            BUDGET.append(o)
+            HARDWARE.append(dict(id="other_" + k, part=o["item"], qty=f"{len(acc[o['item']][4])} lines", grp="Logistics", status="buy" if k != "loan" else "borrow",
+                                 org="purchase", src="see the item list (lnl-test-items.html)", who="Dylan", state="to order" if k != "loan" else "to ask", need="",
+                                 b=o["item"], place=[], tasks=[], note="Items of the detailed list that have no line of their own here: " + "; ".join(acc[o["item"]][4]) + ".",
+                                 detail="planning/test_items.py"))
+    for name, (bl, c, lo, hi, names) in acc.items():
+        bl.update(c=c, lo=lo, hi=hi, basis=f"item list ({TI.UPDATED}), {len(names)} line{'s' if len(names) > 1 else ''}: " + "; ".join(names) +
+                  (". Before: " + bl["basis"] if bl.get("basis") else ""))
+    stale = [b["item"] for b in BUDGET if b["item"] not in acc]
+    if stale:
+        print("warning: BUDGET lines that no item of test_items.py feeds (hand-written values kept):", stale)
+    t = TI.totals(cfg)
+    cash = sum(b["c"] for b in BUDGET if b["tier"] != "loan" and b["item"] in acc)
+    assert cash == t["need"] + t["up"], (cash, t)
+    assert sum(b["c"] for b in BUDGET if b["tier"] == "loan" and b["item"] in acc) == t["fb"]
+
+
 def reach_rows():
     p = OUT / "two_arm_reach.csv"
     if not p.exists():
@@ -581,8 +640,11 @@ def hardware_rows() -> list[dict]:
 def main() -> None:
     import two_arm_estimates as E  # noqa: E402  (same directory)
     E.main()
+    import test_items as TI  # noqa: E402  the detailed item list; it writes out/test_items.json
+    TI.main()
+    budget_from_items()
     data = dict(
-        updated=UPDATED, deadline=DEADLINE, pac=PAC, links=LINKS, tiers=TIERS, workstreams=WORKSTREAMS, phases=PHASES,
+        updated=UPDATED, deadline=DEADLINE, pac=PAC, links=LINKS, tiers=TIERS, items_cfg=next(c["name"] for c in TI.CONFIGS if c["id"] == TI.DEFAULT_CONFIG), workstreams=WORKSTREAMS, phases=PHASES,
         milestones=MILESTONES, tasks=TASKS, hardware=hardware_rows(), budget=BUDGET, loan_conf=LOAN_CONF, questions=QUESTIONS,
         risks=RISKS, proposal=PROPOSAL, slot2=SLOT2, reach=reach_rows(), beam=beam_rows(),
         reach_model=dict(r_atomki=E.R_ATOMKI, r_megii=E.R_MEG2_90, days_on_res=E.DAYS_ON_RES, oper_eff=E.OPER_EFF,
