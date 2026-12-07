@@ -1,36 +1,54 @@
 # Handoff
 
-## Stephan's mission and the van; items page Overview — updated 2026-12-07 (dylan-MS-7C84)
+## Logistics budget (van, Stephan's mission) and the items page Overview — updated 2026-12-07 (dylan-MS-7C84)
 
-**Resume:** ballpark in the item list; next is to ask Stephan (dates, CEA vehicle) and Pierfrancesco (which INFN fund,
-documented costs or a daily allowance, LNL guest house). Both questions are in `plan.py` QUESTIONS and the page's OPEN list.
+**Resume:** ballparks are in the item list; wait for Pierfrancesco's answer on the logistics (Dylan asked him 7 Dec), then update.
 
-- Dylan (7 Dec): assume Stephan comes and INFN pays his mission. New item `mission_cea` (plan.py HARDWARE `mission`,
-  its own BUDGET line, tier need): **€3.7k (2.5–5.7k)**. Two trips: drive out 12–13 Jun (Saclay → CERN, one night near
-  Geneva, → LNL), install 14–18 Jun, fly home; fly back 4 Jul, beam 5–15 Jul, pack 16–17 Jul, drive back 18–19 Jul.
-  23 days, 21 nights: meals 23 × €61.10 (the two-meal cap of Italian research-institute rules for researcher grade;
-  INFN's own rule not checked) ≈ €1.4k, rooms ~€90 ≈ €1.9k, two one-way flights Venice ↔ Paris ≈ €0.4k. High end: he
-  stays the whole 38 days (no flights). He is not counted for the cosmic commissioning weeks (21 Jun – 2 Jul).
-- `ship` is now that van: hired ~5 weeks in France, kept at LNL in between (his car there too): hire ~€1.8k + fuel
-  ~€520 (~2,900 km) + tolls ~€440 (Mont Blanc) = **€2.8k (2.0–4.0k)**, was a €2k guess. Picking up the CERN items on
-  the way avoids a second transport. Open: may a French hire van go to Italy; CEA vehicle; gas bottles in the van (ADR).
-- Needed cash: plastics €11.2k → €15.7k, liquid 2 bars €18.4k → €22.9k (+€4.5k).
-- Later (Dylan): a **DREAM loan card** on the Overview, €72k, the value we answer for as at n_TOF (`dream_loan` in
-  test_items.py data; source x17_facility_search `budget/items.py` `dream`). Top row: cash needed, DREAM loan, at risk,
-  secured; "Line items", "Still to ask" and "Optional upgrades" moved under the section cards.
-- Later still (Dylan): **Dylan drives the van**, not Stephan, and the gas bottles do not ride in it. Load: the DREAM rack,
-  Micromegas A and B, the n_TOF frame and trestles, LV, N1081Bs and NIM modules, LEMO cables, small items (~3 m³, no
-  packing list). `ship` → automatic 8–9 m³ van under 2 m tall (class-1 tolls), **€2.4k (1.8–3.5k)**; the high end includes
-  a start near CERN (+ a CERN → Saclay → CERN leg). Stephan flies both trips: **€3.6k (2.6–5.6k)**, 20 days.
-  Needed: plastics €15.2k, liquid 2 bars €22.4k.
-- Van options (estimates, no quotes; in the `ship` note): one automatic van ~5 weeks ≈ €2.8k; two short hires with flights
-  in between ≈ €3.1k + 4 more driving days (the empty legs double fuel and tolls); carrier ≈ €1–1.5k but DREAM travels
-  without us. A 6–9 m³ van under 2 m tall is probably enough (volume not checked). Dylan has asked PF about the logistics.
-- Items page Overview: "How to use" and "What the three set-ups are" are now closed `<details>` under the section
-  cards; the page opens on **Small plastics** (`PAGE_CONFIG` in test_items.py; the stored choice moved to key `cfg2` so
-  everyone sees the new default once). **plan.py still prices the liquid, 2 bars set-up** (`DEFAULT_CONFIG`), so the
-  feasibility page's budget and the items page's opening totals differ (€22.9k vs €15.7k): say if the budget baseline
-  should move to plastics too.
+**Goal:** put the transport and Stephan's mission (INFN pays) into the slot-1 budget, and make the items page's Overview
+lead with the numbers that matter (cash needed, the DREAM loan value).
+
+**Done (7 Dec, all deployed to dylan-neff.web.cern.ch/facilities/lnl-test-items.html):**
+- **Transport (`ship`): €2.4k (1.8–3.5k), was a €2k guess.** Dylan drives an automatic 8–9 m³ van (Trafic / Vito /
+  Transit Custom class, under 2 m tall, so class-1 tolls), hired in France for ~5 weeks (12 Jun – 19 Jul), kept at LNL for
+  the run. Route Saclay → CERN (one night near Geneva) → LNL and back. Hire ~€1.6k + cross-border fee ~€50 + fuel ~€440
+  (~2,900 km) + tolls ~€320. High end: dearer hire and a start near CERN (+ a CERN → Saclay → CERN leg, +1,100 km).
+  Load: the DREAM rack (~60 × 80 × 103 cm on castors), Micromegas A and B, the n_TOF frame and trestles, LV, N1081Bs and
+  NIM modules, LEMO cables, small items: ~3 m³ (estimate, no packing list). **The gas bottles are not in the van**
+  (Dylan); `gas_run` says Italian supplier through LNL or shipped by the CERN gas store.
+- **Stephan's mission (`mission_cea`, plan.py HARDWARE `mission`, own BUDGET line, tier need): €3.6k (2.6–5.6k).**
+  Two trips by plane: 13–18 Jun (installation) and 4–17 Jul (beam + teardown), 20 days, 18 nights. Meals 20 × €61.10
+  (the two-meal cap in INAF / university mission rules; INFN's own rule not checked), rooms ~€90, four one-way flights
+  Venice ↔ Paris ~€200. Not counted for the cosmic commissioning (21 Jun – 2 Jul); staying the whole time is the high end.
+- Needed cash now: **plastics €15.2k, liquid 2 bars €22.4k** (was €11.2k / €18.4k).
+- Van options compared (estimates, no quotes; in the `ship` note): one van kept the month is cheapest of the self-driven
+  options; two short hires with flights in between cost more (~€3k + 4 driving days + 2 flights) because the empty legs
+  double fuel and tolls; a pallet carrier (~€1–1.5k both ways) is cheapest but DREAM and the chambers travel without us.
+  A one-way hire France → Italy is usually refused or carries a large fee. No monthly automatic-van price is published.
+- Overview tab: top row = cash needed, **DREAM loan from CEA €72k** (the liability as at n_TOF, full 8-FEU system;
+  `dream_loan` in test_items.py `data()`, source x17_facility_search `budget/items.py` `dream`), at risk if loans fail,
+  secured. "Line items", "Still to ask" and "Optional upgrades" are a row under the section cards. "How to use" and
+  "What the three set-ups are" are closed `<details>` below that (open state kept across re-renders, not stored).
+- The page opens on **Small plastics** (`PAGE_CONFIG`; the stored set-up choice moved to localStorage key `cfg2`).
+- New questions in plan.py QUESTIONS and the page's OPEN list: Stephan (dates, flying, CEA vehicle); Pierfrancesco
+  (which INFN fund, documented costs or a daily allowance, LNL guest house).
+
+**Next steps:**
+1. When Pierfrancesco answers on the logistics: update `ship` / `mission_cea` in `planning/test_items.py`, rebuild, redeploy.
+2. Get real quotes for an automatic 8–9 m³ van for 5 weeks with Italy allowed (Sixt, Europcar, Hertz, Carrefour Location).
+3. Make a packing list to confirm ~3 m³ and how the DREAM rack is loaded (ramp or two people).
+4. Decide whether the budget baseline (plan.py, feasibility page) moves to plastics too: it still prices liquid, 2 bars
+   (`DEFAULT_CONFIG`), so the two pages show different totals (€22.4k vs €15.2k on opening).
+5. Dylan's own travel and subsistence, and the insurance of DREAM, are still unpriced (`travel`, `insurance` items).
+
+**Gotchas / decisions:**
+- Dylan's start point is not known: the central estimate assumes Saclay; a start near CERN is in the high end.
+- The DREAM €72k is a liability, not cash: it is shown as a card only and enters no total.
+
+**Key files & commands:**
+- `planning/test_items.py`: items `ship`, `mission_cea`, `travel`, `gas_run`; `PAGE_CONFIG`, `dream_loan`, OPEN
+- `planning/plan.py`: HARDWARE `ship`, `mission`; BUDGET line "Stephan's mission…"; QUESTIONS
+- `site/items_template.html`: `renderOverview()` (tiles, folded boxes, `foldOpen`), `.tile.lead`, `details.fold` CSS
+- `python3 planning/test_items.py && python3 site/build_page.py`, then in dylan-cern-site `python3 scripts/build.py && scripts/deploy-eos.sh`
 
 ## The stand: the n_TOF frame on its side — updated 2026-12-07 (dylan-MS-7C84)
 
