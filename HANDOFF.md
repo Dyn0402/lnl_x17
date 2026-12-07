@@ -1,8 +1,8 @@
 # Handoff
 
-## The item list of the two-arm test — updated 2026-12-06 (dylan-Yoga)
+## The item list of the two-arm test — updated 2026-12-07 (dylan-MS-7C84)
 
-**Resume:** item list and page are live. Next: Dylan's three decisions, then send the link to Pierfrancesco.
+**Resume:** items page has a Detector view and overview cards (7 Dec). Next: trim "Plan A" to bare minimums with Dylan.
 
 **Goal:** Dylan asked (6 Dec) for a detailed and accurate budget and item list of the two-detector test, down to the
 LEMO cables, on the site, organised in sections, with collaborator comments. Pierfrancesco asked for this table on 4 Dec.
@@ -24,9 +24,27 @@ LEMO cables, on the site, organised in sections, with collaborator comments. Pie
   5 N1081B and 2 NIM bins (was 2 and 1), HV channels and polarities, PMT counts, digitizer channels, 9 beam days in
   PHASES and I3, gas cells moved to "need"; new lines for the stand, the HV fallback and the hall sensors.
 
+**Done (7 Dec), page only, no numbers changed:**
+- Dylan wants a bare-minimum "Plan A" for the two-detector test. The new drift windows (€1,250) and the new CERN M1
+  cards (€8,000) were already `prio="upgrade"`, out of "needed". But the overview section table, the Items section
+  headers and the "Who brings what" cards added the upgrades into each section's cash. All now show needed cash only
+  (upgrades shown apart, or not at all on the overview).
+- New **Detector view** tab: beam's-eye drawing of the horizontal pair (A left, B right; chambers, walls, liquid or
+  plastics to scale, PMTs/stand/gas/racks schematic), every part clickable; side panel lists the part's items as needed /
+  spares / optional upgrades, each expandable (why, status, contact, price basis, open question, comment buttons).
+  Electronics and services are HTML cards under the drawing.
+- Overview "Progress and cash by section": Cards (default) or Table; a total card first (needed, range, upgrades,
+  if loans fail, secured); a donut per card = the section's share of the needed cash; "Section order" or "Most
+  expensive first". A click on a card or row opens the section in Items with its header below the sticky bars.
+- Commits: lnl_x17 7e3a560 … 97f2066; dylan-cern-site 8bbd99d … 981d8f0. Deployed and checked live.
+
 **In progress / where it stopped:** nothing half-done. No jobs running. Nothing was sent to anyone.
 
 **Next steps:**
+0. Plan A, bare minimums (Dylan, 7 Dec): go through the needed items with Dylan and move what is not strictly needed to
+   `prio="upgrade"` in `test_items.py`. Largest needed lines (liquid, 2 bars): stand €4k, liquid arm frames €2.5k,
+   acrylic bars €2.5k, transport €2k, run premix €1.8k, light-tight housing €1.6k, bench premix €1.2k, mass-flow
+   controller €1.2k, regulators €1.1k. Then rebuild (`plan.py` asserts the BUDGET totals agree) and redeploy.
 1. Dylan decides: (a) the baseline set-up (small plastics, or liquid with 2 or 3 bars); (b) 5 N1081B and 2 NIM bins, or a
    cut-down logic on 3–4 units; (c) the γ monitor on a scaler only, or on its own self-triggered digitizer (in the list
    as a CERN-pool rental). Change `DEFAULT_CONFIG` or the items in `test_items.py`, then `python3 planning/plan.py &&
@@ -47,6 +65,9 @@ LEMO cables, on the site, organised in sections, with collaborator comments. Pie
   (60 / 60 / 20 / 20) is Dylan's estimate. The 2 ns cables are short by ~46: 5 ns cables fill in where timing allows.
 - MCX digitizer inputs are an assumption (CAEN V1742 and desktop units). The 35 adapter cables are needed only then.
 - Prices marked "guess" have no quote (acrylic bars, housings, stand, adapters). Travel and insurance are not priced.
+- Detector view: the bars are drawn with the long side across the arm and a PMT at each end (LIQUID_PLAN.md: the
+  bases stick out at both ends); unchecked against the real mechanics.
+- Overview view choice is stored in the browser as `lnl-items-secview2` (renamed so the cards become everyone's default).
 - lxplus was not reachable by ssh on 6 Dec (the shared connection was down and a new login needs the 2FA). The three
   pages were copied with `xrdcp` to `root://eosuser.cern.ch//eos/user/d/dneff/www/facilities/` using the Kerberos ticket.
 
@@ -55,6 +76,9 @@ LEMO cables, on the site, organised in sections, with collaborator comments. Pie
 - `planning/test_items_core.py` — `item()` and `cable()`; the checks on prices and states.
 - `planning/plan.py` — `budget_from_items()` links the BUDGET lines to the item list by HARDWARE id (`hw`, `cash_hw`).
 - `site/items_template.html` — the page; `site/build_page.py` builds it and copies it into dylan-cern-site.
+  Detector view: `drawView()` (geometry `G`, colours `SECCOL`, icons `DVIC`), `dvPanelHTML()`; overview cards:
+  `dvCards()`, `totalCard()`, `donut()`. Headless check: `google-chrome --headless=new --screenshot=… file://…#view`
+  (screenshots after a scroll come out blank; measure positions with `--dump-dom` instead).
 - `planning/audit_2026-12-06/` — the three audit reports (the source of the counts).
 - `python3 planning/plan.py && python3 site/build_page.py` — rebuild; then in dylan-cern-site
   `python3 scripts/build.py && scripts/deploy-eos.sh` (needs the lxplus connection), commit and push `master`.
