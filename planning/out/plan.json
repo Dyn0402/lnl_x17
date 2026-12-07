@@ -1990,16 +1990,38 @@
   },
   {
    "id": "stand",
-   "part": "Two-arm stand",
+   "part": "Two-arm stand: the n_TOF arm frame on its side, on a new base",
    "qty": "1",
    "grp": "Target & beam line",
    "status": "decide",
    "org": "INFN / LNL",
-   "src": "LNL mechanics (ask)",
-   "who": "Pierfrancesco",
+   "src": "reuse the n_TOF frame (ask) + a base we build",
+   "who": "Dylan / Pierfrancesco",
    "state": "to decide",
    "need": "2027-05-17",
    "b": "Two-arm stand and arm frames",
+   "inv": [
+    {
+     "id": "ntof_frame",
+     "name": "n_TOF arm frame: aluminium profile box with four arm slots, black chamber and wall brackets",
+     "qty": "1",
+     "owner": "(ask) INFN Roma (Cisbani / De Angelis built the Micromegas supports, Jun 2026)",
+     "where": "CERN n_TOF EAR2 (ask: still assembled?)",
+     "cond": "good",
+     "avail_l": "lent on request",
+     "note": "Held the four arms around the vertical EAR2 beam, windows at ±204 mm (photos 2–22 Jul 2026; lnl_x17 mechanics/CAD_INVENTORY.md). Outer size ~0.8 m, estimated from photos; no CAD in hand (the 30 Mar 2026 WeTransfer 'x17-x4' STEP expired). Baseline stand of the LNL two-arm test (Dylan, 7 Dec 2026)."
+    },
+    {
+     "id": "ls_holders",
+     "name": "Liquid-cell holders, Bosch 30 × 30 profile (600/800/200 mm members)",
+     "qty": "4",
+     "owner": "MX17 collaboration (ask: ordered through CERN on New Ingenia offer OC26-0450, CHF 1,638)",
+     "where": "CERN n_TOF EAR2",
+     "cond": "good",
+     "avail_l": "ours to take",
+     "note": "Built 29–30 Jun 2026 at the CERN workshop for the four 45 × 45 cm liquid cans (photo 17 Jul: 63 cm wide). The profile can be recut for the LNL liquid-bar holders."
+    }
+   ],
    "place": [
     "stand"
    ],
@@ -2007,15 +2029,14 @@
     "L3",
     "R3"
    ],
-   "note": "Two opposite arms, faces at ±204 mm from the beam axis. It should roll 90° about the beam: vertical for the cosmic nights, horizontal for the beam days (sim2arm, 19 Nov).",
-   "detail": "Opposite arms are best (turning them toward 140° costs ×1.1–2.5 in days, run L16). Its material goes into the Geant4 geometry (R3).",
-   "cash": 6500,
+   "note": "Dylan, 7 Dec: reuse the n_TOF mechanics. The n_TOF frame is an aluminium profile box with four arm slots around the beam, and it held the windows at ±204 mm, as this test needs. On its side, on two new trestles, the beam is horizontal at 1.2 m. The arms sit left and right for the beam days and are remounted top and bottom for the cosmic nights, so nothing has to roll. Concept, clash check and parts list: mechanics/STAND_REUSE.md.",
+   "detail": "Base and liquid holders ~€1.6k at the June 2026 Bosch-profile prices (the rolling-ring concept was ~€6.5k with the frames). The liquid's PMTs hit the frame's corner posts unless the liquid starts 1–5 cm further out, with a slightly larger face (58 cm for a 0.8 m frame). The frame's CAD is missing: the 30 Mar 2026 WeTransfer from Pierfrancesco (x17-x4, one STEP) expired on 2 Apr.",
+   "cash": 1700,
    "fallback": 0,
    "tier": "need",
-   "inv": [],
-   "lo": 2500,
-   "hi": 12500,
-   "basis": "item list (2026-12-07), 2 lines: Two-arm stand; Arm frames for the liquid bars. Before: items.py mech, frames"
+   "lo": 1100,
+   "hi": 4200,
+   "basis": "item list (2026-12-07), 2 lines: Two-arm stand: the n_TOF arm frame on its side, on a new base; Holders for the liquid bars (30 × 30 profile, as the n_TOF liquid-cell holders). Before: items.py mech, frames"
   },
   {
    "id": "gmon",
@@ -2223,10 +2244,10 @@
   },
   {
    "item": "Two-arm stand and arm frames",
-   "c": 6500,
-   "lo": 2500,
-   "hi": 12500,
-   "basis": "item list (2026-12-07), 2 lines: Two-arm stand; Arm frames for the liquid bars. Before: items.py mech, frames",
+   "c": 1700,
+   "lo": 1100,
+   "hi": 4200,
+   "basis": "item list (2026-12-07), 2 lines: Two-arm stand: the n_TOF arm frame on its side, on a new base; Holders for the liquid bars (30 × 30 profile, as the n_TOF liquid-cell holders). Before: items.py mech, frames",
    "tier": "need"
   },
   {
@@ -2390,7 +2411,7 @@
   },
   {
    "who": "Pierfrancesco",
-   "q": "Can the stand roll 90° about the beam? Plan (sim2arm): vertical pair for the cosmic nights before the beam, horizontal for the beam days."
+   "q": "Stand (Dylan, 7 Dec: reuse the n_TOF frame on its side, arms remounted between the cosmic and beam positions, mechanics/STAND_REUSE.md). Can the n_TOF frame and its chamber brackets come to LNL, and who owns them (INFN Roma)? Please resend the 3D files of 30 Mar 2026 (WeTransfer 'x17-x4-22-07-25 singolo step', expired 2 Apr): we have no CAD of the frame. Until then, its outer size and profile by tape measure."
   },
   {
    "who": "Pierfrancesco",

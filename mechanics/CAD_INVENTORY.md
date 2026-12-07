@@ -1,0 +1,70 @@
+# 3D models of the MX17 set-up: what we have and what is missing
+
+*7 December 2026. Collected from Dylan's CERN mail, the laptop and the repos. The files themselves are not in this
+repo. The master copy is on EOS, in `/eos/experiment/ntof/data/x17/cad/` (29 files, checked by md5). A working copy is
+on the desktop, in `$WORK_DATA/lnl_x17/cad/`.*
+
+## 1. Why this list
+
+The LNL two-arm test needs a stand, and Dylan wants to build it from the n_TOF mechanics rather than buy a new one
+(`STAND_REUSE.md`). To design the changes we need the 3D models of every part that goes on the stand. This page lists
+the models we have, where each one came from, and what is still missing.
+
+![The five CAD files we have, rendered from the STEP files](figures/cad_contact_sheet.png)
+
+## 2. What we have
+
+The table lists every 3D file found. The folder is relative to the EOS copy. The thumbnails are in `figures/cad_*.png`.
+
+| folder | file | what it is | made by, date | size of the part |
+|---|---|---|---|---|
+| `mx17_module/` | `MX17 2026 v1.3 05 06 2026.stp` | One Micromegas module: window, flanges, drift cage, readout board, M1 cards, SHV box, support plate | Timoté Dannely-Lamborion (CEA), Solid Edge, 5 Jun 2026; mail "MX17 up to date CAD", 8 Jun | 536 × 483 × 62 mm |
+| `mx17_module/v1.2_2026-02-11/` | `MX17 2026 v1.2.stp`, SHV box and HV cover | The earlier version, and the 3D-print files of the SHV box and its cover | Timoté (CEA); mail "Urgent needs", 19 Feb 2026 | |
+| `liquid_cell/` | `LS X17.step` | The n_TOF liquid-scintillator can (45 × 45 cm face, neck to one PMT) | Pierfrancesco, Shapr3D, Jun 2026 (from the laptop) | 518 × 135 × 671 mm |
+| `liquid_cell/` | `assembly of scintillators.stp` | Four 3D-printed clamps ("pince scintillateur") for the cans; the cans inside are empty placeholders | Timoté (CEA), 25 Jun 2026 | 479 × 62 × 393 mm |
+| `plastic_paddle/` | `paletta_e_supportoPM.stp` + `.pdf` | A 200 × 492 × 24 mm plastic paddle with its light guide and the XP2982 PMT holder | Giorgio Cotto (Torino), 25 Jun 2026; mail "Fwd: Disegni 3D" | 200 × 69 × 663 mm |
+| `lnl_target/` | `sketch li target X17.step` | Pierfrancesco's sketch of the LNL Li target end | Pierfrancesco, Oct 2026 (also in `x17_facility_search/lnl/mech_models/`) | 151 × 369 × 146 mm |
+| `concepts/` | `lnl_stand_beam.step`, `lnl_stand_cosmic.step` | Our concept of the LNL stand (section 4) | `stand_reuse.py`, 7 Dec 2026 | |
+
+Other material in the same folder:
+
+- `ntof_frame/photos/`: nine photos of the n_TOF set-up, 29 Jun to 22 Jul 2026 (the six of 7–22 Jul are also in
+  `planning/model3d_ref/` at reduced size).
+- `quotes/OC26-0450_…pdf`: the New Ingenia offer for the Bosch 30 × 30 profile of the n_TOF liquid-cell holders
+  (22 Jun 2026, CHF 1,638). It is the parts list of those holders, and it gives the unit prices we use in section 4.
+- `quotes/5127_…pdf`: the apra-norm offer for the 6U crate parts (27 Mar 2026), not a 3D file.
+- `sim_geometry_2026-06/`: the geometry drawings Dylan sent on 18 Jun 2026 ("Current Geometry Plans").
+
+Already in the repos, and not copied:
+
+- The as-built module geometry used by Geant4, read from the v1.3 STEP: MX17_Geant `shared/MX17ModuleGeometry.hh`, with
+  the comparison in `design/GEOMETRY_FROM_CAD.md`.
+- The readout PCB gerbers: MX17_Geant `design/gerbers/`.
+- A 3D export of the simulated detector: MX17_Documentation `detector_geo_100.glb`.
+- Our planning mock-up of the whole test: `planning/model3d.py` (sizes with their sources).
+
+## 3. What is missing
+
+The parts in this table have no 3D model in hand. The list is in order of how much the LNL stand needs them.
+
+| part | who has it | how to get it |
+|---|---|---|
+| **The n_TOF arm frame** (the profile box with four slots) **and its black chamber and wall brackets** | INFN: Giorgio De Angelis finished "i supporti per le micromegas" and Evaristo Cisbani's group shipped "il frame micromegas" (mail of 13 Jun 2026) | Pierfrancesco sent "3D drawings of whole apparatus" on 30 Mar 2026 as a WeTransfer (`x17-x4-22-07-25 … singolo-step`, 22.8 MB). The link expired on 2 Apr 2026 and nobody downloaded it. **Ask Pierfrancesco to resend it.** Until then, measure the frame at EAR2. |
+| The SiPM wall planes and their frames ("cornici", reworked in Bologna) | Cisbani's group, INFN Roma | Their notes and photos are on the INFN share `pandora.infn.it/ws-pianiscintillatori/` (credentials in the mail of 13 Jun 2026). Ask Cisbani for the CAD. |
+| The LNL CN beam-line end and the floor around it | LNL | Ask Pierfrancesco for a drawing of the line end (flange, pipe supports, floor, beam height). |
+| The new parts for LNL: liquid bars and housing, plastic mounts, base | nobody yet | We draw them (section 4 starts this). |
+
+Our estimate of the frame comes from the photos, and section 4 shows that the result depends on its exact size. For this
+reason the frame drawing, or a tape measure at EAR2, is the first thing to get.
+
+## 4. What we built from it
+
+`stand_reuse.py` puts two real v1.3 modules at the n_TOF positions, draws the frame from the photos, adds a base and
+holders for the liquid, checks for clashes, and prices the parts. The result is in `STAND_REUSE.md`.
+
+## 5. How the files were found
+
+We searched the CERN mailbox through the Claude Hub mail API for about 90 terms in English, French and Italian (step,
+stp, CAD, disegni, meccanica, profilé, frame, wetransfer, the builders' names, …). We read only the threads about
+mechanics. We then searched the desktop, the laptop and EOS for STEP files. The laptop had the liquid-can STEP
+(`~/x17/LS_Stuff/`, `~/Downloads/mail-3d-files/`), which the mail did not have.

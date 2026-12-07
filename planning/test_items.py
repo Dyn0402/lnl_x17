@@ -399,14 +399,26 @@ item("alcap", "target", "Lighter Al end piece", spec="Al ogive with a Cu liner, 
 
 # ==============================================================================================
 # 12. Stand and mechanics
-item("stand", "mech", "Two-arm stand", spec="two opposite arms with their faces at ±204 mm from the beam; rolls 90° about the beam; every support ≥ 27 cm from the target",
-     qty=1, unit="stand", how="make", org=LNL, frm="LNL mechanics, or aluminium profile built by us", who="Pierfrancesco", state="to decide", need="2027-05-17", hw="stand",
-     lump=(4000, 1500, 8000), pconf="estimate", basis="budget/items.py mech: Al profile in-house €1.5–4k, adapt an LNL frame €1.5–8k, new €4–15k",
-     note="The n_TOF stand stays at CERN and held the arms vertically. Pierfrancesco (budget page, 21 Oct): the mechanics must be redone and could be done at LNL. "
-     "It needs a rotation lock for the two positions and a rated lifting point.", ask="Who designs and builds it, and by when? Seismic and overhead-load rules at LNL?")
-item("frames", "mech", "Arm frames for the liquid bars", spec="carry ~33 kg per arm (21 kg of liquid + 11–13 kg of acrylic) and 4–6 PMTs", qty={L2: 2, L3: 2}, unit="frames", how="make", org=LNL,
-     frm="LNL mechanics", who="Pierfrancesco", state="to decide", need="2027-05-17", hw="stand", each=(1250, 500, 2250), pconf="estimate",
-     basis="budget/items.py frames: €2–9k for four", calc="1 per arm × 2", note="Each arm then weighs 40–45 kg, about 2.5 times the n_TOF arm, and one of them is overhead in the cosmic week.")
+item("stand", "mech", "Two-arm stand: the n_TOF arm frame on its side, on a new base",
+     spec="two opposite arms with their windows at ±204 mm from the beam (the n_TOF placement); two positions: arms left and right (beam) or top and bottom (cosmics), "
+          "by remounting the arms in the frame's four slots; beam at ~1.2 m; every support ≥ 27 cm from the target",
+     qty=1, unit="stand", how="make", org=LNL, frm="reuse the n_TOF frame (ask) + a base of 45 × 45 profile built by us or the LNL workshop", who="Dylan / Pierfrancesco",
+     state="to decide", need="2027-05-17", hw="stand", lump=(1300, 800, 3000), pconf="estimate",
+     basis="mechanics/stand_reuse.py BOM (7 Dec 2026): two A-frame trestles of 45 × 45 profile, brackets, feet, Al plates, CHF ~1,180; 30 × 30 prices from "
+           "New Ingenia offer OC26-0450 (22 Jun 2026), 45 × 45 and plates guessed. High: a new profile frame and machined chamber brackets, if n_TOF's cannot come",
+     calc="the n_TOF frame is reused (€0); the base and the fixings are bought",
+     note="Dylan, 7 Dec 2026: reuse the n_TOF mechanics instead of a new rolling stand (the ring concept was €4k). The n_TOF frame is an aluminium profile box "
+          "with four arm slots around the beam; on its side the beam is horizontal and two opposite slots hold the arms. Its size is estimated from photos "
+          "(~0.8 m); its CAD is missing (mechanics/CAD_INVENTORY.md). Concept and clash check: mechanics/STAND_REUSE.md.",
+     ask="Can the n_TOF frame and its chamber brackets come to LNL (owner, still assembled at EAR2)? Seismic and overhead-load rules at LNL?")
+item("frames", "mech", "Holders for the liquid bars (30 × 30 profile, as the n_TOF liquid-cell holders)",
+     spec="carry ~35 kg per arm (liquid + acrylic) and 4 PMTs, bolted to the outside of the frame's face", qty={L2: 2, L3: 2}, unit="holders", how="make", org=LNL,
+     frm="Bosch profile (New Ingenia, CERN conditions) cut by us or the LNL workshop", who="Dylan / Pierfrancesco", state="to decide", need="2027-05-17", hw="stand",
+     each=(200, 150, 600), pconf="estimate",
+     basis="mechanics/stand_reuse.py BOM: 2 rails, 2 cross bars, 4 stand-offs, brackets, CHF ~170 per arm at OC26-0450 prices; high: 45 × 45 profile and machined plates",
+     calc="1 per arm × 2",
+     note="The liquid sits just outside the frame: its PMTs must pass outside the frame's corner posts, so the liquid starts 1–5 cm further out than planned and "
+          "its face grows to keep the same angle (58 × 58 cm for a 0.8 m frame, +3 L per arm). Each arm weighs 40–45 kg; in the cosmic week one is overhead.")
 item("plast_mount", "mech", "Mounts for the small plastics", spec="2 plastics behind each wall", qty={P: 2}, unit="sets", how="make", org=LNL, frm="LNL mechanics", who="Pierfrancesco",
      state="to decide", need="2027-05-17", hw="stand", only="small plastics only", lump=(300, 100, 600), pconf="guess", basis="no quote", calc="1 set per arm × 2")
 item("survey", "mech", "Survey of the arms and the target", spec="in the final orientation and under load; target position under vacuum", qty=2, unit="surveys", how="borrow", org=LNL,
