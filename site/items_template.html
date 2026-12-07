@@ -622,7 +622,7 @@ function drawView() {
     return `<rect x="${xs[0].toFixed(1)}" y="${(CY - x1 * SC).toFixed(1)}" width="${(xs[1] - xs[0]).toFixed(1)}" height="${((x1 - x0) * SC).toFixed(1)}" ${a}/>`; };
   const fillA = (id, op, extra = "") => `class="hl" fill="${col(id)}" fill-opacity="${op}" stroke="${col(id)}" stroke-width="1.4" ${extra}`;
   const liquid = cfg !== "plast", big = cfg === "liq3";
-  const G = { mm0: 20.4, mmD: 3.04, mmU: 20, w0: 31.4, wD: 3.5, wU: 25, l0: 35.4, lD: 8, lU: 27.5, p0: 41.2, pD: 2, pU: 20 };
+  const G = { mm0: 20.4, mmD: 3.04, mmU: 20, w0: 31.4, wD: 3.5, wU: 25, wE: 31, l0: 37.4, lD: 8, lU: 27.5, p0: 41.2, pD: 2, pU: 20 };
   const pmt = (side, rc, xEnd, dir, d) => { // a PMT on its base, pointing along the tangential direction from xEnd
     const L = 9, hw = d / 2;
     return R(side, rc - hw, rc + hw, dir > 0 ? xEnd : xEnd - L * 0.55, dir > 0 ? xEnd + L * 0.55 : xEnd, `class="hl" fill="${col("calo")}" fill-opacity="0.55" stroke="${col("calo")}" stroke-width="1.2" rx="2"`)
@@ -637,9 +637,9 @@ function drawView() {
     // Micromegas with the M1 cards at its ends
     o.push(hot("mm", R(side, G.mm0, G.mm0 + G.mmD, -G.mmU, G.mmU, fillA("mm", 0.3))
       + [-1, 1].map(e => R(side, G.mm0 - 1, G.mm0 + 4.5, e > 0 ? G.mmU + 0.6 : -G.mmU - 4.6, e > 0 ? G.mmU + 4.6 : -G.mmU - 0.6, `fill="${col("mm")}" fill-opacity="0.7" rx="1.5"`)).join("")));
-    // SiPM wall, 20 bars
-    let bars = R(side, G.w0, G.w0 + G.wD, -G.wU, G.wU, fillA("walls", 0.18));
-    for (let i = 1; i < 20; i++) { const y = CY - (-G.wU + i * 2.5) * SC; const xs = [CX + side * G.w0 * SC, CX + side * (G.w0 + G.wD) * SC];
+    // SiPM wall: the black-taped enclosure (62 cm across, 3.5 cm deep, measured at n_TOF), the 20 bars in its middle
+    let bars = R(side, G.w0, G.w0 + G.wD, -G.wE, G.wE, fillA("walls", 0.1)) + R(side, G.w0 + 1.4, G.w0 + 2.1, -G.wU, G.wU, `fill="${col("walls")}" fill-opacity="0.5"`);
+    for (let i = 0; i <= 20; i++) { const y = CY - (-G.wU + i * 2.5) * SC; const xs = [CX + side * G.w0 * SC, CX + side * (G.w0 + G.wD) * SC];
       bars += `<line x1="${xs[0]}" x2="${xs[1]}" y1="${y}" y2="${y}" stroke="${col("walls")}" stroke-width="0.7" opacity="${i <= 2 || i >= 18 ? 0.25 : 0.65}"/>`; }
     o.push(hot("walls", bars));
     // energy detector: the liquid bars or the two small plastics, with their PMTs
@@ -668,7 +668,7 @@ function drawView() {
       + `<circle cx="${x}" cy="${y + 5}" r="2.5" fill="${col(id)}"/>`
       + `<text x="${x + 7}" y="${y + 9}" font-size="14" fill="${cssv("--ink")}" font-weight="600">${esc(txt)} <tspan font-weight="400" fill="${cssv("--ink-2")}">${eur(secSums[id].need)}</tspan></text></g>`); };
   lab("calo", liquid ? G.l0 + G.lD / 2 : G.p0 + G.pD / 2, liquid ? G.lU + 9 : G.pU + 9, 14, liquid ? `Liquid calorimeter, ${big ? 12 : 8} PMTs` : "Small plastics, 4 PMTs");
-  lab("walls", G.w0 + G.wD / 2, G.wU, 44, "SiPM walls");
+  lab("walls", G.w0 + G.wD / 2, G.wE, 44, "SiPM walls");
   lab("mm", G.mm0 + G.mmD / 2, G.mmU + 4.6, 74, "Micromegas + M1 cards");
   // gas bottles and lines, slow-control sensors (schematic)
   const gx = 560, gy = 420, gc = col("gas");

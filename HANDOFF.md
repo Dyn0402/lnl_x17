@@ -2,7 +2,7 @@
 
 ## The 3D model of the two-arm test — 2026-12-07 (dylan-MS-7C84)
 
-**Resume:** 3D model tab live on the items page (7 Dec). Next: Dylan's look; then replace the guesses (stand, rack place, FEU place, CN line).
+**Resume:** 3D model live (7 Dec; SiPM wall space, FEU crate on top, front panels). Next: measure the wall enclosure width; replace the guesses.
 
 **Goal:** Dylan asked (7 Dec) whether a 3D model of all the pieces fitting together is feasible, and to take a shot at it.
 
@@ -41,7 +41,29 @@ HV as N1470 modules it needs 13 (2 bars) / 16 (3 bars) of 12 slots, drawn as a r
 1 U unit or the card with network ports in the FEU crate; whose is the cabinet, and does it travel; should the network
 card and the cabinet become items.
 
-**Guesses to replace (colour by "Size from"):** the stand (whole design), wall housing, light-tight housing, arm frames,
+**Later still (7 Dec): the SiPM wall's space, the DREAM rack re-ordered, front panels.**
+- *SiPM wall.* Measured at n_TOF (MX17_Full_Geant `SimConfig.hh` and `GEOMETRY_COORDINATE_CONVENTION.md` §5, survey
+  of 17 Jul): the enclosure's front is 11.0 cm behind the mylar, it is 3.5 cm deep and 62 cm long along the bars, with the
+  bars centred. **Its width across the bars is not written down anywhere.** From Dylan's 2 Jul photo along the n_TOF
+  beam (`planning/model3d_ref/ntof_arms_along_beam_20260702.jpg`) the black brackets, which mark that width, span ~62 cm
+  (900 px at ~14.5 px/cm, scaled from the 46.6 cm support plate; ±3 cm for perspective). That agrees with the four-arm
+  n_TOF box: with the front at 31.4 cm, the walls of two neighbouring arms can be at most ~63 cm wide. So the model draws
+  a 62 × 62 × 3.5 cm black-taped enclosure with the 50 × 50 cm bar array in its middle, the black brackets between the
+  chamber and the wall, and the boards at the two bar ends (INFN note of 9 May, `MX17_Documentation/sipm_wall/`; place a
+  guess). The liquid's light-tight housing reached 1.4 cm into the wall, so the liquid now starts at r = 37.4 cm (was
+  36.0; sim2arm used ~37 cm); the stand's posts sit outside the 62 cm (t = ±33 cm) and its back frame at 56.5 cm,
+  behind the liquid frames. The plastics (41.4 cm) and the 2D Detector view (enclosure ±31 cm, bars ±25 cm) agree.
+  **(ask)** the real width of the enclosure: a tape measure on one wall would settle it, and SimConfig could then carry it.
+- *DREAM rack.* The FEU crate is at the very top (U 13–20), with the network card under it. The 4 FEUs are on the far
+  left and the TCM (a bare green board, no panel) is right next to them. The other slots are empty. The orange card in
+  the photo is an FEU without its cover, not the TCM.
+- *Front panels.* `FACE` in `site/model3d.js` draws front panels on a canvas and puts them on one face of a box, or
+  around a bottle: screens, knobs, LEMO/SHV/RJ45 connectors and printed names. It costs no extra geometry, about 40
+  small textures. A solid gets one with `f=dict(t=kind, n=text, side="+x"|"-x")`. Kinds: lv, nimpsu, net, feu, ups,
+  pdu, vme, pc, switch, shelf, n1081b, n93b, 428f, n1470, gaspanel, bottle. The panels show only when colouring by
+  materials.
+
+**Guesses to replace (colour by "Size from"):** the stand (whole design), light-tight housing, arm frames, wall board towers,
 rack place (downstream of arm B, ~2 m), gas place (upstream of arm A), gas panel layout, FEU housing size and place,
 pipe-support and fast-valve place, γ monitor diameter and place, beam height 1.2 m, cable routes. M1 card orientation
 on the stand is not decided.

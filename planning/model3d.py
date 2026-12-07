@@ -109,32 +109,55 @@ grp("m1", "M1 multiplexing cards", "mm", {"A": ["m1_cern"], "B": ["m1_ital", "m1
     anchors=dict(out_t=(R0 + 40, 262, 0), out_z=(R0 + 40, 0, 262)))
 
 # ------------------------------------------------------------------------------------------------- the SiPM walls
-# test_items.py "walls": 20 EJ-212 bars 3 x 26 x 500 mm, SiPM arrays at both ends. Position: the Detector view
-# (site/items_template.html drawView, G.w0 = 31.4 cm, 3.5 cm deep). The bars run along the beam (as in Geant4, sim2arm
-# events3d.py: bars across the transverse direction, long along the beam). The housing size is a guess.
-W0, WD = 314.0, 35.0
-wall = [box((W0 + WD / 2, 0, 0), (WD, 540, 560), m="housing")]
+# Measured at n_TOF (MX17_Full_Geant include/SimConfig.hh and GEOMETRY_COORDINATE_CONVENTION.md §5, survey of 17 Jul
+# 2026, all four walls): the front of the SiPM enclosure is 11.0 cm behind the mylar and the enclosure is 3.5 cm deep,
+# so it fills r = 314-349 mm here. It is 62 cm long along the bars, with the 3 mm bars centred in it (20 bars of
+# 25 x 500 mm, 16 read). The width across the bars is not written down anywhere. From Dylan's photo looking along the
+# n_TOF beam (2 Jul 2026, planning/model3d_ref/ntof_arms_along_beam_20260702.jpg) the black brackets, which mark the
+# width of the black-taped enclosure, span ~62 cm across the bars (900 px at ~14.5 px/cm, scaled from the 46.6 cm
+# chamber support plate next to them; +-3 cm for the perspective). So the wall takes a 62 x 62 x 3.5 cm box with the
+# bars in the middle, 6 cm of margin on every side of the bar array, and nothing else may sit in it. The SiPM cables
+# leave at the two ends of the bars, into the boards (INFN note of 9 May 2026, MX17_Documentation/sipm_wall).
+W0, WD = 314.0, 35.0           # measured
+W_U, W_V = 620.0, 620.0        # across the bars (photo) and along the bars (measured)
+W_BAR = 25.0
+wall = [box((W0 + WD / 2, 0, 0), (WD, W_U, W_V), m="tape")]
 for i in range(20):
-    wall.append(box((W0 + 17, -247 + 26 * i, 0), (3, 25.4, 500), m="scint"))
+    wall.append(box((W0 + WD / 2, (-9.5 + i) * W_BAR, 0), (3, W_BAR - 0.6, 500), m="scint"))
 for zc in (-262, 262):
-    wall.append(box((W0 + 17, 0, zc), (10, 520, 18), m="pcb2"))
-grp("walls", "SiPM wall", "walls", ["walls", "wall_dark"], "arm", wall, src="spec", layer=1, clash=True,
-    dims="20 bars 3 × 26 × 500 mm (52 × 50 cm), SiPM arrays at both ends; housing ~54 × 56 × 3.5 cm (guess)",
-    note="The bars run along the beam. The trigger and the time of flight between the arms.",
-    anchors=dict(sig_up=(W0 + 17, 0, -290), sig_dn=(W0 + 17, 0, 290), bias=(W0 + 17, -200, -285)))
-grp("wall_boards", "Wall summing boards", "walls", ["wall_boards", "wall_support"], "arm", [
-    box((W0 + 17, 0, -288), (24, 420, 30), m="pcb2"), box((W0 + 17, 0, 288), (24, 420, 30), m="pcb2"),
-    box((W0 + 21, 0, 0), (2, 520, 500), m="ghost")], src="guess", layer=1,
-    dims="one board at each end of the wall, ~42 × 3 cm (guess)",
-    note="They gang the 16 read bars into 8 LEMO outputs per wall: 4 segments × the upstream and downstream ends. "
-         "Drawn with the support sheet (faint) under the bars.")
+    wall.append(box((W0 + WD / 2, 0, zc), (12, 20 * W_BAR, 20), m="pcb2"))
+grp("walls", "SiPM wall", "walls", ["walls", "wall_dark"], "arm", wall, src="geant", layer=1, clash=True,
+    dims="black-taped enclosure 62 × 62 × 3.5 cm, its front 11.0 cm behind the mylar (r = 31.4–34.9 cm; depth and length "
+         "measured, width from a photo); 20 bars 3 × 25 × 500 mm centred in it, 6 cm from each edge",
+    note="The bars run along the beam. The trigger and the time of flight between the arms. The enclosure is 12 cm wider "
+         "and 12 cm longer than the 50 × 50 cm bar array, with the bars in the middle: that is the space the wall needs.",
+    anchors=dict(sig_up=(W0 + WD / 2, 0, -330), sig_dn=(W0 + WD / 2, 0, 330), bias=(W0 + WD / 2, -200, -330)))
+tw = []
+for sz in (-1, 1):   # the boards in towers at the two ends of the bars (place and size a guess)
+    tw.append(box((W0 + WD / 2, 0, sz * (W_V / 2 + 3)), (WD, W_U - 40, 6), m="metal"))
+    for tc in (-160, 160):
+        tw.append(box((W0 + WD / 2, tc, sz * (W_V / 2 + 6 + 55)), (30, 100, 110), m="pcb2"))
+grp("wall_boards", "Wall interface and SiPM-power boards", "walls", ["wall_boards", "wall_support"], "arm", tw, src="guess",
+    layer=1, clash=True, dims="an aluminium plate at each end of the bars with two towers of boards (~10 × 11 cm each, guess)",
+    note="INFN note of 9 May 2026: 4 towers of 5 boards (LEMO interface and SiPM power) on aluminium plates at the two "
+         "ends of the bars; the SiPM cables come out there. Where they go on the LNL stand is not decided. They are drawn "
+         "just past the bar ends, within the wall's depth, so they add ~12 cm along the beam at each end.")
+# Black brackets between the chamber's support plate and the wall (photo of 2 Jul: one at each end across the bars,
+# ~13 cm long, their outer edges flush with the enclosure). The number along the beam and their length are not measured.
+R_MMB = R0 + 49.7
+br = [box(((R_MMB + W0) / 2, sg * (W_U / 2 - 65), sz * 180), (W0 - R_MMB, 130, 30), m="bracket") for sg in (-1, 1) for sz in (-1, 1)]
+grp("mm_brackets", "Black brackets, chamber to wall", "mech", ["stand"], "arm", br, src="photo", layer=0,
+    dims="~13 cm across the bars, filling the 6.4 cm between the chamber's support plate and the wall (photo); 2 per edge (guess)",
+    note="As at n_TOF: black brackets at the two edges of the wall, across the bars, hold the chamber. Their outer edges "
+         "mark the width of the wall's enclosure.")
 
 # ------------------------------------------------------------------------------------------------- the liquid bars
 # liquid/LIQUID_PLAN.md and test_items.py "bars": 55 x 55 x 8 cm of liquid per arm right behind the wall, in 2 bars
 # (inside 27.5 x 55 x 8 cm) or 3 bars (18.3 x 55 x 8 cm) of clear cast PMMA, 10 mm walls (LIQUID_PLAN; 3 mm is
 # recommended by the Geant4 study, HANDOFF next step 3), a PMT at each end. The long side runs across the arm (t).
-L_IN0 = W0 + WD + 11     # liquid starts 1 cm behind the acrylic wall, right behind the wall housing
 LD, LW, AC = 80.0, 550.0, 10.0
+L_IN0 = W0 + WD + 15 + AC   # the light-tight housing's front (15 mm before the acrylic) touches the wall's back (r = 34.9 cm):
+#                             the liquid starts at r = 37.4 cm (sim2arm leg_layout.py: "right behind the SiPM wall (~37 cm)")
 PMT = {2: dict(r=26.0, rb=29.0, Lg=95.0, Lb=110.0), 3: dict(r=38.5, rb=41.0, Lg=120.0, Lb=130.0)}  # glass, base radii and lengths
 
 
@@ -162,7 +185,7 @@ for cfg, nb, inch in (("liq2", 2, 2), ("liq3", 3, 3)):
         src="spec", layer=2, clash=True, only=[cfg],
         dims=f"{nb} bars per arm, inside {zin / 10:.1f} × 55 × 8 cm each; 55 × 55 × 8 cm = 24 L of liquid per arm; 10 mm acrylic",
         note="Clear walls keep the light by total internal reflection. The long side runs across the arm, a PMT at each end "
-             "(liquid/LIQUID_PLAN.md §5). The front sits right behind the SiPM wall.",
+             "(liquid/LIQUID_PLAN.md §5). The liquid starts at r = 37.4 cm: its housing touches the back of the SiPM wall.",
         anchors=dict(fill=(rc + LD / 2 + AC, 0, -span / 2 + 40)))
     p = PMT[inch]
     tend = LW / 2 + AC + p["Lg"] + p["Lb"]
@@ -208,7 +231,7 @@ grp("pmts_plast", "2″ PMTs with bases", "calo", ["pmt2", "hv_pmt"], "arm", pp,
 # with 3" PMTs): two rings around the beam on rollers, rails between the rings carrying the arms.
 RING_Z, RING_RI, RING_RO = 470.0, 690.0, 750.0
 roll = [tube((0, 0, sz * RING_Z), RING_RI, RING_RO, 50, 2, m="profile") for sz in (-1, 1)]
-BACK_R, BACK_T, POST_T, POST_Z = 540.0, 460.0, 300.0, 345.0
+BACK_R, BACK_T, POST_T, POST_Z = 565.0, 460.0, 330.0, 345.0   # behind the liquid frames (r ≤ 524), outside the wall (|t|, |z| ≤ 310)
 
 
 def arm_xy(ang, r_, t_):
@@ -311,17 +334,23 @@ def cabinet(id, name, sec, items, cx, cz, nU, *, W=600.0, D=800.0, base=100.0, s
                      back=(cx + D / 2, FLOOR + H - 100, cz), side=(cx, FLOOR + H * 0.6, cz + W / 2), **(anchors or {})))
 
     def unit(id, name, sec, items, u0, nu, *, src="data", dims="", note="", only=None, m="module", depth=500, panel="panel",
-             cards=None, anchors=None):
-        """A unit from U u0 (0 = the lowest) nu U high; cards = [(slot width in mm, material)] drawn on its front."""
+             cards=None, anchors=None, face=None):
+        """A unit from U u0 (0 = the lowest) nu U high; cards = [(slot width in mm, material)] drawn on its front;
+        face = the front panel drawn by the page (FACE in site/model3d.js: screens, knobs, connectors, its name)."""
         y = FLOOR + base + (u0 + nu / 2) * U
         sol = [box((front + depth / 2 + 5, y, cz), (depth, nu * U - 3, 482), m=m)]
-        if cards:
-            zc = cz - 225.0
-            for w, cm_ in cards:
-                sol.append(box((front + 4, y, zc + w / 2), (8, nu * U - 14, w - 1.5), m=cm_))
-                zc += w
+        if cards:   # from the far left as seen from the front (+z lab = the viewer's left when facing +x)
+            zc = cz + 225.0
+            for n, (w, cm_) in enumerate(cards):
+                if cm_ == "tcm":   # a bare board on its edge, no front panel
+                    sol.append(box((front + 20 + 120, y, zc - w / 2), (240, nu * U - 30, 1.6), m="pcb"))
+                    sol.append(box((front + 14, y + nu * U / 2 - 40, zc - w / 2), (12, 30, 14), m="dark"))
+                else:
+                    sol.append(box((front + 4, y, zc - w / 2), (8, nu * U - 14, w - 1.5), m=cm_, f=dict(t=cm_, n=str(n + 1))))
+                zc -= w
+            sol.append(box((front + 1, y, cz), (2, nu * U - 3, 482), m="ghostmetal"))
         else:
-            sol.append(box((front + 2, y, cz), (4, nu * U - 3, 482), m=panel))
+            sol.append(box((front + 2, y, cz), (4, nu * U - 3, 482), m=panel, **({"f": face} if face else {})))
         grp(id, name, sec, items, "lab", sol, src=src, dims=dims, note=note, only=only,
             anchors={k: (front - 20, y, cz + v) for k, v in (anchors or {}).items()})
         return y
@@ -330,7 +359,7 @@ def cabinet(id, name, sec, items, cx, cz, nU, *, W=600.0, D=800.0, base=100.0, s
 
 
 # The DREAM rack: from n_TOF photos (29 Jun, 1 Jul 2026). Bottom to top: the Delta LV (~2 U), the NIM bin with its red
-# supply and fan tray below it (~2 U + 5 U), a 1 U slot (the network card, Dylan 7 Dec), the FEU crate (~7 U). The
+# supply and fan tray below it (~2 U + 5 U), the network card (1 U) and the FEU crate (~7 U) at the very top (Dylan, 7 Dec). The
 # cabinet (~60 × 80 × 100 cm on castors) is scaled from the photo using the 19-inch width; heights to +-1 U.
 DX, DZ = 1650.0, 660.0
 du = cabinet("dream_rack", "DREAM rack (as at n_TOF)", "dream", [], DX, DZ, 20, src="photo",
@@ -339,20 +368,22 @@ du = cabinet("dream_rack", "DREAM rack (as at n_TOF)", "dream", [], DX, DZ, 20, 
                   "N1081Bs, the network card, the FEU crate. Whose cabinet it is and whether it travels to LNL is to be asked; "
                   "it is not in the item list.", label="DREAM rack")
 du("lv", "DREAM low-voltage supply", "power", ["lv", "lv_cab"], 0, 2, src="photo",
-   dims="Delta Elektronika SM3545-D, 0–35 V / 45 A at 5.4 V; ~2 U in the photo", m="module", panel="lvpanel")
-du("nim_psu", "NIM bin supply and fan tray", "trig", ["nimbin"], 2.5, 2, src="photo", dims="~2 U, red front (photo)", panel="nimpsu",
+   dims="Delta Elektronika SM3545-D, 0–35 V / 45 A at 5.4 V; ~2 U in the photo", m="module", panel="lvpanel", face=dict(t="lv", n="SM 35-45"))
+du("nim_psu", "NIM bin supply and fan tray", "trig", ["nimbin"], 2.5, 2, src="photo", dims="~2 U, red front (photo)", panel="nimpsu", face=dict(t="nimpsu"),
    note="The power supply and fans under the NIM bin, as in the n_TOF photo.")
 
-FEU_U0 = 10.5
-du("dream_net", "DREAM network card", "dream", [], 9.5, 1, src="photo", dims="1 U (place from Dylan, 7 Dec; size a guess)", panel="netpanel",
-   note="Between the NIM bin and the FEU crate. Not in the item list yet: is it a separate unit, or the card with the "
+FEU_U0 = 13.0   # the FEU crate at the very top of the 20 U cabinet (Dylan, 7 Dec)
+du("dream_net", "DREAM network card", "dream", [], FEU_U0 - 1, 1, src="photo", dims="1 U (place from Dylan, 7 Dec; size a guess)",
+   panel="netpanel", face=dict(t="net"), note="Just under the FEU crate. Not in the item list yet: is it a separate unit, or the card with the "
         "network ports inside the FEU crate (photo)?", anchors=dict(net=0))
-feu_cards = [(30, "feu")] * 4 + [(30, "feuspare"), (30, "tcm")] + [(30, "blank")] * 9
-du("feu_crate", "DREAM: FEU crate with 4 FEUs, a spare and the TCM", "dream",
+feu_cards = [(30, "feu")] * 4 + [(30, "tcm")]
+du("feu_crate", "DREAM: FEU crate with 4 FEUs and the TCM", "dream",
    ["feu", "feu_spare", "tcm", "tcm_links", "feu_crate", "busy"], FEU_U0, 7, src="photo",
-   dims="~7 U crate (photo; at n_TOF it held 8 FEUs); 4 FEUs + 1 spare + the TCM (orange)", cards=feu_cards, depth=300,
+   dims="~7 U crate (photo; at n_TOF it held 8 FEUs); the 4 FEUs from the left, the TCM (a bare board) next to them, "
+        "the other slots empty", cards=feu_cards, depth=300,
    note="The FEU front panels carry the M1 cable connectors, so the FEU cables leave from the front of the rack, towards the "
-        "arms, as in the photo.", anchors=dict(cab=-120))
+        "arms, as in the photo. The orange card in the n_TOF photo is an FEU without its cover; the spare FEU is kept "
+        "out of the crate.", anchors=dict(cab=165))
 
 # The main rack beside it: digitizers, PC, network, HV and the rest of the NIM modules. Size and contents a guess.
 RX, RZ = 1650.0, 0.0
@@ -360,15 +391,15 @@ ru = cabinet("rack", "Rack next to the stand", "trig", ["rack", "mains", "ground
              note="With the racks within ~3 m, n_TOF's 16 ns cables reach the detectors and only network cables go to the "
                   "control room. Size and contents a guess.", label="Rack")
 FRONT = ru.front
-ru("ups", "UPS for the PC", "daq", ["ups"], 0, 2, dims="2 U", note="Optional upgrade.")
-ru("pdu", "Switched power distribution", "daq", ["pdu"], 2, 2, dims="2 × 1 U, NETIO PowerPDU class",
+ru("ups", "UPS for the PC", "daq", ["ups"], 0, 2, dims="2 U", face=dict(t="ups"), note="Optional upgrade.")
+ru("pdu", "Switched power distribution", "daq", ["pdu"], 2, 2, dims="2 × 1 U, NETIO PowerPDU class", face=dict(t="pdu", n="PDU (NETIO)"),
    note="Optional upgrade: power-cycles the N1081B servers remotely.")
 ru("vme", "VME crate with the V1742 digitizer", "daq", ["vme", "dig", "dig_link"], 4, 6,
-   dims="CAEN VME8004B (6 U assumed) with a 32-channel V1742", note="Only for a VME digitizer; four desktop units otherwise.")
-ru("pc", "DAQ PC", "dream", ["pc"], 10, 4, dims="4 U (CEA's MX17 PC; a tower on a shelf if it is not rack-mounted)")
-ru("switch", "Network switch", "daq", ["switch", "eth"], 14, 1, dims="1 U, ≥ 16 ports", anchors=dict(net=0))
+   dims="CAEN VME8004B (6 U assumed) with a 32-channel V1742", face=dict(t="vme"), note="Only for a VME digitizer; four desktop units otherwise.")
+ru("pc", "DAQ PC", "dream", ["pc"], 10, 4, dims="4 U (CEA's MX17 PC; a tower on a shelf if it is not rack-mounted)", face=dict(t="pc"))
+ru("switch", "Network switch", "daq", ["switch", "eth"], 14, 1, dims="1 U, ≥ 16 ports", anchors=dict(net=0), face=dict(t="switch"))
 ru("shelf", "Shelf: SiPM bias, current integrator, sensor logger", "walls", ["wall_bias", "current", "sc_logger"], 15, 3,
-   src="guess", dims="3 U shelf", m="shelf")
+   src="guess", dims="3 U shelf", m="shelf", face=dict(t="shelf", n="SiPM bias|Current integrator|Sensor logger"))
 
 # NIM modules. The DREAM rack's bin holds the N1081Bs (Dylan, 7 Dec); the main rack's bin the timer, the FIFOs and, if the
 # HV comes as CAEN N1470 NIM modules (4 channels, 2 slots), the HV. A bin that cannot hold its modules gets a red extra bin.
@@ -394,7 +425,8 @@ def nim_bin(cfg, unit, u0, mods, gid, title):
     for it, nm, w, bi, s in slots:
         y = unit.y(u0 + bi * 6 + 2.5)
         zc = cz - 6 * SLOT + (s + w / 2) * SLOT
-        by.setdefault(it, (nm, []))[1].append(box((front + 125, y, zc), (245, 222, w * SLOT - 2), m="nim" if not it.startswith("hv") else "nimhv"))
+        by.setdefault(it, (nm, []))[1].append(box((front + 125, y, zc), (245, 222, w * SLOT - 2), m="nim" if not it.startswith("hv") else "nimhv",
+                                                  f=dict(t=nm.lower())))
     return by
 
 
@@ -431,7 +463,7 @@ for n in sorted(set(nbot.values())):
     sol = []
     for i in range(n):
         zc = GZ - 350 + i * 260
-        sol += [cyl((GX - 150, FLOOR + 740, zc), 115, 1480, 1, m="bottle"), cyl((GX - 150, FLOOR + 1530, zc), 30, 100, 1, m="metal")]
+        sol += [cyl((GX - 150, FLOOR + 740, zc), 115, 1480, 1, m="bottle", f=dict(t="bottle")), cyl((GX - 150, FLOOR + 1530, zc), 30, 100, 1, m="metal")]
     grp(f"bottles_{n}", "Premix bottles, Ar/CO₂/iC₄H₁₀ 93/5/2", "gas", ["gas_run"], "lab", sol, src="data",
         only=[c for c in CFGS if nbot[c] == n], clash=True,
         dims=f"{n} × 50 L at 107.5 bar (5.5 m³ each), Ø 23 cm × 1.6 m with the valve",
@@ -444,7 +476,7 @@ grp("gas_site", "Bottle stand, restraint and exhaust point", "gas", ["gas_site"]
     dims="chain bracket for 2–3 bottles; a vent to the hall extraction (place guess)",
     anchors=dict(vent=(GX - 150, FLOOR + 2300, -1900)))
 PX, PZ = GX + 60, -900.0     # the panel, facing +x (the stand)
-panel = [box((PX, FLOOR + 1300, PZ), (20, 900, 700), m="panelboard"),
+panel = [box((PX, FLOOR + 1300, PZ), (20, 900, 700), m="panelboard", f=dict(t="gaspanel", side="+x")),
          box((PX, FLOOR + 425, PZ - 300), (40, 850, 40), m="profile"), box((PX, FLOOR + 425, PZ + 300), (40, 850, 40), m="profile")]
 grp("gas_panel", "Gas panel", "gas", ["gas_bypass", "gas_valves", "gas_fit", "gas_leak"], "lab", panel, src="guess", clash=True,
     dims="~70 × 90 cm board on legs (guess)", note="Bottles → regulators → dryer → mass-flow controller → one rotameter per chamber → chambers → bubbler → vent.",

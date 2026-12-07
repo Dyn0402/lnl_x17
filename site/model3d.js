@@ -39,7 +39,8 @@ const LOOK = {
   bottle: { c: "#5d8a68", metal: 0.3, rough: 0.4 }, chain: { c: "#7a7a7a" }, panelboard: { c: "#ddd6c4" }, gauge: { c: "#f2f2f2" },
   sensor: { c: "#e87ba4" }, tray: { c: "#9aa0a6", o: 0.55 }, person: { c: "#b9b7c6", rough: 0.8 },
   cable: { c: "#2b2d31" }, lvpanel: { c: "#c9cbcc", metal: 0.3 }, nimpsu: { c: "#c8322b", metal: 0.2 }, netpanel: { c: "#4b5563" },
-  feu: { c: "#e9e2c6" }, feuspare: { c: "#e9e2c6", o: 0.55 }, tcm: { c: "#ee8a1c" }, blank: { c: "#b9bdc2", metal: 0.4 },
+  feu: { c: "#e9e2c6" }, blank: { c: "#b9bdc2", metal: 0.4 },
+  tape: { c: "#1b1c1f", o: 0.42, rough: 0.9 }, bracket: { c: "#17181a", rough: 0.7 },
 };
 const LINE = { cable: "#2b2d31", gas: "#2e9e5b", gasret: "#a87a2a", copper: "#c07a43", net: "#2a78d6" };
 const matCache = new Map();
@@ -52,6 +53,87 @@ function material(key, colOverride, sel) {
     emissive: sel ? new THREE.Color(cssv("--accent") || "#2a78d6") : new THREE.Color(0), emissiveIntensity: sel ? 0.55 : 0 });
   matCache.set(k, m); return m;
 }
+
+// ------------------------------------------------------------------------------------------------ front panels
+// Front panels, screens, knobs, connectors and printed names drawn on a canvas and put on one face of a box (or around a
+// cylinder): detail for no extra geometry. A solid with f = {t: kind, n: text, side: "+x" | "-x"} gets one. Drawn in mm.
+const FACE = (() => {
+  const R = (c, x, y, w, h, f, st) => { c.fillStyle = f; c.fillRect(x, y, w, h); if (st) { c.strokeStyle = st; c.lineWidth = 0.6; c.strokeRect(x, y, w, h); } };
+  const C = (c, x, y, r, f, st) => { c.beginPath(); c.arc(x, y, r, 0, 7); c.fillStyle = f; c.fill(); if (st) { c.strokeStyle = st; c.lineWidth = r / 4; c.stroke(); } };
+  const T = (c, s, x, y, sz, col, al = "left", wt = "bold") => { c.font = `${wt} ${sz}px Arial, sans-serif`; c.fillStyle = col; c.textAlign = al; c.textBaseline = "middle"; c.fillText(s, x, y); };
+  const lemo = (c, x, y) => { C(c, x, y, 2.6, "#c9ccd0", "#6d7278"); C(c, x, y, 0.9, "#222"); };
+  const knob = (c, x, y, r) => { C(c, x, y, r, "#2a2c30", "#55585e"); c.strokeStyle = "#ddd"; c.lineWidth = r / 6; c.beginPath(); c.moveTo(x, y); c.lineTo(x + r * 0.6, y - r * 0.6); c.stroke(); };
+  const led = (c, x, y, col) => C(c, x, y, 1.4, col);
+  const disp = (c, x, y, w, h, txt, col = "#ff4a3d") => { R(c, x, y, w, h, "#101214", "#000"); T(c, txt, x + w - 2, y + h / 2 + 0.5, h * 0.72, col, "right", "bold"); };
+  const rj45 = (c, x, y) => { R(c, x, y, 12, 10, "#1b1d20", "#888"); R(c, x + 3, y + 6, 6, 3, "#5c6066"); };
+  const screws = (c, W, H) => { for (const x of [6, W - 6]) for (const y of [H / 2 - 18, H / 2 + 18]) if (y > 3 && y < H - 3) C(c, x, y, 1.6, "#9da3aa", "#666"); };
+  const D = {
+    lv(c, W, H, f) { R(c, 0, 0, W, H, "#cfd1d2"); screws(c, W, H); R(c, 18, 26, 14, 22, "#222"); T(c, "I/O", 25, 56, 6, "#333", "center");
+      T(c, "DELTA ELEKTRONIKA", 44, 14, 7, "#1f3d7a"); T(c, f.n || "SM 35-45", 44, 26, 11, "#222");
+      disp(c, 150, 24, 80, 30, "5.40"); disp(c, 255, 24, 80, 30, "31.2"); T(c, "V", 190, 62, 7, "#333", "center"); T(c, "A", 295, 62, 7, "#333", "center");
+      knob(c, 370, 40, 12); knob(c, 420, 40, 12); T(c, "VOLTAGE", 370, 62, 5, "#333", "center"); T(c, "CURRENT", 420, 62, 5, "#333", "center"); led(c, 455, 30, "#3c3"); },
+    nimpsu(c, W, H, f) { R(c, 0, 0, W, H, "#c8322b"); screws(c, W, H);
+      for (const x0 of [40, W - 40]) for (let r = 4; r < 30; r += 5) { c.strokeStyle = "#7d1a15"; c.lineWidth = 1.2; c.beginPath(); c.arc(x0, H / 2, r, 0, 7); c.stroke(); }
+      T(c, f.n || "NIM BIN POWER SUPPLY", W / 2, H / 2 - 10, 11, "#fff", "center"); T(c, "+6 V  −6 V  +12 V  −12 V  +24 V  −24 V", W / 2, H / 2 + 10, 7, "#ffe1dd", "center", "normal");
+      for (let i = 0; i < 6; i++) led(c, W / 2 - 75 + i * 30, H / 2 + 24, "#5f5"); },
+    net(c, W, H, f) { R(c, 0, 0, W, H, "#3f4651"); screws(c, W, H); T(c, f.n || "DREAM NETWORK", 18, H / 2, 8, "#e8edf3");
+      for (let i = 0; i < 8; i++) { rj45(c, 190 + i * 16, H / 2 - 5); led(c, 196 + i * 16, H / 2 - 9, "#3c3"); }
+      for (let i = 0; i < 2; i++) R(c, 340 + i * 22, H / 2 - 5, 18, 10, "#9aa0a8", "#555"); },
+    feu(c, W, H, f) { R(c, 0, 0, W, H, "#e9e2c6", "#9b947c"); T(c, "FEU", W / 2, 12, 7, "#333", "center"); T(c, f.n || "", W / 2, 21, 6, "#555", "center", "normal");
+      for (let i = 0; i < 4; i++) led(c, W / 2 - 6 + i * 4, 30, i ? "#3c3" : "#fc3");
+      for (let i = 0; i < 8; i++) { R(c, W / 2 - 7, 40 + i * 28, 14, 22, "#1d1f22", "#000"); R(c, W / 2 - 4, 42 + i * 28, 8, 18, "#3a3d42"); }
+      R(c, W / 2 - 6, H - 22, 12, 8, "#9aa0a8", "#555"); R(c, 2, H - 10, W - 4, 8, "#b23a2e"); },
+    ups(c, W, H, f) { R(c, 0, 0, W, H, "#202226"); screws(c, W, H); T(c, f.n || "UPS", 22, H / 2, 12, "#eee");
+      R(c, 200, H / 2 - 14, 70, 28, "#3a7bd5", "#000"); T(c, "230 V  41 %", 235, H / 2, 8, "#fff", "center"); for (let i = 0; i < 3; i++) C(c, 300 + i * 18, H / 2, 5, "#3b3e44", "#888"); },
+    pdu(c, W, H, f) { R(c, 0, 0, W, H, "#1f2124"); screws(c, W, H); T(c, f.n || "PDU", 20, H / 2, 10, "#eee");
+      for (let i = 0; i < 8; i++) { R(c, 90 + i * 44, H / 2 - 15, 30, 30, "#0e0f11", "#666"); C(c, 99 + i * 44, H / 2, 2.4, "#555"); C(c, 111 + i * 44, H / 2, 2.4, "#555"); led(c, 105 + i * 44, H / 2 - 20, "#3c3"); } },
+    vme(c, W, H, f) { R(c, 0, 0, W, H, "#2c3036"); R(c, 0, 0, W, 22, "#3b4048"); T(c, f.n || "CAEN VME8004B", 14, 11, 9, "#eee");
+      for (let i = 0; i < 21; i++) R(c, 12 + i * 21.5, 26, 20.5, H - 58, "#3a3f46", "#23262a");
+      R(c, 12, 26, 20.5, H - 58, "#2b5fa8", "#123"); T(c, "V1742", 22, 36, 5, "#fff", "center");
+      for (let i = 0; i < 32; i++) C(c, 17 + (i % 2) * 10, 48 + Math.floor(i / 2) * 11, 2.2, "#d8b65a");
+      R(c, 0, H - 30, W, 30, "#1c1f23"); for (let i = 0; i < 6; i++) C(c, 60 + i * 72, H - 15, 11, "#2b2e33", "#555"); },
+    pc(c, W, H, f) { R(c, 0, 0, W, H, "#1d1f22"); screws(c, W, H); T(c, f.n || "DAQ PC", 24, 22, 12, "#eee");
+      for (let i = 0; i < 4; i++) R(c, 220 + i * 60, 30, 54, 110, "#2b2e33", "#555"); C(c, 60, 120, 9, "#2b2e33", "#3c3"); R(c, 120, 110, 40, 8, "#111", "#555"); },
+    switch(c, W, H, f) { R(c, 0, 0, W, H, "#26292e"); screws(c, W, H); T(c, f.n || "SWITCH", 18, H / 2, 8, "#eee");
+      for (let i = 0; i < 24; i++) { const x = 110 + (i >> 1) * 16, y = i % 2 ? H / 2 + 1 : H / 2 - 13; rj45(c, x, y); } for (let i = 0; i < 4; i++) R(c, 320 + i * 22, H / 2 - 6, 18, 12, "#9aa0a8", "#555"); },
+    shelf(c, W, H, f) { R(c, 0, 0, W, H, "#8a8f96"); const parts = (f.n || "").split("|"), w = W / parts.length;
+      parts.forEach((p, i) => { R(c, i * w + 8, 14, w - 16, H - 22, "#e8e9eb", "#555"); T(c, p, i * w + w / 2, H / 2 - 4, 9, "#222", "center"); knob(c, i * w + w / 2 - 20, H / 2 + 22, 6); disp(c, i * w + w / 2, H / 2 + 15, 34, 14, "0.00", "#4f4"); }); },
+    n1081b(c, W, H, f) { R(c, 0, 0, W, H, "#2b2f35", "#111"); T(c, "N1081B", W / 2, 9, 7, "#fff", "center"); R(c, 6, 16, W - 12, 26, "#1e4f8a", "#000"); T(c, "4 × logic", W / 2, 29, 5, "#cfe3ff", "center", "normal");
+      for (let s = 0; s < 4; s++) { R(c, 4, 48 + s * 42, W - 8, 38, "#353a41", ["#d33", "#3a3", "#36c", "#ca3"][s]); for (let i = 0; i < 8; i++) lemo(c, 12 + (i % 4) * 13.5, 58 + s * 42 + Math.floor(i / 4) * 16); }
+      R(c, W / 2 - 8, H - 12, 16, 7, "#9aa0a8", "#555"); },
+    n93b(c, W, H, f) { R(c, 0, 0, W, H, "#cfd2d6", "#888"); T(c, "N93B", W / 2, 9, 6, "#222", "center"); for (let s = 0; s < 2; s++) { const y = 22 + s * 100; knob(c, W / 2, y + 8, 6); knob(c, W / 2, y + 26, 4); for (let i = 0; i < 4; i++) lemo(c, W / 2, y + 44 + i * 12); led(c, W / 2, y + 92, "#fc3"); } },
+    "428f"(c, W, H, f) { R(c, 0, 0, W, H, "#cfd2d6", "#888"); T(c, "428F", W / 2, 9, 6, "#222", "center"); for (let s = 0; s < 4; s++) { R(c, 3, 18 + s * 50, W - 6, 46, "#c2c6cb", "#999"); for (let i = 0; i < 6; i++) lemo(c, W / 2 + (i % 2 ? 6 : -6), 26 + s * 50 + Math.floor(i / 2) * 14); } },
+    n1470(c, W, H, f) { R(c, 0, 0, W, H, "#e3c766", "#8a7530"); T(c, "N1470", W / 2, 9, 7, "#222", "center"); disp(c, 6, 16, W - 12, 22, "1500 V", "#7f7"); knob(c, W / 2, 54, 7);
+      for (let i = 0; i < 4; i++) { C(c, W / 2, 80 + i * 32, 7, "#d6d6d6", "#c33"); C(c, W / 2, 80 + i * 32, 2.4, "#333"); led(c, W / 2 + 14, 80 + i * 32, "#3c3"); } T(c, "SHV", W / 2, H - 10, 5, "#222", "center"); },
+    gaspanel(c, W, H, f) { R(c, 0, 0, W, H, "#ddd6c4", "#998"); T(c, f.n || "GAS PANEL", W / 2, 34, 30, "#333", "center");
+      T(c, "IN ← bottles", 40, 110, 20, "#2e7d4f"); T(c, "regulators", 40, 400, 20, "#555"); T(c, "flow, chambers A and B", 40, 560, 20, "#555"); T(c, "→ return / exhaust", 40, H - 50, 20, "#a87a2a"); },
+    bottle(c, W, H, f) { R(c, 0, 0, W, H, "#5d8a68"); R(c, 0, 0, W, 90, "#d8d8d8"); for (const x0 of [0, W / 2]) { R(c, x0 + 30, 300, W / 2 - 60, 260, "#f2f0e8", "#999");
+      T(c, "Ar / CO₂ / iC₄H₁₀", x0 + W / 4, 360, 30, "#222", "center"); T(c, "93 / 5 / 2", x0 + W / 4, 420, 36, "#222", "center"); T(c, "50 L · 107.5 bar", x0 + W / 4, 490, 22, "#444", "center", "normal"); } },
+  };
+  const cache = new Map();
+  return function tex(f, Wmm, Hmm) {
+    const key = JSON.stringify(f) + "|" + Wmm + "|" + Hmm; if (cache.has(key)) return cache.get(key);
+    const k = Math.min(4, 1024 / Math.max(Wmm, Hmm)), cv = document.createElement("canvas");
+    cv.width = Math.max(4, Math.round(Wmm * k)); cv.height = Math.max(4, Math.round(Hmm * k));
+    const c = cv.getContext("2d"); c.scale(k, k);
+    (D[f.t] || ((c, W, H, f) => { R(c, 0, 0, W, H, "#9aa0a6", "#555"); T(c, f.n || f.t, W / 2, H / 2, Math.min(12, H / 3), "#111", "center"); }))(c, Wmm, Hmm, f);
+    const t = new THREE.CanvasTexture(cv); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4;
+    cache.set(key, t); return t;
+  };
+})();
+const faceMats = new Map();
+function faceMaterial(s, sel) {   // the material array of a solid with a face: the face drawn, the rest plain
+  const key = JSON.stringify(s.f) + "|" + (s.s || [s.r, s.L]).join(",") + "|" + (sel ? 1 : 0);
+  if (faceMats.has(key)) return faceMats.get(key);
+  const base = material(s.m, null, sel), em = sel ? new THREE.Color(cssv("--accent") || "#2a78d6") : new THREE.Color(0);
+  const fm = s.k === "cyl" ? new THREE.MeshStandardMaterial({ map: FACE(s.f, 2 * Math.PI * s.r, s.L), metalness: 0.3, roughness: 0.45, emissive: em, emissiveIntensity: sel ? 0.4 : 0 })
+    : new THREE.MeshStandardMaterial({ map: FACE(s.f, s.s[2], s.s[1]), metalness: 0.15, roughness: 0.6, emissive: em, emissiveIntensity: sel ? 0.4 : 0 });
+  let arr;
+  if (s.k === "cyl") arr = [fm, base, base];
+  else { arr = Array(6).fill(base); arr[s.f.side === "+x" ? 0 : 1] = fm; }
+  faceMats.set(key, arr); return arr;
+}
+const matOf = (s, mkey, col, sel) => s && s.f && !col ? faceMaterial(s, sel) : material(mkey, col, sel);
 
 // ------------------------------------------------------------------------------------------------ geometry
 const SWAP = new THREE.Matrix4().set(0, 0, 1, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 1); // (sx, sy, ez) -> (ez, sx, sy)
@@ -102,7 +184,7 @@ function addSolids(g, parent, arm) {
   const holder = new THREE.Group(); holder.userData = { gid: g.id, arm, layer: g.layer || 0 };
   for (const s of g.solids) {
     if (s.k === "person") { const p = personGroup(s); p.traverse(o => { if (o.isMesh) { o.userData = { gid: g.id, arm, mkey: "person" }; meshes.push(o); } }); holder.add(p); continue; }
-    const geo = geomOf(s), mesh = new THREE.Mesh(geo, material(s.m));
+    const geo = geomOf(s), mesh = new THREE.Mesh(geo, matOf(s, s.m, null, false));
     if (!geo.userData.abs) mesh.position.copy(V(s.c));
     mesh.userData = { gid: g.id, arm, mkey: s.m, solid: s };
     const op = (LOOK[s.m] || {}).o; mesh.castShadow = op == null || op > 0.5; mesh.receiveShadow = true;
@@ -186,7 +268,7 @@ function colorFor(g, arm) {
 function recolor() {
   for (const m of meshes) {
     const g = GROUP[m.userData.gid], on = sel && !sel.route && sel.g === g.id && (!sel.arm || !m.userData.arm || sel.arm === m.userData.arm);
-    m.material = material(m.userData.mkey, colorFor(g, m.userData.arm), on);
+    m.material = matOf(m.userData.solid, m.userData.mkey, colorFor(g, m.userData.arm), on);
   }
   for (const h of [...lab.children, ...rollG.children, ...arms.A.children, ...arms.B.children]) {
     const g = h.userData && GROUP[h.userData.gid]; if (g) h.visible = !hiddenSec.has(g.sec);
@@ -484,7 +566,7 @@ window.M3 = {
   hide() { visible = false; const tip = document.getElementById("tip"); if (tip) tip.style.display = "none"; },
   refresh() { if (!inited) return; if (builtCfg !== cfg) { builtCfg = cfg; sel = null; build(); } renderTop(); renderPanel(); },
   panel() { renderPanel(); },
-  theme() { if (inited) { themeColors(scene.userData.floor, scene.userData.grid); matCache.clear(); recolor(); } },
+  theme() { if (inited) { themeColors(scene.userData.floor, scene.userData.grid); matCache.clear(); faceMats.clear(); recolor(); } },
   has(id) { return M.groups.some(g => itemsOf(g).includes(id)) || M.routes.some(r => r.items.includes(id)); },
   focusItem(id) {
     const g = M.groups.find(g => inCfg(g) && itemsOf(g).includes(id) && g.frame === "lab") || M.groups.find(g => inCfg(g) && itemsOf(g).includes(id));
