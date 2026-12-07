@@ -280,7 +280,7 @@ mark { background: var(--warn-wash); color: inherit; border-radius: 3px; }
 .m3box { background: var(--surface); border: 1px solid var(--grid); border-radius: 12px; overflow: hidden; position: relative; }
 #m3canvas { position: relative; height: min(74vh, 760px); min-height: 420px; }
 #m3canvas canvas { display: block; touch-action: none; }
-.m3labels { position: absolute; inset: 0; pointer-events: none; }
+.m3labels { position: absolute; inset: 0; pointer-events: none; z-index: 1; }
 .lbl3 { font-size: 12px; font-weight: 600; color: var(--ink); background: color-mix(in srgb, var(--surface) 80%, transparent); border: 1px solid var(--grid); border-radius: 6px; padding: 0 6px; white-space: nowrap; }
 .lbl3.arm { font-size: 13px; color: var(--accent); }
 #m3load { position: absolute; inset: 0; display: grid; place-items: center; color: var(--muted); font-size: 14px; }
@@ -304,6 +304,49 @@ mark { background: var(--warn-wash); color: inherit; border-radius: 3px; }
 .m3toplist li { display: flex; justify-content: space-between; gap: 8px; padding: 1px 0; }
 .m3toplist i { display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 6px; vertical-align: -1px; }
 @media (max-width: 900px) { .m3grid { grid-template-columns: 1fr; } #m3canvas { height: 62vh; } }
+/* 3D model: navigation drawn over the viewer (model3d.js addHud) */
+.m3hud { position: absolute; z-index: 3; display: flex; gap: 6px; pointer-events: none; }
+.m3hud > * { pointer-events: auto; }
+.m3hud.tr { top: 10px; right: 10px; }
+.m3hud.br { bottom: 10px; right: 10px; }
+.m3hud.bl { bottom: 8px; left: 8px; }
+.m3glass { background: color-mix(in srgb, var(--surface) 82%, transparent); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); border: 1px solid var(--grid); border-radius: 10px; box-shadow: 0 2px 12px var(--ring); }
+.m3ib { width: 34px; height: 34px; display: inline-grid; place-items: center; border: 1px solid var(--grid); border-radius: 9px; background: color-mix(in srgb, var(--surface) 82%, transparent); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); color: var(--ink-2); font-size: 16px; line-height: 1; cursor: pointer; padding: 0; user-select: none; -webkit-user-select: none; touch-action: none; }
+.m3ib:hover { color: var(--ink); border-color: var(--accent); }
+.m3ib[aria-pressed="true"] { background: var(--accent-wash); color: var(--ink); }
+.m3pad { display: grid; grid-template-columns: repeat(3, 30px); grid-template-rows: repeat(3, 30px); gap: 3px; padding: 5px; }
+.m3pad .m3ib { width: 30px; height: 30px; font-size: 14px; border-radius: 7px; }
+.m3zoom { display: flex; flex-direction: column; gap: 3px; padding: 5px; justify-content: center; }
+.m3zoom .m3ib { width: 30px; height: 30px; font-size: 15px; border-radius: 7px; }
+#m3gizmo { display: block; width: 96px; height: 96px; cursor: pointer; border-radius: 50%; }
+.m3help { position: absolute; z-index: 6; top: 52px; right: 10px; width: min(400px, calc(100% - 20px)); max-height: calc(100% - 64px); overflow: auto; padding: 10px 14px; font-size: 12.5px; display: none; }
+.m3help.on { display: block; }
+.m3help h4 { margin: 0 0 6px; font-size: 13px; }
+.m3help table { border-collapse: collapse; width: 100%; margin: 0; } .m3help td { padding: 2px 6px; vertical-align: top; font-size: 12.5px; border: 0; width: auto; }
+.m3help td:first-child { white-space: nowrap; width: 1%; color: var(--ink); font-weight: 600; }
+.m3help kbd { font: 600 11.5px ui-monospace, monospace; display: inline-block; min-width: 1.4em; text-align: center; margin-right: 2px; border: 1px solid var(--grid); border-bottom-width: 2px; border-radius: 4px; padding: 0 4px; background: var(--panel); }
+.m3only-full { display: none !important; }
+/* Full screen: the viewer fills the window; the toolbar and the panel float over it and fold away */
+#p-model.m3full { position: fixed; inset: 0; z-index: 40; padding: 0; background: var(--surface); }
+#p-model.m3full .m3grid { display: block; height: 100%; }
+#p-model.m3full .m3grid > div:first-child, #p-model.m3full .m3box { height: 100%; border: 0; border-radius: 0; }
+#p-model.m3full #m3canvas { height: 100%; min-height: 0; }
+#p-model.m3full .m3foot { display: none; }
+#p-model.m3full .m3only-full { display: inline-grid !important; }
+#p-model.m3full #m3top { position: absolute; z-index: 5; top: 10px; left: 10px; max-width: calc(100% - var(--m3pw, 0px) - 200px); margin: 0; padding: 8px 10px; font-size: 13px;
+  background: color-mix(in srgb, var(--surface) 84%, transparent); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); border: 1px solid var(--grid); border-radius: 12px; box-shadow: 0 2px 14px var(--ring); }
+#p-model.m3full #m3panel { position: absolute; z-index: 5; top: 10px; right: 10px; bottom: 10px; width: 370px; max-height: none;
+  background: color-mix(in srgb, var(--surface) 88%, transparent); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); box-shadow: 0 2px 14px var(--ring); }
+#p-model.m3full { --m3pw: 380px; }
+#p-model.m3full.nopanel { --m3pw: 0px; }
+#p-model.m3full.nopanel #m3panel, #p-model.m3full.notop #m3top { display: none; }
+#p-model.m3full .m3hud.tr, #p-model.m3full .m3hud.br, #p-model.m3full .m3help { right: calc(var(--m3pw) + 10px); }
+@media (max-width: 760px) {
+  #p-model.m3full { --m3pw: 0px; }
+  #p-model.m3full #m3panel { top: auto; left: 8px; right: 8px; bottom: 8px; width: auto; max-height: 42vh; }
+  #p-model.m3full:not(.nopanel) .m3hud.br, #p-model.m3full:not(.nopanel) .m3hud.bl { bottom: calc(42vh + 16px); }
+  #p-model.m3full #m3top { max-height: 45vh; overflow: auto; }
+}
 </style>
 </head>
 <body>
@@ -333,7 +376,7 @@ mark { background: var(--warn-wash); color: inherit; border-radius: 3px; }
       <div><div class="m3box"><div id="m3canvas"><div id="m3load">Loading the 3D viewer…</div></div></div>
         <p class="small muted m3foot">Lab frame: the beam comes from the back (red dashed line) and stops in the target. The chambers, walls, bars and
           beam-line end are drawn at their real sizes; PMTs, racks, NIM modules and gas bottles at standard sizes; the stand, the panel, the housings
-          and every place in the hall are guesses (colour by "Size from" to see which). Double-click a part to zoom to it.</p></div>
+          and every place in the hall are guesses (colour by "Size from" to see which). Double-click a part to fly to it, or the floor to move there. The buttons in the corners give full screen, help and turning.</p></div>
       <div class="dvpanel" id="m3panel"></div>
     </div>
   </section>
