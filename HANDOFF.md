@@ -18,6 +18,8 @@ desk and the network run; measure the wall enclosure width; replace the guesses.
   section / status (worst item state) / where the size comes from, 4 views, labels, cables on/off, section toggles.
   A click opens the part's items (same item cards as the Detector view); "Show in 3D →" on every item that is drawn
   (Items tab detail and the Detector view panel). URL options: `?m3roll=1&m3col=status&m3view=side&m3explode=0.5&m3sel=gmon#model`.
+- Navigation and full screen (7 Dec, late): zoom towards the pointer, animated views, arrow keys / W A S D / Q E / +−, 1–7 views,
+  an on-screen pad, an axis gizmo, a ? help card; ⛶ or F fills the window with the toolbar and panel floating (`?m3full=1`).
 - Clearance check in both positions: rolling parts (arms + stand) against fixed parts with `clash=True`, on solid
   boxes (rings by radius); the floor; supports nearer than 27 cm to the target (the stand spec). Nothing collides now.
 - Checked in headless Chrome and with a Playwright script (walter's node_modules): no console errors; click, roll,
