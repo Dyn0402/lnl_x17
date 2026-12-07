@@ -27,7 +27,7 @@ from test_items_core import item, cable, cable_count, with_spares
 
 HERE = Path(__file__).resolve().parent
 OUT = HERE / "out"
-UPDATED = "2026-12-06"
+UPDATED = "2026-12-07"
 CHF = 1.07
 
 # The comment backend of the general budget page (x17_facility_search/budget/feedback_apps_script.gs). This page writes
@@ -239,12 +239,16 @@ item("mains", "power", "Mains distribution", spec="power strips and plug adapter
 
 # ==============================================================================================
 # 9. Gas supply, panel and lines
-item("gas_run", "gas", "Premix bottles for the LNL run", spec="Ar/CO₂/iC₄H₁₀ 93/5/2 (5.5 m³, CHF 547) or Ar/CH₄/CO₂ 93/5/2 (10 m³, CHF 582); non-flammable",
-     qty=3, unit="bottles", how="buy", org=STORE, frm="CERN gas store, shipped as ADR class 2.2; or an Italian supplier through LNL", who="Dylan / LNL", state="to order",
-     need="2027-06-01", hw="gas", lump=(1756, 1171, 2341), pconf="catalogue", basis="CERN store prices (gas/GAS_STUDY.md §10): 3 × CHF 547; low 2 bottles, high 4",
-     calc="2 chambers × 2–5 L/h = 4–10 L/h, × ~770 h of gas at LNL (14 June to mid-July) = 3–8 m³, + one day of flushing: 2 bottles of 5.5 m³ + 1 spare",
-     note="The gas is chosen after the bench test (M5). With the methane premix, 2 bottles of 10 m³ are enough.",
-     ask="Valve outlet and fill pressure of these two bottles (they decide the regulator)? May the bottles go to Italy? Does LNL stock an argon premix?")
+item("gas_run", "gas", "Premix bottles for the LNL run", spec="Ar/CO₂/iC₄H₁₀ 93/5/2, CERN store SCEM 61.03.05.309.8: 50 L at 107.5 bar, 5.5 m³, CHF 547; non-flammable",
+     qty=2, unit="bottles", how="buy", org=STORE, frm="CERN gas store, shipped as ADR class 2.2; or an Italian supplier through LNL", who="Dylan / LNL", state="to order",
+     need="2027-06-01", hw="gas", lump=(1171, 1171, 1756), pconf="catalogue",
+     basis="CERN store price (scrape of 29 Sep 2026; gas/GAS_STUDY.md §10): 2 × CHF 547 × 1.07; high 3 bottles. No supplier publishes a price for this mixture; "
+           "Air Liquide Germany lists P10 (a simpler mixture) at €584 net per 50 L bottle, so the CERN store is likely the cheapest source",
+     calc="2 chambers × 2–5 L/h = 4–10 L/h, × ~770 h of gas at LNL (14 June to mid-July) = 3–8 m³, + one day of flushing at 30 L/h (0.7 m³). "
+          "Central 3 L/h per chamber: 5.3 m³ = 1 bottle in use + 1 on the change-over side. High (5 L/h per chamber): 3 bottles",
+     note="Gas fixed to Ar/CO₂/iC₄H₁₀ 93/5/2 for the budget (Dylan, 7 Dec 2026). The methane premix Ar/CH₄/CO₂ 93/5/2 holds 10 m³ for CHF 582 "
+          "(half the price per m³) and stays the fallback if the bench test goes badly. The lead time is 35 working days: order by mid-April.",
+     ask="Valve outlet and fill pressure of the bottle (they decide the regulator)? May CERN-store bottles leave CERN, and is there a rental for the cylinder? Does LNL stock an argon premix?")
 item("gas_reg", "gas", "Two-stage pressure regulators", spec="outlet ~2 bar, high-pressure gauge port; inlet to match the bottle valve", qty=2, unit="regulators", how="buy", org=BUY,
      frm="to order", who="Dylan", state="to order", need="2027-04-01", hw="gas", each=(564, 500, 650), pconf="catalogue", basis="HPT601, £490 (budget/items.py gas)",
      calc="a change-over pair, so that a bottle can be swapped with the gas flowing", ask="Bottle valve outlet (above). Does LNL lend regulators?")
@@ -353,13 +357,14 @@ item("survey", "mech", "Survey of the arms and the target", spec="in the final o
 
 # ==============================================================================================
 # 13. Bench tests before the run
-item("gas_bench", "bench", "Premix bottles for the gas bench test", spec="one bottle of each candidate premix", qty=2, unit="bottles", how="buy", org=STORE,
-     frm="CERN gas store, or a French supplier through CEA", who="Dylan / Stephan", state="to order", need="2027-03-01", hw="gas", lump=(1208, 1100, 1300), pconf="catalogue",
-     basis="CHF 547 + CHF 582 (gas/GAS_STUDY.md §10)", note="Chamber A on cosmics in the two premixes, drift at 1000–1200 V (task M5). It decides the gas.",
-     ask="Can the CEA bench run our premix, and can CERN-store bottles go to Saclay? A regulator there?")
-item("gas_cosmic", "bench", "Gas for the cosmic bench and the full-chain test", spec="the chosen premix", qty=1, unit="bottle", how="buy", org=STORE, frm="CERN gas store, or CEA's own gas",
-     who="Dylan / Stephan", state="to decide", need="2027-04-01", hw="gas", lump=(585, 0, 1756), pconf="catalogue", basis="0 to 3 bottles at CHF 547",
-     note="Cosmic bench in April–May and the full chain from 17 May: ~1,600 h. Nothing to buy if CEA runs them on its own gas.", ask="Which gas runs on the CEA cosmic bench?")
+item("gas_bench", "bench", "Premix bottle for the CEA Saclay bench", spec="Ar/CO₂/iC₄H₁₀ 93/5/2 (5.5 m³, CHF 547), the same gas as the run", qty=1, unit="bottle", how="buy", org=STORE,
+     frm="CERN gas store, or a French supplier through CEA", who="Dylan / Stephan", state="to order", need="2027-03-01", hw="gas", lump=(585, 585, 1171), pconf="catalogue",
+     basis="CERN store price CHF 547 × 1.07 (gas/GAS_STUDY.md §10); high 2 bottles",
+     calc="the drift-HV check (~1 week) + the cosmic bench (April–May) + the full chain (17 May–11 June) on one bottle: 5.5 m³ lasts ~1,400 h at 2 chambers × 2 L/h. "
+          "Continuous flow from March to June (~2,400 h) would need a second bottle",
+     note="Replaces the two bench bottles (one per candidate gas) and the separate cosmic-bench gas (Dylan, 7 Dec 2026). Chamber A on cosmics with the drift at 1000–1200 V "
+          "(task M5), then the cosmic bench (M4) and the full chain (I1).",
+     ask="Can CERN-store bottles go to Saclay, or does CEA order it from its own supplier? A regulator for this bottle at CEA?")
 item("proto_bar", "bench", "Prototype acrylic bar", spec="18 × 55 × 8 cm (7.9 L), two PMTs", qty={L2: 1, L3: 1}, unit="bar", how="make", org=LNL, frm="as the production bars",
      who="Pierfrancesco", state="to make", need="2027-02-15", hw="ls", lump={L2: (550, 300, 800), L3: (0, 0, 0)}, pconf="guess", basis="no quote",
      note="Measures the light per MeV before the bars are built: target ≥ 10 pe/MeV with the two ends summed. With 3 bars per arm it becomes one of the six bars.")

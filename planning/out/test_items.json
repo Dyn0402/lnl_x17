@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-06",
+ "updated": "2026-12-07",
  "feedback_endpoint": "https://script.google.com/macros/s/AKfycby6urhEQy27p2JtRg2o4W60exJZgpk1ALF-YGcUrHJQE2rBKHbfvmI3SJwzo_kET3Gt/exec",
  "configs": [
   {
@@ -1969,9 +1969,9 @@
    "id": "gas_run",
    "sec": "gas",
    "name": "Premix bottles for the LNL run",
-   "spec": "Ar/CO₂/iC₄H₁₀ 93/5/2 (5.5 m³, CHF 547) or Ar/CH₄/CO₂ 93/5/2 (10 m³, CHF 582); non-flammable",
+   "spec": "Ar/CO₂/iC₄H₁₀ 93/5/2, CERN store SCEM 61.03.05.309.8: 50 L at 107.5 bar, 5.5 m³, CHF 547; non-flammable",
    "unit": "bottles",
-   "calc": "2 chambers × 2–5 L/h = 4–10 L/h, × ~770 h of gas at LNL (14 June to mid-July) = 3–8 m³, + one day of flushing: 2 bottles of 5.5 m³ + 1 spare",
+   "calc": "2 chambers × 2–5 L/h = 4–10 L/h, × ~770 h of gas at LNL (14 June to mid-July) = 3–8 m³, + one day of flushing at 30 L/h (0.7 m³). Central 3 L/h per chamber: 5.3 m³ = 1 bottle in use + 1 on the change-over side. High (5 L/h per chamber): 3 bottles",
    "how": "buy",
    "frm": "CERN gas store, shipped as ADR class 2.2; or an Italian supplier through LNL",
    "org": "CERN stores",
@@ -1980,36 +1980,36 @@
    "conf": "",
    "prio": "need",
    "pconf": "catalogue",
-   "basis": "CERN store prices (gas/GAS_STUDY.md §10): 3 × CHF 547; low 2 bottles, high 4",
+   "basis": "CERN store price (scrape of 29 Sep 2026; gas/GAS_STUDY.md §10): 2 × CHF 547 × 1.07; high 3 bottles. No supplier publishes a price for this mixture; Air Liquide Germany lists P10 (a simpler mixture) at €584 net per 50 L bottle, so the CERN store is likely the cheapest source",
    "fb_basis": "",
    "need": "2027-06-01",
    "hw": "gas",
-   "note": "The gas is chosen after the bench test (M5). With the methane premix, 2 bottles of 10 m³ are enough.",
-   "ask": "Valve outlet and fill pressure of these two bottles (they decide the regulator)? May the bottles go to Italy? Does LNL stock an argon premix?",
+   "note": "Gas fixed to Ar/CO₂/iC₄H₁₀ 93/5/2 for the budget (Dylan, 7 Dec 2026). The methane premix Ar/CH₄/CO₂ 93/5/2 holds 10 m³ for CHF 582 (half the price per m³) and stays the fallback if the bench test goes badly. The lead time is 35 working days: order by mid-April.",
+   "ask": "Valve outlet and fill pressure of the bottle (they decide the regulator)? May CERN-store bottles leave CERN, and is there a rental for the cylinder? Does LNL stock an argon premix?",
    "only": "",
    "per": {
     "plast": {
-     "qty": 3,
-     "n": 3,
-     "eur": 1756,
+     "qty": 2,
+     "n": 2,
+     "eur": 1171,
      "lo": 1171,
-     "hi": 2341,
+     "hi": 1756,
      "fallback": 0
     },
     "liq2": {
-     "qty": 3,
-     "n": 3,
-     "eur": 1756,
+     "qty": 2,
+     "n": 2,
+     "eur": 1171,
      "lo": 1171,
-     "hi": 2341,
+     "hi": 1756,
      "fallback": 0
     },
     "liq3": {
-     "qty": 3,
-     "n": 3,
-     "eur": 1756,
+     "qty": 2,
+     "n": 2,
+     "eur": 1171,
      "lo": 1171,
-     "hi": 2341,
+     "hi": 1756,
      "fallback": 0
     }
    }
@@ -3711,10 +3711,10 @@
   {
    "id": "gas_bench",
    "sec": "bench",
-   "name": "Premix bottles for the gas bench test",
-   "spec": "one bottle of each candidate premix",
-   "unit": "bottles",
-   "calc": "",
+   "name": "Premix bottle for the CEA Saclay bench",
+   "spec": "Ar/CO₂/iC₄H₁₀ 93/5/2 (5.5 m³, CHF 547), the same gas as the run",
+   "unit": "bottle",
+   "calc": "the drift-HV check (~1 week) + the cosmic bench (April–May) + the full chain (17 May–11 June) on one bottle: 5.5 m³ lasts ~1,400 h at 2 chambers × 2 L/h. Continuous flow from March to June (~2,400 h) would need a second bottle",
    "how": "buy",
    "frm": "CERN gas store, or a French supplier through CEA",
    "org": "CERN stores",
@@ -3723,85 +3723,36 @@
    "conf": "",
    "prio": "need",
    "pconf": "catalogue",
-   "basis": "CHF 547 + CHF 582 (gas/GAS_STUDY.md §10)",
+   "basis": "CERN store price CHF 547 × 1.07 (gas/GAS_STUDY.md §10); high 2 bottles",
    "fb_basis": "",
    "need": "2027-03-01",
    "hw": "gas",
-   "note": "Chamber A on cosmics in the two premixes, drift at 1000–1200 V (task M5). It decides the gas.",
-   "ask": "Can the CEA bench run our premix, and can CERN-store bottles go to Saclay? A regulator there?",
-   "only": "",
-   "per": {
-    "plast": {
-     "qty": 2,
-     "n": 2,
-     "eur": 1208,
-     "lo": 1100,
-     "hi": 1300,
-     "fallback": 0
-    },
-    "liq2": {
-     "qty": 2,
-     "n": 2,
-     "eur": 1208,
-     "lo": 1100,
-     "hi": 1300,
-     "fallback": 0
-    },
-    "liq3": {
-     "qty": 2,
-     "n": 2,
-     "eur": 1208,
-     "lo": 1100,
-     "hi": 1300,
-     "fallback": 0
-    }
-   }
-  },
-  {
-   "id": "gas_cosmic",
-   "sec": "bench",
-   "name": "Gas for the cosmic bench and the full-chain test",
-   "spec": "the chosen premix",
-   "unit": "bottle",
-   "calc": "",
-   "how": "buy",
-   "frm": "CERN gas store, or CEA's own gas",
-   "org": "CERN stores",
-   "who": "Dylan / Stephan",
-   "state": "to decide",
-   "conf": "",
-   "prio": "need",
-   "pconf": "catalogue",
-   "basis": "0 to 3 bottles at CHF 547",
-   "fb_basis": "",
-   "need": "2027-04-01",
-   "hw": "gas",
-   "note": "Cosmic bench in April–May and the full chain from 17 May: ~1,600 h. Nothing to buy if CEA runs them on its own gas.",
-   "ask": "Which gas runs on the CEA cosmic bench?",
+   "note": "Replaces the two bench bottles (one per candidate gas) and the separate cosmic-bench gas (Dylan, 7 Dec 2026). Chamber A on cosmics with the drift at 1000–1200 V (task M5), then the cosmic bench (M4) and the full chain (I1).",
+   "ask": "Can CERN-store bottles go to Saclay, or does CEA order it from its own supplier? A regulator for this bottle at CEA?",
    "only": "",
    "per": {
     "plast": {
      "qty": 1,
      "n": 1,
      "eur": 585,
-     "lo": 0,
-     "hi": 1756,
+     "lo": 585,
+     "hi": 1171,
      "fallback": 0
     },
     "liq2": {
      "qty": 1,
      "n": 1,
      "eur": 585,
-     "lo": 0,
-     "hi": 1756,
+     "lo": 585,
+     "hi": 1171,
      "fallback": 0
     },
     "liq3": {
      "qty": 1,
      "n": 1,
      "eur": 585,
-     "lo": 0,
-     "hi": 1756,
+     "lo": 585,
+     "hi": 1171,
      "fallback": 0
     }
    }

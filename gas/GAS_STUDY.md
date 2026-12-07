@@ -237,6 +237,14 @@ What this shows:
   `mixtures.py`, together with two ethane mixtures (Ar/CO₂/C₂H₆ 93/5/2 and 92/4/4). The ethane T_ci of 7.6 % is
   recalled, not read from the standard **(check ISO 10156 Table 2)**.
 
+**Price check and budget choice (added 2026-12-07).** For the budget we assume Ar/CO₂/iC₄H₁₀ 93/5/2 (Dylan, 7 Dec).
+We searched for a supplier price outside CERN. No supplier publishes a price for this ternary mixture, so it is a quote
+request **(ask)**. The closest public price is Air Liquide Germany's P10 (Ar/CH₄ 90/10), at €584 net for a 50 L bottle
+of 10.8 m³. A mixture with isobutane is filled to a lower pressure, so it holds fewer m³ per bottle and is unlikely to be
+cheaper. For this reason we keep the CERN store price, CHF 547 (≈ €585) for 5.5 m³, as the realistic price. The budget
+counts 2 bottles for the LNL run and 1 at CEA Saclay for the drift-HV check and the cosmic bench. The methane premix
+Ar/CH₄/CO₂ 93/5/2 costs about half as much per m³ (CHF 582 for 10 m³) and stays the fallback.
+
 ## 11. The drift voltage our chambers can hold (added 2026-11-26)
 
 `hv_history/HV_HISTORY.md` reads every CAEN monitor log on EOS (14,923 chamber sub-runs). The present chambers have

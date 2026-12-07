@@ -18,7 +18,7 @@ HERE = Path(__file__).resolve().parent
 OUT = HERE / "out"
 OUT.mkdir(exist_ok=True)
 
-UPDATED = "2026-12-06"
+UPDATED = "2026-12-07"
 DEADLINE = "2026-12-10T23:59:00+01:00"   # PAC proposal deadline, CET
 PAC = ("2027-01-25", "2027-01-29")
 
@@ -155,7 +155,7 @@ TASKS = [
     dict(id="M4", ws="mm", due="2027-05-14", who="Dylan", status="todo",
          t="Cosmic bench, 2 MM + DREAM: efficiency, segment angle (μ ≲ 3°), noise with B's existing M1s"),
     dict(id="M5", ws="mm", due="2027-04-30", who="Dylan", status="todo",
-         t="Gas choice (gas/GAS_STUDY.md §11–12, 27 Nov): bench test of chamber A on cosmics in the two CERN-store premixes, Ar/CO₂/iC₄H₁₀ 93/5/2 (in the proposal) and Ar/CH₄/CO₂ 93/5/2, with the drift at 1000–1200 V: drift HV hold and discharge rate, gain + spark scan, angle resolution and efficiency against the June 95/5 runs, with the water measured. Decide the gas from it; ~2 bottles, ~1 week (ask CEA)"),
+         t="Gas check (gas/GAS_STUDY.md §11–12; gas fixed to Ar/CO₂/iC₄H₁₀ 93/5/2 for the budget, 7 Dec): bench test of chamber A on cosmics at CEA in 93/5/2, with the drift at 1000–1200 V: drift HV hold and discharge rate, gain + spark scan, angle resolution and efficiency against the June 95/5 runs, with the water measured. Fall back to Ar/CH₄/CO₂ 93/5/2 only if 93/5/2 fails; 1 bottle, ~1 week, the same bottle then feeds the cosmic bench (ask CEA)"),
     # --- scint / trigger
     dict(id="S1", ws="scint", due="2027-01-31", who="Pierfrancesco", status="todo",
          t="Find PMTs: 8 × 2″ for the liquid bars (two by mid-February for the prototype bar), or 4 for the small plastics; ask who lent the n_TOF tubes (PF, 20 Nov: PMTs are short). Item list: lnl-test-items.html"),
@@ -350,9 +350,9 @@ HARDWARE = [
          who="Pierfrancesco", state="to ask", need="2027-04-01", b="If no HV loan from LNL: DT1471ET (Micromegas) + 3 × N1470 (PMTs)", place=["hv"], tasks=[],
          note="Micromegas: 2 drift channels, negative, 1000–1200 V, and 2 resistive-strip channels, positive, up to ~0.8 kV; the mesh is at ground (n_TOF run config; audit of 6 Dec, was '≤ 600 V, drift + mesh'). PMTs: one negative channel each (4, 8 or 12) + 1 for the γ monitor. Driven by caen_hv_py.", detail="SiPM bias from the walls' own supplies. CERN pool fallback (epool, 25 Nov 2026): CAEN N1470, 4 channels up to 8 kV, CEP-0422, 43.26 CHF/month, 15 in stock; N470 37.16 (21 in stock)."),
     # --- Gas & slow control
-    dict(id="gas", part="Gas: non-flammable argon premix bottles (Ar/CO₂/iC₄H₁₀ 93/5/2 or Ar/CH₄/CO₂ 93/5/2, CERN store), regulators, panel", qty="1 panel", grp="Gas & slow control", status="buy", org="purchase", src="to order (via LNL)",
+    dict(id="gas", part="Gas: non-flammable argon premix bottles (Ar/CO₂/iC₄H₁₀ 93/5/2, CERN store), regulators, panel", qty="1 panel", grp="Gas & slow control", status="buy", org="purchase", src="to order (via LNL)",
          who="Dylan / LNL", state="to order", need="2027-04-01", b="Gas: premix bottles (run and bench tests), regulators, flow controller, panel", place=["gas"], tasks=["L2"],
-         note="No mixer comes from n_TOF. Gas (gas/GAS_STUDY.md §10–12, 26–27 Nov): the chambers have held 1200 V on the drift (A on the bench, A and C at n_TOF), so the two non-flammable premixes in the CERN store bracket the choice at 1000–1200 V: Ar/CO₂/iC₄H₁₀ 93/5/2 (more quencher, less diffusion; named in the proposal) and Ar/CH₄/CO₂ 93/5/2 (steady v). Both need the water below 0.5 %. Until 26 Nov the plan was a low-quencher premix at ≤ 700 V; 95/5 is flammable. Final choice after the bench test (M5).",
+         note="No mixer comes from n_TOF. Gas (gas/GAS_STUDY.md §10–12, 26–27 Nov): the chambers have held 1200 V on the drift (A on the bench, A and C at n_TOF), so the two non-flammable premixes in the CERN store bracket the choice at 1000–1200 V: Ar/CO₂/iC₄H₁₀ 93/5/2 (more quencher, less diffusion; named in the proposal) and Ar/CH₄/CO₂ 93/5/2 (steady v). Both need the water below 0.5 %. 7 Dec (Dylan): the budget assumes 93/5/2, 2 bottles for the run and 1 at CEA Saclay (gas check + cosmic bench); the methane premix is the fallback. Until 26 Nov the plan was a low-quencher premix at ≤ 700 V; 95/5 is flammable. Final choice after the bench test (M5).",
          detail="Non-flammable (ISO 10156): no flammable-gas file, ADR class 2.2 shipping. Bottles in the hall still need the safety file (L2). Flow high enough to flush water; the water level matters more than the mixture (GAS_STUDY.md §6)."),
     dict(id="gaslines", part="Low-permeation gas lines", qty="2 arms", grp="Gas & slow control", status="buy", org="purchase", src="to order",
          who="Dylan", state="to order", need="2027-04-01", b="Low-permeation gas lines", place=["gaslines"], tasks=[],
