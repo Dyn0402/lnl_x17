@@ -1,5 +1,38 @@
 # Handoff
 
+## The gas system for the budget — updated 2026-12-07 (dylan-MS-7C84)
+
+**Resume:** gas system set for the budget (7 Dec, Dylan's choices). Next: ask LNL for the regulators, the table and the
+exhaust point; ask CEA (Stephan) which flow controller and bubbler can travel; decide on a spare sensor module.
+
+**Decided (Dylan, 7 Dec), in `planning/test_items.py` section 9 and `sc_cells`:**
+- Chain: 2 premix bottles → a regulator on each bottle (**borrowed from LNL**) → 6 mm low-permeation tube → **analog flow
+  controller borrowed from CEA** → gas sensor 1 → chamber A → gas sensor 2 (A's outlet) → chamber B → gas sensor 3
+  (B's outlet) → **oil bubbler borrowed from CEA** → exhaust. Chambers **in series** for now.
+- **No dryer** (most water comes in through the mylar windows); the dryer, its particle filter, the pigtails and the
+  panel's ball valves are gone. No copper: every line is 6 mm Synflex-type tube.
+- **3 gas sensor modules** (gas_analyzer, the repo is private: lnl_x17 is public, so only the function and the cost are
+  written here): ~€230 of parts per module (est.) + €65 readout adapter/supply/cables, × 1.5 safety factor = **€1,150**
+  (650–1,500). Replaces the SHT85 cells (€375) and the per-chamber flow sensors.
+- **Tube: 100 m** of 6 mm, enough for the final experiment (four chambers in parallel ~80 m + 20 %); the test uses ~30 m.
+  Fittings recounted for the series layout: 25 × €8.
+- **Upgrades** (new plan.py line `gasup`, low tier, €3.3k): two-inlet change-over regulator (€1.1k, estimate, no quote),
+  electronic MFC (€1.2k) + supply + flush bypass, logged bottle gauges (€400), parallel feeds (needle valve + rotameter
+  per chamber), relief bubbler on the inlet. O₂ cell stays an upgrade (slowup).
+- Gas + slow-control cash (liquid, 2 bars), needed: **€7.5k → €3.6k** (3.0–5.5k): bottles €1,756 (run + CEA bench),
+  lines €470, modules + logger €1,400, leak kit €20. If the three loans fall through: +€1.4k. Whole test needed: €27.0k → €23.1k.
+- 3D model (`planning/model3d.py`): the panel is replaced by a **gas table** (flow controller, sensor 1, bubbler), the
+  regulators sit on the bottles, sensors 2 and 3 on the chamber outlets, routes bottle → table → A → B → table → vent,
+  and the vent is labelled **"Gas exhaust"**. View button "Gas table". Clearance check clean in all 6 states; no console errors.
+
+**Open / for Dylan:**
+- The relief bubbler on the inlet is now an upgrade. In series the whole flow builds up in A if a valve after B is shut;
+  it is cheap (€100) and protects the windows, so it may belong in the needed list.
+- In series B gets A's water; the bottle count assumes twice the per-chamber flow (4–10 L/h) to compensate, so the gas
+  use is unchanged (2 bottles, high 3).
+- Not changed: `x17_facility_search/slow_control/GAS_PANEL.md` still describes parallel feeds and a dryer (a design note),
+  and `gas/GAS_STUDY.md` §6 recommendations still list a dryer.
+
 ## The 3D model of the two-arm test — updated 2026-12-07 (dylan-MS-7C84)
 
 **Resume:** 3D model live (7 Dec late: Total War navigation, full screen, gas blue/yellow, rack panels fixed). Next: ask LNL about

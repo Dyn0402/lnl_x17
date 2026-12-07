@@ -734,7 +734,7 @@
    "due": "2027-04-30",
    "who": "Pierfrancesco",
    "status": "todo",
-   "t": "Safety file: non-flammable argon premix bottles in the hall (ISO 10156; the 95/5 plan was flammable), gas panel, exhaust, O₂-deficiency check (gas/GAS_STUDY.md §2)"
+   "t": "Safety file: non-flammable argon premix bottles in the hall (ISO 10156; the 95/5 plan was flammable), gas table, exhaust, O₂-deficiency check (gas/GAS_STUDY.md §2)"
   },
   {
    "id": "L3",
@@ -1767,8 +1767,8 @@
   },
   {
    "id": "gas",
-   "part": "Gas: non-flammable argon premix bottles (Ar/CO₂/iC₄H₁₀ 93/5/2, CERN store), regulators, panel",
-   "qty": "1 panel",
+   "part": "Gas: non-flammable argon premix bottles (Ar/CO₂/iC₄H₁₀ 93/5/2, CERN store); regulators, flow controller, bubbler borrowed",
+   "qty": "3 bottles",
    "grp": "Gas & slow control",
    "status": "buy",
    "org": "purchase",
@@ -1776,27 +1776,53 @@
    "who": "Dylan / LNL",
    "state": "to order",
    "need": "2027-04-01",
-   "b": "Gas: premix bottles (run and bench tests), regulators, flow controller, panel",
+   "b": "Gas: premix bottles (run and bench test), leak kit",
    "place": [
     "gas"
    ],
    "tasks": [
     "L2"
    ],
-   "note": "No mixer comes from n_TOF. Gas (gas/GAS_STUDY.md §10–12, 26–27 Nov): the chambers have held 1200 V on the drift (A on the bench, A and C at n_TOF), so the two non-flammable premixes in the CERN store bracket the choice at 1000–1200 V: Ar/CO₂/iC₄H₁₀ 93/5/2 (more quencher, less diffusion; named in the proposal) and Ar/CH₄/CO₂ 93/5/2 (steady v). Both need the water below 0.5 %. 7 Dec (Dylan): the budget assumes 93/5/2, 2 bottles for the run and 1 at CEA Saclay (gas check + cosmic bench); the methane premix is the fallback. Until 26 Nov the plan was a low-quencher premix at ≤ 700 V; 95/5 is flammable. Final choice after the bench test (M5).",
-   "detail": "Non-flammable (ISO 10156): no flammable-gas file, ADR class 2.2 shipping. Bottles in the hall still need the safety file (L2). Flow high enough to flush water; the water level matters more than the mixture (GAS_STUDY.md §6).",
-   "cash": 6476,
+   "note": "The gas system of the test (Dylan, 7 Dec): bottle → regulator on the bottle (borrowed from LNL) → analog flow controller (borrowed from CEA Saclay) → gas sensor → chamber A → gas sensor → chamber B → gas sensor → oil bubbler (borrowed from CEA) → exhaust. The chambers are fed in series, all lines in 6 mm low-permeation tube; the flow controller, the first sensor and the bubbler stand on a table. No dryer: most of the water comes in through the mylar windows. Gas (gas/GAS_STUDY.md §10–12, 26–27 Nov): the chambers have held 1200 V on the drift, so the two non-flammable premixes in the CERN store bracket the choice at 1000–1200 V: Ar/CO₂/iC₄H₁₀ 93/5/2 (more quencher, less diffusion; named in the proposal) and Ar/CH₄/CO₂ 93/5/2 (steady v). Both need the water below 0.5 %. The budget assumes 93/5/2, 2 bottles for the run and 1 at CEA Saclay (gas check + cosmic bench); the methane premix is the fallback. Final choice after the bench test (M5).",
+   "detail": "Non-flammable (ISO 10156): no flammable-gas file, ADR class 2.2 shipping. Bottles in the hall still need the safety file (L2). Flow high enough to flush water; the water level matters more than the mixture (GAS_STUDY.md §6). Upgrades in the line 'gasup'.",
+   "cash": 1776,
    "fallback": 0,
    "tier": "need",
    "inv": [],
-   "lo": 4946,
-   "hi": 9617,
-   "basis": "item list (2026-12-07), 15 lines: Premix bottles for the LNL run; Two-stage pressure regulators; Logged bottle-pressure gauges; Mass-flow controller; Needle valve and rotameter per chamber; Flushing bypass; Molecular-sieve dryer, type 3A; Bubblers; Leak-test kit; High-pressure pigtails with check valves; Isolation ball valves on the panel; Particle filter after the dryer; Supply and readout cable of the flow controller; Panel board, clips and labels; Premix bottle for the CEA Saclay bench. Before: items.py gas"
+   "lo": 1766,
+   "hi": 2967,
+   "basis": "item list (2026-12-07), 3 lines: Premix bottles for the LNL run; Leak-test kit; Premix bottle for the CEA Saclay bench. Before: items.py gas"
+  },
+  {
+   "id": "gasup",
+   "part": "Gas upgrades: change-over regulator, electronic flow controller, bottle gauges, relief bubbler, parallel feeds",
+   "qty": "1 set",
+   "grp": "Gas & slow control",
+   "status": "buy",
+   "org": "purchase",
+   "src": "to order",
+   "who": "Dylan",
+   "state": "to decide",
+   "need": "2027-04-01",
+   "b": "Gas upgrades: change-over regulator, electronic flow controller, bottle gauges, relief bubbler, parallel feeds",
+   "place": [
+    "gas"
+   ],
+   "tasks": [],
+   "note": "Optional (Dylan, 7 Dec): a two-inlet change-over regulator (swap bottles with the gas flowing), an electronic mass-flow controller (a very nice upgrade: set and log the flow from the PC) with its supply and flush bypass, logged bottle-pressure gauges, a relief bubbler on the inlet (protects the windows) and a needle valve + rotameter per chamber for parallel feeds.",
+   "detail": "planning/test_items.py gas_chg, gas_mfc, gas_mfcpsu, gas_bypass, gas_gauge, gas_relief, gas_rota.",
+   "cash": 3338,
+   "fallback": 0,
+   "tier": "low",
+   "inv": [],
+   "lo": 2080,
+   "hi": 5170,
+   "basis": "item list (2026-12-07), 7 lines: Two-inlet change-over regulator; Logged bottle-pressure gauges; Electronic mass-flow controller; Supply and readout cable of the flow controller; Flushing bypass; Parallel feeds: needle valve and rotameter per chamber; Relief bubbler on the inlet"
   },
   {
    "id": "gaslines",
-   "part": "Low-permeation gas lines",
-   "qty": "2 arms",
+   "part": "Low-permeation gas lines, 6 mm, enough for the final experiment",
+   "qty": "100 m + 25 fittings",
    "grp": "Gas & slow control",
    "status": "buy",
    "org": "purchase",
@@ -1809,26 +1835,26 @@
     "gaslines"
    ],
    "tasks": [],
-   "note": "Critical since 26 Nov (Synflex type or metal): at 0.5–1 % water no candidate gas is stable within the 700–800 V drift limit (gas/GAS_STUDY.md §6). n_TOF and the SPS ran with ~1.5 % water.",
+   "note": "Synflex-type aluminium-barrier tube, all lines 6 mm (Dylan, 7 Dec). Bought once for the final experiment (four chambers in parallel, ~80 m + 20 %); the test in series uses ~30 m. n_TOF and the SPS ran with ~1.5 % water.",
    "detail": "",
-   "cash": 440,
+   "cash": 470,
    "fallback": 0,
    "tier": "need",
    "inv": [],
-   "lo": 227,
-   "hi": 678,
-   "basis": "item list (2026-12-07), 3 lines: Low-permeation tube; Copper tube for the fixed runs; Compression fittings and short jumpers. Before: items.py gaslines; critical since 26 Nov (gas/GAS_STUDY.md §8)"
+   "lo": 345,
+   "hi": 750,
+   "basis": "item list (2026-12-07), 2 lines: Low-permeation tube, 6 mm; Compression fittings, 6 mm. Before: items.py gaslines; critical since 26 Nov (gas/GAS_STUDY.md §8)"
   },
   {
    "id": "slow",
-   "part": "Gas water and pressure cells + logger (slow control Tier 1)",
-   "qty": "3 cells, 1 logger",
+   "part": "Gas sensor modules + logger (slow control Tier 1)",
+   "qty": "3 modules, 1 logger",
    "grp": "Gas & slow control",
-   "status": "buy",
+   "status": "make",
    "org": "purchase",
-   "src": "to order",
+   "src": "our own build",
    "who": "Dylan",
-   "state": "to order",
+   "state": "to make",
    "need": "2027-03-01",
    "b": "Gas and environment sensors (slow control Tier 1)",
    "place": [
@@ -1838,15 +1864,15 @@
     "I1",
     "M5"
    ],
-   "note": "Critical since 6 Dec (was a low-budget upgrade): the water in the gas decides whether the chambers are stable (RISKS). SHT85 + BMP585 cells on the inlet and on each chamber outlet, a logger.",
-   "detail": "x17_facility_search slow_control/SENSOR_OPTIONS.md §6.",
-   "cash": 625,
+   "note": "Critical since 6 Dec: the water in the gas decides whether the chambers are stable (RISKS). Three of our gas sensor modules (water, pressure, temperature, flow): at the start, between A and B, and at the end (7 Dec). ~€1.15k with a 1.5 safety factor, and a logger.",
+   "detail": "test_items.py sc_cells; x17_facility_search slow_control/SENSOR_OPTIONS.md §6.",
+   "cash": 1400,
    "fallback": 0,
    "tier": "need",
    "inv": [],
-   "lo": 500,
-   "hi": 750,
-   "basis": "item list (2026-12-07), 2 lines: Sensor logger; Gas cells: water and pressure. Before: items.py slowctl"
+   "lo": 850,
+   "hi": 1800,
+   "basis": "item list (2026-12-07), 2 lines: Sensor logger; Gas sensor modules. Before: items.py slowctl"
   },
   {
    "id": "slowup",
@@ -1866,15 +1892,15 @@
    "tasks": [
     "I1"
    ],
-   "note": "Low-budget upgrade: hall T/p/RH, chamber Pt100s, flow per chamber, a CO₂-tolerant trace-oxygen cell, a humidity reference.",
+   "note": "Low-budget upgrade: hall T/p/RH, chamber Pt100s, a CO₂-tolerant trace-oxygen cell (a nice upgrade, not planned for now: 7 Dec), a humidity reference.",
    "detail": "x17_facility_search slow_control/SENSOR_OPTIONS.md §3, §6.",
-   "cash": 1550,
+   "cash": 1460,
    "fallback": 0,
    "tier": "low",
    "inv": [],
-   "lo": 1210,
-   "hi": 1930,
-   "basis": "item list (2026-12-07), 5 lines: Flow reading per chamber; Hall temperature, humidity and pressure; Chamber temperature; Trace-oxygen cell; Water reference. Before: slow_control/SENSOR_OPTIONS.md"
+   "lo": 1130,
+   "hi": 1810,
+   "basis": "item list (2026-12-07), 4 lines: Hall temperature, humidity and pressure; Chamber temperature; Trace-oxygen cell; Water reference. Before: slow_control/SENSOR_OPTIONS.md"
   },
   {
    "id": "tgt",
@@ -2092,7 +2118,7 @@
   {
    "id": "other_loan",
    "part": "Loan fallbacks of the item list not in the lines above",
-   "qty": "6 lines",
+   "qty": "9 lines",
    "grp": "Logistics",
    "status": "borrow",
    "org": "purchase",
@@ -2103,15 +2129,15 @@
    "b": "Loan fallbacks of the item list not in the lines above",
    "place": [],
    "tasks": [],
-   "note": "Items of the detailed list that have no line of their own here: FEU ↔ M1 signal cables; DAQ PC (DREAM and run control); Desk, monitors, keyboard and chair for the DAQ PC; SiPM bias supply; Fast-closing valve upstream of the target; LED pulser.",
+   "note": "Items of the detailed list that have no line of their own here: FEU ↔ M1 signal cables; DAQ PC (DREAM and run control); Desk, monitors, keyboard and chair for the DAQ PC; SiPM bias supply; Pressure regulators on the bottles; Analog flow controller; Oil bubbler on the exhaust; Fast-closing valve upstream of the target; LED pulser.",
    "detail": "planning/test_items.py",
    "cash": 0,
-   "fallback": 27450,
+   "fallback": 28842,
    "tier": "loan",
    "inv": [],
-   "lo": 27450,
-   "hi": 27450,
-   "basis": "item list (2026-12-07), 6 lines: FEU ↔ M1 signal cables; DAQ PC (DREAM and run control); Desk, monitors, keyboard and chair for the DAQ PC; SiPM bias supply; Fast-closing valve upstream of the target; LED pulser"
+   "lo": 28842,
+   "hi": 28842,
+   "basis": "item list (2026-12-07), 9 lines: FEU ↔ M1 signal cables; DAQ PC (DREAM and run control); Desk, monitors, keyboard and chair for the DAQ PC; SiPM bias supply; Pressure regulators on the bottles; Analog flow controller; Oil bubbler on the exhaust; Fast-closing valve upstream of the target; LED pulser"
   }
  ],
  "budget": [
@@ -2124,12 +2150,20 @@
    "tier": "need"
   },
   {
-   "item": "Gas: premix bottles (run and bench tests), regulators, flow controller, panel",
-   "c": 6476,
-   "lo": 4946,
-   "hi": 9617,
-   "basis": "item list (2026-12-07), 15 lines: Premix bottles for the LNL run; Two-stage pressure regulators; Logged bottle-pressure gauges; Mass-flow controller; Needle valve and rotameter per chamber; Flushing bypass; Molecular-sieve dryer, type 3A; Bubblers; Leak-test kit; High-pressure pigtails with check valves; Isolation ball valves on the panel; Particle filter after the dryer; Supply and readout cable of the flow controller; Panel board, clips and labels; Premix bottle for the CEA Saclay bench. Before: items.py gas",
+   "item": "Gas: premix bottles (run and bench test), leak kit",
+   "c": 1776,
+   "lo": 1766,
+   "hi": 2967,
+   "basis": "item list (2026-12-07), 3 lines: Premix bottles for the LNL run; Leak-test kit; Premix bottle for the CEA Saclay bench. Before: items.py gas",
    "tier": "need"
+  },
+  {
+   "item": "Gas upgrades: change-over regulator, electronic flow controller, bottle gauges, relief bubbler, parallel feeds",
+   "c": 3338,
+   "lo": 2080,
+   "hi": 5170,
+   "basis": "item list (2026-12-07), 7 lines: Two-inlet change-over regulator; Logged bottle-pressure gauges; Electronic mass-flow controller; Supply and readout cable of the flow controller; Flushing bypass; Parallel feeds: needle valve and rotameter per chamber; Relief bubbler on the inlet",
+   "tier": "low"
   },
   {
    "item": "CERN pool rental fee: 5 N1081B, N93B, FIFOs, 2 NIM bins, LV, γ-monitor digitizer",
@@ -2165,26 +2199,26 @@
   },
   {
    "item": "Low-permeation gas lines",
-   "c": 440,
-   "lo": 227,
-   "hi": 678,
-   "basis": "item list (2026-12-07), 3 lines: Low-permeation tube; Copper tube for the fixed runs; Compression fittings and short jumpers. Before: items.py gaslines; critical since 26 Nov (gas/GAS_STUDY.md §8)",
+   "c": 470,
+   "lo": 345,
+   "hi": 750,
+   "basis": "item list (2026-12-07), 2 lines: Low-permeation tube, 6 mm; Compression fittings, 6 mm. Before: items.py gaslines; critical since 26 Nov (gas/GAS_STUDY.md §8)",
    "tier": "need"
   },
   {
    "item": "Gas and environment sensors (slow control Tier 1)",
-   "c": 625,
-   "lo": 500,
-   "hi": 750,
-   "basis": "item list (2026-12-07), 2 lines: Sensor logger; Gas cells: water and pressure. Before: items.py slowctl",
+   "c": 1400,
+   "lo": 850,
+   "hi": 1800,
+   "basis": "item list (2026-12-07), 2 lines: Sensor logger; Gas sensor modules. Before: items.py slowctl",
    "tier": "need"
   },
   {
    "item": "Hall and chamber sensors, O₂ cell, water reference",
-   "c": 1550,
-   "lo": 1210,
-   "hi": 1930,
-   "basis": "item list (2026-12-07), 5 lines: Flow reading per chamber; Hall temperature, humidity and pressure; Chamber temperature; Trace-oxygen cell; Water reference. Before: slow_control/SENSOR_OPTIONS.md",
+   "c": 1460,
+   "lo": 1130,
+   "hi": 1810,
+   "basis": "item list (2026-12-07), 4 lines: Hall temperature, humidity and pressure; Chamber temperature; Trace-oxygen cell; Water reference. Before: slow_control/SENSOR_OPTIONS.md",
    "tier": "low"
   },
   {
@@ -2324,10 +2358,10 @@
   {
    "item": "Loan fallbacks of the item list not in the lines above",
    "tier": "loan",
-   "c": 27450,
-   "lo": 27450,
-   "hi": 27450,
-   "basis": "item list (2026-12-07), 6 lines: FEU ↔ M1 signal cables; DAQ PC (DREAM and run control); Desk, monitors, keyboard and chair for the DAQ PC; SiPM bias supply; Fast-closing valve upstream of the target; LED pulser"
+   "c": 28842,
+   "lo": 28842,
+   "hi": 28842,
+   "basis": "item list (2026-12-07), 9 lines: FEU ↔ M1 signal cables; DAQ PC (DREAM and run control); Desk, monitors, keyboard and chair for the DAQ PC; SiPM bias supply; Pressure regulators on the bottles; Analog flow controller; Oil bubbler on the exhaust; Fast-closing valve upstream of the target; LED pulser"
   }
  ],
  "loan_conf": [
@@ -2440,7 +2474,7 @@
    "r": "Drift cathodes do not hold the field the gas needs (A sparked at 800 V at n_TOF), or water in the gas above 0.5 %",
    "l": "med",
    "i": "med",
-   "m": "The chambers held 1200 V on the drift in June–July 2026 (GAS_STUDY.md §11); at n_TOF the drift discharged only in the least quenched gas (95/5), so we keep ≥ 5 % quencher and test the drift to 1200 V on the bench in each candidate (M5). At 700 V (the old design limit) the store premixes are too slow. Low-permeation lines, a dryer and a water sensor are critical: above 0.5 % water no gas keeps v steady, so v is then calibrated in situ from the cathode edge of the drift-time distribution."
+   "m": "The chambers held 1200 V on the drift in June–July 2026 (GAS_STUDY.md §11); at n_TOF the drift discharged only in the least quenched gas (95/5), so we keep ≥ 5 % quencher and test the drift to 1200 V on the bench in each candidate (M5). At 700 V (the old design limit) the store premixes are too slow. Low-permeation lines and the gas sensors (water at the start, between the chambers and at the end) are critical; no dryer, since most of the water comes in through the mylar windows (7 Dec): above 0.5 % water no gas keeps v steady, so v is then calibrated in situ from the cathode edge of the drift-time distribution."
   },
   {
    "r": "Micromegas B not repaired in time",

@@ -474,7 +474,7 @@ function renderPanel() {
     : "";
   P.innerHTML = `<h2>The set-up in 3D</h2>
     <p class="blurb">Every part of the test drawn at its size, in the hall. Click a part for its items. Drag to turn, scroll to zoom towards the pointer, right-drag to slide; W A S D move you, Q E rotate, C V tilt and Z X zoom, as in Total War, and the full-screen button (or M) fills the window. The ? button in the viewer lists every control.
-      Nothing here is a mechanical design: the stand, the rack and the gas panel are place-holders to see the space they need.</p>
+      Nothing here is a mechanical design: the stand, the rack and the gas table are place-holders to see the space they need.</p>
     <div class="dvstats"><div><div class="k">Needed</div><div class="v">${eur(s.need)}</div></div>
       <div><div class="k">Items drawn</div><div class="v">${cov.drawn.length}<span class="small muted" style="font-weight:400">/${cov.drawn.length + cov.missing.length}</span></div></div>
       <div><div class="k">Parts</div><div class="v">${M.groups.filter(inCfg).length}</div></div></div>
@@ -524,7 +524,7 @@ function renderTop() {
     <label class="small muted" title="Draw the other parts as faint outlines instead of hiding them"><input type="checkbox" data-m3faint ${faintRest ? "checked" : ""}> Others faint</label>
     <span class="m3br"></span>
     <label class="small muted m3rng">Explode <input type="range" min="0" max="1" step="0.01" value="${explode}" data-m3explode></label>
-    <span class="seg" role="group" aria-label="View">${[["iso", "3D"], ["beam", "Along the beam"], ["side", "Side"], ["top", "Top"], ["racks", "Racks"], ["gas", "Gas panel"], ["desk", "DAQ desk"], ["fit", "Fit"]].map(([v, l]) => `<button data-m3view="${v}">${l}</button>`).join("")}</span>
+    <span class="seg" role="group" aria-label="View">${[["iso", "3D"], ["beam", "Along the beam"], ["side", "Side"], ["top", "Top"], ["racks", "Racks"], ["gas", "Gas table"], ["desk", "DAQ desk"], ["fit", "Fit"]].map(([v, l]) => `<button data-m3view="${v}">${l}</button>`).join("")}</span>
     <label class="small muted"><input type="checkbox" data-m3labels ${showLabels ? "checked" : ""}> Labels</label>
     <label class="small muted"><input type="checkbox" data-m3routes ${showRoutes ? "checked" : ""}> Cables and gas lines</label>`;
 }
@@ -535,8 +535,8 @@ function view(v) {
   if (v === "racks") { // the rack fronts face the stand: look at them from downstream, past the stand
     go(V([1250, -660, 660]), V([-450, -380, 660])); return;
   }
-  if (v === "gas") { // the gas panel's face, from the stand's side
-    const [x, y, z] = M.panel; go(V([x, y - 30, z]), V([x + 2350, y + 120, z])); return;
+  if (v === "gas") { // the gas table, from the stand's side
+    const [x, y, z] = M.panel; go(V([x - 150, y - 50, z - 500]), V([x + 1000, y + 1400, z + 3400])); return;
   }
   if (v === "desk") { // from behind the shifter's chair
     const [x, y, z] = M.desk; go(V([x, y + 120, z]), V([x - 900, y + 1150, z - 2500])); return;
@@ -546,7 +546,7 @@ function view(v) {
   go(CT, new THREE.Vector3(CT.x + d[0], CT.y + d[1], CT.z + d[2]));
 }
 // The direction to look from when a system is shown on its own (lab mm, from the parts towards the camera): rack fronts and
-// the gas panel face the stand, the shifter sits on the -z side of the desk.
+// the gas table face the stand, the shifter sits on the -z side of the desk.
 const LOOKDIR = { racks: [-1, 0.35, 0.25], gas: [1, 0.3, 0.35], daq: [-0.45, 0.6, -1] };
 function frameShown() {   // fit the camera to the parts shown; one system on its own is seen from its working side
   const b = new THREE.Box3();

@@ -59,7 +59,7 @@ SECTIONS = [
     dict(id="daq", name="Digitizers, computing and network", blurb="Scintillator digitizers, network and remote power"),
     dict(id="cab", name="Signal cables and connectors", blurb="LEMO cables by length, Ts, terminators and adapters; counted in the Cabling tab"),
     dict(id="power", name="High and low voltage", blurb="HV channels and cables for the chambers and PMTs, the DREAM supply"),
-    dict(id="gas", name="Gas supply, panel and lines", blurb="Premix bottles, regulators, flow control, tubes and fittings"),
+    dict(id="gas", name="Gas supply, table and lines", blurb="Premix bottles, regulators, flow control, bubbler, tubes and fittings"),
     dict(id="slow", name="Slow control and sensors", blurb="Water, pressure and temperature of the gas and of the hall"),
     dict(id="target", name="Target and beam line", blurb="Li films, the holder, the line end and the beam current"),
     dict(id="mech", name="Stand and mechanics", blurb="The two-arm stand that rolls by 90°, mounts and alignment"),
@@ -96,7 +96,7 @@ item("win", "mm", "New aluminised-mylar drift windows", spec="aluminised mylar o
      qty=2, unit="windows", how="buy", org=CEA, frm="CEA Saclay", who="Stephan", state="to ask", prio="upgrade", need="2027-03-31", hw="win",
      lump=(1250, 500, 2500), pconf="estimate", basis="budget/items.py windows: €2.5k for four, × 2/4",
      calc="1 per chamber × 2", note="Less material per crossing and a better water barrier. Not needed for the test.",
-     ask="Largest overpressure the windows may see (sets the relief bubbler of the gas panel)?")
+     ask="Largest overpressure the windows may see (sets the oil height of the exhaust bubbler and the relief bubbler, an upgrade)?")
 item("m1_new", "mm", "New CERN-design M1 cards for B", spec="produced to order", qty=4, unit="cards", how="buy", org=BUY, frm="CERN design, produced to order",
      who="Dylan", state="to decide", prio="upgrade", need="2027-03-31", hw="m1new", each=(2000, 1500, 2500), pconf="estimate",
      basis="budget/items.py m1: 12 cards €24k", note="Removes the noise of B's Italian cards. A step toward the full experiment.")
@@ -243,72 +243,90 @@ item("mains", "power", "Mains distribution", spec="power strips and plug adapter
      calc="NIM bin, LV supply, HV, digitizers, PC, switch, logger: about 10 outlets", ask="Which sockets and how many circuits are there at the line end?")
 
 # ==============================================================================================
-# 9. Gas supply, panel and lines
+# 9. Gas supply, table and lines
+# The gas system of the test (Dylan, 7 Dec 2026): bottle - regulator on the bottle (borrowed from LNL) - 6 mm low-permeation
+# tube - analog flow controller (borrowed from CEA Saclay) - gas sensor 1 - chamber A - gas sensor 2 - chamber B - gas
+# sensor 3 - oil bubbler (borrowed from CEA Saclay) - exhaust. The chambers are fed in series; the flow controller, the
+# first sensor and the bubbler stand on a table next to the bottles. No dryer: most of the water comes in through the
+# chambers' mylar windows (gas/GAS_STUDY.md §6, slow_control/SENSOR_OPTIONS.md §7.5), not through the lines.
+# Optional upgrades (prio="upgrade", plan.py line "gasup"): a two-inlet change-over regulator, an electronic mass-flow
+# controller (with its supply and a flush bypass), logged bottle gauges, a relief bubbler and parallel feeds.
 item("gas_run", "gas", "Premix bottles for the LNL run", spec="Ar/CO₂/iC₄H₁₀ 93/5/2, CERN store SCEM 61.03.05.309.8: 50 L at 107.5 bar, 5.5 m³, CHF 547; non-flammable",
      qty=2, unit="bottles", how="buy", org=STORE, frm="CERN gas store, shipped as ADR class 2.2; or an Italian supplier through LNL", who="Dylan / LNL", state="to order",
      need="2027-06-01", hw="gas", lump=(1171, 1171, 1756), pconf="catalogue",
      basis="CERN store price (scrape of 29 Sep 2026; gas/GAS_STUDY.md §10): 2 × CHF 547 × 1.07; high 3 bottles. No supplier publishes a price for this mixture; "
            "Air Liquide Germany lists P10 (a simpler mixture) at €584 net per 50 L bottle, so the CERN store is likely the cheapest source",
-     calc="2 chambers × 2–5 L/h = 4–10 L/h, × ~770 h of gas at LNL (14 June to mid-July) = 3–8 m³, + one day of flushing at 30 L/h (0.7 m³). "
-          "Central 3 L/h per chamber: 5.3 m³ = 1 bottle in use + 1 on the change-over side. High (5 L/h per chamber): 3 bottles",
+     calc="4–10 L/h through the two chambers in series (twice the flow one chamber would need, so that B, which also gets A's water, stays as dry), "
+          "× ~770 h of gas at LNL (14 June to mid-July) = 3–8 m³, + one day of flushing at 30 L/h (0.7 m³). "
+          "Central 6 L/h: 5.3 m³ = 1 bottle in use + 1 to change to. High (10 L/h): 3 bottles",
      note="Gas fixed to Ar/CO₂/iC₄H₁₀ 93/5/2 for the budget (Dylan, 7 Dec 2026). The methane premix Ar/CH₄/CO₂ 93/5/2 holds 10 m³ for CHF 582 "
           "(half the price per m³) and stays the fallback if the bench test goes badly. The lead time is 35 working days: order by mid-April.",
      ask="May CERN-store bottles leave CERN, and is there a rental for the cylinder (the store page lists none)? Does LNL stock an argon premix?")
-item("gas_reg", "gas", "Two-stage pressure regulators", spec="outlet ~2 bar, high-pressure gauge port; inlet W21.8 × 1/14″ left-hand (DIN 477 No. 1), as on the CERN-store premix bottle", qty=2, unit="regulators", how="buy", org=BUY,
-     frm="to order", who="Dylan", state="to order", need="2027-04-01", hw="gas", each=(564, 500, 650), pconf="catalogue", basis="HPT601, £490 (budget/items.py gas); a price reference only, since its UK BS 341 inlet does not fit the bottle valve",
-     calc="a change-over pair, so that a bottle can be swapped with the gas flowing", ask="Does LNL or CEA lend regulators with this inlet?")
-item("gas_gauge", "gas", "Logged bottle-pressure gauges", spec="WIKA A-10, 0–250 bar", qty=2, unit="gauges", how="buy", org=BUY, frm="to order", who="Dylan", state="to order",
-     need="2027-04-01", hw="gas", each=(200, 140, 260), pconf="catalogue", basis="x17_facility_search slow_control/SENSOR_OPTIONS.md §3.4", calc="1 per regulator",
-     note="They show the consumption and when to change a bottle.")
-item("gas_mfc", "gas", "Mass-flow controller", spec="0–200 mL/min (0–12 L/h), argon premix; Vögtlin red-y, Sensirion SFC5500 or Alicat", qty=1, unit="controller", how="buy", org=BUY,
-     frm="to order", who="Dylan", state="to order", need="2027-04-01", hw="gas", lump=(1200, 800, 2000), pconf="estimate", basis="slow_control/GAS_PANEL.md §6.1",
-     note="Sets and logs the total flow. The n_TOF controllers belonged to the CERN gas group and cannot come.", ask="Does LNL have a flow controller to lend?")
-item("gas_rota", "gas", "Needle valve and rotameter per chamber", spec="rotameter 0–10 L/h class; RS 198-2903 (the price basis) reads 6–72 L/h, too coarse for 2–5 L/h", qty=3, unit="sets", how="buy", org=BUY, frm="to order", who="Dylan",
-     state="to order", need="2027-04-01", hw="gas", each=(164, 60, 200), pconf="catalogue", basis="rotameter €114 (budget/items.py gas) + needle valve", calc="1 per chamber × 2, + 1 spare",
-     note="The chambers are fed in parallel; these split the flow.")
+item("gas_reg", "gas", "Pressure regulators on the bottles", spec="two-stage, outlet ~1–2 bar to 6 mm tube; inlet W21.8 × 1/14″ left-hand (DIN 477 No. 1), as on the CERN-store premix bottle",
+     qty=2, unit="regulators", how="borrow", org=LNL, frm="LNL", who="Pierfrancesco", state="to ask", need="2027-06-01", hw="gas",
+     fb_each=564, fb_basis="HPT601, £490 (budget/items.py gas); a price reference only, since its UK BS 341 inlet does not fit the bottle",
+     calc="1 on each bottle: when the bottle in use is empty, the line moves to the other bottle's regulator",
+     note="Assumed borrowed from LNL (Dylan, 7 Dec 2026). A two-inlet change-over regulator is an upgrade (gas_chg).",
+     ask="Can LNL lend two regulators for this bottle valve (or for the valve of an Italian argon premix, if LNL supplies the gas)?")
+item("gas_chg", "gas", "Two-inlet change-over regulator", spec="manual or semi-automatic change-over for two inert-gas bottles: two inlets with high-pressure pigtails and check valves, one outlet at ~1–2 bar",
+     qty=1, unit="regulator", how="buy", org=BUY, frm="to order", who="Dylan", state="to decide", prio="upgrade", need="2027-04-01", hw="gasup",
+     lump=(1100, 700, 1800), pconf="estimate",
+     basis="estimate, no quote: change-over regulators for inert gas ~€0.5–1.5k, + 2 pigtails with check valves at €90–250 each (guess)",
+     note="Swaps to the full bottle with the gas flowing, so a bottle change lets no air into the line. Replaces the two borrowed regulators. "
+          "The check valves stop the full bottle from venting through the empty side.")
+item("gas_gauge", "gas", "Logged bottle-pressure gauges", spec="WIKA A-10, 0–250 bar", qty=2, unit="gauges", how="buy", org=BUY, frm="to order", who="Dylan", state="to decide",
+     prio="upgrade", need="2027-04-01", hw="gasup", each=(200, 140, 260), pconf="catalogue", basis="x17_facility_search slow_control/SENSOR_OPTIONS.md §3.4", calc="1 per bottle",
+     note="Upgrade: the regulators' own dials are read by eye; these log the consumption and the time to change a bottle.")
+item("gas_flow", "gas", "Analog flow controller", spec="needle valve and flowmeter (rotameter class), free-standing; ~2–10 L/h of the premix",
+     qty=1, unit="controller", how="borrow", org=CEA, frm="CEA Saclay", who="Stephan", state="to ask", need="2027-06-01", hw="gas",
+     fb_each=164, fb_basis="rotameter €114 (budget/items.py gas) + needle valve",
+     note="Sets the total flow, which goes through both chambers in series. It is read by eye; the gas sensors log the flow. "
+          "An electronic mass-flow controller is an upgrade (gas_mfc).",
+     ask="Which flowmeter is it (range, calibrated for which gas)? Does its range reach ~30 L/h for the flush? Can it travel to LNL for June–July?")
+item("gas_mfc", "gas", "Electronic mass-flow controller", spec="0–200 mL/min (0–12 L/h), argon premix; Vögtlin red-y, Sensirion SFC5500 or Alicat", qty=1, unit="controller", how="buy", org=BUY,
+     frm="to order", who="Dylan", state="to decide", prio="upgrade", need="2027-04-01", hw="gasup", lump=(1200, 800, 2000), pconf="estimate", basis="slow_control/GAS_PANEL.md §6.1",
+     note="A very nice upgrade (Dylan, 7 Dec): it holds and logs the flow, and the flow can be changed from the PC. The n_TOF controllers belonged to "
+          "the CERN gas group and cannot come.", ask="Does LNL have a flow controller to lend?")
+item("gas_mfcpsu", "gas", "Supply and readout cable of the flow controller", spec="24 V DC supply and an RS-485 (or USB) cable to the sensor logger", qty=1, unit="set",
+     how="buy", org=BUY, frm="to order", who="Dylan", state="to decide", prio="upgrade", need="2027-04-01", hw="gasup", lump=(60, 30, 100), pconf="guess", basis="no quote",
+     note="Only with the electronic flow controller.")
 item("gas_bypass", "gas", "Flushing bypass", spec="needle valve + 0–60 L/h rotameter around the flow controller", qty=1, unit="set", how="buy", org=BUY, frm="to order", who="Dylan",
-     state="to order", need="2027-04-01", hw="gas", lump=(150, 100, 200), pconf="estimate", basis="slow_control/GAS_PANEL.md §7", note="To flush at ~30 L/h after the chambers were open.")
-item("gas_dryer", "gas", "Molecular-sieve dryer, type 3A", spec="3A cartridge (not 13X or 5A, which take up isobutane)", qty=1, unit="trap", how="buy", org=BUY, frm="Restek or Agilent",
-     who="Dylan", state="to order", need="2027-04-01", hw="gas", lump=(300, 250, 400), pconf="catalogue", basis="slow_control/SENSOR_OPTIONS.md §5",
-     note="Above 0.5 % water no candidate gas keeps the drift velocity steady (gas/GAS_STUDY.md §6).")
-item("gas_bubbler", "gas", "Bubblers", spec="one relief bubbler on the inlet (10–20 hPa), one oil bubbler on the exhaust", qty=2, unit="bubblers", how="buy", org=BUY, frm="to order or make",
-     who="Dylan", state="to order", need="2027-04-01", hw="gas", each=(100, 50, 150), pconf="estimate", basis="slow_control/SENSOR_OPTIONS.md §3.4",
-     note="The first protects the windows, the second stops air diffusing back.")
+     state="to decide", prio="upgrade", need="2027-04-01", hw="gasup", lump=(150, 100, 200), pconf="estimate", basis="slow_control/GAS_PANEL.md §7",
+     note="Only with the electronic flow controller, whose range ends at 12 L/h: it flushes at ~30 L/h after a chamber was open. "
+          "The analog flowmeter can do the flush itself if its range reaches 30 L/h.")
+item("gas_rota", "gas", "Parallel feeds: needle valve and rotameter per chamber", spec="rotameter 0–10 L/h class; RS 198-2903 (the price basis) reads 6–72 L/h, too coarse for 2–5 L/h", qty=2, unit="sets",
+     how="buy", org=BUY, frm="to order", who="Dylan", state="to decide", prio="upgrade", need="2027-04-01", hw="gasup", each=(164, 60, 200), pconf="catalogue",
+     basis="rotameter €114 (budget/items.py gas) + needle valve", calc="1 per chamber",
+     note="Upgrade: with parallel feeds each chamber gets fresh gas, so B no longer sees A's water, at half the flow per chamber. For now the "
+          "chambers are wired in series (Dylan, 7 Dec 2026). The tube for parallel feeds is already in gas_tube.")
+item("gas_relief", "gas", "Relief bubbler on the inlet", spec="opens at 10–20 hPa, below what the windows may take", qty=1, unit="bubbler", how="buy", org=BUY, frm="to order or make",
+     who="Dylan", state="to decide", prio="upgrade", need="2027-04-01", hw="gasup", lump=(100, 50, 150), pconf="estimate", basis="slow_control/SENSOR_OPTIONS.md §3.4",
+     note="Protects the glued mylar windows if a valve downstream is shut by mistake: the whole flow would otherwise build up pressure in the chambers.")
+item("gas_bubbler", "gas", "Oil bubbler on the exhaust", spec="analog oil bubbler, free-standing", qty=1, unit="bubbler", how="borrow", org=CEA, frm="CEA Saclay",
+     who="Stephan", state="to ask", need="2027-06-01", hw="gas", fb_each=100, fb_basis="slow_control/SENSOR_OPTIONS.md §3.4: €50–150",
+     note="Holds a few hPa of overpressure in the chambers and stops air from diffusing back up the exhaust. It also shows at a glance that gas flows.",
+     ask="Can the bubbler travel to LNL with the flow controller?")
 item("gas_valves", "gas", "Chamber valves and inline filters", spec="an on/off valve and a filter on each inlet and each outlet", qty=8, unit="parts", how="have", org=MX17,
      frm="on the chambers at n_TOF; owner not written down", who="Dylan / Stephan", state="to find", need="2027-04-01", hw="gas", calc="2 chambers × (2 valves + 2 filters)",
      ask="Do they stay with the chambers, or were they n_TOF line parts? Which fitting is on the chamber (6 mm or ¼″)?")
-item("gas_tube", "gas", "Low-permeation tube", spec="Synflex 1300 type (aluminium barrier), 6 mm or ¼″", qty=25, unit="m", how="buy", org=BUY, frm="to order", who="Dylan", state="to order",
-     need="2027-04-01", hw="gaslines", lump=(70, 32, 108), pconf="catalogue", basis="~€2.7/m (slow_control/SENSOR_OPTIONS.md §8)",
-     calc="panel to 2 chambers and 2 chambers to the exhaust = 4 runs of 3–10 m: 12–40 m. The LNL layout is not known yet",
-     note="n_TOF and the SPS ran with ~1.5 % water, mostly through the plastic lines.", ask="Distance from the bottles to the stand at the CN line?")
-item("gas_cu", "gas", "Copper tube for the fixed runs", spec="annealed copper, 6 mm or ¼″", qty=8, unit="m", how="buy", org=BUY, frm="to order", who="Dylan", state="to order",
-     need="2027-04-01", hw="gaslines", lump=(40, 10, 80), pconf="catalogue", basis="€3–6/m (SENSOR_OPTIONS §8)", calc="bottle to panel 1–3 m + exhaust to the vent 2–10 m")
-item("gas_fit", "gas", "Compression fittings and short jumpers", spec="brass compression with tube inserts; a few PFA jumpers", qty=40, unit="fittings", how="buy", org=BUY, frm="to order",
-     who="Dylan", state="to order", need="2027-04-01", hw="gaslines", lump=(330, 185, 490), pconf="catalogue", basis="€5–10 each (SENSOR_OPTIONS §8) + PFA tube",
-     calc="panel ~10 ends + 2 chambers × 6 + exhaust 6 + bypass 4 + relief 2 + tees ~5 = ~39")
+item("gas_tube", "gas", "Low-permeation tube, 6 mm", spec="Synflex 1300 type (aluminium barrier), 6 mm OD; enough for the final experiment", qty=100, unit="m", how="buy", org=BUY,
+     frm="to order", who="Dylan", state="to order", need="2027-04-01", hw="gaslines", each=(2.7, 2.2, 4.5), pconf="catalogue",
+     basis="~€2.7/m for the ¼″ size (slow_control/SENSOR_OPTIONS.md §8); high €4.5/m if the metric size costs more",
+     calc="Bought once for the final experiment (slot 2: four chambers, fed in parallel): bottles to the table 2 × 3 m, table to each chamber and back "
+          "4 × 2 × 8 m = 64 m, exhaust to the vent ~10 m: ~80 m, + 20 % = ~100 m. The test in series uses ~30 m of it: table → A 8 m, A → B 3 m, "
+          "B → table 8 m, bottle to the table 3 m, the exhaust 5–10 m",
+     note="All the lines in one size, 6 mm (Dylan, 7 Dec 2026), the size the gas sensors take. Also the exhaust after the bubbler. n_TOF and the SPS ran "
+          "with ~1.5 % water, partly through the plastic lines.", ask="Distance from the bottles to the stand at the CN line? Which fitting is on the chambers?")
+item("gas_fit", "gas", "Compression fittings, 6 mm", spec="brass compression fittings for 6 mm tube with tube inserts: unions, tees, adapters to the regulator and chamber ports",
+     qty=25, unit="fittings", how="buy", org=BUY, frm="to order", who="Dylan", state="to order", need="2027-04-01", hw="gaslines", each=(8, 5, 12), pconf="catalogue",
+     basis="€5–10 each (SENSOR_OPTIONS §8)",
+     calc="2 regulators + flow controller 2 + chamber valves 4 + bubbler 2 + exhaust 1 + adapters and unions ~6 + spares ~8 = ~25. The gas sensors take 6 mm tube directly")
 item("gas_leak", "gas", "Leak-test kit", spec="leak-detection spray; pressure-hold test with the chamber valves", qty=1, unit="kit", how="buy", org=BUY, frm="to order", who="Dylan",
      state="to order", need="2027-04-01", hw="gas", lump=(20, 10, 40), pconf="guess", basis="no quote", note="Leaks were the problem of the May 2026 test.")
-# The parts of the panel itself, added on 7 Dec 2026 while drawing the panel in the 3D model (planning/model3d.py). The
-# flow order is slow_control/GAS_PANEL.md §2.5 and §7: bottle - pigtail - regulator - dryer - filter - MFC (with bypass) -
-# inlet cell - relief bubbler - needle valves - chambers - exhaust cells - exhaust manifold - O2 cell - oil bubbler - vent.
-item("gas_pig", "gas", "High-pressure pigtails with check valves", spec="flexible stainless hose ~1 m, bottle nut W21.8 × 1/14″ LH (DIN 477 No. 1) to ¼″, with a non-return valve",
-     qty=2, unit="pigtails", how="buy", org=BUY, frm="to order", who="Dylan", state="to order", need="2027-04-01", hw="gas", each=(150, 90, 250), pconf="guess",
-     basis="no quote", calc="1 per bottle of the change-over pair",
-     note="The bottles stand on the chain and the regulators sit on the panel, so a hose joins them. The check valve stops the gas of the full bottle from "
-          "venting through the empty side while a bottle is changed.")
-item("gas_iso", "gas", "Isolation ball valves on the panel", spec="¼″ brass quarter-turn ball valves", qty=4, unit="valves", how="buy", org=BUY, frm="to order",
-     who="Dylan", state="to order", need="2027-04-01", hw="gas", each=(60, 35, 90), pconf="guess", basis="no quote",
-     calc="1 after each regulator (to change a bottle with the gas flowing) + 1 before and 1 after the flow controller (so that the bypass can take the flush) = 4")
-item("gas_pfilt", "gas", "Particle filter after the dryer", spec="inline 7 µm sintered filter, ¼″", qty=1, unit="filter", how="buy", org=BUY, frm="to order", who="Dylan",
-     state="to order", need="2027-04-01", hw="gas", lump=(80, 40, 120), pconf="guess", basis="no quote",
-     note="Keeps the dust of the molecular sieve out of the flow controller. Filters belong on the inlet side, where their pressure drop does no harm "
-          "(slow_control/GAS_PANEL.md §6.3).")
-item("gas_mfcpsu", "gas", "Supply and readout cable of the flow controller", spec="24 V DC supply and an RS-485 (or USB) cable to the sensor logger", qty=1, unit="set",
-     how="buy", org=BUY, frm="to order", who="Dylan", state="to order", need="2027-04-01", hw="gas", lump=(60, 30, 100), pconf="guess", basis="no quote",
-     note="The flow is logged by the same logger as the gas cells.")
-item("gas_board", "gas", "Panel board, clips and labels", spec="aluminium plate ~1 × 1 m on two legs (or on a wall), tube clips, a printed flow diagram", qty=1, unit="panel",
-     how="make", org=MAKE, frm="our own build", who="Dylan", state="to make", need="2027-04-01", hw="gas", lump=(150, 80, 250), pconf="guess", basis="no quote",
-     note="Built and leak-tested at CEA Saclay with the bench test, then shipped as one piece.", ask="Does LNL prefer the panel on a wall or free-standing?")
+item("gas_table", "gas", "Table for the gas", spec="a lab table ~1.2 × 0.6 m next to the bottles", qty=1, unit="table", how="borrow", org=LNL, frm="LNL",
+     who="Pierfrancesco", state="to ask", need="2027-06-01", hw="gas",
+     note="The flow controller, the first gas sensor and the bubbler are free-standing, so they stand on a table instead of a panel (Dylan, 7 Dec 2026).",
+     ask="Is there a table we can use next to the bottles?")
 item("gas_site", "gas", "Bottle stand, restraint and exhaust point in the hall", spec="chain or bracket for 2–3 bottles; a vent to the hall extraction", qty=1, unit="place", how="borrow", org=LNL,
      frm="LNL", who="Pierfrancesco", state="to ask", need="2027-06-01", hw="gas", note="Part of the gas safety file (task L2).",
      ask="What does LNL need for bottles in the hall: storage, exhaust, an oxygen-deficiency monitor?")
@@ -317,12 +335,17 @@ item("gas_site", "gas", "Bottle stand, restraint and exhaust point in the hall",
 # 10. Slow control and sensors
 item("sc_logger", "slow", "Sensor logger", spec="Raspberry Pi 5 with case, SSD, PoE and bus adapters", qty=1, unit="logger", how="buy", org=BUY, frm="to order", who="Dylan", state="to order",
      need="2027-03-01", hw="slow", lump=(250, 200, 300), pconf="catalogue", basis="slow_control/SENSOR_OPTIONS.md §4", note="One clock for all the sensors, synchronised to the DAQ PC.")
-item("sc_cells", "slow", "Gas cells: water and pressure", spec="SHT85 + BMP585 in a stainless ¼″ cell", qty=3, unit="cells", how="make", org=MAKE, frm="our own build", who="Dylan",
-     state="to make", need="2027-03-01", hw="slow", each=(125, 100, 150), pconf="estimate", basis="slow_control/SENSOR_OPTIONS.md §3.2", calc="1 on the inlet + 1 on each chamber outlet",
-     note="The water in the gas is the quantity that decides whether the chambers are stable. Used first in the bench test.",
-     ask="The SHT85 must be checked in a gas with 5 % CO₂.")
-item("sc_flow", "slow", "Flow reading per chamber", spec="small flow sensor in each exhaust cell", qty=2, unit="sensors", how="make", org=MAKE, frm="our own build", who="Dylan", state="to make",
-     prio="upgrade", need="2027-04-30", hw="slowup", each=(45, 40, 60), pconf="estimate", basis="slow_control/GAS_PANEL.md §3", calc="1 per chamber")
+item("sc_cells", "slow", "Gas sensor modules", spec="our gas sensor module: water, pressure, temperature and flow of the gas in one small block, 6 mm tube in and out, "
+     "read out over one RS-485 chain cable", qty=3, unit="modules", how="make", org=MAKE, frm="our own build: parts ordered through INFN, assembled by Dylan", who="Dylan",
+     state="to make", need="2027-03-01", hw="slow", lump=(1150, 650, 1500), pconf="estimate",
+     basis="the module's parts list (private repository gas_analyzer, 7 Dec 2026): ~€230 of parts per module (est. €170–300; the sensors and "
+           "electronics are priced, the machined block and the boards are estimates) + ~€65 for the readout adapter, 24 V supply and chain cables, "
+           "× 1.5 safety factor. Low: the parts with no margin",
+     calc="1 at the start (after the flow controller) + 1 between the chambers (on A's outlet) + 1 at the end (on B's outlet) = 3. "
+          "3 × €230 + €65 = €755, × 1.5 = ~€1,150",
+     note="The water in the gas is the quantity that decides whether the chambers are stable. With the chambers in series, sensor 2 minus sensor 1 is the "
+          "water that A adds and sensor 3 minus sensor 2 the water that B adds; the flow readings show a leak between them. Used first in the bench test.",
+     ask="The humidity chip must be checked in a gas with 5 % CO₂. A fourth module as a spare?")
 item("sc_hall", "slow", "Hall temperature, humidity and pressure", spec="Yocto-Meteo-V2 (USB)", qty=2, unit="sensors", how="buy", org=BUY, frm="to order", who="Dylan", state="to order",
      prio="upgrade", need="2027-04-30", hw="slowup", each=(65, 60, 75), pconf="catalogue", basis="SENSOR_OPTIONS §3.1", note="The hall humidity drove the water in the gas at n_TOF.")
 item("sc_pt100", "slow", "Chamber temperature", spec="Pt100, 4-wire, with a MAX31865 reader", qty=2, unit="sensors", how="buy", org=BUY, frm="to order", who="Dylan", state="to order",
@@ -637,6 +660,8 @@ OPEN = [
     ("Pierfrancesco", "The HV unit at LNL: 4 channels for the Micromegas (2 negative to 1.2 kV, 2 positive) and 5 to 13 negative channels for the PMTs."),
     ("Pierfrancesco", "Which digitizers can be found (the test needs 25 to 32 channels), and who builds the stand and the acrylic bars."),
     ("Stephan (CEA)", "The DREAM loan: 4 FEUs + 1 spare, 36 cables, the TCM links, the power cables. The repair of B's drift. The chambers' gas fittings and HV connectors."),
+    ("Stephan (CEA)", "The gas loan for June–July: the analog flow controller (which flowmeter, its range and gas) and the oil bubbler for the exhaust."),
+    ("Pierfrancesco", "The gas at the line: two pressure regulators for the premix bottles (W21.8 LH valve), a table next to the bottles, and the exhaust point."),
     ("CERN electronics pool", "May 5 N1081B, the N93B, 3–5 linear fan-in/fan-outs, 2 NIM bins and the Delta supply go to LNL for about two months?"),
     ("n_TOF", "A count of the LEMO cables by length, the Ts, terminators and adapters that can be lent; and whether n_TOF's own N1081B units can be lent."),
     ("CERN gas store", "Valve outlet and fill pressure of the two premix bottles; can they be shipped to Italy and to Saclay?"),
@@ -682,8 +707,6 @@ SHOP = {
     "gas_tube": dict(links=[("Synflex 1300-04403 at Motion", "https://www.motion.com/products/sku/06328680"),
                             ("Synflex 75 m coils at Flowtech (UK)", "https://punchout.flowtech.co.uk/category/section-12-hose-tubing-couplings/eaton-synflex-pneumatic-tubing/imperial-eaton-synflex/75-metre-coils")]),
     "sc_logger": dict(links=[("Raspberry Pi 5", "https://www.raspberrypi.com/products/raspberry-pi-5/")]),
-    "sc_cells": dict(links=[("Sensirion SHT85", "https://sensirion.com/products/catalog/SHT85"), ("Adafruit BMP585 board", "https://www.adafruit.com/product/6413")],
-                     img=("sc_cells.jpg", "Sensirion SHT85", "https://sensirion.com/products/catalog/SHT85")),
     "sc_hall": dict(links=[("Yoctopuce Yocto-Meteo-V2", "https://www.yoctopuce.com/EN/products/usb-environmental-sensors/yocto-meteo-v2")]),
     "sc_pt100": dict(links=[("RS PRO Pt100, 4-wire, 123-5589", "https://uk.rs-online.com/web/p/platinum-resistance-temperature-sensors/1235589/"),
                             ("Adafruit MAX31865 board", "https://www.adafruit.com/product/3328")]),
