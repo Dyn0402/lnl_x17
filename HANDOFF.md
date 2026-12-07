@@ -2,8 +2,8 @@
 
 ## The 3D model of the two-arm test — updated 2026-12-07 (dylan-MS-7C84)
 
-**Resume:** 3D model live (7 Dec, evening: DAQ desk, "Show only", € and loans colour, detailed gas panel). Next: ask LNL about the
-desk and the network run; measure the wall enclosure width; replace the guesses.
+**Resume:** 3D model live (7 Dec late: Total War navigation, full screen, gas blue/yellow, rack panels fixed). Next: ask LNL about
+the desk and network run; measure the wall enclosure width; replace the guesses.
 
 **Goal:** Dylan asked (7 Dec) whether a 3D model of all the pieces fitting together is feasible, and to take a shot at it.
 
@@ -21,6 +21,12 @@ desk and the network run; measure the wall enclosure width; replace the guesses.
 - Navigation and full screen (7 Dec, late): zoom towards the pointer, animated views, Total War keys (W A S D move, Q E rotate,
   C V tilt, Z X zoom, R F raise/lower, G go to part, M full screen, P L K stand/labels/cables), 1–7 views,
   an on-screen pad, an axis gizmo, a ? help card; ⛶ or M fills the window with the toolbar and panel floating (`?m3full=1`).
+- Same evening: fresh gas drawn blue and exhaust yellow everywhere (chamber lines, panel tubes via `NSUPPLY` in model3d.py,
+  pigtails, vent line); the network cable is now violet so it is not taken for gas. Rack front panels were on the backs of the
+  units since 8ef1b6d (a face with no `side` defaulted to +x); the default is -x again (the rack fronts face the stand).
+- Tested with Playwright from walter's node_modules (`require(~/PycharmProjects/walter/node_modules/playwright)`, Chromium
+  with `--use-gl=swiftshader`); not tried on a real touch device (the hold-to-repeat pad buttons).
+- Tilt direction of C / V is a guess (sources disagree on the Warhammer III defaults): C tilts down onto the scene, V up.
 - Clearance check in both positions: rolling parts (arms + stand) against fixed parts with `clash=True`, on solid
   boxes (rings by radius); the floor; supports nearer than 27 cm to the target (the stand spec). Nothing collides now.
 - Checked in headless Chrome and with a Playwright script (walter's node_modules): no console errors; click, roll,
