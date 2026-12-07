@@ -18,6 +18,11 @@ documented costs or a daily allowance, LNL guest house). Both questions are in `
 - Later (Dylan): a **DREAM loan card** on the Overview, €72k, the value we answer for as at n_TOF (`dream_loan` in
   test_items.py data; source x17_facility_search `budget/items.py` `dream`). Top row: cash needed, DREAM loan, at risk,
   secured; "Line items", "Still to ask" and "Optional upgrades" moved under the section cards.
+- Later still (Dylan): **Dylan drives the van**, not Stephan, and the gas bottles do not ride in it. Load: the DREAM rack,
+  Micromegas A and B, the n_TOF frame and trestles, LV, N1081Bs and NIM modules, LEMO cables, small items (~3 m³, no
+  packing list). `ship` → automatic 8–9 m³ van under 2 m tall (class-1 tolls), **€2.4k (1.8–3.5k)**; the high end includes
+  a start near CERN (+ a CERN → Saclay → CERN leg). Stephan flies both trips: **€3.6k (2.6–5.6k)**, 20 days.
+  Needed: plastics €15.2k, liquid 2 bars €22.4k.
 - Van options (estimates, no quotes; in the `ship` note): one automatic van ~5 weeks ≈ €2.8k; two short hires with flights
   in between ≈ €3.1k + 4 more driving days (the empty legs double fuel and tolls); carrier ≈ €1–1.5k but DREAM travels
   without us. A 6–9 m³ van under 2 m tall is probably enough (volume not checked). Dylan has asked PF about the logistics.

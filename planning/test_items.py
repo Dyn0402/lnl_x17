@@ -272,7 +272,7 @@ item("mains", "power", "Mains distribution", spec="power strips and plug adapter
 # controller (with its supply and a flush bypass), logged bottle gauges and parallel feeds. The relief bubbler on a tee of
 # the supply line is needed (Dylan, 7 Dec, follow-up).
 item("gas_run", "gas", "Premix bottles for the LNL run", spec="Ar/CO₂/iC₄H₁₀ 93/5/2, CERN store SCEM 61.03.05.309.8: 50 L at 107.5 bar, 5.5 m³, CHF 547; non-flammable",
-     qty=2, unit="bottles", how="buy", org=STORE, frm="CERN gas store, shipped as ADR class 2.2; or an Italian supplier through LNL", who="Dylan / LNL", state="to order",
+     qty=2, unit="bottles", how="buy", org=STORE, frm="CERN gas store, shipped as ADR class 2.2; or an Italian supplier through LNL (not in the van, Dylan 7 Dec)", who="Dylan / LNL", state="to order",
      need="2027-06-01", hw="gas", lump=(1171, 1171, 1756), pconf="catalogue",
      basis="CERN store price (scrape of 29 Sep 2026; gas/GAS_STUDY.md §10): 2 × CHF 547 × 1.07; high 3 bottles. No supplier publishes a price for this mixture; "
            "Air Liquide Germany lists P10 (a simpler mixture) at €584 net per 50 L bottle, so the CERN store is likely the cheapest source",
@@ -470,33 +470,38 @@ item("scope", "bench", "Oscilloscope", spec="≥ 500 MHz, 4 channels", qty=1, un
 
 # ==============================================================================================
 # 14. Shipping, safety and consumables
-item("ship", "log", "Transport to LNL and back: a van driven by Stephan", spec="a 12–14 m³ van hired in France for ~5 weeks; out Saclay → CERN → LNL, back the same way",
-     qty=1, unit="van, 5 weeks", how="buy", org=BUY, frm="van hire near Saclay (or a CEA vehicle: ask)", who="Dylan / Stephan", state="to decide", need="2027-06-01", hw="ship",
-     lump=(2800, 2000, 4000), pconf="estimate",
-     calc="Van hire 12 Jun – 19 Jul (38 days) at a monthly rate: ~€1,800 (1,200–2,800). Distance: Saclay → CERN ~560 km, CERN → Legnaro ~620 km "
-          "(Mont Blanc tunnel), so ~2,350 km out and back, + ~500 km of daily use at LNL: ~2,900 km at ~10 L/100 km and €1.80/L ≈ €520. "
-          "Tolls for a class-2 van, each way: French motorways ~€70, Mont Blanc tunnel ~€95, Italian motorways ~€50 ≈ €220, so ~€440. Total ≈ €2,800.",
-     basis="estimate, no quote. budget/items.py transport: van hire €49–86/day; a pallet France → Italy €134 (the carrier alternative)",
-     note="Dylan's plan (7 Dec): Stephan drives the van out with the chambers, DREAM and the PC, picks up the CERN items on the way (one night near Geneva), "
-          "leaves the van at LNL (it is also his car there), flies home after the installation, flies back for the beam and drives everything back. "
-          "Stephan's own costs are the next line. Pierfrancesco (21 Oct): LNL has a carrier, but its prices are high. "
-          "Options compared (7 Dec, estimates, no quotes): one automatic van kept ~5 weeks ≈ €2.8k; two short hires (drive out and back empty "
-          "at the start, empty out and back loaded at the end, flights in between) ≈ €3.1k plus 4 more days of driving, since the empty legs "
-          "double the fuel and tolls; a carrier for pallets ≈ €1–1.5k both ways, the cheapest, but DREAM and the chambers travel without us. "
-          "A smaller van (6–9 m³, under 2 m tall) is probably enough and pays the class-1 tolls (volume not checked).",
-     ask="Can CEA lend a vehicle instead of a hire? May a van hired in France go to Italy for 5 weeks? Do the premix bottles ride in it (ADR class 2.2: two 50 L bottles are "
-         "under the small-quantity exemption, to check) or come from an Italian supplier?")
-item("mission_cea", "log", "Stephan's mission to LNL, paid by INFN", spec="two trips: installation (12–18 Jun 2027) and the beam with the teardown (4–19 Jul 2027)",
-     qty=1, unit="mission, 23 days", how="buy", org=LNL, frm="INFN mission funds (which fund: ask)", who="Pierfrancesco / Stephan", state="to ask", need="2027-05-01", hw="mission",
-     lump=(3700, 2500, 5700), pconf="estimate",
-     calc="Trip 1: drive 2 days (Saclay → CERN → LNL) + 5 days of installation, then fly home: 7 days, 6 nights. "
-          "Trip 2: fly in 4 Jul, 9 beam days (5–15 Jul), pack 16–17 Jul, drive 2 days back: 16 days, 15 nights. "
-          "Meals 23 days × €61.10 (two meals, Italian research-institute cap for researcher grade) ≈ €1,400; "
-          "lodging 21 nights × ~€90 ≈ €1,900; two one-way flights Venice ↔ Paris with the train and bus to the airports, 2 × ~€200 = €400. Total ≈ €3,700. "
-          "Low €2,500: 20 days, the LNL guest house or a B&B at ~€60 and flights booked early. High €5,700: he stays the whole time (12 Jun – 19 Jul, 38 days, 37 nights, no flights).",
+item("ship", "log", "Transport to LNL and back: a van driven by Dylan", spec="an automatic 8–9 m³ van (Trafic / Vito / Transit Custom class, under 2 m tall) hired in France for ~5 weeks; "
+     "out Saclay → CERN → LNL, back the same way",
+     qty=1, unit="van, 5 weeks", how="buy", org=BUY, frm="van hire in France (or a CEA vehicle: ask)", who="Dylan", state="to decide", need="2027-06-01", hw="ship",
+     lump=(2400, 1800, 3500), pconf="estimate",
+     calc="Load (Dylan, 7 Dec): the DREAM rack (~60 × 80 × 103 cm on castors, scaled from the n_TOF photos), Micromegas A and B, the n_TOF frame and "
+          "trestles from CERN, the LV supply, the N1081Bs and the other NIM modules, the LEMO cables and many small items. "
+          "Roughly 3 m³ packed (estimate, no packing list yet), so an 8–9 m³ van (load floor ~2.5–2.9 × 1.6 m, ~1.4 m high) holds it with margin; "
+          "the rack stands upright. "
+          "Van hire 12 Jun – 19 Jul (38 days) at a monthly rate, automatic: ~€1,600 (1,200–2,400), + a cross-border fee ~€50. "
+          "Distance: Saclay → CERN ~560 km, CERN → Legnaro ~620 km (Mont Blanc tunnel), ~2,350 km out and back + ~500 km of daily use at LNL "
+          "= ~2,900 km at ~8.5 L/100 km and €1.80/L ≈ €440. Tolls for a vehicle under 2 m (class 1), each way: French motorways ~€50, "
+          "Mont Blanc tunnel ~€70, Italian motorways ~€45 ≈ €160, so ~€320. Total ≈ €2,400. "
+          "High €3,500: a dearer hire and a start near CERN (an extra CERN → Saclay → CERN leg, +1,100 km).",
+     basis="estimate, no quote: daily rates for vans in France (~€80–110 a day with 100 km), Enterprise's €55 cross-border fee. budget/items.py transport: a pallet France → Italy €134 (the carrier alternative)",
+     note="Dylan's plan (7 Dec): Dylan drives the van out with the chambers, DREAM and the PC, picks up the CERN items on the way (one night near Geneva), "
+          "keeps it at LNL for the month of the run (it is also his car there) and drives everything back. The gas bottles do not ride in the van. "
+          "Pierfrancesco (21 Oct): LNL has a carrier, but its prices are high; Dylan has asked him about the logistics (7 Dec). "
+          "Options compared (7 Dec, estimates, no quotes): one van kept ~5 weeks ≈ €2.4k; two short hires (out and back empty at the start, "
+          "empty out and back loaded at the end, flights in between) ≈ €3k plus 4 more days of driving and two flights, since the empty legs "
+          "double the fuel and tolls; a carrier for pallets ≈ €1–1.5k both ways, the cheapest, but DREAM and the chambers travel without us.",
+     ask="Can CEA lend a vehicle instead of a hire? May a van hired in France go to Italy for 5 weeks? How do we load the DREAM rack (ramp, or two people)?")
+item("mission_cea", "log", "Stephan's mission to LNL, paid by INFN", spec="two trips by plane: installation (13–18 Jun 2027) and the beam with the teardown (4–17 Jul 2027)",
+     qty=1, unit="mission, 20 days", how="buy", org=LNL, frm="INFN mission funds (which fund: ask)", who="Pierfrancesco / Stephan", state="to ask", need="2027-05-01", hw="mission",
+     lump=(3600, 2600, 5600), pconf="estimate",
+     calc="Trip 1: fly in 13 Jun, install 14–18 Jun, fly home 18 Jun: 6 days, 5 nights. "
+          "Trip 2: fly in 4 Jul, 9 beam days (5–15 Jul), pack 16 Jul, fly home 17 Jul: 14 days, 13 nights. "
+          "Meals 20 days × €61.10 (two meals, Italian research-institute cap for researcher grade) ≈ €1,200; "
+          "lodging 18 nights × ~€90 ≈ €1,600; four one-way flights Venice ↔ Paris with the train and bus to the airports, 4 × ~€200 = €800. Total ≈ €3,600. "
+          "Low €2,600: 18 days, the LNL guest house or a B&B at ~€60 and flights at ~€150. High €5,600: he stays the whole time (13 Jun – 17 Jul, 35 days, 34 nights, two flights).",
      basis="estimate. Meal cap €30.55 per meal, €61.10 for two (INAF and university mission rules; INFN's own rule not checked). Legnaro rooms €50–150 a night (booking sites, 7 Dec 2026)",
-     note="Dylan (7 Dec): assume Stephan comes to run the Micromegas and DREAM, and INFN pays his mission. He is not counted for the two weeks of cosmic "
-          "commissioning (21 Jun – 2 Jul); staying through them is the high end. The van and its fuel are in the line above.",
+     note="Dylan (7 Dec): assume Stephan comes to run the Micromegas and DREAM, and INFN pays his mission. Dylan drives the van, so Stephan flies. "
+          "He is not counted for the two weeks of cosmic commissioning (21 Jun – 2 Jul); staying through them is the high end.",
      ask="Which INFN fund pays, and does INFN reimburse documented costs (hotel, two meals a day) or a flat daily allowance? Has the LNL guest house rooms in June–July?")
 item("customs", "log", "Export papers for the CERN items", spec="CERN to Italy crosses the Swiss border", qty=1, unit="file", how="make", org=MAKE, frm="our own paperwork, with CERN logistics",
      who="Dylan", state="to ask", need="2027-05-15", hw="ship", note="Pool modules, the LV supply and n_TOF's cables leave CERN for about two months.",
@@ -726,7 +731,7 @@ OPEN = [
     ("Pierfrancesco", "The HV unit at LNL: 4 channels for the Micromegas (2 negative to 1.2 kV, 2 positive) and 5 to 13 negative channels for the PMTs."),
     ("Pierfrancesco", "Which digitizers can be found (the test needs 25 to 32 channels), and who builds the stand and the acrylic bars."),
     ("Stephan (CEA)", "The DREAM loan: 4 FEUs + 1 spare, 36 cables, the TCM links, the power cables. The repair of B's drift. The chambers' gas fittings and HV connectors."),
-    ("Stephan (CEA)", "Can he come for the installation (12–18 June) and the beam (4–19 July), driving the van out and back? Can CEA lend a vehicle?"),
+    ("Stephan (CEA)", "Can he come for the installation (13–18 June) and the beam (4–17 July), flying both trips? Can CEA lend a vehicle for the van trip?"),
     ("Pierfrancesco", "INFN pays Stephan's mission: which fund, documented costs or a daily allowance, and are there rooms in the LNL guest house?"),
     ("Stephan (CEA)", "The gas loan for June–July: the analog flow controller (which flowmeter, its range and gas) and the oil bubbler for the exhaust."),
     ("Pierfrancesco", "The gas at the line: two pressure regulators for the premix bottles (W21.8 LH valve), a table next to the bottles, and the exhaust point."),
@@ -862,7 +867,7 @@ def data() -> dict:
                    "The totals add 20 % spares, at least 2 of each.",
         budget_note="Cash is what must be paid if every loan and rental comes through. A borrowed item costs nothing here; what it would cost to buy or rent it "
                     "instead is in the last table. Rentals from the CERN electronics pool are counted for 2 months (4 months at the high end). "
-                    "Prices are without VAT. A price marked 'guess' has no quote and no catalogue price behind it. Stephan's mission and the van are priced; the travel of the others and the insurance are not yet.",
+                    "Prices are without VAT. A price marked 'guess' has no quote and no catalogue price behind it. Stephan's mission and the van are priced; the other travel and the insurance are not yet.",
         foot="The counts come from the n_TOF as-built configuration and the studies in x17_facility_search; the three audit reports are in lnl_x17/planning/audit_2026-12-06/.",
     )
 

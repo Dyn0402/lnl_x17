@@ -2064,13 +2064,13 @@
   },
   {
    "id": "ship",
-   "part": "Shipping CEA / CERN → LNL and back: a van driven by Stephan (Dylan, 7 Dec)",
+   "part": "Shipping CEA / CERN → LNL and back: a van driven by Dylan (7 Dec)",
    "qty": "1 van, ~5 weeks",
    "grp": "Logistics",
    "status": "buy",
    "org": "purchase",
-   "src": "van hire near Saclay, or a CEA vehicle (ask)",
-   "who": "Dylan / Stephan",
+   "src": "automatic 8–9 m³ van hired in France, or a CEA vehicle (ask)",
+   "who": "Dylan",
    "state": "to decide",
    "need": "2027-06-01",
    "b": "Shipping CEA/CERN → LNL and back",
@@ -2078,19 +2078,19 @@
    "tasks": [
     "I2"
    ],
-   "note": "Chambers, DREAM, walls, electronics. Out Saclay → CERN → LNL, back the same way; the van stays at LNL in between.",
+   "note": "The DREAM rack, the chambers, the n_TOF frame, LV, NIM modules, LEMO cables and small items; not the gas bottles. Out Saclay → CERN → LNL, back the same way; the van stays at LNL for the run.",
    "detail": "Estimate: hire, fuel and tolls (item list, line 'ship').",
-   "cash": 2800,
+   "cash": 2400,
    "fallback": 0,
    "tier": "need",
    "inv": [],
-   "lo": 2000,
-   "hi": 4000,
-   "basis": "item list (2026-12-07), 1 line: Transport to LNL and back: a van driven by Stephan. Before: guess"
+   "lo": 1800,
+   "hi": 3500,
+   "basis": "item list (2026-12-07), 1 line: Transport to LNL and back: a van driven by Dylan. Before: guess"
   },
   {
    "id": "mission",
-   "part": "Stephan's mission to LNL (INFN pays): installation and beam, 23 days in two trips",
+   "part": "Stephan's mission to LNL (INFN pays): installation and beam, 20 days in two trips by plane",
    "qty": "1 person",
    "grp": "Logistics",
    "status": "buy",
@@ -2104,14 +2104,14 @@
    "tasks": [
     "I2"
    ],
-   "note": "Drive out with the van (12–13 Jun), install, fly home; fly back for the beam (4 Jul), drive everything back (18–19 Jul).",
+   "note": "Fly in for the installation (13–18 Jun) and again for the beam and the teardown (4–17 Jul).",
    "detail": "Estimate (item list, line 'mission_cea').",
-   "cash": 3700,
+   "cash": 3600,
    "fallback": 0,
    "tier": "need",
    "inv": [],
-   "lo": 2500,
-   "hi": 5700,
+   "lo": 2600,
+   "hi": 5600,
    "basis": "item list (2026-12-07), 1 line: Stephan's mission to LNL, paid by INFN"
   },
   {
@@ -2230,17 +2230,17 @@
   },
   {
    "item": "Shipping CEA/CERN → LNL and back",
-   "c": 2800,
-   "lo": 2000,
-   "hi": 4000,
-   "basis": "item list (2026-12-07), 1 line: Transport to LNL and back: a van driven by Stephan. Before: guess",
+   "c": 2400,
+   "lo": 1800,
+   "hi": 3500,
+   "basis": "item list (2026-12-07), 1 line: Transport to LNL and back: a van driven by Dylan. Before: guess",
    "tier": "need"
   },
   {
    "item": "Stephan's mission to LNL (INFN pays): meals, lodging, flights",
-   "c": 3700,
-   "lo": 2500,
-   "hi": 5700,
+   "c": 3600,
+   "lo": 2600,
+   "hi": 5600,
    "basis": "item list (2026-12-07), 1 line: Stephan's mission to LNL, paid by INFN",
    "tier": "need"
   },
@@ -2501,11 +2501,11 @@
   },
   {
    "who": "CEA (Stephan, DREAM)",
-   "q": "Can he come to LNL for the installation (12–18 June 2027) and the beam (4–19 July), driving the van out and back (Saclay → CERN → LNL)? Can CEA lend a vehicle, or may a van hired in France go to Italy for 5 weeks?"
+   "q": "Can he come to LNL for the installation (13–18 June 2027) and the beam (4–17 July), flying both trips (Dylan drives the van)? Can CEA lend a vehicle for the van trip?"
   },
   {
    "who": "Pierfrancesco",
-   "q": "INFN pays Stephan's mission (~€3.7k, 23 days): which fund, documented costs or a daily allowance, and are there rooms in the LNL guest house in June–July?"
+   "q": "INFN pays Stephan's mission (~€3.6k, 20 days): which fund, documented costs or a daily allowance, and are there rooms in the LNL guest house in June–July?"
   },
   {
    "who": "CERN electronics pool",
