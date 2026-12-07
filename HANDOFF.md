@@ -1,5 +1,16 @@
 # Handoff
 
+## Site links to the items page; the beam-line page compared — updated 2026-12-07 (dylan-MS-7C84)
+
+- The items and budget page (`facilities/lnl-test-items.html`) was reachable only from a button inside the feasibility page.
+  It is now linked from `lnl.html` (own card), the facilities index (shared list, noscript list and the LNL card's data, through
+  x17_facility_search `survey/dashboard.py` and `survey/proton/proton_dashboard.py`), the feasibility page (breadcrumb and an
+  Overview button), the old four-arm `budget.html` and `lnl-beamline.html`. `lnl-setup-3d.html` and `lnl-beamline.html` link back to `lnl.html`.
+- `facilities/lnl-beamline.html` (x17_facility_search `lnl/target/opt_beamline.py`, 26 Oct) is the same photo read the same way
+  (TARGET_OPTIONS §18, 1.23 mm/px). Every part of it is already in `planning/model3d.py` (`beamline`, `line_vac`, `line_valve`,
+  `line_air`, `line_stand_photo`), with more detail (flanges, pump cross, actuator, hall). Not merged; the 3D tab links to it for
+  its X17 pair tracing through the line.
+
 ## Budget notes of 7 Dec: Micromegas from the CAD, 8 small plastics, the photographed line, the person — updated 2026-12-07 (dylan-MS-7C84)
 
 **Resume:** Dylan's to-dos for the items page are in the Claude Hub note `~/.claude-hub/notes/dylan/archive/Budget Notes.md`
