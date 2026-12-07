@@ -2,7 +2,7 @@
 
 ## The item list of the two-arm test — updated 2026-12-07 (dylan-MS-7C84)
 
-**Resume:** items page has a Detector view and overview cards (7 Dec). Next: trim "Plan A" to bare minimums with Dylan.
+**Resume:** gas bottles trimmed and store links added (7 Dec). Next: Plan A cuts, next is the gas panel (MFC, regulators).
 
 **Goal:** Dylan asked (6 Dec) for a detailed and accurate budget and item list of the two-detector test, down to the
 LEMO cables, on the site, organised in sections, with collaborator comments. Pierfrancesco asked for this table on 4 Dec.
@@ -38,13 +38,32 @@ LEMO cables, on the site, organised in sections, with collaborator comments. Pie
   expensive first". A click on a card or row opens the section in Items with its header below the sticky bars.
 - Commits: lnl_x17 7e3a560 … 97f2066; dylan-cern-site 8bbd99d … 981d8f0. Deployed and checked live.
 
+**Done (7 Dec, later): gas, item links, anchor scroll:**
+- Gas fixed to Ar/CO₂/iC₄H₁₀ 93/5/2 for the budget (Dylan). Bottles: 2 for the LNL run (high 3) + 1 at CEA Saclay for the
+  drift-HV check, cosmic bench and full chain (high 2); the methane-premix bench bottle and the separate cosmic gas are
+  gone. Bottle cash €3,549 → €1,756; needed (liquid, 2 bars) €27,949 → €26,156. Task M5 and the plan.py gas note updated.
+- Price: CERN store checked live (Dylan logged in): SCEM 61.03.05.309.8, CHF 546.77 / 50 L, 5.5 m³, 107.5 bar, 35 wd,
+  valve W21.8 × 1/14″ LH, no cylinder rental listed. No supplier publishes a price for the ternary; Air Liquide DE P10 is
+  €584 net / 10.8 m³, so the CERN store is the realistic (likely cheapest) source. Note in `gas/GAS_STUDY.md` §10.
+- Found: the budgeted regulator HPT601 has a UK BS 341 inlet and does not fit the bottle (spec now says DIN 477 No. 1,
+  W21.8 LH); RS 198-2903 rotameter reads 6–72 L/h, too coarse for 2–5 L/h. Both flagged on the items, prices unchanged.
+- Items page: `SHOP` table in `test_items.py` (store/maker links for 31 items, checked 7 Dec; optional picture
+  `img=(file, title, source)` in `site/img/items/`, copied by `build_page.py` to `facilities/lnl/items/`). Shown only in
+  the item's detail panel (Links row; small thumbnail by the Comments). CSV export has a links column. One picture so far
+  (sc_cells, the SHT85 photo reused from gas_analyzer).
+- `#it-<id>` links: the row now lands just below the sticky bars and is re-pinned after the browser's anchor jump and the
+  comment re-render, until the reader scrolls/clicks/types (`pinned`, `repin()`, `scrollToEl()`; `--stick` CSS var).
+- dylan-cern-site 0607555 … 1af3fda (master). Deployed and checked.
+
 **In progress / where it stopped:** nothing half-done. No jobs running. Nothing was sent to anyone.
 
 **Next steps:**
-0. Plan A, bare minimums (Dylan, 7 Dec): go through the needed items with Dylan and move what is not strictly needed to
-   `prio="upgrade"` in `test_items.py`. Largest needed lines (liquid, 2 bars): stand €4k, liquid arm frames €2.5k,
-   acrylic bars €2.5k, transport €2k, run premix €1.8k, light-tight housing €1.6k, bench premix €1.2k, mass-flow
-   controller €1.2k, regulators €1.1k. Then rebuild (`plan.py` asserts the BUDGET totals agree) and redeploy.
+0. Plan A, bare minimums (Dylan, 7 Dec): Dylan goes category by category; gas bottles done. Next in gas: the panel
+   (~€3.9k: MFC €1.2k, 2 regulators €1.1k with the right DIN 477 No. 1 inlet, rotameters €0.5k with a 0–10 L/h range,
+   gauges €0.4k); ask LNL/CEA to lend regulators and a flow controller. Then the other categories: stand €4k, liquid arm
+   frames €2.5k, acrylic bars €2.5k, transport €2k, housing €1.6k. Rebuild (`plan.py` asserts totals) and redeploy.
+0b. Pictures: Dylan to say yes/no to downloading ~30 vendor photos (CAEN, Sensirion, Adafruit, Yoctopuce, NETIO, WIKA,
+   Hamamatsu, Eljen, RS; ~20–100 kB each, ~600 px) for the public page; then add `img=` entries in `SHOP`.
 1. Dylan decides: (a) the baseline set-up (small plastics, or liquid with 2 or 3 bars); (b) 5 N1081B and 2 NIM bins, or a
    cut-down logic on 3–4 units; (c) the γ monitor on a scaler only, or on its own self-triggered digitizer (in the list
    as a CERN-pool rental). Change `DEFAULT_CONFIG` or the items in `test_items.py`, then `python3 planning/plan.py &&
