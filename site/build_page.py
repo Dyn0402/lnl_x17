@@ -55,6 +55,11 @@ def main() -> None:
         "/* MODEL_3D */", (S / "model3d.js").read_text(encoding="utf-8"))
     (OUT / "lnl-test-items.html").write_text(ihtml, encoding="utf-8")
     print("wrote", OUT / "lnl-test-items.html")
+    # Files the item page loads next to itself (lnl/...): the Micromegas CAD mesh of the 3D model (planning/mx17_cad_mesh.py)
+    assets = sorted((S / "assets").glob("*"))
+    (OUT / "lnl").mkdir(exist_ok=True)
+    for f in assets:
+        shutil.copy2(f, OUT / "lnl" / f.name)
 
     site = Path(a.site).expanduser()
     if not site.is_dir():
@@ -73,6 +78,9 @@ def main() -> None:
         for f in pics:
             shutil.copy2(f, dst / "items" / f.name)
         print(f"copied {len(pics)} item picture(s) ->", dst / "items")
+    for f in assets:
+        shutil.copy2(f, dst / f.name)
+        print("copied", f.name, "->", dst)
     for src, name in [(pdf, "lnl_x17_pac_proposal.pdf"), (zp, "lnl_x17_pac_proposal.zip")]:
         if src.exists():
             shutil.copy2(src, dst / name)

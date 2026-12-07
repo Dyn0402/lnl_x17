@@ -1,5 +1,51 @@
 # Handoff
 
+## Budget notes of 7 Dec: Micromegas from the CAD, 8 small plastics, the photographed line, the person — updated 2026-12-07 (dylan-MS-7C84)
+
+**Resume:** Dylan's to-dos for the items page are in the Claude Hub note `~/.claude-hub/notes/dylan/archive/Budget Notes.md`
+("LNL Budget Notes Dec 7 26"). Read it, do the open `- [ ]` items, tick them as you go. All four of 7 Dec are done and deployed.
+
+**Done (deployed to dylan-neff.web.cern.ch/facilities/lnl-test-items.html):**
+1. **Micromegas from the CEA CAD.** `planning/mx17_cad_mesh.py` (CadQuery venv: `~/.venvs/cq/bin/python`) meshes the v1.3
+   module STEP (`$WORK_DATA/lnl_x17/cad/mx17_module/`, master on EOS `x17/cad/mx17_module/`) into
+   `site/assets/mx17_module.bin` (42k triangles, 510 kB; the 4 Samtec connectors as boxes, the O-rings left out) and
+   `planning/out/mx17_mesh.json`. `build_page.py` copies the .bin next to the page (`facilities/lnl/`) and to `site/out/lnl/`;
+   `model3d.js` (`loadCad`, `attachCad`) draws it in place of the boxes of the groups with `cad=True` ("mm", "m1"). The boxes
+   now carry the CAD numbers (the 470 × 470 × 8 mm Al support plate with its 402 mm window, offset −15 mm like the board and
+   the Rohacell; field cage; SHV box and connectors; gas ports; survey targets; M1 cards 41 × 180 × 6.6 on GFZ connectors);
+   they stay for the clearance check and are drawn if the file does not load. New source key `cad`.
+2. **Chambers turned by 180° in their plane (`MM_FLIP` in model3d.py).** Unturned, the CAD's upstream gas port is 1.5 cm off
+   the line's vertical plane, and in the cosmic position the lower arm's inlet valve hit the photographed bellows. Turned,
+   the inlet is on the downstream side and the upstream port 12 cm to the side; the M1 cards and SHV box are on the +t, +z
+   edges. Gas routes re-drawn.
+3. **Small plastics: 4 per arm (all 8), turned 2 × 2** (`PLAST_ARM` in `planning/test_items.py`). The guide and PMT are on the
+   20 cm edge (Dylan); the bars are turned so that the PMTs leave sideways past the corner posts (along the beam they would
+   hit the trestles in the cosmic position). Toy (`slot1_feasibility/plastics_count.py`, `PLASTICS_COUNT.md`): ×3.0 the pairs
+   with an energy on both legs, ×0.29 the days; 3 per arm ×1.7. Cash €15,154 → €15,311; at risk if loans fail +€16.9k (4 PMTs,
+   a third N1470). 8 PMTs = the liquid-2-bar electronics (9 HV channels, 10 SHV, 4 FIFOs, 29 digitizer channels). 2D Detector
+   view and plan.py (HARDWARE plast, pmt; question to the lender) updated.
+4. **The LNL line as photographed** (Pierfrancesco's photo of 26 Oct, the only one: the mail attachments are byte-identical
+   to `x17_facility_search/lnl/pictures/`). New groups, src "photo": `line_vac` (tee, elbow, bellows ~16 cm below the axis,
+   pump cross, the pump below drawn faint), `line_valve` (VAT gate valve, actuator 21 cm up), `line_air` (the Ø 6 mm Cu line
+   to the cup, read as the dome's forced-air cooling), `line_stand_photo` (the floor stand at 17 cm, faint red: must move).
+   The hall, its own "Hall (photo)" system, drawn faint: the back wall ~4.5 m on arm A's side (±40 %, from the chair and
+   trolley sizes; the camera looked towards −x since the beam comes from the photo's right), a covered cable trench along x
+   near the target's z, a grey cabinet on arm B's side ~0.6–1 m upstream (12 cm from arm B's wall boards).
+5. **Person:** 28 % opaque, no shadow, clicks pass through, moved to 2.6 m downstream and 1.5 m beyond arm A; "Person"
+   checkbox (remembered in localStorage `m3person`; URL `?m3person=0`).
+6. Clearance check: tilted boxes (the trestles' braces) are sliced along their length, so they no longer report false
+   overlaps. All three set-ups clear in both positions; nearest: the bellows 4.5 cm from the lower chamber (cosmic).
+
+**Next steps:**
+1. Ask Pierfrancesco: a floor plan of the hall with the line end (or a photo from the other side), where the pump stands,
+   whether the test uses this line end, and the forced-air supply. Replace the hall estimates.
+2. Ask the plastics' lender for all 8 plastics and 8 PMTs (plan.py QUESTIONS). A Geant4 run with the 2 × 2 plastics
+   (MX17_Full_Geant `backscint_*`) would replace the toy.
+3. Measure the plastics' light guides (11 cm is a guess) and check that the mounts can hold the bars turned.
+
+**Gotchas:** the .bin is committed in `site/assets/`; rerun `mx17_cad_mesh.py` only if the STEP changes. The CAD mesh is
+written in the CAD's orientation; `MM_FLIP` turns both the boxes (model3d.py) and the mesh (model3d.js).
+
 ## Logistics budget (van, Stephan's mission) and the items page Overview — updated 2026-12-07 (dylan-MS-7C84)
 
 **Resume:** ballparks are in the item list; wait for Pierfrancesco's answer on the logistics (Dylan asked him 7 Dec), then update.

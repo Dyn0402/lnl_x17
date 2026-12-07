@@ -1177,7 +1177,7 @@
   {
    "id": "plast",
    "part": "Small plastic scintillators 20 × 30 × 2 cm",
-   "qty": "4 (2 per arm)",
+   "qty": "8 (4 per arm; 2 per arm at n_TOF)",
    "grp": "Scintillators",
    "status": "ready",
    "org": "INFN / LNL",
@@ -1205,7 +1205,7 @@
     "S1"
    ],
    "note": "The scintillators are available; their PMTs went back to the lender (next line).",
-   "detail": "Behind the SiPM wall; trigger and energy.",
+   "detail": "Behind the SiPM wall: the energy and the SINGLE leg. All 8 can be had (Dylan, 7 Dec 2026); 4 per arm as a 2 × 2 with the light guides on the 20 cm edges, leaving sideways, give ×3.0 the pairs with an energy on both legs against 2 per arm (toy, slot1_feasibility/PLASTICS_COUNT.md).",
    "cash": 0,
    "fallback": 0,
    "tier": ""
@@ -1213,7 +1213,7 @@
   {
    "id": "pmt",
    "part": "PMTs + bases (liquid bars or small plastics)",
-   "qty": "8 × 2″ (4 with the small plastics; 12 × 3″ for 3 bars per arm)",
+   "qty": "8 × 2″ (liquid, 2 bars, or the 8 small plastics; 12 × 3″ for 3 bars per arm)",
    "grp": "Scintillators",
    "status": "find",
    "org": "INFN / LNL",
@@ -2529,7 +2529,7 @@
   },
   {
    "who": "Plastics lender",
-   "q": "Can we borrow the 4 small plastics' PMTs again (or which PMTs fit them)?"
+   "q": "Can we borrow all 8 small plastics and their 8 PMTs again (or which PMTs fit them)?"
   }
  ],
  "risks": [

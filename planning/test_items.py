@@ -37,6 +37,11 @@ LIQ_FACE = {2: NF.liquid_face(NF.liquid_start(80.0, 29.0)) / 10, 3: NF.liquid_fa
 LIQ_L = {n: 2 * 8 * LIQ_FACE[n] ** 2 / 1000 for n in (2, 3)}             # litres in two arms, 8 cm deep
 LIQ_PROTO = LIQ_FACE[2] / 3 * LIQ_FACE[2] * 8 / 1000                     # a 3-bar-size prototype bar, extra in the 2-bar build
 LIQ_TOT = {2: round(LIQ_L[2] + 5 + LIQ_PROTO), 3: round(LIQ_L[3] + 5)}
+# Small plastics per arm (Dylan, 7 Dec: 6 or all 8 of the n_TOF plastics can be had). 4 per arm, as a 2 x 2 with the bars
+# turned so that their light guides and PMTs leave sideways from the 20 cm edges: x3.0 the pairs with an energy on both
+# legs against the 2 per arm of n_TOF, x0.29 the days (toy, slot1_feasibility/PLASTICS_COUNT.md). 3 per arm gives x1.7.
+PLAST_ARM = 4
+NPL = 2 * PLAST_ARM                # small plastics = their PMTs
 FRAME_NOTE = "" if NF.MEASURED else " (n_TOF frame size estimated from photos)"
 UPDATED = "2026-12-07"
 CHF = 1.07
@@ -49,8 +54,8 @@ FEEDBACK_ENDPOINT = "https://script.google.com/macros/s/AKfycby6urhEQy27p2JtRg2o
 # The set-ups. They differ only in what sits behind the SiPM walls and in what that needs (PMTs, HV, cables, channels).
 CONFIGS = [
     dict(id="plast", name="Small plastics",
-         desc="Two small plastic scintillators (20 × 30 × 2 cm) behind each SiPM wall, one PMT each: 4 PMTs. No liquid. "
-              "This is the n_TOF arrangement and the fallback if the liquid calorimeter is not built."),
+         desc=f"{PLAST_ARM} small plastic scintillators (20 × 30 × 2 cm) behind each SiPM wall, one PMT each: {NPL} PMTs. No liquid. "
+              "The n_TOF plastics (2 per arm there; all 8 can be had, Dylan 7 Dec), and the fallback if the liquid calorimeter is not built."),
     dict(id="liq2", name="Liquid, 2 bars per arm",
          desc="The plan of 4 Dec: a liquid calorimeter 55 × 55 × 8 cm behind each wall (58–60 cm since the arms sit in the n_TOF frame, 7 Dec), in place of the small plastics, made of "
               f"2 acrylic bars per arm with a PMT at each end: 8 PMTs (2″), {LIQ_L[2]:.0f} L of liquid."),
@@ -177,12 +182,16 @@ item("wall_dark", "walls", "Read all 20 bars per wall", spec="light the 4 unread
 
 # ==============================================================================================
 # 4. Energy detectors and PMTs
-item("plast", "calo", "Small plastic scintillators", spec="20 × 30 × 2 cm PVT, wrapped, with their light guides", qty={P: 4}, unit="plastics", how="borrow", org=INFN,
+item("plast", "calo", "Small plastic scintillators", spec="20 × 30 × 2 cm PVT, wrapped, with their light guides", qty={P: NPL}, unit="plastics", how="borrow", org=INFN,
      frm="INFN", who="Pierfrancesco", state="agreed", conf="agreed", need="2027-04-01", hw="plast", only="small plastics only",
-     calc="2 per arm × 2 arms, of the 8 that exist", note="Trigger leg and energy behind the walls, as at n_TOF. Not needed if the liquid calorimeter takes their place.")
-item("pmt2", "calo", "2″ PMTs with bases", spec="fast 2″ tubes, negative HV, 1.2–1.5 kV at n_TOF; model not written down", qty={P: 4, L2: 8}, unit="PMTs", how="borrow", org=INFN,
+     calc=f"{PLAST_ARM} per arm × 2 arms, of the 8 that exist",
+     note=f"The energy behind the walls (the PAIR trigger is the walls alone since 4 Dec) and the SINGLE leg. Each bar's light guide and PMT are on a 20 cm "
+          f"(short) edge (Dylan, 7 Dec). {PLAST_ARM} per arm, as a 2 × 2 turned so that the guides leave sideways: 60 × 40 cm per arm, "
+          "×3.0 the pairs with an energy on both legs against n_TOF's 2 per arm and ×0.29 the days (toy; 3 per arm: ×1.7, ×0.52; "
+          "slot1_feasibility/PLASTICS_COUNT.md). Not needed if the liquid calorimeter takes their place.")
+item("pmt2", "calo", "2″ PMTs with bases", spec="fast 2″ tubes, negative HV, 1.2–1.5 kV at n_TOF; model not written down", qty={P: NPL, L2: 8}, unit="PMTs", how="borrow", org=INFN,
      frm="the lender of the n_TOF plastics' PMTs", who="Pierfrancesco", state="to find", need="2027-04-01", hw="pmt",
-     calc="small plastics: 1 per plastic × 4. Liquid: 2 bars × 2 ends × 2 arms = 8. Two of them are needed by mid-February for the prototype bar",
+     calc=f"small plastics: 1 per plastic × {NPL}. Liquid: 2 bars × 2 ends × 2 arms = 8. Two of them are needed by mid-February for the prototype bar",
      fb_each=2200, fb_basis="x17_facility_search trigger_scint/costs.py: €1,600–3,000 per 2″ tube with divider (model, no quote)",
      note="The 8 tubes of the n_TOF plastics went back to their lender. Pierfrancesco (budget page, 16 Oct): they can be borrowed again.",
      ask="Who is the lender, which model are the tubes, and do bases, mu-metal shields and HV come with them?")
@@ -238,15 +247,15 @@ item("hv_mm", "power", "HV channels for the Micromegas", spec="2 negative to ≥
      fb_basis="CAEN DT1471ET, 4 channels, offer 26OFC.01101; or rent an N1470 from the CERN pool at 43 CHF/month",
      note="The drift needs 1000–1200 V in the new premixes. The plan said '≤ 600 V, drift + mesh', which was wrong on both points.",
      ask="Which HV unit does LNL have: model, number of channels, polarity per channel, connector?")
-item("hv_pmt", "power", "HV channels for the PMTs", spec="negative, up to 2 kV, ≥ 250 µA", qty={P: 5, L2: 9, L3: 13}, unit="channels", how="borrow", org=LNL, frm="LNL pool, or with the PMTs",
-     who="Pierfrancesco", state="to ask", need="2027-04-01", hw="hv", calc="1 per PMT (4, 8 or 12) + 1 for the γ monitor",
-     fb={P: 9560, L2: 14340, L3: 19120}, fb_basis="CAEN N1470 (4 channels) €4,780 each, offer 26OFC.01101: 2, 3 or 4 units. Renting them from the CERN pool costs 43 CHF/month each",
+item("hv_pmt", "power", "HV channels for the PMTs", spec="negative, up to 2 kV, ≥ 250 µA", qty={P: NPL + 1, L2: 9, L3: 13}, unit="channels", how="borrow", org=LNL, frm="LNL pool, or with the PMTs",
+     who="Pierfrancesco", state="to ask", need="2027-04-01", hw="hv", calc=f"1 per PMT ({NPL}, 8 or 12) + 1 for the γ monitor",
+     fb={P: 4780 * -(-(NPL + 1) // 4), L2: 14340, L3: 19120}, fb_basis=f"CAEN N1470 (4 channels) €4,780 each, offer 26OFC.01101: {-(-(NPL + 1) // 4)}, 3 or 4 units. Renting them from the CERN pool costs 43 CHF/month each",
      note="Two channels are needed by mid-February for the prototype bar.", ask="Does the PMT lender also lend the HV? How many free negative channels does LNL have?")
 item("shv_mm", "power", "SHV cables for the Micromegas", spec="SHV–SHV, ~10 m (the length depends on the rack position)", qty=6, unit="cables", how="borrow", org=LNL,
      frm="Pierfrancesco's own cables", who="Pierfrancesco", state="to ask", conf="likely", need="2027-04-01", hw="hv", calc="4 channels + 2 spares",
      fb_each=64, fb_basis="SHV–SHV RG58 10 m, €64 (DigiKey, budget/quotes/catalog_2026-10-30.md)",
      note="Pierfrancesco (budget page, 21 Oct): the SHV cables used with DREAM are his.", ask="Is the HV connector on the chambers' HV box SHV, and is its filter still fitted?")
-item("shv_pmt", "power", "SHV cables for the PMTs", spec="SHV–SHV, ~10 m", qty={P: 6, L2: 10, L3: 14}, unit="cables", how="borrow", org=LNL, frm="LNL", who="Pierfrancesco",
+item("shv_pmt", "power", "SHV cables for the PMTs", spec="SHV–SHV, ~10 m", qty={P: NPL + 2, L2: 10, L3: 14}, unit="cables", how="borrow", org=LNL, frm="LNL", who="Pierfrancesco",
      state="to ask", conf="likely", need="2027-04-01", hw="hv", calc="1 per PMT + 1 for the γ monitor + 1 spare", fb_each=64,
      fb_basis="SHV–SHV RG58 10 m, €64 (catalogue)", note="Pierfrancesco (21 Oct): 'the other [cables] can be found'.")
 item("lv", "power", "Low-voltage supply for DREAM", spec="Delta Elektronika SM3545-D, 0–35 V / 45 A, run at 5.4 V", qty=1, unit="supply", how="rent", org=POOL,
@@ -439,7 +448,7 @@ item("frames", "mech", "Holders for the liquid bars (30 × 30 profile, as the n_
      calc="1 per arm × 2",
      note="The liquid sits just outside the frame: its PMTs must pass outside the frame's corner posts, so the liquid starts 1–5 cm further out than planned and "
           "its face grows to keep the same angle (58 × 58 cm with 2″ PMTs, 60 × 60 cm with 3″, for a 0.8 m frame; +3–5 L per arm). Each arm weighs 40–45 kg; in the cosmic week one is overhead.")
-item("plast_mount", "mech", "Mounts for the small plastics", spec="2 plastics behind each wall", qty={P: 2}, unit="sets", how="make", org=LNL, frm="LNL mechanics", who="Pierfrancesco",
+item("plast_mount", "mech", "Mounts for the small plastics", spec=f"{PLAST_ARM} plastics behind each wall, a 2 × 2 with the guides and PMTs leaving sideways past the frame's corner posts" if PLAST_ARM == 4 else f"{PLAST_ARM} plastics behind each wall", qty={P: 2}, unit="sets", how="make", org=LNL, frm="LNL mechanics", who="Pierfrancesco",
      state="to decide", need="2027-05-17", hw="stand", only="small plastics only", lump=(300, 100, 600), pconf="guess", basis="no quote", calc="1 set per arm × 2")
 item("survey", "mech", "Survey of the arms and the target", spec="in the final orientation and under load; target position under vacuum", qty=2, unit="surveys", how="borrow", org=LNL,
      frm="LNL survey service", who="Pierfrancesco", state="to ask", need="2027-06-20", hw="stand", calc="1 per orientation of the stand",
@@ -547,15 +556,15 @@ item("n1081_spare", "trig", "Spare N1081B", qty=1, unit="unit", how="borrow", or
 item("timer", "trig", "Dual timer", spec="CAEN N93B", qty=1, unit="unit", how="rent", org=POOL, frm="CERN electronics pool, CEP-4869", who="Dylan", state="to ask", conf="hopefully",
      need="2027-04-01", hw="timer", cash_hw="cernrent", each=rent(14.96), pconf="rental", basis="14.96 CHF/month", fb=2720, fb_basis="CAEN offer, €2,720",
      note="The hold gate after each trigger, ORed with DREAM's busy. It is also the fixed 330–350 µs busy if the TCM busy line cannot be used.")
-item("fifo", "trig", "Linear fan-in/fan-outs", spec="LeCroy 428F (4 sections) or CAEN N625", qty={P: 3, L2: 4, L3: 5}, unit="units", how="rent", org=POOL,
+item("fifo", "trig", "Linear fan-in/fan-outs", spec="LeCroy 428F (4 sections) or CAEN N625", qty={P: 2 + -(-NPL // 4), L2: 4, L3: 5}, unit="units", how="rent", org=POOL,
      frm="CERN electronics pool, CEP-4546 (16 in stock)", who="Dylan", state="to ask", conf="hopefully", need="2027-04-01", hw="fifo", cash_hw="cernrent",
      each=rent(14.76), pconf="rental", basis="14.76 CHF/month each", fb_each=2290, fb_basis="CAEN N625, €2,290 each (offer 26OFC.01101)",
-     calc="1 per wall (sums the top and bottom end of each of the 4 segments) × 2, + 1 per 4 PMTs (a copy to the digitizer and one to the trigger): 1, 2 or 3",
+     calc="1 per wall (sums the top and bottom end of each of the 4 segments) × 2, + 1 per 4 PMTs (a copy to the digitizer and one to the trigger): 2 or 3",
      note="The PMTs go through a FIFO because a T split halved the plastic amplitude at n_TOF.")
 item("nimbin", "trig", "NIM bins with supply and fan tray", spec="12 slots, 300 W", qty=2, unit="bins", how="rent", org=POOL, frm="CERN electronics pool: UEN01 + UEP22M + UEL02M",
      who="Dylan", state="to ask", conf="hopefully", need="2027-04-01", hw="nimbin", cash_hw="cernrent", each=rent(12.18 + 27.40 + 6.09), pconf="rental",
      basis="12.18 + 27.40 + 6.09 CHF/month each", fb_each=5110, fb_basis="CAEN NIM8303, €5,110 (offer 26OFC.01101)",
-     calc="5 N1081B × 2 slots + 1 timer + 3–5 FIFOs = 14–16 slots, more than the 12 of one bin",
+     calc="5 N1081B × 2 slots + 1 timer + 4–5 FIFOs = 15–16 slots, more than the 12 of one bin",
      ask="Is the large NIM module kept with DREAM at CEA a bin we could use as the second one? Does the 300 W supply give 7.5 A at 12 V for 5 N1081Bs?")
 item("rack", "trig", "Rack or table next to the stand", spec="for 2 NIM bins, the digitizers, HV and LV; within ~3 m of the detectors", qty=1, unit="rack", how="borrow", org=LNL,
      frm="LNL", who="Pierfrancesco", state="to ask", need="2027-06-14", hw="",
@@ -565,8 +574,8 @@ item("rack", "trig", "Rack or table next to the stand", spec="for 2 NIM bins, th
 # ==============================================================================================
 # 6. Digitizers, computing and network
 item("dig", "daq", "Digitizer channels for the scintillators", spec="≥ 500 MS/s; one CAEN V1742 (32 channels, 5 GS/s) or four 8-channel desktop units",
-     qty={P: 25, L2: 29, L3: 32}, unit="channels", how="borrow", org=LNL, frm="LNL pool and INFN groups", who="Pierfrancesco", state="to find", need="2027-04-01", hw="dig",
-     calc="16 wall ends + 4, 8 or 12 PMTs + 1 γ monitor + 4 trigger-word bits (3 bits with 12 PMTs, to stay within 32)",
+     qty={P: 16 + NPL + 1 + 4, L2: 29, L3: 32}, unit="channels", how="borrow", org=LNL, frm="LNL pool and INFN groups", who="Pierfrancesco", state="to find", need="2027-04-01", hw="dig",
+     calc=f"16 wall ends + {NPL}, 8 or 12 PMTs + 1 γ monitor + 4 trigger-word bits (3 bits with 12 PMTs, to stay within 32)",
      fb={P: 1065, L2: 1065, L3: 1065}, fb_basis="4 × CAEN DT5730SB (8 channels, 500 MS/s) rented from the CERN pool: 124.38 CHF/month each × 2 months. To buy: V1742 €9,500 (CAEN offer)",
      note="Pierfrancesco (budget page, 21 Oct): he has one 8-channel 500 MS/s desktop unit, some tens of channels are in the n_TOF group, one more is in Torino and maybe one in Rome.",
      ask="Which digitizers can be found, and what are their input connectors (MCX or LEMO) and input ranges?")
@@ -603,7 +612,7 @@ CABLE_KINDS = [
     dict(id="2ns", name="LEMO 00 cable, 2 ns (40 cm): between modules in a bin", item="lemo2"),
     dict(id="1ns", name="LEMO 00 cable, 1 ns (20 cm): between sections of one module", item="lemo1"),
 ]
-PM = {P: 4, L2: 8, L3: 12}                      # PMTs behind the walls
+PM = {P: NPL, L2: 8, L3: 12}                      # PMTs behind the walls
 WORD = {P: 4, L2: 4, L3: 3}                     # trigger-word bits (3 with 12 PMTs: 32 digitizer channels)
 DIG = "LEMO 00 → digitizer input (MCX on CAEN units: to check)"
 G1, G2, G3, G4, G5 = ("SiPM walls to the digitizer and the trigger", "PMTs to the digitizer and the trigger", "γ monitor",
@@ -656,7 +665,7 @@ BNC = {c: PM[c] + 1 for c in K.CONFIG_IDS}                     # PMT bases + γ 
 # The N1081B sections (Cabling tab). Board.section, function, job.
 LOGIC = [
     ("1.A / 1.B", "OR", "Wall OR of arm 1 / arm 2: the 4 segment sums of a wall, discriminated at 0.35–0.40 MeV"),
-    ("1.C / 1.D", "OR", "Plastic or liquid OR of arm 1 / arm 2: its 2 or 4 PMTs, discriminated"),
+    ("1.C / 1.D", "OR", f"Plastic or liquid OR of arm 1 / arm 2: its {PLAST_ARM}, 4 or 6 PMTs, discriminated"),
     ("2.A / 2.B", "AND", "Leg of arm 1 / arm 2: wall AND plastic (or liquid) within 20 ns"),
     ("2.C", "OR", "SINGLE = leg 1 OR leg 2"),
     ("2.D", "AND", "PAIR = leg 1 AND leg 2 within 50 ns (never prescaled)"),
@@ -692,7 +701,7 @@ def _sp(d):
 LEMO = dict(how="borrow", org=NTOF, frm="n_TOF: the cables of the 2026 set-up, returned after the run", who="n_TOF (Dylan)", state="to ask", conf="very likely",
             need="2027-04-01", hw="lemo", fb_each=49, fb_basis="LEMO 00 cable made up, €49 (koax24, budget/quotes/catalog_2026-10-30.md)")
 item("lemo16", "cab", "LEMO 00 cables, 16 ns", spec="~3.2 m; detector to rack", qty=_need("det"), unit="cables", **LEMO,
-     calc="16 wall ends + 4, 8 or 12 PMTs + γ monitor + trigger to the TCM + busy from the TCM, + 20 % spares. n_TOF has about 60",
+     calc=f"16 wall ends + {NPL}, 8 or 12 PMTs + γ monitor + trigger to the TCM + busy from the TCM, + 20 % spares. n_TOF has about 60",
      note="They reach only if the rack is within ~3 m of the stand. Otherwise the detector runs are longer BNC cables with adapters at both ends.",
      ask="Rack position at LNL? No file gives the n_TOF detector-to-rack lengths.")
 item("lemo5", "cab", "LEMO 00 cables, 5 ns", spec="~1 m; NIM bin to digitizer", qty=_need("5ns"), unit="cables", **LEMO,

@@ -1,0 +1,115 @@
+"""How much do 3 or 4 small plastics per arm give over 2? (Dylan, budget notes of 7 Dec 2026)
+
+    python3 slot1_feasibility/plastics_count.py      # ~1 min; writes slot1_feasibility/out/plastics_count.csv
+
+A toy, not Geant4. It reuses the geometric toy of x17_facility_search/lnl/plastic_size.py, which is calibrated on the
+Geant4 pair-tags of the n_TOF arms (T_MM = 0.03 X0, E_TH = 5.25 MeV, out/plastics/calib.csv there): straight leptons
+from the beam spot, Highland scattering in the Micromegas and the SiPM wall, a leg needs the MM active area, a read-out
+SiPM bar and (here) the face of a plastic. Only the two opposite arms of the LNL test are kept (toy arms 0 and 1).
+
+Since 4 Dec the PAIR trigger is the SiPM walls alone (plan.py S10), so the plastics no longer decide which pairs are
+recorded. They measure the energy: a pair has its energy sum only if both legs hit a plastic. The question is therefore
+the fraction of the recorded pairs (wall-only, opposite arms) whose two legs both land on a plastic.
+
+Each bar is 20 cm across (u) x 30 cm along the beam (v) x 2 cm, with its light guide and PMT on a 20 cm edge (the short
+edge, Dylan, 7 Dec), so the guide points along the beam. Bars sit 3 mm apart (SimConfig backscint_gap_cm). Layouts:
+  2 per arm   two bars side by side across the arm, as at n_TOF: 40 x 30 cm
+  3 per arm   three bars side by side across the arm: 60.6 x 30 cm (guides all on one end, or alternating)
+  4 per arm   two columns of two, guides out at both ends along the beam: 40 x 60.6 cm
+  4 across    four bars side by side: 80.9 x 30 cm (wider than the wall's shadow; for comparison)
+"""
+from __future__ import annotations
+
+import csv
+import sys
+from pathlib import Path
+
+import numpy as np
+
+sys.path.insert(0, str(Path.home() / "PycharmProjects" / "x17_facility_search" / "lnl"))
+import plastic_size as PS  # noqa: E402
+
+HERE = Path(__file__).resolve().parent
+OUT = HERE / "out"
+T_MM, E_TH = 0.03, 5.25          # the toy's calibration (plastic_size.py out/plastics/calib.csv)
+DEPTH = 210.0                     # plastic front behind the MM window, as at n_TOF (PLASTIC_DW_ASBUILT 205-209 mm)
+G = 3.0                           # gap between wrapped bars
+W, L = 200.0, 300.0               # one bar: across (u), along the beam (v)
+
+
+def span(n, w):                   # the intervals of n pieces of width w in a row, centred, 3 mm apart
+    tot = n * w + (n - 1) * G
+    return [(-tot / 2 + i * (w + G), -tot / 2 + i * (w + G) + w) for i in range(n)]
+
+
+# Guides along the beam ("beam"): the bars as at n_TOF, 20 cm across and 30 cm along the beam, at the n_TOF depth.
+# Guides across the arm ("side"): the bars turned by 90 degrees, 30 cm across and 20 cm along the beam; their PMTs run
+# across the arm past the n_TOF frame's corner posts, so the plastics start at r = 424 mm (ntof_frame.start_outside_posts)
+# instead of 414: 10 mm deeper. name: (bars per arm, u intervals, v intervals, depth, guides)
+BASE = "2 per arm, as at n_TOF"
+D_SIDE = DEPTH + 10.0
+LAYOUTS = {
+    "2 per arm, as at n_TOF": (2, span(2, W), span(1, L), DEPTH, "beam"),
+    "3 per arm, side by side": (3, span(3, W), span(1, L), DEPTH, "beam"),
+    "4 per arm, 2 x 2": (4, span(2, W), span(2, L), DEPTH, "beam"),
+    "4 per arm, side by side": (4, span(4, W), span(1, L), DEPTH, "beam"),
+    "2 per arm, turned": (2, span(1, L), span(2, W), D_SIDE, "side"),
+    "3 per arm, turned": (3, span(1, L), span(3, W), D_SIDE, "side"),
+    "4 per arm, turned 2 x 2": (4, span(2, L), span(2, W), D_SIDE, "side"),
+}
+
+
+def on_plastic(Lp, us, vs, depth):
+    u, v = Lp.at_plastic(depth)
+    inu = np.zeros(len(u), bool)
+    for a, b in us:
+        inu |= (u > a) & (u < b)
+    inv = np.zeros(len(v), bool)
+    for a, b in vs:
+        inv |= (v > a) & (v < b)
+    return inu & inv
+
+
+def main() -> None:
+    OUT.mkdir(parents=True, exist_ok=True)
+    N = 3_000_000
+    S = {k: PS.Sample(k, N, 20 + i, T_MM) for i, k in enumerate(("X17", "M1", "E1"))}
+    rng = np.random.default_rng(7)
+    res = []
+    for k, s in S.items():
+        a0, a1 = s.L[0].arm, s.L[1].arm
+        opp = s.mm2 & np.isin(a0, (0, 1)) & np.isin(a1, (0, 1))              # one lepton in each LNL arm
+        wall = opp & PS.leg(s.L[0], E_TH, ("none",), DEPTH, 20) & PS.leg(s.L[1], E_TH, ("none",), DEPTH, 20)
+        th = PS.smear(s.theta, rng)
+        win = (th >= 125) & (th < 155)
+        for name, (n, us, vs, dep, gd) in LAYOUTS.items():
+            p0, p1 = on_plastic(s.L[0], us, vs, dep), on_plastic(s.L[1], us, vs, dep)
+            both, one = wall & p0 & p1, wall & (p0 | p1)
+            res.append(dict(sample=k, layout=name, per_arm=n, guides=gd, depth_mm=dep, recorded=wall.sum() / N, both=both.sum() / N,
+                            one=one.sum() / N, both_win=(both & win).sum() / N, recorded_win=(wall & win).sum() / N))
+    base = {r["sample"]: r for r in res if r["layout"] == BASE}
+    for r in res:
+        b = base[r["sample"]]
+        r["frac_both"] = r["both"] / r["recorded"]
+        r["gain_both"] = r["both"] / b["both"]
+        r["gain_both_win"] = r["both_win"] / b["both_win"]
+    # days to 3 sigma with the energy sum on both legs: B / S^2 in the 125-155 deg window (X17 signal, M1 + E1 IPC)
+    print(f"{'layout':28s} {'X17 both/recorded':>18s} {'X17 gain':>9s} {'X17 gain 125-155':>17s} {'IPC gain':>9s} {'days rel.':>9s}")
+    for name in LAYOUTS:
+        x = next(r for r in res if r["sample"] == "X17" and r["layout"] == name)
+        bm = sum(r["both_win"] for r in res if r["sample"] in ("M1", "E1") and r["layout"] == name)
+        bm0 = sum(r["both_win"] for r in res if r["sample"] in ("M1", "E1") and r["layout"] == BASE)
+        days = (bm / x["both_win"] ** 2) / (bm0 / base["X17"]["both_win"] ** 2)
+        for r in res:
+            if r["layout"] == name:
+                r["days_rel"] = days
+        print(f"{name:28s} {x['frac_both']:18.2f} {x['gain_both']:9.2f} {x['gain_both_win']:17.2f} {bm / bm0:9.2f} {days:9.2f}")
+    with open(OUT / "plastics_count.csv", "w", newline="") as f:
+        w = csv.DictWriter(f, fieldnames=list(res[0]))
+        w.writeheader()
+        w.writerows(res)
+    print("->", OUT / "plastics_count.csv")
+
+
+if __name__ == "__main__":
+    main()

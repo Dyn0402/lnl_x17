@@ -14,13 +14,14 @@ const MM = 1 / 1000;
 const V = (p) => new THREE.Vector3(p[0] * MM, p[1] * MM, -p[2] * MM);
 const GROUP = Object.fromEntries(M.groups.map(g => [g.id, g]));
 const ROUTE = Object.fromEntries(M.routes.map(r => [r.id, r]));
-const SRC = { geant: ["Geant4 as built", "#2a78d6"], spec: ["item list / liquid plan", "#1baf7a"], data: ["standard size / datasheet", "#7d62d6"], photo: ["scaled from an n_TOF photo", "#0e9fa3"], guess: ["guess: no number yet", "#eb6834"] };
+const SRC = { cad: ["CEA CAD of the module", "#174f8a"], geant: ["Geant4 as built", "#2a78d6"], spec: ["item list / liquid plan", "#1baf7a"], data: ["standard size / datasheet", "#7d62d6"], photo: ["scaled from a photo (n_TOF, or the LNL line)", "#0e9fa3"], guess: ["guess: no number yet", "#eb6834"] };
 const STCOL = { ok: "#1baf7a", wait: "#eda100", todo: "#9a9890", open: "#e34948", none: "#c9c8c0" };
 const STNAME = { ok: "secured", wait: "asked or ordered", todo: "to ask, order or make", open: "to find or decide", none: "no item" };
 
 let inited = false, visible = false;
 let renderer, lrend, scene, camera, controls, box, root, lab, rollG, arms = {}, routeG, labels = [];
 let roll = 0, rollTarget = 0, explode = 0, colorBy = "look", showLabels = true, showRoutes = true;
+let showPerson = (() => { try { return localStorage.getItem("m3person") !== "0"; } catch (e) { return true; } })();   // the person for scale
 const hiddenSec = new Set();
 const only = new Set();                  // the systems shown on their own (empty: all); model3d.py SYSTEMS
 let faintRest = false;                   // draw the other parts as faint ghosts instead of hiding them
@@ -43,7 +44,7 @@ const LOOK = {
   module: { c: "#6b7078", metal: 0.3 }, panel: { c: "#3a3f46" }, shelf: { c: "#8a8f96" }, bin: { c: "#59606a", metal: 0.3 },
   binover: { c: "#e34948", o: 0.45 }, nim: { c: "#cfd2d6", metal: 0.3 }, nimhv: { c: "#e3c766", metal: 0.2 },
   bottle: { c: "#5d8a68", metal: 0.3, rough: 0.4 }, chain: { c: "#7a7a7a" }, panelboard: { c: "#ddd6c4" }, gauge: { c: "#f2f2f2" },
-  sensor: { c: "#e87ba4" }, tray: { c: "#9aa0a6", o: 0.55 }, person: { c: "#b9b7c6", rough: 0.8 },
+  sensor: { c: "#e87ba4" }, tray: { c: "#9aa0a6", o: 0.55 }, person: { c: "#8f8ca6", o: 0.28, rough: 0.8 },
   cable: { c: "#2b2d31" }, lvpanel: { c: "#c9cbcc", metal: 0.3 }, nimpsu: { c: "#c8322b", metal: 0.2 }, netpanel: { c: "#4b5563" },
   feu: { c: "#e9e2c6" }, blank: { c: "#b9bdc2", metal: 0.4 },
   tape: { c: "#1b1c1f", o: 0.42, rough: 0.9 }, bracket: { c: "#17181a", rough: 0.7 },
@@ -52,6 +53,9 @@ const LOOK = {
   knob: { c: "#1d1f22", rough: 0.5 }, can: { c: "#2f6fb5", metal: 0.4, rough: 0.4 }, desk: { c: "#d8c7a6", rough: 0.75 },
   screen: { c: "#14161a", rough: 0.4 }, seat: { c: "#33373d", rough: 0.85 }, tower: { c: "#202226", metal: 0.3 }, paper: { c: "#fbfbf6" },
   ghost: { c: "#9a9a96", o: 0.07 },
+  alu: { c: "#c4c9cf", metal: 0.6, rough: 0.38 }, bellows: { c: "#5d6168", metal: 0.6, rough: 0.35 }, vatlabel: { c: "#f2b705", rough: 0.5 },
+  ghostred: { c: "#e34948", o: 0.28 }, hallwall: { c: "#e6dfcc", o: 0.16, rough: 0.95 }, conduit: { c: "#4b5058", o: 0.28 },
+  trench: { c: "#7d8288", o: 0.55, metal: 0.4 }, cabinet: { c: "#b9bdc2", o: 0.6, metal: 0.4 }, kapton: { c: "#d08a2a", o: 0.5 }, print: { c: "#ecebe6", rough: 0.85 },
   gasin: { c: "#1f6fe0", metal: 0.3, rough: 0.4 }, gasex: { c: "#f2c200", metal: 0.3, rough: 0.4 },
 };
 // Gas: everything carrying fresh gas is blue, everything carrying exhaust is yellow (lines, panel tubes, pigtails).
@@ -208,7 +212,7 @@ function geomOf(s) {
 }
 function personGroup(s) {
   const g = new THREE.Group(), m = material("person"), h = s.h * MM, k = h / 1.75;
-  const add = (geo, x, y, z) => { const o = new THREE.Mesh(geo, m); o.position.set(x * k, y * k, z * k); o.castShadow = true; g.add(o); return o; };
+  const add = (geo, x, y, z) => { const o = new THREE.Mesh(geo, m); o.position.set(x * k, y * k, z * k); o.castShadow = false; o.renderOrder = 3; g.add(o); return o; };
   add(new THREE.CapsuleGeometry(0.06 * k, 0.72 * k, 4, 12), -0.1, 0.45, 0); add(new THREE.CapsuleGeometry(0.06 * k, 0.72 * k, 4, 12), 0.1, 0.45, 0);
   add(new THREE.CapsuleGeometry(0.17 * k, 0.42 * k, 4, 16), 0, 1.18, 0);
   add(new THREE.SphereGeometry(0.11 * k, 20, 14), 0, 1.64, 0);
@@ -235,6 +239,43 @@ function addSolids(g, parent, arm) {
   }
   parent.add(holder); return holder;
 }
+// The CEA CAD of the Micromegas module (planning/mx17_cad_mesh.py -> lnl/mx17_module.bin next to the page): drawn in place of
+// the box model of the groups with cad (the chamber and its M1 cards) once it has loaded. The boxes stay, hidden, for the
+// clearance check; the faint drift-gas volume stays visible. If the file does not load, the boxes are drawn.
+let cadGeo = null, cadTried = false;
+function loadCad() {
+  if (!M.cad || cadTried) return;
+  cadTried = true;
+  fetch("lnl/" + M.cad.file).then(r => { if (!r.ok) throw new Error("HTTP " + r.status); return r.arrayBuffer(); }).then(buf => {
+    const q = M.cad.q, r0 = M.mm_r0, f = M.mm_flip ? -1 : 1;   // f: each chamber turned by 180° in its plane (model3d.py MM_FLIP)
+    cadGeo = M.cad.buckets.map(b => {
+      const vi = new Int16Array(buf, b.voff, b.nv * 3), pos = new Float32Array(b.nv * 3);
+      for (let i = 0; i < b.nv; i++) {       // (dr, t, z) mm -> the arm group's (X, Y, Z) = (r, t, -z) in m
+        pos[3 * i] = (r0 + vi[3 * i] * q) * MM; pos[3 * i + 1] = f * vi[3 * i + 1] * q * MM; pos[3 * i + 2] = -f * vi[3 * i + 2] * q * MM;
+      }
+      const idx = b.it === "u16" ? new Uint16Array(buf, b.ioff, b.ni) : new Uint32Array(buf, b.ioff, b.ni);
+      const geo = new THREE.BufferGeometry();
+      geo.setAttribute("position", new THREE.BufferAttribute(pos, 3)); geo.setIndex(new THREE.BufferAttribute(idx.slice(), 1));
+      geo.computeVertexNormals(); geo.computeBoundingSphere();
+      return { g: b.g, m: b.m, geo };
+    });
+    attachCad(); recolor(); renderPanel();
+  }).catch(e => console.warn("3D model: the Micromegas CAD did not load, so the box model is drawn.", e));
+}
+function attachCad() {
+  if (!cadGeo) return;
+  for (const a of ["A", "B"]) for (const h of arms[a].children) {
+    const g = h.userData && GROUP[h.userData.gid]; if (!g || !g.cad || h.userData.cadOn) continue;
+    for (const o of h.children) if (o.isMesh && o.userData.mkey !== "gas") o.visible = false;
+    for (const c of cadGeo) if (c.g === g.id) {
+      const mesh = new THREE.Mesh(c.geo, material(c.m)), op = (LOOK[c.m] || {}).o;
+      mesh.userData = { gid: g.id, arm: a, mkey: c.m, cad: true };
+      mesh.castShadow = op == null || op > 0.5; mesh.receiveShadow = true; if (op != null && op < 0.3) mesh.renderOrder = 2;
+      h.add(mesh); meshes.push(mesh);
+    }
+    h.userData.cadOn = true;
+  }
+}
 function label(text, cls) { const d = document.createElement("div"); d.className = "lbl3" + (cls ? " " + cls : ""); d.textContent = text; const o = new CSS2DObject(d); labels.push(o); return o; }
 
 function build() {
@@ -252,7 +293,7 @@ function build() {
   }
   for (const a of ["A", "B"]) { const L = label("Arm " + a, "arm"); L.position.set(0.62, 0, 0); arms[a].add(L); }
   routeG = new THREE.Group(); root.add(routeG);
-  countShares(); applyRoll(); buildRoutes(); recolor(); computeClear(); renderPanel(); setLabelVis();
+  attachCad(); countShares(); applyRoll(); buildRoutes(); recolor(); computeClear(); renderPanel(); setLabelVis();
 }
 function labelPos(h) { const b = new THREE.Box3().setFromObject(h), c = b.getCenter(new THREE.Vector3()); c.y = b.max.y + 0.08; return c; }
 function dropLabels(o) { o.traverse(x => { if (x.isCSS2DObject && x.element.parentNode) x.element.parentNode.removeChild(x.element); }); }
@@ -358,7 +399,7 @@ function recolor() {
     m.material = ghost ? GHOST : matOf(m.userData.solid, m.userData.mkey, colorFor(g, m.userData.arm), on, glowFor(g, m.userData.arm));
   }
   for (const h of [...lab.children, ...rollG.children, ...arms.A.children, ...arms.B.children]) {
-    const g = h.userData && GROUP[h.userData.gid]; if (g) h.visible = secOn(g) && (faintRest || shownG(g));
+    const g = h.userData && GROUP[h.userData.gid]; if (g) h.visible = secOn(g) && (faintRest || shownG(g)) && (g.id !== "person" || showPerson);
   }
   buildRoutes(); setLabelVis();
 }
@@ -372,10 +413,19 @@ function colliders(holders) {
     const g = GROUP[h.userData.gid];
     if (!g || !secOn(g)) continue;      // a section switched off leaves the check; "show only" does not
     h.traverse(o => {
-      if (!o.isMesh) return;
+      if (!o.isMesh || o.userData.cad) return;     // the CAD mesh: its boxes stand for it
       const s = o.userData.solid;
       if (s && s.k === "tube" && s.ax === 2 && s.ri > 100) out.push({ g, arm: h.userData.arm, ring: { ri: s.ri, ro: s.ro, z0: s.c[2] - s.L / 2, z1: s.c[2] + s.L / 2 } });
-      else if (!(s && (s.m === "gas" || s.m === "ghost" || s.m === "ghostmetal" || s.m === "floorzone"))) out.push({ g, arm: h.userData.arm, box: new THREE.Box3().setFromObject(o) });
+      else if (s && s.k === "box" && s.rot) {   // a tilted bar (the trestles' braces): slices along its length, so that the boxes hug it
+        o.updateWorldMatrix(true, false);
+        const L = s.s.map(v => v * MM), ax = L.indexOf(Math.max(...L)), n = Math.max(1, Math.ceil(L[ax] / 0.04));
+        for (let i = 0; i < n; i++) {
+          const lo = L.map(v => -v / 2), hi = L.map(v => v / 2);
+          lo[ax] = -L[ax] / 2 + i * L[ax] / n; hi[ax] = lo[ax] + L[ax] / n;
+          out.push({ g, arm: h.userData.arm, box: new THREE.Box3(new THREE.Vector3(...lo), new THREE.Vector3(...hi)).applyMatrix4(o.matrixWorld) });
+        }
+      }
+      else if (!(s && (s.m === "gas" || s.m === "ghost" || s.m === "ghostmetal" || s.m === "ghostred" || s.m === "floorzone"))) out.push({ g, arm: h.userData.arm, box: new THREE.Box3().setFromObject(o) });
     });
   }
   return out;
@@ -528,7 +578,8 @@ function renderTop() {
     <label class="small muted m3rng">Explode <input type="range" min="0" max="1" step="0.01" value="${explode}" data-m3explode></label>
     <span class="seg" role="group" aria-label="View">${[["iso", "3D"], ["beam", "Along the beam"], ["side", "Side"], ["top", "Top"], ["racks", "Racks"], ["gas", "Gas table"], ["desk", "DAQ desk"], ["fit", "Fit"]].map(([v, l]) => `<button data-m3view="${v}">${l}</button>`).join("")}</span>
     <label class="small muted"><input type="checkbox" data-m3labels ${showLabels ? "checked" : ""}> Labels</label>
-    <label class="small muted"><input type="checkbox" data-m3routes ${showRoutes ? "checked" : ""}> Cables and gas lines</label>`;
+    <label class="small muted"><input type="checkbox" data-m3routes ${showRoutes ? "checked" : ""}> Cables and gas lines</label>
+    <label class="small muted" title="A 1.75 m person for scale, drawn see-through"><input type="checkbox" data-m3person ${showPerson ? "checked" : ""}> Person</label>`;
 }
 
 // ------------------------------------------------------------------------------------------------ camera
@@ -549,11 +600,11 @@ function view(v) {
 }
 // The direction to look from when a system is shown on its own (lab mm, from the parts towards the camera): rack fronts and
 // the gas table face the stand, the shifter sits on the -z side of the desk.
-const LOOKDIR = { racks: [-1, 0.35, 0.25], gas: [1, 0.3, 0.35], daq: [-0.45, 0.6, -1] };
+const LOOKDIR = { racks: [-1, 0.35, 0.25], gas: [1, 0.3, 0.35], daq: [-0.45, 0.6, -1], hall: [1, 0.55, -0.6] };
 function frameShown() {   // fit the camera to the parts shown; one system on its own is seen from its working side
   const b = new THREE.Box3();
   for (const h of [...lab.children, ...rollG.children, ...arms.A.children, ...arms.B.children]) {
-    const g = h.userData && GROUP[h.userData.gid]; if (!g || !secOn(g) || !shownG(g) || g.sys.includes("scale") || g.id === "line_up") continue;
+    const g = h.userData && GROUP[h.userData.gid]; if (!g || !secOn(g) || !shownG(g) || g.sys.includes("scale") || (g.sys.includes("hall") && !only.has("hall")) || g.id === "line_up") continue;
     b.expandByObject(h);
   }
   if (b.isEmpty()) return;
@@ -760,7 +811,7 @@ function pick(ev) {
   const objs = [...meshes.filter(m => { if (m.userData.ghost) return false; let o = m; while (o) { if (!o.visible) return false; o = o.parent; } return true; }), ...routeG.children.filter(m => !m.userData.ghost)];
   const hit = ray.intersectObjects(objs, false).find(h => {
     const ud = h.object.userData, k = ud.mkey; // let the eye pass through the faint volumes
-    return ud.route || !["gas", "ghost", "floorzone", "ghostmetal"].includes(k);
+    return ud.route || !["gas", "ghost", "floorzone", "ghostmetal", "person", "hallwall"].includes(k);   // the person: clicks pass through
   });
   if (!hit) return null;
   const ud = hit.object.userData;
@@ -806,8 +857,9 @@ function init() {
   if (["look", "sec", "status", "src", "cost"].includes(q.get("m3col"))) colorBy = q.get("m3col");
   (q.get("m3only") || "").split(",").filter(k => SYS[k]).forEach(k => only.add(k));
   if (q.get("m3faint") === "1") faintRest = true;
+  if (q.get("m3person")) showPerson = q.get("m3person") !== "0";
   if (q.get("m3explode")) explode = Math.max(0, Math.min(1, +q.get("m3explode") || 0));
-  build(); view(q.get("m3view") || "iso"); if (only.size && !q.get("m3view")) frameShown(); renderTop();
+  build(); loadCad(); view(q.get("m3view") || "iso"); if (only.size && !q.get("m3view")) frameShown(); renderTop();
   addHud(); animCam = true; if (q.get("m3full") === "1") setFull(true);
   const qs0 = q.get("m3sel"); if (qs0 && (GROUP[qs0] || ROUTE[qs0])) { sel = { g: qs0, arm: GROUP[qs0] && GROUP[qs0].frame === "arm" ? "B" : null, route: !!ROUTE[qs0] }; recolor(); renderPanel(); zoomTo(sel); }
 
@@ -904,6 +956,7 @@ document.addEventListener("change", e => {
   if (t.matches("[data-m3sec]")) { t.checked ? hiddenSec.delete(t.dataset.m3sec) : hiddenSec.add(t.dataset.m3sec); recolor(); computeClear(); renderPanel(); }
   if (t.matches("[data-m3labels]")) { showLabels = t.checked; setLabelVis(); }
   if (t.matches("[data-m3routes]")) { showRoutes = t.checked; buildRoutes(); }
+  if (t.matches("[data-m3person]")) { showPerson = t.checked; try { localStorage.setItem("m3person", showPerson ? "1" : "0"); } catch (e) {} recolor(); }
   if (t.matches("[data-m3faint]")) { faintRest = t.checked; recolor(); }
 });
 let builtCfg = null;

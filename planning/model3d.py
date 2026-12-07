@@ -19,6 +19,7 @@ Each group has `src`, the origin of its dimensions:
   spec   a number written in planning/test_items.py (the item's spec) or liquid/LIQUID_PLAN.md;
   data   a standard size or a maker's datasheet (19-inch racks, NIM, 50 L cylinders, PMT classes);
   guess  nobody has the number yet: a place-holder of plausible size and position, to be replaced.
+  cad    the CEA CAD of the Micromegas module (v1.3 STEP), drawn as its own mesh (planning/mx17_cad_mesh.py).
 """
 from __future__ import annotations
 
@@ -45,13 +46,13 @@ ROUTES: list[dict] = []
 
 # The systems of the "Show only" buttons of the page: a part belongs to one or more. By default from its section.
 SYSTEMS = [("det", "Detectors"), ("stand", "Stand"), ("beam", "Target and beam line"), ("racks", "Racks"), ("gas", "Gas"),
-           ("daq", "DAQ desk")]
+           ("daq", "DAQ desk"), ("hall", "Hall (photo)")]
 SYS_OF_SEC = dict(mm="det", walls="det", calo="det", mech="stand", target="beam", trig="racks", dream="racks", daq="racks",
                   power="racks", cab="racks", gas="gas", slow="gas", log="scale")
 
 
 def grp(id, name, sec, items, frame, solids, *, src, dims="", note="", only=None, layer=0, clash=False, support=False,
-        anchors=None, label=None, lpos=None, sys=None):
+        anchors=None, label=None, lpos=None, sys=None, cad=False):
     """One clickable part.
 
     items    item ids of test_items.py; for an arm part a dict {"A": [...], "B": [...]} when the arms differ
@@ -64,11 +65,12 @@ def grp(id, name, sec, items, frame, solids, *, src, dims="", note="", only=None
     support  a support: the check reports its distance from the target (test_items.py "stand": every support >= 27 cm)
     anchors  named points (frame coordinates) where cables and gas lines end
     sys      the systems it is shown with (SYSTEMS); default from the section
+    cad      the page draws the CEA CAD mesh of this group (planning/mx17_cad_mesh.py) in place of its solids
     """
     sys = [sys] if isinstance(sys, str) else (sys or [SYS_OF_SEC[sec]])
     GROUPS.append(dict(id=id, name=name, sec=sec, items=items, frame=frame, solids=solids, src=src, dims=dims, note=note,
                        only=only, layer=layer, clash=clash, support=support, anchors=anchors or {}, label=label, lpos=lpos,
-                       sys=sys))
+                       sys=sys, cad=cad))
 
 
 def box(c, s, **k):            # centre, size; arm frame: (r, t, z), lab: (x, y, z); optional rot=[rx, ry, rz] (degrees, lab axes)
@@ -91,62 +93,112 @@ def wedge(c0, c1, w0, w1, th, **k):  # a light guide from a (th x w0) face at c0
     return dict(k="wedge", c0=list(c0), c1=list(c1), w0=w0, w1=w1, th=th, **k)
 
 
-# Look of a solid (the page maps these): m = glass | metal | pcb | scint | liquid | acrylic | dark | plastic | ghost | mesh
+# Look of a solid (the page maps these): m = glass | metal | alu | pcb | scint | liquid | acrylic | dark | plastic | ghost | mesh ...
 # ------------------------------------------------------------------------------------------------- the Micromegas
-# MX17_Geant shared/MX17ModuleGeometry.hh, AsBuiltSpec: window 440 on a 5 mm flange (aperture 400.2), 30 mm drift in a
-# 440 Al gas frame (aperture 410), readout board 470 x 470 x 1.7 offset +15 mm, Al support plate 8 mm 440 x 466
-# (aperture 402); four M1 cards 41 x 160 x 1.6 flat on the board edge, two per connector edge at +-100 mm.
-# The window face sits at r = 204 mm (test_items.py "stand": faces at +-204 mm from the beam).
+# From the CEA CAD of the module (v1.3 STEP, 5 Jun 2026; MX17_Geant design/GEOMETRY_FROM_CAD.md; Dylan, budget notes of
+# 7 Dec: "add the rest of the MMs ... an aluminium plate on the back that makes the support"). The page draws the CAD itself
+# (planning/mx17_cad_mesh.py -> site/assets/mx17_module.bin, groups with cad=True); the boxes below carry the same
+# numbers, for the clearance check and in case the mesh cannot be loaded. Depth dr behind the window face (r = R0 + dr):
+#   Mylar 60 um 440 x 440 (dr 0-0.06), window flange Al 440, aperture 400.2, 5 mm (0.06-5.06), Kapton cathode 406 (5.06),
+#   gas frame Al 440, aperture 410, 30 mm = the drift gap (5.11-35.11) with the 4 field-cage PCBs inside its aperture,
+#   readout board 470 x 470 x 1.7 (35.01-36.71), Rohacell 5 mm 470 (36.71-41.71), support plate Al 470 x 470 x 8 with a
+#   402 x 402 window (41.71-49.71). The three 470 mm plates are offset by -15 mm in t and z from the active axis; the
+#   support plate's window is centred on it. The support plate is what holds the chamber: the frame screws into it (32 M4)
+#   and it bolts to the black brackets of the n_TOF frame. Around the frame on the board: 4 M1 cards (41 x 180 x 6.6) on
+#   the -t and -z edges on their Samtec GFZ connectors, the printed SHV box with 2 SHV connectors at the (-t, -z) corner,
+#   the gas ports on the two sides of the frame along the beam, 4 survey targets at the corners (turned by 180 degrees on
+# the stand, MM_FLIP below).
+# As in mechanics/stand_reuse.py, the module's x runs along the beam (z) and its y across the arm (t); which edge faces
+# up on the LNL stand is not decided. The window face sits at r = 204 mm (test_items.py "stand": faces at +-204 mm).
 R0 = 204.0
-grp("mm", "Micromegas chamber", "mm", {"A": ["mmA", "win"], "B": ["mmB", "mmB_fix", "win"]}, "arm", [
-    box((R0 + 0.3, 0, 0), (0.6, 440, 440), m="window"),
-    frame_((R0 + 2.5, 0, 0), (440, 440), (400.2, 400.2), 5, m="metal"),
-    frame_((R0 + 20, 0, 0), (440, 440), (410, 410), 30, m="metal"),
-    box((R0 + 20, 0, 0), (30, 406, 406), m="gas"),
-    box((R0 + 35.85, 15, 15), (1.7, 470, 470), m="pcb"),
-    box((R0 + 39.2, 0, 0), (5, 440, 432), m="foam"),
-    frame_((R0 + 45.7, 0, 0), (440, 466), (402, 402), 8, m="metal"),
-], src="geant", layer=0, clash=True,
-    dims="active 40 × 36 cm, window 44 × 44 cm at 204 mm from the beam; 30 mm drift; board 47 × 47 cm; 5 cm deep with the support plate",
-    note="Window, drift frame, readout board and support plate as in the Geant4 as-built model. The mesh is at ground; "
-         "the drift and the resistive strips take one HV channel each.",
-    anchors=dict(gas_in=(R0 + 20, -235, -200), gas_out=(R0 + 20, -235, 200), hv=(R0 + 40, -240, 0), pt100=(R0 + 46, 0, -233)),
-    label="Micromegas")
+OFF = -15.0                    # centre of the 470 mm plates (t and z) from the active axis
+PL0, PL1, AP = OFF - 235.0, OFF + 235.0, 201.0    # the plates span -250..220; the support plate's window +-201
 
-cards = []
-for zc in (-100, 100):   # +t connector edge
-    cards.append(box((R0 + 34.2, 239.9, zc), (1.6, 41, 160), m="pcb2"))
-for tc in (-100, 100):   # +z connector edge
-    cards.append(box((R0 + 34.2, tc, 239.9), (1.6, 160, 41), m="pcb2"))
-grp("m1", "M1 multiplexing cards", "mm", {"A": ["m1_cern"], "B": ["m1_ital", "m1_new"]}, "arm", cards, src="geant", layer=0,
-    dims="4 per chamber, 41 × 160 mm, flat on two edges of the readout board",
-    note="Two per connector edge (X and Y). Which edges face up or down on the stand is not decided; here the X cards "
-         "point away from the other arm's side and the Y cards downstream.",
-    anchors=dict(out_t=(R0 + 40, 262, 0), out_z=(R0 + 40, 0, 262)))
+
+def plate_with_window(dr, th, m):
+    """The 470 mm support plate (centred at OFF) with its 402 mm window centred on the axis, as four boxes."""
+    c = R0 + dr + th / 2
+    return [box((c, (PL0 - AP) / 2, OFF), (th, -AP - PL0, 470), m=m), box((c, (AP + PL1) / 2, OFF), (th, PL1 - AP, 470), m=m),
+            box((c, 0, (PL0 - AP) / 2), (th, 2 * AP, -AP - PL0), m=m), box((c, 0, (AP + PL1) / 2), (th, 2 * AP, PL1 - AP), m=m)]
+
+
+mm_sol = [
+    box((R0 + 0.3, 0, 0), (0.6, 440, 440), m="window"),
+    frame_((R0 + 2.56, 0, 0), (440, 440), (400.2, 400.2), 5, m="alu"),
+    box((R0 + 5.08, 0, 0), (0.05, 406, 406), m="kapton"),
+    frame_((R0 + 20.11, 0, 0), (440, 440), (410, 410), 30, m="alu"),
+    box((R0 + 20.11, 0, 0), (30, 406, 406), m="gas"),
+    box((R0 + 19.31, -204.1, 0.8), (31.6, 1.6, 408.4), m="pcb"), box((R0 + 19.31, 204.2, -0.8), (31.6, 1.6, 408.4), m="pcb"),
+    box((R0 + 19.31, 0.8, 204.2), (31.6, 408.4, 1.6), m="pcb"), box((R0 + 19.31, -0.8, -204.2), (31.6, 408.4, 1.6), m="pcb"),
+    box((R0 + 35.86, OFF, OFF), (1.7, 470, 470), m="pcb"),
+    box((R0 + 39.21, OFF, OFF), (5, 470, 470), m="foam"),
+    *plate_with_window(41.71, 8, "alu"),
+    box((R0 + 27.61, -227.5, -239.2), (19, 49, 81.6), m="print"), box((R0 + 17.11, -226.5, -239.2), (2, 47, 81.6), m="print"),
+    cyl((R0 + 27.11, -234.0, -278.4), 7.25, 46.2, 2, m="steel"), cyl((R0 + 27.11, -217.0, -278.4), 7.25, 46.2, 2, m="steel"),
+    box((R0 + 17.11, 15, -227), (13, 13, 14), m="steel"), box((R0 + 18.11, -120, 227), (13, 13, 14), m="steel"),
+] + [cyl((R0 + 10.21, t, z), 2, 45, 0, m="steel") for t, z in ((-137.5, -214), (137.5, 214), (-214, 137.5), (214, -137.5))]
+grp("mm", "Micromegas chamber", "mm", {"A": ["mmA", "win"], "B": ["mmB", "mmB_fix", "win"]}, "arm", mm_sol, src="cad", layer=0, clash=True,
+    dims="active 40 × 36 cm; window 44 × 44 cm at 204 mm from the beam; 30 mm drift; readout board and Al support plate 47 × 47 cm; "
+         "5.0 cm deep from the window to the back of the support plate (CEA CAD v1.3)",
+    note="Drawn from the CEA CAD of the module (v1.3, June 2026): Mylar window on a 5 mm Al flange, the 30 mm Al gas frame "
+         "with the field-cage boards, the readout board, 5 mm of Rohacell and the 8 mm aluminium support plate at the back, "
+         "with its 40 × 40 cm window. The support plate holds the chamber: the frame screws into it, and it bolts to the black "
+         "brackets of the stand. The printed SHV box (2 SHV connectors) sits at one corner, the gas inlet on the "
+         "downstream side of the frame and the outlet on the upstream side, 12 cm off the line (each chamber is mounted turned by "
+         "180° in its plane, so that the upstream fitting clears the line's pumping branch). The mesh is at ground; the drift and the resistive strips take one HV "
+         "channel each. Which edge faces up on the LNL stand is not decided.",
+    anchors=dict(gas_in=(R0 + 17, 15, -234), gas_out=(R0 + 18, -120, 234), hv=(R0 + 27, -226, -305), pt100=(R0 + 46, 0, -255)),
+    label="Micromegas", cad=True)
+
+cards = [box((R0 + 30.16, t, -242.5), (6.6, 180, 41), m="pcb2") for t in (-90.0, 93.1)]
+cards += [box((R0 + 30.16, -242.5, z), (6.6, 41, 180), m="pcb2") for z in (-90.0, 93.2)]
+cards += [box((R0 + 34.29, -233.0, -85.0), (4.2, 14, 50.1), m="dark"), box((R0 + 34.29, -229.0, 105.3), (4.2, 14.3, 50.2), m="dark"),
+          box((R0 + 34.29, -95.0, -233.0), (4.2, 50.1, 14), m="dark"), box((R0 + 34.29, 88.1, -233.0), (4.2, 50.1, 14), m="dark")]
+grp("m1", "M1 multiplexing cards", "mm", {"A": ["m1_cern"], "B": ["m1_ital", "m1_new"]}, "arm", cards, src="cad", layer=0,
+    dims="4 per chamber, 41 × 180 × 6.6 mm, flat on two edges of the readout board on Samtec GFZ connectors (CEA CAD)",
+    note="Two per connector edge (X and Y), outside the gas frame, on the same two edges as the SHV box. With the chamber turned "
+         "by 180° on the stand (for the gas fittings), they are on the +t and +z edges.",
+    anchors=dict(out_t=(R0 + 30, -268, 0), out_z=(R0 + 30, 0, -268)), cad=True)
 
 # The gas fittings on each chamber (slow_control/GAS_PANEL.md §6.3 and §7): on the inlet an on/off valve and a filter (the
 # filter on the inlet side, where its pressure drop does no harm); on the outlet a gas sensor sits directly on the chamber,
 # before the outlet filter and valve, so it reads the chamber's own pressure even if the filter clogs, and with both valves
 # shut it measures the chamber's pressure decay. In series (7 Dec) the sensor on A's outlet is sensor 2 (between the
-# chambers) and the one on B's outlet sensor 3 (the end). Drawn on the -t edge (the M1 cards are on +t); place a guess.
-GIN, GOUT = (R0 + 20, -235, -200), (R0 + 20, -235, 200)
+# chambers) and the one on B's outlet sensor 3 (the end). The CAD has a gas port on each side of the frame along the beam
+# (z = -234 mm, t = +15 and z = +234, t = -120; which one is the inlet is a guess), so the fittings run along the beam from
+# there, through the open end squares of the n_TOF frame. Written in the CAD's orientation; turned with the chamber below.
+GR_I, GR_O = R0 + 17.1, R0 + 18.1
 grp("gas_chin", "Chamber gas inlet: on/off valve and filter", "gas", ["gas_valves", "gas_fit"], "arm", [
-    cyl((R0 + 20, -245, -200), 3.2, 20, 1, m="steel"), box((R0 + 20, -262, -200), (26, 26, 26), m="brass"),
-    box((R0 + 20 - 24, -262, -200), (30, 8, 10), m="redlever"), cyl((R0 + 20, -300, -200), 11, 46, 1, m="steel"),
-    cyl((R0 + 20, -332, -200), 3.2, 18, 1, m="steel")], src="guess", layer=0, clash=True, sys=["gas", "det"],
-    dims="a ¼″ valve and an inline filter on the chamber's inlet", note="As at n_TOF, where each chamber had a valve and a filter on "
+    cyl((GR_I, 15, -244), 3.2, 20, 2, m="steel"), box((GR_I, 15, -267), (26, 26, 26), m="brass"),
+    box((GR_I - 24, 15, -267), (30, 10, 8), m="redlever"), cyl((GR_I, 15, -303), 11, 46, 2, m="steel"),
+    cyl((GR_I, 15, -335), 3.2, 18, 2, m="steel")], src="guess", layer=0, clash=True, sys=["gas", "det"],
+    dims="a ¼″ valve and an inline filter on the chamber's inlet, on the downstream side of the frame", note="As at n_TOF, where each chamber had a valve and a filter on "
     "its inlet and its outlet. Who owns them and which fitting is on the chamber (6 mm or ¼″) is still to find.",
-    anchors=dict(end=(R0 + 20, -342, -200)))
+    anchors=dict(end=(GR_I, 15, -345)))
 grp("gas_chout", "Chamber gas outlet: gas sensor, filter and valve", "gas", ["sc_cells", "gas_valves"], "arm", [
-    cyl((R0 + 20, -242, 200), 3.2, 14, 1, m="steel"), box((R0 + 20, -272, 200), (40, 46, 56), m="sensor"),
-    cyl((R0 + 20, -320, 200), 11, 46, 1, m="steel"), box((R0 + 20, -356, 200), (26, 26, 26), m="brass"),
-    box((R0 + 20 - 24, -356, 200), (30, 8, 10), m="redlever"), cyl((R0 + 20, -378, 200), 3.2, 18, 1, m="steel")],
+    cyl((GR_O, -120, 241), 3.2, 14, 2, m="steel"), box((GR_O, -120, 271), (40, 56, 46), m="sensor"),
+    cyl((GR_O, -120, 319), 11, 46, 2, m="steel"), box((GR_O, -120, 355), (26, 26, 26), m="brass"),
+    box((GR_O - 24, -120, 355), (30, 10, 8), m="redlever"), cyl((GR_O, -120, 377), 3.2, 18, 2, m="steel")],
     src="guess", layer=0, clash=True, sys=["gas", "det"],
-    dims="our gas sensor module on the outlet (water, pressure, temperature, flow), then the filter and the valve",
+    dims="our gas sensor module on the outlet (water, pressure, temperature, flow), then the filter and the valve, on the upstream side of the frame",
     note="On A this is sensor 2, between the chambers; on B sensor 3, the end of the chain. Each reads the water its chamber adds "
          "(against the sensor before it), the chamber's pressure and the flow, so a leak between two sensors shows. Nothing may "
          "stand between the chamber and the sensor, or it no longer reads the chamber's pressure (GAS_PANEL.md §6.3).",
-    anchors=dict(end=(R0 + 20, -388, 200)))
+    anchors=dict(end=(GR_O, -120, 387)))
+
+# The coordinates above are the CAD's (module x along the beam, y across, as in mechanics/stand_reuse.py). On the LNL stand
+# each chamber is mounted turned by 180 degrees in its own plane (t, z -> -t, -z; MM_FLIP): the CAD's inlet port is then on
+# the downstream side of the frame, and the upstream port sits 12 cm to the side of the line. Unturned, the upstream gas
+# fittings run 1.5 cm off the line's vertical plane, and in the cosmic position the lower arm's inlet valve hits the
+# photographed bellows and the upper arm's comes within 1 cm of the gate-valve actuator (the clearance check). The M1
+# cards and the SHV box then sit on the +t and +z edges. The page turns the CAD mesh the same way (model3d.json mm_flip).
+MM_FLIP = True
+if MM_FLIP:
+    for g in GROUPS:
+        if g["id"] in ("mm", "m1", "gas_chin", "gas_chout"):
+            for so in g["solids"]:
+                so["c"][1], so["c"][2] = -so["c"][1], -so["c"][2]
+            g["anchors"] = {k: (v[0], -v[1], -v[2]) for k, v in g["anchors"].items()}
 
 # ------------------------------------------------------------------------------------------------- the SiPM walls
 # Measured at n_TOF (MX17_Full_Geant include/SimConfig.hh and GEOMETRY_COORDINATE_CONVENTION.md §5, survey of 17 Jul
@@ -271,23 +323,42 @@ for cfg, nb, inch in (("liq2", 2, 2), ("liq3", 3, 3)):
         note="Bolted to the outside of the n_TOF frame's face; it moves with the arm between the side and the top/bottom slots. "
              "Each arm then weighs 40–45 kg, about 2.5 times the n_TOF arm (test_items.py frames).")
 
-# test_items.py "plast": 2 per arm, 20 x 30 x 2 cm PVT with light guides; Geant4 (sim2arm events3d.py): r 414-434 mm,
-# 197 mm across, 300 mm along the beam, 3 mm gap; the PMT at the outer end (Detector view). With the n_TOF frame as the
-# stand their PMTs also run past the corner posts: the plastics move out until the PMTs pass outside (ntof_frame).
-P0 = max(414.0, NF.start_outside_posts(10.0, 29.0))
+# test_items.py "plast": the n_TOF small plastics, 20 x 30 x 2 cm PVT, each with a fish-tail light guide and one 2" PMT on
+# a 20 cm (short) edge (Dylan, 7 Dec 2026). At n_TOF there were 2 per arm, 20 cm across and 30 cm along the beam, side
+# by side (MX17_Full_Geant SimConfig backscint_*), so the guides pointed along the beam. Here the bars are turned by 90
+# degrees, 30 cm across the arm and 20 cm along the beam, so that the guides and PMTs leave sideways: along the beam the
+# PMTs would reach +-47 cm (2 x 2: +-62 cm) and, in the cosmic position, hit the trestles' top rails at +-36 cm. Sideways
+# they pass outside the frame's corner posts, as the liquid's do, so the plastics start at r = 424 mm (ntof_frame).
+# 4 per arm (all 8 plastics, Dylan 7 Dec) are a 2 x 2, each column's guides outwards; 3 or 2 per arm one column with the
+# guides alternating. The guide length (110 mm) is a guess. slot1_feasibility/PLASTICS_COUNT.md compares the layouts.
+NPA = int(max(QTY["plast"].values()) // 2)
+P0 = NF.start_outside_posts(10.0, 29.0)
+PU, PV, PG, LG = 300.0, 200.0, 3.0, 110.0       # across, along the beam, gap, light-guide length
+ncol = 2 if NPA == 4 else 1
+nrow = NPA // ncol
 pl, pp = [], []
-for sg in (-1, 1):
-    tc = sg * (1.5 + 98.5)
-    pl.append(box((P0 + 10, tc, 0), (20, 197, 300), m="scint"))
-    t1 = sg * 200.0
-    pl.append(wedge((P0 + 10, t1, 0), (P0 + 10, t1 + sg * 110, 0), 300, 52, 20, m="acrylic"))
-    pp += pmt_solids(t1 + sg * 110, P0 + 10, 0, 2, sg)
-grp("plast", "Small plastic scintillators", "calo", ["plast", "plast_mount"], "arm", pl, src="geant", layer=2, clash=True,
-    only=["plast"], dims="2 per arm, 20 × 30 × 2 cm PVT, a fish-tail light guide to one PMT each",
-    note="Trigger leg and energy behind the walls, as at n_TOF.")
+for j in range(ncol):
+    tc = (j - (ncol - 1) / 2) * (PU + PG)
+    for i in range(nrow):
+        zc = (i - (nrow - 1) / 2) * (PV + PG)
+        sg = (1 if tc > 0 else -1) if ncol == 2 else (1 if i % 2 == 0 else -1)
+        pl.append(box((P0 + 10, tc, zc), (20, PU, PV), m="scint"))
+        t1 = tc + sg * PU / 2
+        pl.append(wedge((P0 + 10, t1, zc), (P0 + 10, t1 + sg * LG, zc), PV, 52, 20, m="acrylic"))
+        pp += pmt_solids(t1 + sg * LG, P0 + 10, zc, 2, sg)
+TEND = ncol * PU / 2 + (PG / 2 if ncol == 2 else 0) + LG + PMT[2]["Lg"] + PMT[2]["Lb"]
+grp("plast", "Small plastic scintillators", "calo", ["plast", "plast_mount"], "arm", pl, src="spec", layer=2, clash=True,
+    only=["plast"], dims=f"{NPA} per arm, 20 × 30 × 2 cm PVT turned 30 cm across the arm; "
+                         f"{ncol * PU / 10 + (PG / 10 if ncol == 2 else 0):.1f} × {nrow * PV / 10 + (nrow - 1) * PG / 10:.1f} cm per arm; "
+                         "a fish-tail light guide to one PMT on each 20 cm edge",
+    note="The energy behind the walls and the SINGLE leg. The light guide and the PMT sit on a short (20 cm) edge of each bar "
+         "(Dylan, 7 Dec). At n_TOF the bars ran 30 cm along the beam with the guides along the beam; here they are turned so "
+         "that the PMTs leave sideways past the frame's corner posts and the lower arm still fits between the trestles in the "
+         "cosmic position. With 4 per arm the toy gives ×3.0 the pairs with an energy on both legs of n_TOF's 2 per arm "
+         "(slot1_feasibility/PLASTICS_COUNT.md).")
 grp("pmts_plast", "2″ PMTs with bases", "calo", ["pmt2", "hv_pmt"], "arm", pp, src="data", layer=2, clash=True, only=["plast"],
-    dims="1 per plastic, Ø 58 mm, 205 mm long with the base (typical 2″ class)",
-    anchors=dict(sig_l=(P0 + 10, -520, 0), sig_r=(P0 + 10, 520, 0)))
+    dims=f"1 per plastic ({2 * NPA} in all), Ø 58 mm, 205 mm long with the base (typical 2″ class)",
+    anchors=dict(sig_l=(P0 + 10, -TEND, 0), sig_r=(P0 + 10, TEND, 0)))
 
 # ------------------------------------------------------------------------------------------------- the stand
 # The n_TOF arm frame on its side, on two new trestles (Dylan, 7 Dec 2026; mechanics/STAND_REUSE.md, mechanics/stand_reuse.py).
@@ -347,6 +418,73 @@ grp("line_up", "CN beam line, upstream (to ask)", "target", ["line"], "lab", [
     tube((0, 0, -1950), 17.4, 19.05, 2600, 2, m="ghostmetal"),
     box((0, FLOOR + 1, -200), (1500, 2, 1500), m="floorzone")], src="guess",
     dims="the line upstream of the model, and the ~1.5 × 1.5 m floor area asked for", note="Drawn faint: nothing is known yet.")
+# The line as photographed (Pierfrancesco's photo of 26 Oct 2026, x17_facility_search/lnl/pictures/
+# LNL_beam_with_li_cu_hemi_target.png; read in lnl/target/TARGET_OPTIONS.md §18: the DN40 tube is 31 px for 38.1 mm, so
+# ~1.23 mm/px at the line, +-20 %). Upstream of the Li: the grey tube and its KF clamp (the Geant4 model above), then a tee
+# down at 24-27 cm whose elbow and bellows run back ~15-17 cm below the axis to a pump cross at 46-50 cm, which also
+# hangs from a second tee of the line and goes on down to the pump; between the two tees a VAT gate valve, its actuator
+# 21 cm up; the DN63 CF flange pair at 58-62 cm. Diameters from the DN40 / KF40 standards; the bellows and the black
+# parts under the cross scaled from the photo. Below the photo's edge the pump is not seen.
+PH_T1, PH_T2, PH_V = -255.0, -480.0, -375.0   # tee 1, tee 2 and the gate valve, along the beam (mm)
+YB = -165.0                                     # the bellows' axis below the beam axis
+grp("line_vac", "Pumping branch: tees, bellows, pump cross (photo)", "target", ["line"], "lab", [
+    cyl((0, -70, PH_T1), 19.05, 140, 1, m="steel"), tube((0, -105, PH_T1), 19.05, 32, 18, 1, m="dark"),
+    cyl((0, -140, PH_T1 - 5), 22, 45, 1, m="steel"), cyl((0, YB, (PH_T1 - 10 + PH_T2 + 55) / 2), 25, PH_T1 - 10 - PH_T2 - 55, 2, m="bellows"),
+    tube((0, YB, PH_T2 + 60), 24, 40, 16, 2, m="alu"),
+    cyl((0, -60, PH_T2), 19.05, 120, 1, m="steel"), tube((0, -112, PH_T2), 19.05, 40, 16, 1, m="alu"),
+    cyl((0, -200, PH_T2), 27, 170, 1, m="steel"), cyl((0, YB, PH_T2 + 35), 22, 45, 2, m="steel"),
+    tube((0, -290, PH_T2), 27, 48, 14, 1, m="alu"), cyl((0, -318, PH_T2), 44, 26, 1, m="dark"), cyl((0, -360, PH_T2), 38, 40, 1, m="dark"),
+    cyl((0, (-385 + FLOOR) / 2, PH_T2), 20, -385 - FLOOR, 1, m="ghostmetal")],
+    src="photo", clash=True,
+    dims="a DN40 tee 25 cm upstream of the Li with an elbow and bellows ~16 cm below the axis to a pump cross 48 cm upstream; "
+         "the cross hangs from a second tee and goes on down to the pump (below the photo's edge, drawn faint)",
+    note="As on Pierfrancesco's photo of the LNL line (26 Oct 2026), scaled from the 38 mm tube (±20 %). The bellows passes "
+         "~4 cm from the gas fittings of the lower arm in the cosmic position. Whether the test uses this line end, and where "
+         "its pump stands, is to be asked.")
+grp("line_valve", "VAT gate valve on the line (photo)", "target", ["line"], "lab", [
+    box((0, 5, PH_V), (64, 90, 52), m="steel"), box((0, 5, PH_V), (66, 60, 20), m="vatlabel"),
+    box((0, 100, PH_V), (30, 100, 30), m="steel"), cyl((0, 180, PH_V), 22, 65, 1, m="dark"),
+    tube((0, 0, PH_V + 45), 19.05, 40, 16, 2, m="alu"), tube((0, 0, PH_V - 45), 19.05, 40, 16, 2, m="alu")],
+    src="photo", clash=True, dims="DN40 gate valve 35–40 cm upstream of the Li, its pneumatic actuator to 21 cm above the axis",
+    note="Between the two tees, as photographed. It closes the line; the fast-closing valve for a broken target window is a "
+         "separate item.")
+grp("line_air", "Forced-air line to the Cu cup (photo)", "target", ["holder"], "lab", [
+    cyl((12, -45, -320), 3, 560, 2, m="copper"), cyl((12, -30, -40), 3, 30, 1, m="copper"),
+    cyl((12, -15, -28), 3, 25, 2, m="copper")],
+    src="photo", dims="a Ø 6 mm copper tube ~4.5 cm under the pipe, curling up to the cup",
+    note="The photo shows a thin copper line under the pipe that curls up to the Cu cup. It is most likely the forced air that "
+         "cools the dome from outside (Pierfrancesco, 23 Oct: \"the dome is cooled by forced air outside\"). Where its supply "
+         "comes from is to be asked.")
+grp("line_stand_photo", "The pipe's floor stand where it was photographed", "target", ["pipe_stand"], "lab", [
+    box((0, (FLOOR - 40) / 2, -175), (40, -FLOOR - 40, 40), m="ghostred")], src="photo",
+    dims="a 40 mm profile post from the floor to the KF clamp, 17 cm upstream of the Li (photo)",
+    note="Drawn faint red: where the stand is on the photo, it goes through the lower arm. The plan moves it ≥ 27 cm upstream "
+         "(the pipe support part, at 76 cm). Pierfrancesco thought it may only be dangling (26 Oct).")
+
+# The hall around the photographed line. The beam comes from the right of the photo, so the camera looks towards -x (arm A's
+# side). Beyond the line: open tiled floor, a covered cable trench running away from the line at about the target's z, and a
+# painted block wall with conduits. Distances from the sizes of a chair (~4 m), a trolley (~3-5 m) and the wall's block
+# courses (~4-6 m), with a phone camera's ~69 degree field of view: rough, +-30-50 %. On the camera's side a grey cabinet
+# stands ~0.5 m from the line, ~0.6-1.0 m upstream. All drawn faint, in their own "Hall (photo)" system.
+WALL_X = -4500.0
+grp("hall_wall", "Back wall of the hall (photo, ±40 %)", "target", [], "lab", [
+    box((WALL_X - 100, FLOOR + 1750, -500), (200, 3500, 8000), m="hallwall"),
+    cyl((WALL_X + 40, FLOOR + 2350, -500), 25, 8000, 2, m="conduit"), cyl((WALL_X + 40, FLOOR + 2250, -500), 25, 8000, 2, m="conduit")],
+    src="photo", sys="hall", dims=f"a painted block wall ~{-WALL_X / 1000:.1f} m from the line on arm A's side (±40 %)",
+    note="Behind the line on the photo: a painted block wall with grey conduits, a cable tray and a CCTV camera. Its distance is "
+         "estimated from the sizes of the chair and the trolley in front of it, so it is only a rough guide. Ask Pierfrancesco "
+         "for a floor plan of the hall with the line end, or for a photo from the other side.", label="Hall wall (photo)",
+    lpos=(WALL_X + 200, FLOOR + 2800, -500))
+grp("hall_trench", "Covered cable trench in the floor (photo)", "target", [], "lab", [
+    box(((WALL_X - 500) / 2, FLOOR + 1, 90), (-WALL_X - 500, 3, 370), m="trench")], src="photo", sys="hall",
+    dims="~37 cm wide, from under the line to the wall, near the target's z (±0.3 m)",
+    note="A strip of steel floor plates on the photo, running away from the line. It may be where cables can cross the floor.")
+grp("hall_cab", "Grey cabinet next to the line (photo)", "target", [], "lab", [
+    box((550, FLOOR + 575, -850), (500, 1150, 600), m="cabinet"), box((550, FLOOR + 1165, -850), (520, 30, 620), m="tray")],
+    src="photo", sys="hall", clash=True, dims="~50 × 60 × 115 cm on the camera's side, ~0.6–1.0 m upstream (photo, place ±0.3 m)",
+    note="A grey metal cabinet with a slotted cable duct on top, at the right edge of the photo, close to the camera. It stands "
+         "on arm B's side of the line, upstream of the frame.")
+
 grp("holder", "Cu hemisphere target holder + Li film", "target", ["holder", "films", "backings", "transfer"], "lab",
     [dict(k="hemi", c=[0, 0, 0], r=11, th=0.3, m="copper")], src="spec", clash=True,
     dims="R 11 mm, 300 µm Cu; the Li film on the inside", note="Backing, beam stop and current pick-up in one.", label="Target",
@@ -671,8 +809,9 @@ grp("trays", "Retention trays under the arms", "calo", ["trays", "spill"], "lab"
     note="A leak would drip onto the target, the lower arm and the electronics.")
 
 # ------------------------------------------------------------------------------------------------- scale
-grp("person", "A person, 1.75 m", "log", [], "lab", [dict(k="person", c=[-900, FLOOR, 1500], h=1750)], src="data", sys="scale",
-    dims="for scale", note="Standing 1.5 m downstream of the target.")
+# Semi-transparent and out of the way (Dylan, 7 Dec): 2.6 m downstream, 1.5 m beyond arm A's side; the "Person" box hides him.
+grp("person", "A person, 1.75 m", "log", [], "lab", [dict(k="person", c=[-1500, FLOOR, 2600], h=1750)], src="data", sys="scale",
+    dims="for scale", note="Standing 2.6 m downstream of the target and 1.5 m to the side of arm A, drawn see-through.")
 
 # ------------------------------------------------------------------------------------------------- cables and gas lines
 # A route goes from a lab point or an anchor to another, through lab way-points; the page redraws it when the arms move
@@ -706,16 +845,16 @@ route("gas_feed", "Gas from the bottle to the flow controller", "gas", ["gas_tub
       ("lab", "gas_flow", "inp"), [(bx + 150, FLOOR + 1100, bz + 400), (FX - 100, TY + 60, FZ - 250)], 4, m="gas", sys="gas",
       note="6 mm low-permeation tube from the regulator of the bottle in use. To change a bottle, this end moves to the other regulator.")
 route("gasin_A", "Gas supply to chamber A", "gas", ["gas_tube"], ("lab", "gas_relief", "tee"), ("arm", "A", "gas_chin", "end"),
-      [(FX + 150, TY + 40, SZ + 200), (TX + 450, FLOOR + 300, -500), (-900, -300, -450), (-500, 500, -300)], 4, m="gas", sys="gas",
+      [(FX + 150, TY + 40, SZ + 200), (TX + 450, FLOOR + 300, -500), (-900, -300, 300), (-500, 300, 480)], 4, m="gas", sys="gas",
       note="From the relief bubbler's tee on the table to chamber A's inlet valve. The tube leaves slack at the stand: the arm moves between slots.")
 route("gas_relief_ex", "Relief bubbler outlet to the exhaust", "gas", ["gas_tube"], ("lab", "gas_relief", "out"), ("lab", "gas_vent", "vent"),
       [(LX, TY + 600, LZ - 100)], 3, m="gasret", sys="gas",
       note="Carries gas only when the relief opens; it joins the exhaust to the vent.")
 route("gas_AB", "Gas from chamber A to chamber B (in series)", "gas", ["gas_tube"], ("arm", "A", "gas_chout", "end"), ("arm", "B", "gas_chin", "end"),
-      [(-500, 500, 300), (-950, -200, 350), (-300, -1050, 0), (450, -700, -300)], 4, m="gas", sys="gas",
+      [(-450, -300, -520), (-300, -1050, -250), (450, -1000, 300), (450, -300, 500)], 4, m="gas", sys="gas",
       note="The chambers are fed in series (Dylan, 7 Dec 2026): A's outlet, through sensor 2, feeds B. Parallel feeds are an upgrade.")
 route("gasout_B", "Gas return from chamber B", "gas", ["gas_tube"], ("arm", "B", "gas_chout", "end"), ("lab", "gas_bubbler", "inp"),
-      [(450, -800, 450), (0, -1050, 700), (-1100, -1000, 0), (FX + 150, TY + 300, BZ - 150)], 4, m="gasret", sys="gas",
+      [(450, -500, -520), (0, -1050, -650), (-1100, -1000, -700), (FX + 150, TY + 300, BZ - 150)], 4, m="gasret", sys="gas",
       note="From sensor 3 on B's outlet back to the bubbler on the table.")
 route("gas_ex", "Gas exhaust to the vent", "gas", ["gas_tube", "gas_site"], ("lab", "gas_bubbler", "out"), ("lab", "gas_vent", "vent"),
       [(FX, TY + 450, BZ + 100), (VENT[0] + 300, VENT[1] - 300, VENT[2])], 4, m="gasret", sys="gas",
@@ -765,10 +904,11 @@ def main() -> None:
     cov = coverage()
     d = dict(frame="lab: x right looking downstream, y up, z along the beam; mm; origin at the target", beam_h=BEAM_H,
              groups=GROUPS, routes=ROUTES, coverage=cov, systems=SYSTEMS,
-             desk=[DKX, FLOOR + DH, DKZ], panel=[TX, TY + 200, TZ],
+             desk=[DKX, FLOOR + DH, DKZ], panel=[TX, TY + 200, TZ], mm_r0=R0, mm_flip=MM_FLIP,
+             cad=json.loads((OUT / "mx17_mesh.json").read_text(encoding="utf-8")) if (OUT / "mx17_mesh.json").exists() else None,
              sources=dict(geant="Geant4 as-built geometry (MX17_Geant) or the Geant4 beam-line model",
                           spec="a number in the item list or the liquid plan", data="a standard size or a datasheet",
-                          guess="no number yet: a place-holder"))
+                          guess="no number yet: a place-holder", cad="the CEA CAD of the module"))
     (OUT / "model3d.json").write_text(json.dumps(d, ensure_ascii=False), encoding="utf-8")
     for c in CFGS:
         print(f"{c}: {len(cov[c]['drawn'])} items drawn, {len(cov[c]['missing'])} not drawn: {', '.join(cov[c]['missing'])}")

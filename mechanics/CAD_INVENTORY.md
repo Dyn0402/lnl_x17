@@ -42,6 +42,8 @@ Already in the repos, and not copied:
 - The readout PCB gerbers: MX17_Geant `design/gerbers/`.
 - A 3D export of the simulated detector: MX17_Documentation `detector_geo_100.glb`.
 - Our planning mock-up of the whole test: `planning/model3d.py` (sizes with their sources).
+- Since 7 Dec 2026 the 3D model of the items page draws the v1.3 module itself: `planning/mx17_cad_mesh.py` meshes the
+  STEP into `site/assets/mx17_module.bin` (42k triangles).
 
 ## 3. What is missing
 

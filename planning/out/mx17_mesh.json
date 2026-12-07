@@ -1,0 +1,137 @@
+{
+ "file": "mx17_module.bin",
+ "q": 0.02,
+ "frame": "(dr, t, z) mm, dr behind the window face; int16 x q",
+ "buckets": [
+  {
+   "g": "m1",
+   "m": "dark",
+   "nv": 96,
+   "ni": 144,
+   "voff": 0,
+   "ioff": 576,
+   "it": "u16",
+   "parts": [
+    "Samtec GFZ connectors (boxes)"
+   ]
+  },
+  {
+   "g": "m1",
+   "m": "pcb2",
+   "nv": 672,
+   "ni": 1296,
+   "voff": 864,
+   "ioff": 4896,
+   "it": "u16",
+   "parts": [
+    "M1 multiplexing cards"
+   ]
+  },
+  {
+   "g": "mm",
+   "m": "alu",
+   "nv": 19342,
+   "ni": 59592,
+   "voff": 7488,
+   "ioff": 123540,
+   "it": "u16",
+   "parts": [
+    "gas frame, Al, 30 mm: the drift gap",
+    "support plate, Al, 8 mm, 402 mm window",
+    "window flange, Al, 5 mm"
+   ]
+  },
+  {
+   "g": "mm",
+   "m": "copper",
+   "nv": 70,
+   "ni": 180,
+   "voff": 242724,
+   "ioff": 243144,
+   "it": "u16",
+   "parts": [
+    "window ground contact"
+   ]
+  },
+  {
+   "g": "mm",
+   "m": "foam",
+   "nv": 2688,
+   "ni": 8244,
+   "voff": 243504,
+   "ioff": 259632,
+   "it": "u16",
+   "parts": [
+    "Rohacell, 5 mm"
+   ]
+  },
+  {
+   "g": "mm",
+   "m": "kapton",
+   "nv": 24,
+   "ni": 36,
+   "voff": 276120,
+   "ioff": 276264,
+   "it": "u16",
+   "parts": [
+    "Kapton drift cathode"
+   ]
+  },
+  {
+   "g": "mm",
+   "m": "pcb",
+   "nv": 6116,
+   "ni": 18108,
+   "voff": 276336,
+   "ioff": 313032,
+   "it": "u16",
+   "parts": [
+    "field-cage PCBs",
+    "readout board, 470 × 470 × 1.7 mm"
+   ]
+  },
+  {
+   "g": "mm",
+   "m": "print",
+   "nv": 724,
+   "ni": 1956,
+   "voff": 349248,
+   "ioff": 353592,
+   "it": "u16",
+   "parts": [
+    "printed HV cover",
+    "printed SHV box"
+   ]
+  },
+  {
+   "g": "mm",
+   "m": "steel",
+   "nv": 13520,
+   "ni": 35466,
+   "voff": 357504,
+   "ioff": 438624,
+   "it": "u16",
+   "parts": [
+    "SHV connectors",
+    "gas inlet and outlet",
+    "screws",
+    "survey targets"
+   ]
+  },
+  {
+   "g": "mm",
+   "m": "window",
+   "nv": 24,
+   "ni": 36,
+   "voff": 509556,
+   "ioff": 509700,
+   "it": "u16",
+   "parts": [
+    "60 µm Mylar window"
+   ]
+  }
+ ],
+ "source": "CEA v1.3 STEP 'MX17 2026 v1.3 05 06 2026.stp' (Timoté Dannely-Lamborion, 5 Jun 2026)",
+ "bytes": 509772,
+ "triangles": 41686
+}

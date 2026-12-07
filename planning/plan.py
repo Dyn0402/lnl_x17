@@ -277,11 +277,11 @@ HARDWARE = [
          who="Pierfrancesco", conf="agreed", state="agreed", need="2027-04-01", inv=["walls"], place=["walls"], tasks=["R4"],
          note="16 of 20 bars read, ganged as at n_TOF on the summing boards: 8 channels per wall. Bias ~54 V, ~0.2 mA per wall.",
          detail="EJ-212 bars, 3 × 26 × 500 mm. Pierfrancesco confirmed they can be used (18 Nov 2026)."),
-    dict(id="plast", part="Small plastic scintillators 20 × 30 × 2 cm", qty="4 (2 per arm)", grp="Scintillators", status="ready", org="INFN / LNL", src="INFN",
+    dict(id="plast", part="Small plastic scintillators 20 × 30 × 2 cm", qty="8 (4 per arm; 2 per arm at n_TOF)", grp="Scintillators", status="ready", org="INFN / LNL", src="INFN",
          who="Pierfrancesco", conf="agreed", state="agreed", need="2027-04-01", inv=["plast_small"], place=["plast"], tasks=["S1"],
          note="The scintillators are available; their PMTs went back to the lender (next line).",
-         detail="Behind the SiPM wall; trigger and energy."),
-    dict(id="pmt", part="PMTs + bases (liquid bars or small plastics)", qty="8 × 2″ (4 with the small plastics; 12 × 3″ for 3 bars per arm)", grp="Scintillators", status="find", org="INFN / LNL", src="lender to find (INFN / LNL pool)",
+         detail="Behind the SiPM wall: the energy and the SINGLE leg. All 8 can be had (Dylan, 7 Dec 2026); 4 per arm as a 2 × 2 with the light guides on the 20 cm edges, leaving sideways, give ×3.0 the pairs with an energy on both legs against 2 per arm (toy, slot1_feasibility/PLASTICS_COUNT.md)."),
+    dict(id="pmt", part="PMTs + bases (liquid bars or small plastics)", qty="8 × 2″ (liquid, 2 bars, or the 8 small plastics; 12 × 3″ for 3 bars per arm)", grp="Scintillators", status="find", org="INFN / LNL", src="lender to find (INFN / LNL pool)",
          who="Pierfrancesco", state="to find", need="2027-04-01", b="If the PMTs must be bought: 8 fast 2″ PMTs + bases", inv=["pmt_small"], place=["plast"], tasks=["S1"],
          note="The n_TOF PMTs went back to their lender. Borrow again or find others that fit; buying is the expensive fallback. With the liquid plan of 4 Dec these 8 × 2″ PMTs read the liquid bars instead (two bars per arm, liquid/LIQUID_PLAN.md §5).",
          detail="Fast 2″ tubes. Ask whether the original lender can lend them again (question for Pierfrancesco)."),
@@ -469,7 +469,7 @@ QUESTIONS = [
     dict(who="CEA (Stephan, DREAM)", q="Is the large NIM module kept with DREAM a NIM bin with room for our trigger modules? Can 4 FEUs + 32 cables come out of the common pool for Mar–Jul 2027?"),
     dict(who="CAEN", q="A test loan of a V1742 or 2 × V1730 + 2 N1081B for the run (Pierfrancesco's suggestion)?"),
     dict(who="LNL ⁸Be group (Marchi)", q="Status of their 2023–24 AN2000 data; is a joint or complementary run welcome; is the AN2000 room free?"),
-    dict(who="Plastics lender", q="Can we borrow the 4 small plastics' PMTs again (or which PMTs fit them)?"),
+    dict(who="Plastics lender", q="Can we borrow all 8 small plastics and their 8 PMTs again (or which PMTs fit them)?"),
 ]
 
 RISKS = [

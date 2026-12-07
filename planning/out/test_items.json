@@ -5,7 +5,7 @@
   {
    "id": "plast",
    "name": "Small plastics",
-   "desc": "Two small plastic scintillators (20 × 30 × 2 cm) behind each SiPM wall, one PMT each: 4 PMTs. No liquid. This is the n_TOF arrangement and the fallback if the liquid calorimeter is not built."
+   "desc": "4 small plastic scintillators (20 × 30 × 2 cm) behind each SiPM wall, one PMT each: 8 PMTs. No liquid. The n_TOF plastics (2 per arm there; all 8 can be had, Dylan 7 Dec), and the fallback if the liquid calorimeter is not built."
   },
   {
    "id": "liq2",
@@ -1231,7 +1231,7 @@
    "name": "Small plastic scintillators",
    "spec": "20 × 30 × 2 cm PVT, wrapped, with their light guides",
    "unit": "plastics",
-   "calc": "2 per arm × 2 arms, of the 8 that exist",
+   "calc": "4 per arm × 2 arms, of the 8 that exist",
    "how": "borrow",
    "frm": "INFN",
    "org": "INFN, other groups",
@@ -1244,13 +1244,13 @@
    "fb_basis": "",
    "need": "2027-04-01",
    "hw": "plast",
-   "note": "Trigger leg and energy behind the walls, as at n_TOF. Not needed if the liquid calorimeter takes their place.",
+   "note": "The energy behind the walls (the PAIR trigger is the walls alone since 4 Dec) and the SINGLE leg. Each bar's light guide and PMT are on a 20 cm (short) edge (Dylan, 7 Dec). 4 per arm, as a 2 × 2 turned so that the guides leave sideways: 60 × 40 cm per arm, ×3.0 the pairs with an energy on both legs against n_TOF's 2 per arm and ×0.29 the days (toy; 3 per arm: ×1.7, ×0.52; slot1_feasibility/PLASTICS_COUNT.md). Not needed if the liquid calorimeter takes their place.",
    "ask": "",
    "only": "small plastics only",
    "per": {
     "plast": {
-     "qty": 4,
-     "n": 4,
+     "qty": 8,
+     "n": 8,
      "eur": 0,
      "lo": 0,
      "hi": 0,
@@ -1268,7 +1268,7 @@
    "name": "2″ PMTs with bases",
    "spec": "fast 2″ tubes, negative HV, 1.2–1.5 kV at n_TOF; model not written down",
    "unit": "PMTs",
-   "calc": "small plastics: 1 per plastic × 4. Liquid: 2 bars × 2 ends × 2 arms = 8. Two of them are needed by mid-February for the prototype bar",
+   "calc": "small plastics: 1 per plastic × 8. Liquid: 2 bars × 2 ends × 2 arms = 8. Two of them are needed by mid-February for the prototype bar",
    "how": "borrow",
    "frm": "the lender of the n_TOF plastics' PMTs",
    "org": "INFN, other groups",
@@ -1286,12 +1286,12 @@
    "only": "",
    "per": {
     "plast": {
-     "qty": 4,
-     "n": 4,
+     "qty": 8,
+     "n": 8,
      "eur": 0,
      "lo": 0,
      "hi": 0,
-     "fallback": 8800
+     "fallback": 17600
     },
     "liq2": {
      "qty": 8,
@@ -1811,7 +1811,7 @@
    "name": "HV channels for the PMTs",
    "spec": "negative, up to 2 kV, ≥ 250 µA",
    "unit": "channels",
-   "calc": "1 per PMT (4, 8 or 12) + 1 for the γ monitor",
+   "calc": "1 per PMT (8, 8 or 12) + 1 for the γ monitor",
    "how": "borrow",
    "frm": "LNL pool, or with the PMTs",
    "org": "INFN LNL (Pierfrancesco)",
@@ -1821,7 +1821,7 @@
    "prio": "need",
    "pconf": "none",
    "basis": "",
-   "fb_basis": "CAEN N1470 (4 channels) €4,780 each, offer 26OFC.01101: 2, 3 or 4 units. Renting them from the CERN pool costs 43 CHF/month each",
+   "fb_basis": "CAEN N1470 (4 channels) €4,780 each, offer 26OFC.01101: 3, 3 or 4 units. Renting them from the CERN pool costs 43 CHF/month each",
    "need": "2027-04-01",
    "hw": "hv",
    "note": "Two channels are needed by mid-February for the prototype bar.",
@@ -1829,12 +1829,12 @@
    "only": "",
    "per": {
     "plast": {
-     "qty": 5,
-     "n": 5,
+     "qty": 9,
+     "n": 9,
      "eur": 0,
      "lo": 0,
      "hi": 0,
-     "fallback": 9560
+     "fallback": 14340
     },
     "liq2": {
      "qty": 9,
@@ -1936,12 +1936,12 @@
    "only": "",
    "per": {
     "plast": {
-     "qty": 6,
-     "n": 6,
+     "qty": 10,
+     "n": 10,
      "eur": 0,
      "lo": 0,
      "hi": 0,
-     "fallback": 384
+     "fallback": 640
     },
     "liq2": {
      "qty": 10,
@@ -4020,7 +4020,7 @@
    "id": "plast_mount",
    "sec": "mech",
    "name": "Mounts for the small plastics",
-   "spec": "2 plastics behind each wall",
+   "spec": "4 plastics behind each wall, a 2 × 2 with the guides and PMTs leaving sideways past the frame's corner posts",
    "unit": "sets",
    "calc": "1 set per arm × 2",
    "how": "make",
@@ -5117,7 +5117,7 @@
    "name": "Linear fan-in/fan-outs",
    "spec": "LeCroy 428F (4 sections) or CAEN N625",
    "unit": "units",
-   "calc": "1 per wall (sums the top and bottom end of each of the 4 segments) × 2, + 1 per 4 PMTs (a copy to the digitizer and one to the trigger): 1, 2 or 3",
+   "calc": "1 per wall (sums the top and bottom end of each of the 4 segments) × 2, + 1 per 4 PMTs (a copy to the digitizer and one to the trigger): 2 or 3",
    "how": "rent",
    "frm": "CERN electronics pool, CEP-4546 (16 in stock)",
    "org": "CERN electronics pool (rental)",
@@ -5135,12 +5135,12 @@
    "only": "",
    "per": {
     "plast": {
-     "qty": 3,
-     "n": 3,
-     "eur": 96,
-     "lo": 96,
-     "hi": 189,
-     "fallback": 6870
+     "qty": 4,
+     "n": 4,
+     "eur": 128,
+     "lo": 128,
+     "hi": 252,
+     "fallback": 9160
     },
     "liq2": {
      "qty": 4,
@@ -5173,7 +5173,7 @@
    "name": "NIM bins with supply and fan tray",
    "spec": "12 slots, 300 W",
    "unit": "bins",
-   "calc": "5 N1081B × 2 slots + 1 timer + 3–5 FIFOs = 14–16 slots, more than the 12 of one bin",
+   "calc": "5 N1081B × 2 slots + 1 timer + 4–5 FIFOs = 15–16 slots, more than the 12 of one bin",
    "how": "rent",
    "frm": "CERN electronics pool: UEN01 + UEP22M + UEL02M",
    "org": "CERN electronics pool (rental)",
@@ -5280,7 +5280,7 @@
    "name": "Digitizer channels for the scintillators",
    "spec": "≥ 500 MS/s; one CAEN V1742 (32 channels, 5 GS/s) or four 8-channel desktop units",
    "unit": "channels",
-   "calc": "16 wall ends + 4, 8 or 12 PMTs + 1 γ monitor + 4 trigger-word bits (3 bits with 12 PMTs, to stay within 32)",
+   "calc": "16 wall ends + 8, 8 or 12 PMTs + 1 γ monitor + 4 trigger-word bits (3 bits with 12 PMTs, to stay within 32)",
    "how": "borrow",
    "frm": "LNL pool and INFN groups",
    "org": "INFN LNL (Pierfrancesco)",
@@ -5298,8 +5298,8 @@
    "only": "",
    "per": {
     "plast": {
-     "qty": 25,
-     "n": 25,
+     "qty": 29,
+     "n": 29,
      "eur": 0,
      "lo": 0,
      "hi": 0,
@@ -5767,7 +5767,7 @@
    "name": "LEMO 00 cables, 16 ns",
    "spec": "~3.2 m; detector to rack",
    "unit": "cables",
-   "calc": "16 wall ends + 4, 8 or 12 PMTs + γ monitor + trigger to the TCM + busy from the TCM, + 20 % spares. n_TOF has about 60",
+   "calc": "16 wall ends + 8, 8 or 12 PMTs + γ monitor + trigger to the TCM + busy from the TCM, + 20 % spares. n_TOF has about 60",
    "how": "borrow",
    "frm": "n_TOF: the cables of the 2026 set-up, returned after the run",
    "org": "CERN n_TOF",
@@ -5785,12 +5785,12 @@
    "only": "",
    "per": {
     "plast": {
-     "qty": 28,
-     "n": 28,
+     "qty": 33,
+     "n": 33,
      "eur": 0,
      "lo": 0,
      "hi": 0,
-     "fallback": 1372
+     "fallback": 1617
     },
     "liq2": {
      "qty": 33,
@@ -5841,12 +5841,12 @@
    "only": "",
    "per": {
     "plast": {
-     "qty": 35,
-     "n": 35,
+     "qty": 40,
+     "n": 40,
      "eur": 0,
      "lo": 0,
      "hi": 0,
-     "fallback": 1715
+     "fallback": 1960
     },
     "liq2": {
      "qty": 40,
@@ -5897,12 +5897,12 @@
    "only": "",
    "per": {
     "plast": {
-     "qty": 62,
-     "n": 62,
+     "qty": 66,
+     "n": 66,
      "eur": 0,
      "lo": 0,
      "hi": 0,
-     "fallback": 3038
+     "fallback": 3234
     },
     "liq2": {
      "qty": 66,
@@ -6111,12 +6111,12 @@
    "only": "",
    "per": {
     "plast": {
-     "qty": 7,
-     "n": 7,
+     "qty": 11,
+     "n": 11,
      "eur": 0,
      "lo": 0,
      "hi": 0,
-     "fallback": 168
+     "fallback": 264
     },
     "liq2": {
      "qty": 11,
@@ -6162,11 +6162,11 @@
    "only": "",
    "per": {
     "plast": {
-     "qty": 30,
-     "n": 30,
-     "eur": 750,
-     "lo": 450,
-     "hi": 1200,
+     "qty": 35,
+     "n": 35,
+     "eur": 875,
+     "lo": 525,
+     "hi": 1400,
      "fallback": 0
     },
     "liq2": {
@@ -6313,7 +6313,7 @@
    "to": "PMT fan-in/fan-out input",
    "conn": "BNC on the base (as at n_TOF, to check) → LEMO 00",
    "n": {
-    "plast": 4,
+    "plast": 8,
     "liq2": 8,
     "liq3": 12
    },
@@ -6329,7 +6329,7 @@
    "to": "digitizer inputs 16–",
    "conn": "LEMO 00 → digitizer input (MCX on CAEN units: to check)",
    "n": {
-    "plast": 4,
+    "plast": 8,
     "liq2": 8,
     "liq3": 12
    },
@@ -6345,7 +6345,7 @@
    "to": "N1081B plastic or liquid OR, arm 1 and arm 2",
    "conn": "LEMO 00 ↔ LEMO 00",
    "n": {
-    "plast": 4,
+    "plast": 8,
     "liq2": 8,
     "liq3": 12
    },
@@ -6807,25 +6807,25 @@
   "plast": [
    {
     "name": "LEMO 00 cable, 16 ns (3.2 m): detector to rack",
-    "used": 23,
-    "spare": 5,
-    "total": 28,
+    "used": 27,
+    "spare": 6,
+    "total": 33,
     "item": "lemo16",
     "src": "n_TOF has about 60 (estimate)"
    },
    {
     "name": "LEMO 00 cable, 5 ns (1 m): NIM bin to digitizer",
-    "used": 29,
-    "spare": 6,
-    "total": 35,
+    "used": 33,
+    "spare": 7,
+    "total": 40,
     "item": "lemo5",
     "src": "n_TOF has about 60 (estimate)"
    },
    {
     "name": "LEMO 00 cable, 2 ns (40 cm): between modules in a bin",
-    "used": 51,
+    "used": 55,
     "spare": 11,
-    "total": 62,
+    "total": 66,
     "item": "lemo2",
     "src": "n_TOF has about 20 (estimate)"
    },
@@ -6839,9 +6839,9 @@
    },
    {
     "name": "All LEMO 00 cables",
-    "used": 112,
-    "spare": 24,
-    "total": 136,
+    "used": 124,
+    "spare": 26,
+    "total": 150,
     "item": "",
     "src": "n_TOF has about 160 in all",
     "note": "The plan of 25 Nov estimated ~110 for two arms."
@@ -6864,17 +6864,17 @@
    },
    {
     "name": "BNC → LEMO adapters",
-    "used": 5,
+    "used": 9,
     "spare": 2,
-    "total": 7,
+    "total": 11,
     "item": "bnc_lemo",
     "src": "n_TOF, count not known"
    },
    {
     "name": "LEMO → MCX adapter cables",
-    "used": 25,
-    "spare": 5,
-    "total": 30,
+    "used": 29,
+    "spare": 6,
+    "total": 35,
     "item": "mcx",
     "src": "to buy, or with the digitizers"
    }
@@ -7039,7 +7039,7 @@
   [
    "1.C / 1.D",
    "OR",
-   "Plastic or liquid OR of arm 1 / arm 2: its 2 or 4 PMTs, discriminated"
+   "Plastic or liquid OR of arm 1 / arm 2: its 4, 4 or 6 PMTs, discriminated"
   ],
   [
    "2.A / 2.B",
