@@ -57,7 +57,8 @@ CONFIGS = [
     dict(id="liq3", name="Liquid, 3 bars per arm",
          desc=f"The same calorimeter with 3 bars per arm and 3″ PMTs: 12 PMTs, {LIQ_L[3]:.0f} L of liquid. About twice the light (toy estimate)."),
 ]
-DEFAULT_CONFIG = "liq2"
+DEFAULT_CONFIG = "liq2"   # the set-up plan.py prices (budget baseline)
+PAGE_CONFIG = "plast"     # the set-up the item page opens on (Dylan, 7 Dec)
 K.CONFIG_IDS[:] = [c["id"] for c in CONFIGS]
 P, L2, L3 = K.CONFIG_IDS
 
@@ -469,10 +470,30 @@ item("scope", "bench", "Oscilloscope", spec="≥ 500 MHz, 4 channels", qty=1, un
 
 # ==============================================================================================
 # 14. Shipping, safety and consumables
-item("ship", "log", "Transport to LNL and back", spec="from CEA Saclay (chambers, DREAM, PC) and from CERN (NIM modules, LV, cables)", qty=1, unit="return trip", how="buy", org=BUY,
-     frm="van hire or a carrier", who="Dylan", state="to order", need="2027-06-01", hw="ship", lump=(2000, 1000, 4000), pconf="estimate",
-     basis="budget/items.py transport: van hire €49–86/day; a pallet France → Italy €134", note="Pierfrancesco (21 Oct): LNL has a carrier, but its prices are high.",
-     ask="Does this also cover the gas bottles (ADR class 2.2) and the liquid?")
+item("ship", "log", "Transport to LNL and back: a van driven by Stephan", spec="a 12–14 m³ van hired in France for ~5 weeks; out Saclay → CERN → LNL, back the same way",
+     qty=1, unit="van, 5 weeks", how="buy", org=BUY, frm="van hire near Saclay (or a CEA vehicle: ask)", who="Dylan / Stephan", state="to decide", need="2027-06-01", hw="ship",
+     lump=(2800, 2000, 4000), pconf="estimate",
+     calc="Van hire 12 Jun – 19 Jul (38 days) at a monthly rate: ~€1,800 (1,200–2,800). Distance: Saclay → CERN ~560 km, CERN → Legnaro ~620 km "
+          "(Mont Blanc tunnel), so ~2,350 km out and back, + ~500 km of daily use at LNL: ~2,900 km at ~10 L/100 km and €1.80/L ≈ €520. "
+          "Tolls for a class-2 van, each way: French motorways ~€70, Mont Blanc tunnel ~€95, Italian motorways ~€50 ≈ €220, so ~€440. Total ≈ €2,800.",
+     basis="estimate, no quote. budget/items.py transport: van hire €49–86/day; a pallet France → Italy €134 (the carrier alternative)",
+     note="Dylan's plan (7 Dec): Stephan drives the van out with the chambers, DREAM and the PC, picks up the CERN items on the way (one night near Geneva), "
+          "leaves the van at LNL (it is also his car there), flies home after the installation, flies back for the beam and drives everything back. "
+          "Stephan's own costs are the next line. Pierfrancesco (21 Oct): LNL has a carrier, but its prices are high.",
+     ask="Can CEA lend a vehicle instead of a hire? May a van hired in France go to Italy for 5 weeks? Do the premix bottles ride in it (ADR class 2.2: two 50 L bottles are "
+         "under the small-quantity exemption, to check) or come from an Italian supplier?")
+item("mission_cea", "log", "Stephan's mission to LNL, paid by INFN", spec="two trips: installation (12–18 Jun 2027) and the beam with the teardown (4–19 Jul 2027)",
+     qty=1, unit="mission, 23 days", how="buy", org=LNL, frm="INFN mission funds (which fund: ask)", who="Pierfrancesco / Stephan", state="to ask", need="2027-05-01", hw="mission",
+     lump=(3700, 2500, 5700), pconf="estimate",
+     calc="Trip 1: drive 2 days (Saclay → CERN → LNL) + 5 days of installation, then fly home: 7 days, 6 nights. "
+          "Trip 2: fly in 4 Jul, 9 beam days (5–15 Jul), pack 16–17 Jul, drive 2 days back: 16 days, 15 nights. "
+          "Meals 23 days × €61.10 (two meals, Italian research-institute cap for researcher grade) ≈ €1,400; "
+          "lodging 21 nights × ~€90 ≈ €1,900; two one-way flights Venice ↔ Paris with the train and bus to the airports, 2 × ~€200 = €400. Total ≈ €3,700. "
+          "Low €2,500: 20 days, the LNL guest house or a B&B at ~€60 and flights booked early. High €5,700: he stays the whole time (12 Jun – 19 Jul, 38 days, 37 nights, no flights).",
+     basis="estimate. Meal cap €30.55 per meal, €61.10 for two (INAF and university mission rules; INFN's own rule not checked). Legnaro rooms €50–150 a night (booking sites, 7 Dec 2026)",
+     note="Dylan (7 Dec): assume Stephan comes to run the Micromegas and DREAM, and INFN pays his mission. He is not counted for the two weeks of cosmic "
+          "commissioning (21 Jun – 2 Jul); staying through them is the high end. The van and its fuel are in the line above.",
+     ask="Which INFN fund pays, and does INFN reimburse documented costs (hotel, two meals a day) or a flat daily allowance? Has the LNL guest house rooms in June–July?")
 item("customs", "log", "Export papers for the CERN items", spec="CERN to Italy crosses the Swiss border", qty=1, unit="file", how="make", org=MAKE, frm="our own paperwork, with CERN logistics",
      who="Dylan", state="to ask", need="2027-05-15", hw="ship", note="Pool modules, the LV supply and n_TOF's cables leave CERN for about two months.",
      ask="What does CERN need for rented and borrowed equipment to go to Italy and come back?")
@@ -492,7 +513,8 @@ item("consum", "log", "Consumables", spec="Kapton tape, aluminium foil, black ta
      state="to order", need="2027-04-01", hw="", lump=(300, 150, 500), pconf="guess", basis="no quote", calc="labels for 36 FEU cables, ~16 HV cables and ~130 signal cables")
 item("tools", "log", "Tools", spec="multimeter, spirit or laser level, hand tools", qty=1, unit="set", how="have", org=MX17, frm="Dylan's and LNL's", who="Dylan", state="in hand", need="2027-06-01", hw="")
 item("travel", "log", "Travel and subsistence", spec="installation (from 14 June), the cosmic week, 9 beam days around the clock, the bench tests", qty=1, unit="budget", how="buy", org=BUY,
-     frm="each institute", who="Dylan / Pierfrancesco", state="to decide", need="2027-05-01", hw="", note="No file budgets it yet.", ask="Who pays the travel, and how many people are on shift?")
+     frm="each institute", who="Dylan / Pierfrancesco", state="to decide", need="2027-05-01", hw="",
+     note="Stephan's mission is priced on its own line. The travel of everyone else is not priced yet.", ask="Who pays the travel, and how many people are on shift?")
 
 # ==============================================================================================
 # 5. Trigger logic. Rental fees: CERN electronics-pool catalogue, read 25 Nov 2026 (x17_facility_search inventory/CERN_EPOOL.md),
@@ -700,6 +722,8 @@ OPEN = [
     ("Pierfrancesco", "The HV unit at LNL: 4 channels for the Micromegas (2 negative to 1.2 kV, 2 positive) and 5 to 13 negative channels for the PMTs."),
     ("Pierfrancesco", "Which digitizers can be found (the test needs 25 to 32 channels), and who builds the stand and the acrylic bars."),
     ("Stephan (CEA)", "The DREAM loan: 4 FEUs + 1 spare, 36 cables, the TCM links, the power cables. The repair of B's drift. The chambers' gas fittings and HV connectors."),
+    ("Stephan (CEA)", "Can he come for the installation (12–18 June) and the beam (4–19 July), driving the van out and back? Can CEA lend a vehicle?"),
+    ("Pierfrancesco", "INFN pays Stephan's mission: which fund, documented costs or a daily allowance, and are there rooms in the LNL guest house?"),
     ("Stephan (CEA)", "The gas loan for June–July: the analog flow controller (which flowmeter, its range and gas) and the oil bubbler for the exhaust."),
     ("Pierfrancesco", "The gas at the line: two pressure regulators for the premix bottles (W21.8 LH valve), a table next to the bottles, and the exhaust point."),
     ("CERN electronics pool", "May 5 N1081B, the N93B, 3–5 linear fan-in/fan-outs, 2 NIM bins and the Delta supply go to LNL for about two months?"),
@@ -816,7 +840,7 @@ def data() -> dict:
     assert all(c["kind"] in kinds for c in K.CABLES)
     assert all(k["item"] in ids for k in CABLE_KINDS)
     return dict(
-        updated=UPDATED, feedback_endpoint=FEEDBACK_ENDPOINT, configs=CONFIGS, default_config=DEFAULT_CONFIG, sections=SECTIONS, orgs=ORGS,
+        updated=UPDATED, feedback_endpoint=FEEDBACK_ENDPOINT, configs=CONFIGS, default_config=PAGE_CONFIG, sections=SECTIONS, orgs=ORGS,
         items=[dict({k: v for k, v in it.items() if k != "cash_hw"}, links=[dict(t=t, u=u) for t, u in SHOP.get(it["id"], {}).get("links", [])],
                     img=(dict(f=SHOP[it["id"]]["img"][0], t=SHOP[it["id"]]["img"][1], u=SHOP[it["id"]]["img"][2]) if "img" in SHOP.get(it["id"], {}) else None))
                for it in K.ITEMS],
@@ -830,7 +854,7 @@ def data() -> dict:
                    "The totals add 20 % spares, at least 2 of each.",
         budget_note="Cash is what must be paid if every loan and rental comes through. A borrowed item costs nothing here; what it would cost to buy or rent it "
                     "instead is in the last table. Rentals from the CERN electronics pool are counted for 2 months (4 months at the high end). "
-                    "Prices are without VAT. A price marked 'guess' has no quote and no catalogue price behind it. Travel and insurance are not priced yet.",
+                    "Prices are without VAT. A price marked 'guess' has no quote and no catalogue price behind it. Stephan's mission and the van are priced; the travel of the others and the insurance are not yet.",
         foot="The counts come from the n_TOF as-built configuration and the studies in x17_facility_search; the three audit reports are in lnl_x17/planning/audit_2026-12-06/.",
     )
 

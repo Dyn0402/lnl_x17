@@ -1,5 +1,26 @@
 # Handoff
 
+## Stephan's mission and the van; items page Overview — updated 2026-12-07 (dylan-MS-7C84)
+
+**Resume:** ballpark in the item list; next is to ask Stephan (dates, CEA vehicle) and Pierfrancesco (which INFN fund,
+documented costs or a daily allowance, LNL guest house). Both questions are in `plan.py` QUESTIONS and the page's OPEN list.
+
+- Dylan (7 Dec): assume Stephan comes and INFN pays his mission. New item `mission_cea` (plan.py HARDWARE `mission`,
+  its own BUDGET line, tier need): **€3.7k (2.5–5.7k)**. Two trips: drive out 12–13 Jun (Saclay → CERN, one night near
+  Geneva, → LNL), install 14–18 Jun, fly home; fly back 4 Jul, beam 5–15 Jul, pack 16–17 Jul, drive back 18–19 Jul.
+  23 days, 21 nights: meals 23 × €61.10 (the two-meal cap of Italian research-institute rules for researcher grade;
+  INFN's own rule not checked) ≈ €1.4k, rooms ~€90 ≈ €1.9k, two one-way flights Venice ↔ Paris ≈ €0.4k. High end: he
+  stays the whole 38 days (no flights). He is not counted for the cosmic commissioning weeks (21 Jun – 2 Jul).
+- `ship` is now that van: hired ~5 weeks in France, kept at LNL in between (his car there too): hire ~€1.8k + fuel
+  ~€520 (~2,900 km) + tolls ~€440 (Mont Blanc) = **€2.8k (2.0–4.0k)**, was a €2k guess. Picking up the CERN items on
+  the way avoids a second transport. Open: may a French hire van go to Italy; CEA vehicle; gas bottles in the van (ADR).
+- Needed cash: plastics €11.2k → €15.7k, liquid 2 bars €18.4k → €22.9k (+€4.5k).
+- Items page Overview: "How to use" and "What the three set-ups are" are now closed `<details>` under the section
+  cards; the page opens on **Small plastics** (`PAGE_CONFIG` in test_items.py; the stored choice moved to key `cfg2` so
+  everyone sees the new default once). **plan.py still prices the liquid, 2 bars set-up** (`DEFAULT_CONFIG`), so the
+  feasibility page's budget and the items page's opening totals differ (€22.9k vs €15.7k): say if the budget baseline
+  should move to plastics too.
+
 ## The stand: the n_TOF frame on its side — updated 2026-12-07 (dylan-MS-7C84)
 
 **Resume:** everything now uses the n_TOF frame concept (`mechanics/STAND_REUSE.md`). Waiting for Pierfrancesco's frame

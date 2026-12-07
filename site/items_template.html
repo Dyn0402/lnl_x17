@@ -75,6 +75,13 @@ h3 { font-size: 15px; margin: 16px 0 6px; }
 .pane.on { display: block; }
 /* cards, tiles */
 .card { background: var(--surface); border: 1px solid var(--grid); border-radius: 12px; padding: 14px 16px; }
+details.fold { align-self: start; }
+details.fold > summary { cursor: pointer; list-style: none; display: flex; align-items: center; gap: 8px; }
+details.fold > summary::-webkit-details-marker { display: none; }
+details.fold > summary::before { content: "▸"; color: var(--muted); transition: transform .15s; }
+details.fold[open] > summary::before { transform: rotate(90deg); }
+details.fold > summary h3 { margin: 0; font-size: 14px; }
+details.fold[open] > summary { margin-bottom: 10px; }
 .grid2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(330px, 1fr)); gap: 14px; }
 .tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(165px, 1fr)); gap: 10px; margin: 4px 0 14px; }
 .tile { background: var(--surface); border: 1px solid var(--grid); border-radius: 12px; padding: 11px 14px; }
@@ -444,7 +451,7 @@ const PCONF = { quote: "quoted", catalogue: "catalogue price", rental: "rental f
 
 // ---------------------------------------------------------------- state
 const qs = new URLSearchParams(location.search);
-let cfg = DATA.configs.some(c => c.id === qs.get("cfg")) ? qs.get("cfg") : store.get("cfg", DATA.default_config);
+let cfg = DATA.configs.some(c => c.id === qs.get("cfg")) ? qs.get("cfg") : store.get("cfg2", DATA.default_config);
 if (!DATA.configs.some(c => c.id === cfg)) cfg = DATA.default_config;
 let fHow = new Set(), fOpen = false, fUp = true, q = "", openItem = null;
 let collapsed = new Set(store.get("collapsed", []));
@@ -574,6 +581,9 @@ function cfgSeg() {
 }
 
 // ---------------------------------------------------------------- render: overview
+// The two help boxes start closed; their open state survives a re-render (not stored between visits).
+const foldOpen = {};
+document.addEventListener("toggle", e => { const d = e.target; if (d.dataset && d.dataset.fold) foldOpen[d.dataset.fold] = d.open; }, true);
 function renderOverview() {
   const its = active(), s = sums(its);
   const todo = its.filter(it => stCls(it.state) !== "ok");
@@ -591,25 +601,6 @@ function renderOverview() {
       <div class="tile"><div class="k">Cash, needed for the test</div><div class="v">${eur(s.need)}</div><div class="s">range ${eur(s.needLo)} to ${eur(s.needHi)}</div></div>
       <div class="tile"><div class="k">Cash, optional upgrades</div><div class="v">${eur(s.up)}</div><div class="s">range ${eur(s.upLo)} to ${eur(s.upHi)}</div></div>
       <div class="tile"><div class="k">At risk if every loan fails</div><div class="v">${eur(s.fb)}</div><div class="s">price to buy or rent instead</div></div>
-    </div>
-    <div class="grid2">
-      <div class="card">
-        <h3 style="margin-top:0">How to use this page</h3>
-        <ul class="small" style="margin:0;padding-left:18px;color:var(--ink-2)">
-          <li><b>Detector view</b> draws the set-up. Click a detector, a rack or a service to see what it needs and what it costs.</li>
-          <li><b>Items</b> lists everything the test needs, by section. Click a line for the count, the price basis and the open question.</li>
-          <li>If you have an item or can lend it, press <b>✋ I have this</b> on its line. If a number or a price is wrong, press <b>💬 Comment</b>.</li>
-          <li><b>Who brings what</b> is the same list sorted by lender, to check what is asked of you.</li>
-          <li><b>Cabling</b> is the cable-by-cable list behind the LEMO counts.</li>
-          <li>If something is missing, press <b>＋ Suggest a missing item</b>.</li>
-        </ul>
-        <p class="small muted" style="margin:10px 0 0">Comments are visible to everyone who has the link. Your name is remembered in your browser only.</p>
-      </div>
-      <div class="card">
-        <h3 style="margin-top:0">What the three set-ups are</h3>
-        <ul class="small" style="margin:0;padding-left:18px;color:var(--ink-2)">${DATA.configs.map(c => `<li><b>${esc(c.name)}.</b> ${esc(c.desc)}</li>`).join("")}</ul>
-        <p class="small muted" style="margin:10px 0 0">${esc(DATA.config_note || "")}</p>
-      </div>
     </div>
     <div class="trow" style="justify-content:space-between;margin:26px 0 10px"><h2 style="margin:0">Progress and cash by section</h2>
       <span class="trow"><span class="seg" role="group" aria-label="Order">${[["order", "Section order"], ["cost", "Most expensive first"]].map(([k, l]) => `<button data-secsort="${k}" aria-pressed="${secSort === k}">${l}</button>`).join("")}</span>
@@ -630,6 +621,25 @@ function renderOverview() {
           <tr class="tot"><td>Total</td><td>${s.n}</td><td><span class="small">${s.ok}/${s.n}</span></td><td></td><td class="num">${eur(s.need)}</td><td class="num">+${eur(s.fb)}</td></tr>
         </tbody></table></div>
     </div>`}
+    <div class="grid2" style="margin-top:22px">
+      <details class="card fold" data-fold="use"${foldOpen.use ? " open" : ""}>
+        <summary><h3>How to use this page</h3></summary>
+        <ul class="small" style="margin:0;padding-left:18px;color:var(--ink-2)">
+          <li><b>Detector view</b> draws the set-up. Click a detector, a rack or a service to see what it needs and what it costs.</li>
+          <li><b>Items</b> lists everything the test needs, by section. Click a line for the count, the price basis and the open question.</li>
+          <li>If you have an item or can lend it, press <b>✋ I have this</b> on its line. If a number or a price is wrong, press <b>💬 Comment</b>.</li>
+          <li><b>Who brings what</b> is the same list sorted by lender, to check what is asked of you.</li>
+          <li><b>Cabling</b> is the cable-by-cable list behind the LEMO counts.</li>
+          <li>If something is missing, press <b>＋ Suggest a missing item</b>.</li>
+        </ul>
+        <p class="small muted" style="margin:10px 0 0">Comments are visible to everyone who has the link. Your name is remembered in your browser only.</p>
+      </details>
+      <details class="card fold" data-fold="cfgs"${foldOpen.cfgs ? " open" : ""}>
+        <summary><h3>What the three set-ups are</h3></summary>
+        <ul class="small" style="margin:0;padding-left:18px;color:var(--ink-2)">${DATA.configs.map(c => `<li><b>${esc(c.name)}.</b> ${esc(c.desc)}</li>`).join("")}</ul>
+        <p class="small muted" style="margin:10px 0 0">${esc(DATA.config_note || "")}</p>
+      </details>
+    </div>
     <h2>Open questions on the list</h2>
     <div class="card"><ul class="small" style="margin:0;padding-left:18px">${(DATA.open || []).map(o => `<li><b>${esc(o.who)}:</b> ${esc(o.q)}</li>`).join("") || "<li>None.</li>"}</ul></div>`;
 }
@@ -1036,7 +1046,7 @@ function repin() { if (pinned) scrollToEl($(pinned)); }
 ["wheel", "touchstart", "keydown", "mousedown"].forEach(ev => addEventListener(ev, () => { pinned = null; }, { passive: true }));
 addEventListener("load", () => { repin(); setTimeout(repin, 300); });
 setTimeout(() => { pinned = null; }, 8000);
-function setCfg(c) { cfg = c; store.set("cfg", c); if (openItem && !per(ITEM[openItem])) openItem = null; renderAll(); }
+function setCfg(c) { cfg = c; store.set("cfg2", c); if (openItem && !per(ITEM[openItem])) openItem = null; renderAll(); }
 document.addEventListener("click", e => {
   const t = e.target;
   let b;

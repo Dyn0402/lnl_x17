@@ -393,9 +393,12 @@ HARDWARE = [
          note="Normalises every pair rate (γ₀ above a few MeV), gives the film thickness from the γ₀ yield per µC at 1.10 MeV / 441 keV, and the 478 keV PIGE line. BaF₂ 2 cm at ~20 cm, axis horizontal (cosmic muons out of the window), away from the arms: ~7 γ₀/s at 1.10 MeV, ~40/s at 441 keV, ~2.4×10⁴/s of 478 keV (dead-time correction). It cannot separate 17.64 from 18.15 MeV. Hand estimates, slot1_feasibility/GAMMA_MONITOR.md (27 Nov); Geant4 model of the crystal to do.",
          detail="One spare digitizer channel."),
     # --- Logistics
-    dict(id="ship", part="Shipping CEA / CERN → LNL and back", qty="", grp="Logistics", status="buy", org="purchase", src="to order",
-         who="Dylan", state="to order", need="2027-06-01", b="Shipping CEA/CERN → LNL and back", place=[], tasks=["I2"],
-         note="Chambers, DREAM, walls, electronics.", detail="Guess."),
+    dict(id="ship", part="Shipping CEA / CERN → LNL and back: a van driven by Stephan (Dylan, 7 Dec)", qty="1 van, ~5 weeks", grp="Logistics", status="buy", org="purchase", src="van hire near Saclay, or a CEA vehicle (ask)",
+         who="Dylan / Stephan", state="to decide", need="2027-06-01", b="Shipping CEA/CERN → LNL and back", place=[], tasks=["I2"],
+         note="Chambers, DREAM, walls, electronics. Out Saclay → CERN → LNL, back the same way; the van stays at LNL in between.", detail="Estimate: hire, fuel and tolls (item list, line 'ship')."),
+    dict(id="mission", part="Stephan's mission to LNL (INFN pays): installation and beam, 23 days in two trips", qty="1 person", grp="Logistics", status="buy", org="INFN / LNL", src="INFN mission funds (ask which)",
+         who="Pierfrancesco / Stephan", state="to ask", need="2027-05-01", b="Stephan's mission to LNL (INFN pays): meals, lodging, flights", place=[], tasks=["I2"],
+         note="Drive out with the van (12–13 Jun), install, fly home; fly back for the beam (4 Jul), drive everything back (18–19 Jul).", detail="Estimate (item list, line 'mission_cea')."),
 ]
 
 # ----------------------------------------------------------------------------------------------
@@ -417,6 +420,7 @@ BUDGET = [
     dict(item="CERN pool rental fee: 5 N1081B, N93B, FIFOs, 2 NIM bins, LV, γ-monitor digitizer", c=600, lo=550, hi=1400, basis="CERN epool catalogue monthly fees (read 25 Nov 2026): 2 × N1081B 70.30 + N93B 14.96 + 4 × 428F 14.76 + NIM bin UEN01 12.18 + 300 W PS UEP22M 27.40 + fan tray 6.09 + Delta SM3545-D LV 24.88 = 285 CHF/month; × 2 months (the LNL run, Dylan 25 Nov) × 1.07 €/CHF. Low: 3 FIFOs; high: 2 bins and 4 months (also the June–July cosmic test). Whether the modules may go to LNL is still to ask", tier="need"),
     dict(item="Liquid calorimeter: acrylic bars, wrap, housings, filling kit, trays, prototype bar", c=2500, lo=1000, hi=5000, basis="guess, no quote (cast PMMA, polished, bonded; LNL workshop or a supplier); liquid/LIQUID_PLAN.md §5, §7", tier="need"),
     dict(item="Shipping CEA/CERN → LNL and back", c=2000, lo=1000, hi=4000, basis="guess", tier="need"),
+    dict(item="Stephan's mission to LNL (INFN pays): meals, lodging, flights", c=0, lo=0, hi=0, basis="", tier="need"),
     dict(item="New aluminised-mylar drift windows, A and B", c=1250, lo=500, hi=2500, basis="items.py windows €2.5k for 4, × 2/4", tier="low"),
     dict(item="Low-permeation gas lines", c=400, lo=250, hi=700, basis="items.py gaslines; critical since 26 Nov (gas/GAS_STUDY.md §8)", tier="need"),
     dict(item="Gas and environment sensors (slow control Tier 1)", c=2500, lo=2000, hi=3200, basis="items.py slowctl", tier="need"),
@@ -458,6 +462,8 @@ QUESTIONS = [
     dict(who="Pierfrancesco", q="Body length: the template says 4 pages, the LNL submission page says 5. Since 27 Nov the draft uses 5 (Dylan): fine with him?"),
     dict(who="LNL Accelerator Division", q="Gas: we plan a non-flammable argon premix from the CERN store (Ar/CO₂/iC₄H₁₀ 93/5/2, or Ar/CH₄/CO₂ 93/5/2; ISO 10156 non-flammable). Does LNL agree with the classification, what does it need for bottles in the hall (storage, exhaust, O₂ monitor), and does LNL stock argon premixes?"),
     dict(who="CEA (Stephan, DREAM)", q="Repair B's drift window in February 2027, as the proposal says (and 2 new windows, if cheap)? Lend 4 FEUs + TCM for Mar–Jul 2027?"),
+    dict(who="CEA (Stephan, DREAM)", q="Can he come to LNL for the installation (12–18 June 2027) and the beam (4–19 July), driving the van out and back (Saclay → CERN → LNL)? Can CEA lend a vehicle, or may a van hired in France go to Italy for 5 weeks?"),
+    dict(who="Pierfrancesco", q="INFN pays Stephan's mission (~€3.7k, 23 days): which fund, documented costs or a daily allowance, and are there rooms in the LNL guest house in June–July?"),
     dict(who="CERN electronics pool", q="Can rented modules go to LNL for ~2 months (mid-June to mid-August 2027): 2 × N1081B, the N93B, 3–4 linear FIFOs, a NIM bin and the Delta SM3545-D LV (and digitizers, if LNL has none)? Catalogue fees ~285 CHF/month for the set (epool, 25 Nov 2026)."),
     dict(who="n_TOF", q="Lend the LEMO cables (~60 × 16 ns, 60 × 5 ns, 20 × 2 ns, 20 × 1 ns) and ~30 LEMO Ts for Mar–Jul 2027, returned after the run?"),
     dict(who="CEA (Stephan, DREAM)", q="Is the large NIM module kept with DREAM a NIM bin with room for our trigger modules? Can 4 FEUs + 32 cables come out of the common pool for Mar–Jul 2027?"),
