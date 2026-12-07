@@ -46,8 +46,13 @@ def main() -> None:
 
     # The item list of the two-arm test: planning/test_items.py -> lnl-test-items.html
     items = json.loads((ROOT / "planning" / "out" / "test_items.json").read_text(encoding="utf-8"))
+    # The 3D model tab: planning/model3d.py -> planning/out/model3d.json, drawn by site/model3d.js
+    subprocess.run([sys.executable, str(ROOT / "planning" / "model3d.py")], check=True, stdout=subprocess.DEVNULL)
+    model = json.loads((ROOT / "planning" / "out" / "model3d.json").read_text(encoding="utf-8"))
     ihtml = (S / "items_template.html").read_text(encoding="utf-8").replace(
-        "/*__DATA__*/null", json.dumps(items, ensure_ascii=False).replace("</", "<\\/"))
+        "/*__DATA__*/null", json.dumps(items, ensure_ascii=False).replace("</", "<\\/")).replace(
+        "/*__MODEL__*/null", json.dumps(model, ensure_ascii=False).replace("</", "<\\/")).replace(
+        "/* MODEL_3D */", (S / "model3d.js").read_text(encoding="utf-8"))
     (OUT / "lnl-test-items.html").write_text(ihtml, encoding="utf-8")
     print("wrote", OUT / "lnl-test-items.html")
 

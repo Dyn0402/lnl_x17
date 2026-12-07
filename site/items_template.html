@@ -6,6 +6,10 @@
 <meta name="robots" content="noindex,nofollow">
 <title>LNL Two-Arm Test: Items and Budget</title>
 <meta name="description" content="Everything the two-arm MX17 feasibility test at INFN LNL needs: every item with its quantity, who provides it, its status and its cost, the cable-by-cable list, and comments from collaborators.">
+<script type="importmap">
+{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/" } }
+</script>
 <script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.setAttribute('data-theme',t);}catch(e){}</script>
 <style>
 :root {
@@ -271,6 +275,28 @@ mark { background: var(--warn-wash); color: inherit; border-radius: 3px; }
   .pane { display: block !important; } .secbody { display: block !important; }
   html, body { background: #fff; font-size: 12px; } .sec, .card { break-inside: avoid; }
 }
+/* 3D model */
+.m3grid { display: grid; grid-template-columns: minmax(0, 1.75fr) minmax(300px, 1fr); gap: 14px; align-items: start; }
+.m3box { background: var(--surface); border: 1px solid var(--grid); border-radius: 12px; overflow: hidden; position: relative; }
+#m3canvas { position: relative; height: min(74vh, 760px); min-height: 420px; }
+#m3canvas canvas { display: block; touch-action: none; }
+.m3labels { position: absolute; inset: 0; pointer-events: none; }
+.lbl3 { font-size: 12px; font-weight: 600; color: var(--ink); background: color-mix(in srgb, var(--surface) 80%, transparent); border: 1px solid var(--grid); border-radius: 6px; padding: 0 6px; white-space: nowrap; }
+.lbl3.arm { font-size: 13px; color: var(--accent); }
+#m3load { position: absolute; inset: 0; display: grid; place-items: center; color: var(--muted); font-size: 14px; }
+#m3top { display: flex; flex-wrap: wrap; gap: 8px 10px; align-items: center; margin: 0 0 10px; }
+#m3top label { display: inline-flex; align-items: center; gap: 5px; }
+.m3rng input { width: 90px; }
+.m3legend { display: flex; flex-wrap: wrap; gap: 4px 12px; font-size: 12.5px; margin: 0 0 6px; }
+.m3legend .lg i, .m3secs i { display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 5px; vertical-align: -1px; }
+.m3secs { display: grid; grid-template-columns: 1fr 1fr; gap: 2px 10px; font-size: 12.5px; }
+.m3secs label { display: flex; align-items: center; gap: 5px; cursor: pointer; }
+.m3secs i { margin: 0; }
+.m3clr { margin: 2px 0 0; padding-left: 18px; font-size: 13px; }
+.m3clr li.bad { color: var(--critical-ink); } .m3clr li.warn { color: var(--warn-ink); } .m3clr li.ok { color: var(--good-ink); }
+.srcb { display: inline-block; font-size: 12px; font-weight: 600; border-radius: 6px; padding: 1px 8px; color: var(--c); border: 1px solid var(--c); }
+.m3foot { margin: 6px 10px 8px; }
+@media (max-width: 900px) { .m3grid { grid-template-columns: 1fr; } #m3canvas { height: 62vh; } }
 </style>
 </head>
 <body>
@@ -294,6 +320,16 @@ mark { background: var(--warn-wash); color: inherit; border-radius: 3px; }
 
   <section class="pane" id="p-overview"></section>
   <section class="pane" id="p-view"></section>
+  <section class="pane" id="p-model">
+    <div id="m3top"></div>
+    <div class="m3grid">
+      <div><div class="m3box"><div id="m3canvas"><div id="m3load">Loading the 3D viewer…</div></div></div>
+        <p class="small muted m3foot">Lab frame: the beam comes from the back (red dashed line) and stops in the target. The chambers, walls, bars and
+          beam-line end are drawn at their real sizes; PMTs, racks, NIM modules and gas bottles at standard sizes; the stand, the panel, the housings
+          and every place in the hall are guesses (colour by "Size from" to see which). Double-click a part to zoom to it.</p></div>
+      <div class="dvpanel" id="m3panel"></div>
+    </div>
+  </section>
 
   <section class="pane" id="p-items">
     <div class="toolbar" id="toolbar"></div>
@@ -340,6 +376,7 @@ mark { background: var(--warn-wash); color: inherit; border-radius: 3px; }
 
 <script>
 const DATA = /*__DATA__*/null;
+const MODEL = /*__MODEL__*/null; // planning/model3d.py: the parts of the 3D model tab
 const $ = id => document.getElementById(id);
 const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const store = {
@@ -364,7 +401,8 @@ let collapsed = new Set(store.get("collapsed", []));
 let tab = "overview";
 let secView = store.get("secview2", "cards"), secSort = store.get("secsort", "order");
 
-const per = it => it.per[cfg];                     // null when the item is not part of this configuration
+const per = it => it.per[cfg];
+const m3has = id => !!MODEL && (MODEL.groups.some(g => (Array.isArray(g.items) ? g.items : Object.values(g.items).flat()).includes(id)) || MODEL.routes.some(r => r.items.includes(id)));                     // null when the item is not part of this configuration
 const active = () => DATA.items.filter(it => per(it));
 const eur = n => n == null ? "" : n === 0 ? "€0" : n >= 10000 ? "€" + (n / 1000).toFixed(1).replace(/\.0$/, "") + "k" : "€" + Math.round(n).toLocaleString("en-US");
 const fmtQty = p => (p.qty == null ? "" : String(p.qty));
@@ -467,12 +505,13 @@ function sums(items) {
 }
 
 // ---------------------------------------------------------------- render: tabs, header
-const TABS = [["overview", "Overview"], ["view", "Detector view"], ["items", "Items"], ["who", "Who brings what"], ["cables", "Cabling"], ["budget", "Budget"], ["cm", "Comments"]];
+const TABS = [["overview", "Overview"], ["view", "Detector view"], ["model", "3D model"], ["items", "Items"], ["who", "Who brings what"], ["cables", "Cabling"], ["budget", "Budget"], ["cm", "Comments"]];
 function setTab(t, push) {
   tab = TABS.some(x => x[0] === t) ? t : "overview";
   document.querySelectorAll(".pane").forEach(p => p.classList.toggle("on", p.id === "p-" + tab));
   document.querySelectorAll(".tab").forEach(b => b.setAttribute("aria-selected", b.dataset.t === tab));
   if (push !== false) history.replaceState(null, "", "#" + tab);
+  if (window.M3) tab === "model" ? M3.show() : M3.hide();
 }
 function renderTabs() {
   const n = { items: active().length, cm: COMMENTS.length || "" };
@@ -687,7 +726,7 @@ function dvItemHTML(it) {
       ${dd("Price", it.how === "have" ? "" : `${eur(p.eur)} <span class="muted">· ${esc(PCONF[it.pconf] || "")}${it.basis ? ": " + esc(it.basis) : ""}</span>`)}
       ${dd("If loan fails", p.fallback ? eur(p.fallback) : "")}</dl>
       ${it.ask ? `<div class="ask"><b>Open question:</b> ${esc(it.ask)}</div>` : ""}
-      <div class="acts"><button class="btn tiny" data-jump="${it.id}">Open in the list →</button>${EP ? `<button class="btn tiny good" data-c="offer" data-it="${it.id}">✋ I have this</button><button class="btn tiny" data-c="item" data-it="${it.id}">💬 Comment</button>` : ""}</div></div>` : ""}</div>`;
+      <div class="acts"><button class="btn tiny" data-jump="${it.id}">Open in the list →</button>${tab !== "model" && m3has(it.id) ? `<button class="btn tiny" data-m3it="${it.id}">Show in 3D →</button>` : ""}${EP ? `<button class="btn tiny good" data-c="offer" data-it="${it.id}">✋ I have this</button><button class="btn tiny" data-c="item" data-it="${it.id}">💬 Comment</button>` : ""}</div></div>` : ""}</div>`;
 }
 
 function dvPanelHTML() {
@@ -721,7 +760,7 @@ function renderView() {
       <span class="dvsum">Needed <b>${eur(s.need)}</b> · optional upgrades <b>${eur(s.up)}</b> · ${s.ok} of ${s.n} items secured</span></div>
     <div class="dvgrid">
       <div><div class="dvbox"><svg id="dvsvg" class="${dvSec ? "sel" : ""}" viewBox="0 0 625 620" role="img" aria-label="The two-arm set-up seen along the beam, with the racks and services; click a part">${drawView()}</svg>
-        <p class="small muted" style="margin:6px 8px 4px">Seen along the beam, with the arms in the horizontal pair used for the beam. The chambers, walls and calorimeter are to scale; the PMTs, the stand, the gas and the racks are schematic. The cash shown is what the test needs; upgrades are in the panel.</p></div>
+        <p class="small muted" style="margin:6px 8px 4px">Seen along the beam, with the arms in the horizontal pair used for the beam. The chambers, walls and calorimeter are to scale; the PMTs, the stand, the gas and the racks are schematic. The cash shown is what the test needs; upgrades are in the panel. <a href="#model" data-go="model">The same set-up in 3D, with the stand, rack and gas →</a></p></div>
         <div class="dvgh" style="margin-top:14px"><span>Electronics and services</span></div>
         <div class="dvcards ${dvSec ? "sel" : ""}">${dvCards(["dream", "power", "trig", "daq", "cab"])}</div>
         <div class="dvgh" style="margin-top:14px"><span>Before and around the run</span></div>
@@ -782,7 +821,7 @@ function detHTML(it) {
     <div>${it.img ? `<a class="pic" href="lnl/items/${esc(it.img.f)}" target="_blank" rel="noopener" title="${esc(it.img.t)} (picture from ${esc(it.img.u)})"><img src="lnl/items/${esc(it.img.f)}" alt="${esc(it.img.t)}" loading="lazy"><span>${esc(it.img.t)}</span></a>` : ""}<b class="small">Comments${cm.length ? ` (${cm.length})` : ""}</b>
       <div class="cmts">${cm.map(cmHTML).join("") || '<span class="small muted">None yet.</span>'}</div>
       ${EP ? `<div class="acts"><button class="btn good" data-c="offer" data-it="${it.id}">✋ I have this / can lend it</button><button class="btn" data-c="item" data-it="${it.id}">💬 Comment or correct</button>
-      <button class="btn tiny" data-link="${it.id}" title="Copy a link to this item">🔗 Link</button></div>` : ""}</div></div>`;
+      <button class="btn tiny" data-link="${it.id}" title="Copy a link to this item">🔗 Link</button></div>` : ""}${m3has(it.id) ? `<div class="acts" style="margin-top:6px"><button class="btn tiny" data-m3it="${it.id}">Show in 3D →</button></div>` : ""}</div></div>`;
 }
 function renderItems() {
   renderToolbar();
@@ -921,6 +960,7 @@ function renderComments() {
 function renderAll() {
   renderTabs(); renderOverview(); renderView(); renderItems(); renderWho(); renderCables(); renderBudget(); renderComments();
   document.querySelectorAll("button[data-c]").forEach(b => { if (!EP) b.style.display = "none"; });
+  if (window.M3) M3.refresh();
 }
 
 // ---------------------------------------------------------------- actions
@@ -957,7 +997,8 @@ document.addEventListener("click", e => {
   if ((b = t.closest("[data-secsort]"))) { secSort = b.dataset.secsort; store.set("secsort", secSort); renderOverview(); return; }
   if ((b = t.closest("[data-gosec]"))) { collapsed.delete(b.dataset.gosec); setTab("items"); renderItems(); scrollToSec(b.dataset.gosec); return; }
   if ((b = t.closest("[data-dvback]"))) { dvSelect(null); return; }
-  if ((b = t.closest("[data-dvit]"))) { dvItem = dvItem === b.dataset.dvit ? null : b.dataset.dvit; $("dvpanel").innerHTML = dvPanelHTML(); return; }
+  if ((b = t.closest("[data-dvit]"))) { dvItem = dvItem === b.dataset.dvit ? null : b.dataset.dvit; if (tab === "model" && window.M3) M3.panel(); else $("dvpanel").innerHTML = dvPanelHTML(); return; }
+  if ((b = t.closest("[data-m3it]"))) { e.preventDefault(); setTab("model"); window.scrollTo(0, 0); if (window.M3) M3.focusItem(b.dataset.m3it); return; }
   if ((b = t.closest("[data-dv]"))) { dvSelect(b.dataset.dv); return; }
   if ((b = t.closest(".tab"))) { setTab(b.dataset.t); return; }
   if ((b = t.closest("[data-go]"))) { e.preventDefault(); setTab(b.dataset.go); window.scrollTo(0, 0); return; }
@@ -983,7 +1024,7 @@ $("themebtn").addEventListener("click", () => {
   const cur = document.documentElement.getAttribute("data-theme") || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
   const next = cur === "dark" ? "light" : "dark"; document.documentElement.setAttribute("data-theme", next);
   try { localStorage.setItem("theme", next); } catch (e) {}
-  renderView();
+  renderView(); if (window.M3) M3.theme();
 });
 $("csvbtn").addEventListener("click", () => {
   const cols = ["section", "item", "spec", "qty", "unit", "how", "from", "contact", "status", "priority", "cash_eur", "low_eur", "high_eur", "if_loan_fails_eur", "price_basis", "needed_by", "count", "note", "open_question", "links"];
@@ -1009,6 +1050,9 @@ if ("scrollRestoration" in history) history.scrollRestoration = "manual";
 renderAll();
 if (h.startsWith("it-") && ITEM[h.slice(3)]) jump(h.slice(3)); else setTab(h || "overview", false);
 loadComments();
+</script>
+<script type="module">
+/* MODEL_3D */
 </script>
 </body>
 </html>

@@ -1,5 +1,44 @@
 # Handoff
 
+## The 3D model of the two-arm test — 2026-12-07 (dylan-MS-7C84)
+
+**Resume:** 3D model tab live on the items page (7 Dec). Next: Dylan's look; then replace the guesses (stand, rack place, FEU place, CN line).
+
+**Goal:** Dylan asked (7 Dec) whether a 3D model of all the pieces fitting together is feasible, and to take a shot at it.
+
+**Done:**
+- `planning/model3d.py` → `planning/out/model3d.json`: 45 clickable parts (liquid, 2 bars) and 13 cable/gas routes, each
+  with its items (test_items.py ids), its size, and `src` = geant (MX17_Geant AsBuiltSpec, sim2arm beam-line model) /
+  spec (item list, LIQUID_PLAN) / data (19″ rack, NIM, 50 L cylinder, PMT class) / guess. Counts that depend on the
+  set-up (bottles, NIM modules, PMTs, bars) come from test_items.json. It asserts that every item id exists and lists
+  the items it does not draw (18 for liquid: bench, logistics, travel, N₂ and filling kits, Al end piece).
+- `site/model3d.js`: the "3D model" tab of lnl-test-items.html (three.js 0.160 from jsDelivr, as on the feasibility
+  page). Set-up switch, beam/cosmic position (the stand rolls 90°, B on top), explode slider, colour by materials /
+  section / status (worst item state) / where the size comes from, 4 views, labels, cables on/off, section toggles.
+  A click opens the part's items (same item cards as the Detector view); "Show in 3D →" on every item that is drawn
+  (Items tab detail and the Detector view panel). URL options: `?m3roll=1&m3col=status&m3view=side&m3explode=0.5&m3sel=gmon#model`.
+- Clearance check in both positions: rolling parts (arms + stand) against fixed parts with `clash=True`, on solid
+  boxes (rings by radius); the floor; supports nearer than 27 cm to the target (the stand spec). Nothing collides now.
+- Checked in headless Chrome and with a Playwright script (walter's node_modules): no console errors; click, roll,
+  set-up switch, tab switch, dark theme.
+
+**Found while building it (not yet in plan.py or the item list):**
+- With liquid bars and a PMT at each end, an arm is ~98 cm wide with 2″ PMTs and ~107 cm with 3″ (plus housing). A stand
+  that rolls them needs rings of ~1.5 m; the concept has Ø 150 cm rings at ±47 cm, so the pipe support sits at ~76 cm.
+- If the HV comes as CAEN N1470 NIM modules, the bins need 20 (plastics), 23 (liquid, 2 bars) or 26 (3 bars) slots of
+  the 24 in 2 bins: the 3-bar set-up needs a third bin. The `nimbin` count (14–16 slots) leaves out the HV.
+- The γ monitor cannot sit below the target (as drawn in the 2D Detector view): the lower arm is there in the cosmic
+  position. The model puts it on the beam axis 20 cm downstream (a guess, to ask PF).
+
+**Guesses to replace (colour by "Size from"):** the stand (whole design), wall housing, light-tight housing, arm frames,
+rack place (downstream of arm B, ~2 m), gas place (upstream of arm A), gas panel layout, FEU housing size and place,
+pipe-support and fast-valve place, γ monitor diameter and place, beam height 1.2 m, cable routes. M1 card orientation
+on the stand is not decided.
+
+**Key files & commands:** `planning/model3d.py` (the parts), `site/model3d.js` (the viewer), `site/items_template.html`
+(tab, CSS, `m3has`, `data-m3it`), `site/build_page.py` (runs model3d.py, inlines MODEL and the module).
+Rebuild: `python3 planning/plan.py && python3 site/build_page.py`, then deploy as below.
+
 ## The item list of the two-arm test — updated 2026-12-07 (dylan-MS-7C84)
 
 **Resume:** gas bottles trimmed and store links added (7 Dec). Next: Plan A cuts, next is the gas panel (MFC, regulators).

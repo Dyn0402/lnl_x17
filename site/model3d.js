@@ -1,0 +1,493 @@
+/* The "3D model" tab of lnl-test-items.html (site/model3d.js, inlined by build_page.py as a module).
+   The parts come from planning/model3d.py (MODEL, inlined). It uses the page's globals: DATA, cfg, tab, ITEM, SEC, STATE,
+   SECCOL, per, eur, esc, cssv, dvItemHTML, sums, active.
+   Frames: model3d.py lab (mm): x right looking downstream, y up, z along the beam. three.js (m): X = x, Y = y, Z = -z,
+   so a camera on +Z looks downstream. Arm frame (r, t, z) -> (X, Y, Z) = (r, t, -z) inside the arm's group, which is
+   turned about the beam axis: arm B at 0, arm A at 180 degrees; the whole stand rolls by +90 degrees for the cosmics
+   (B on top). */
+import * as THREE from "three";
+import { OrbitControls } from "three/addons/controls/OrbitControls.js";
+import { CSS2DRenderer, CSS2DObject } from "three/addons/renderers/CSS2DRenderer.js";
+
+const M = MODEL;
+const MM = 1 / 1000;
+const V = (p) => new THREE.Vector3(p[0] * MM, p[1] * MM, -p[2] * MM);
+const GROUP = Object.fromEntries(M.groups.map(g => [g.id, g]));
+const ROUTE = Object.fromEntries(M.routes.map(r => [r.id, r]));
+const SRC = { geant: ["Geant4 as built", "#2a78d6"], spec: ["item list / liquid plan", "#1baf7a"], data: ["standard size / datasheet", "#7d62d6"], guess: ["guess: no number yet", "#eb6834"] };
+const STCOL = { ok: "#1baf7a", wait: "#eda100", todo: "#9a9890", open: "#e34948", none: "#c9c8c0" };
+const STNAME = { ok: "secured", wait: "asked or ordered", todo: "to ask, order or make", open: "to find or decide", none: "no item" };
+
+let inited = false, visible = false;
+let renderer, lrend, scene, camera, controls, box, root, lab, rollG, arms = {}, routeG, labels = [];
+let roll = 0, rollTarget = 0, explode = 0, colorBy = "look", showLabels = true, showRoutes = true;
+const hiddenSec = new Set();
+let sel = null, hover = null;           // {g: group id or route id, arm: "A" | "B" | null, route: bool}
+const meshes = [];                       // every pickable mesh: userData {gid, arm, route, base material}
+let clear = null;                        // clearance results for both stand positions
+
+// ------------------------------------------------------------------------------------------------ materials
+const LOOK = {
+  window: { c: "#c9ccd2", o: 0.35, metal: 0.6 }, metal: { c: "#a3a9b1", metal: 0.55, rough: 0.45 }, pcb: { c: "#2f7d4f" },
+  pcb2: { c: "#1f5e3a" }, gas: { c: "#7fb3ff", o: 0.07 }, foam: { c: "#e8e2c8" }, scint: { c: "#9fd8ff", o: 0.75 },
+  housing: { c: "#2d3035", o: 0.16 }, acrylic: { c: "#dff3ff", o: 0.22 }, liquid: { c: "#ffd970", o: 0.55 },
+  glass: { c: "#c9a95a", metal: 0.4, rough: 0.3 }, dark: { c: "#26282c", rough: 0.6 }, profile: { c: "#b9bec5", metal: 0.5, rough: 0.5 },
+  plastic: { c: "#8f9296" }, copper: { c: "#c07a43", metal: 0.7, rough: 0.35 }, ghostmetal: { c: "#a3a9b1", o: 0.18 },
+  floorzone: { c: "#2a78d6", o: 0.07 }, crystal: { c: "#eaf2ff", o: 0.7 }, rackside: { c: "#41464e", metal: 0.3 },
+  module: { c: "#6b7078", metal: 0.3 }, panel: { c: "#3a3f46" }, shelf: { c: "#8a8f96" }, bin: { c: "#59606a", metal: 0.3 },
+  binover: { c: "#e34948", o: 0.45 }, nim: { c: "#cfd2d6", metal: 0.3 }, nimhv: { c: "#e3c766", metal: 0.2 },
+  bottle: { c: "#5d8a68", metal: 0.3, rough: 0.4 }, chain: { c: "#7a7a7a" }, panelboard: { c: "#ddd6c4" }, gauge: { c: "#f2f2f2" },
+  sensor: { c: "#e87ba4" }, tray: { c: "#9aa0a6", o: 0.55 }, person: { c: "#b9b7c6", rough: 0.8 },
+  cable: { c: "#2b2d31" },
+};
+const LINE = { cable: "#2b2d31", gas: "#2e9e5b", gasret: "#a87a2a", copper: "#c07a43", net: "#2a78d6" };
+const matCache = new Map();
+function material(key, colOverride, sel) {
+  const L = LOOK[key] || { c: "#999" }, k = key + "|" + (colOverride || "") + "|" + (sel ? 1 : 0);
+  if (matCache.has(k)) return matCache.get(k);
+  const op = L.o == null ? 1 : L.o;
+  const m = new THREE.MeshStandardMaterial({ color: colOverride || L.c, metalness: colOverride ? 0.1 : (L.metal || 0.05), roughness: colOverride ? 0.7 : (L.rough || 0.65),
+    transparent: op < 1, opacity: colOverride && op >= 0.2 ? Math.max(op, op < 1 ? 0.35 : 1) : op, depthWrite: op >= 1, side: op < 1 ? THREE.DoubleSide : THREE.FrontSide,
+    emissive: sel ? new THREE.Color(cssv("--accent") || "#2a78d6") : new THREE.Color(0), emissiveIntensity: sel ? 0.55 : 0 });
+  matCache.set(k, m); return m;
+}
+
+// ------------------------------------------------------------------------------------------------ geometry
+const SWAP = new THREE.Matrix4().set(0, 0, 1, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 1); // (sx, sy, ez) -> (ez, sx, sy)
+function geomOf(s) {
+  let g;
+  if (s.k === "box") g = new THREE.BoxGeometry(s.s[0] * MM, s.s[1] * MM, s.s[2] * MM);
+  else if (s.k === "cyl") {
+    g = new THREE.CylinderGeometry(s.r * MM, s.r * MM, s.L * MM, 28);
+    if (s.ax === 0) g.rotateZ(Math.PI / 2); else if (s.ax === 2) g.rotateX(Math.PI / 2);
+  } else if (s.k === "tube") {
+    const sh = new THREE.Shape(); sh.absarc(0, 0, s.ro * MM, 0, Math.PI * 2, false);
+    const hole = new THREE.Path(); hole.absarc(0, 0, s.ri * MM, 0, Math.PI * 2, true); sh.holes.push(hole);
+    g = new THREE.ExtrudeGeometry(sh, { depth: s.L * MM, bevelEnabled: false, curveSegments: 48 }); g.translate(0, 0, -s.L * MM / 2);
+    if (s.ax === 0) g.rotateY(Math.PI / 2); else if (s.ax === 1) g.rotateX(Math.PI / 2);
+  } else if (s.k === "frame") {
+    const [ot, oz] = s.o.map(v => v * MM / 2), [at, az] = s.a.map(v => v * MM / 2);
+    const sh = new THREE.Shape([new THREE.Vector2(-ot, -oz), new THREE.Vector2(ot, -oz), new THREE.Vector2(ot, oz), new THREE.Vector2(-ot, oz)]);
+    sh.holes.push(new THREE.Path([new THREE.Vector2(-at, -az), new THREE.Vector2(-at, az), new THREE.Vector2(at, az), new THREE.Vector2(at, -az)]));
+    g = new THREE.ExtrudeGeometry(sh, { depth: s.th * MM, bevelEnabled: false }); g.translate(0, 0, -s.th * MM / 2); g.applyMatrix4(SWAP);
+  } else if (s.k === "hemi") {
+    g = new THREE.SphereGeometry(s.r * MM, 32, 12, 0, Math.PI * 2, 0, Math.PI / 2); g.rotateX(-Math.PI / 2);
+  } else if (s.k === "wedge") {
+    g = new THREE.BoxGeometry(1, 1, 1); const P = g.attributes.position;
+    const c0 = s.c0, c1 = s.c1;
+    for (let i = 0; i < P.count; i++) {
+      const x = P.getX(i), y = P.getY(i), z = P.getZ(i), far = y > 0, c = far ? c1 : c0, w = far ? s.w1 : s.w0;
+      P.setXYZ(i, (c[0] + x * s.th) * MM, c[1] * MM, -(c[2] + z * w) * MM);
+    }
+    g.computeVertexNormals(); g.userData.abs = true;
+  }
+  return g;
+}
+function personGroup(s) {
+  const g = new THREE.Group(), m = material("person"), h = s.h * MM, k = h / 1.75;
+  const add = (geo, x, y, z) => { const o = new THREE.Mesh(geo, m); o.position.set(x * k, y * k, z * k); o.castShadow = true; g.add(o); return o; };
+  add(new THREE.CapsuleGeometry(0.06 * k, 0.72 * k, 4, 12), -0.1, 0.45, 0); add(new THREE.CapsuleGeometry(0.06 * k, 0.72 * k, 4, 12), 0.1, 0.45, 0);
+  add(new THREE.CapsuleGeometry(0.17 * k, 0.42 * k, 4, 16), 0, 1.18, 0);
+  add(new THREE.SphereGeometry(0.11 * k, 20, 14), 0, 1.64, 0);
+  const a1 = add(new THREE.CapsuleGeometry(0.045 * k, 0.6 * k, 4, 10), -0.25, 1.1, 0), a2 = add(new THREE.CapsuleGeometry(0.045 * k, 0.6 * k, 4, 10), 0.25, 1.1, 0);
+  a1.rotation.z = -0.12; a2.rotation.z = 0.12;
+  g.position.copy(V(s.c)); return g;
+}
+
+// ------------------------------------------------------------------------------------------------ build
+const inCfg = g => !g.only || g.only.includes(cfg);
+const itemsOf = (g, arm) => { const it = g.items; return Array.isArray(it) ? it : arm ? (it[arm] || []) : [...new Set(Object.values(it).flat())]; };
+function addSolids(g, parent, arm) {
+  const holder = new THREE.Group(); holder.userData = { gid: g.id, arm, layer: g.layer || 0 };
+  for (const s of g.solids) {
+    if (s.k === "person") { const p = personGroup(s); p.traverse(o => { if (o.isMesh) { o.userData = { gid: g.id, arm, mkey: "person" }; meshes.push(o); } }); holder.add(p); continue; }
+    const geo = geomOf(s), mesh = new THREE.Mesh(geo, material(s.m));
+    if (!geo.userData.abs) mesh.position.copy(V(s.c));
+    mesh.userData = { gid: g.id, arm, mkey: s.m, solid: s };
+    const op = (LOOK[s.m] || {}).o; mesh.castShadow = op == null || op > 0.5; mesh.receiveShadow = true;
+    if (op != null && op < 0.3) mesh.renderOrder = 2;
+    holder.add(mesh); meshes.push(mesh);
+  }
+  parent.add(holder); return holder;
+}
+function label(text, cls) { const d = document.createElement("div"); d.className = "lbl3" + (cls ? " " + cls : ""); d.textContent = text; const o = new CSS2DObject(d); labels.push(o); return o; }
+
+function build() {
+  if (root) { scene.remove(root); dropLabels(root); }
+  meshes.length = 0; labels = [];
+  root = new THREE.Group(); scene.add(root);
+  lab = new THREE.Group(); rollG = new THREE.Group(); root.add(lab, rollG);
+  arms = { B: new THREE.Group(), A: new THREE.Group() }; arms.A.rotation.z = Math.PI;
+  rollG.add(arms.A, arms.B);
+  for (const g of M.groups) {
+    if (!inCfg(g)) continue;
+    if (g.frame === "lab") { const h = addSolids(g, lab, null); if (g.label) { const L = label(g.label); L.position.copy(g.lpos ? V(g.lpos) : labelPos(h)); lab.add(L); } }
+    else if (g.frame === "roll") addSolids(g, rollG, null);
+    else for (const a of ["A", "B"]) addSolids(g, arms[a], a);
+  }
+  for (const a of ["A", "B"]) { const L = label("Arm " + a, "arm"); L.position.set(0.62, 0, 0); arms[a].add(L); }
+  routeG = new THREE.Group(); root.add(routeG);
+  applyRoll(); buildRoutes(); recolor(); computeClear(); renderPanel(); setLabelVis();
+}
+function labelPos(h) { const b = new THREE.Box3().setFromObject(h), c = b.getCenter(new THREE.Vector3()); c.y = b.max.y + 0.08; return c; }
+function dropLabels(o) { o.traverse(x => { if (x.isCSS2DObject && x.element.parentNode) x.element.parentNode.removeChild(x.element); }); }
+
+// anchors: the world position of a named point of a group (arm anchors follow the roll and the explode offset)
+function anchorPos(spec) {
+  const [fr, a, b, c] = spec;
+  if (fr === "lab") {
+    if (a == null) return V(b);
+    const g = GROUP[a];
+    if (b && g.anchors[b]) return V(g.anchors[b]);
+    const h = lab.children.find(x => x.userData.gid === a); if (!h) return null;
+    const bb = new THREE.Box3().setFromObject(h), p = bb.getCenter(new THREE.Vector3()); p.x = bb.min.x; return p;
+  }
+  // ["arm", arm, gid, anchor]
+  const g = GROUP[b] || GROUP[b + "_" + cfg] || M.groups.find(x => x.id.startsWith(b + "_") && inCfg(x));
+  if (!g || !g.anchors[c]) return null;
+  const p = g.anchors[c], v = new THREE.Vector3((p[0] + explodeOff(g.layer)) * MM, p[1] * MM, -p[2] * MM);
+  arms[a].updateWorldMatrix(true, false); return v.applyMatrix4(arms[a].matrixWorld);
+}
+function buildRoutes() {
+  while (routeG.children.length) { const c = routeG.children.pop(); c.geometry.dispose(); }
+  if (!showRoutes) return;
+  for (const r of M.routes) {
+    if (hiddenSec.has(r.sec)) continue;
+    const a = anchorPos(r.a), b = anchorPos(r.b); if (!a || !b) continue;
+    const pts = [a, ...r.via.map(V), b];
+    const curve = new THREE.CatmullRomCurve3(pts, false, "centripetal", 0.5);
+    const isSel = sel && sel.route && sel.g === r.id;
+    const m = colorBy === "look" ? new THREE.MeshStandardMaterial({ color: LINE[r.m] || "#333", roughness: 0.6, emissive: isSel ? new THREE.Color(cssv("--accent")) : 0, emissiveIntensity: isSel ? 0.6 : 0 })
+      : material("cable", colorFor(r, null), isSel);
+    const mesh = new THREE.Mesh(new THREE.TubeGeometry(curve, 80, r.rad * MM, 8), m);
+    mesh.userData = { gid: r.id, route: true }; mesh.castShadow = true; routeG.add(mesh);
+  }
+}
+const explodeOff = layer => explode * (layer || 0) * 260;
+function applyRoll() {
+  rollG.rotation.z = roll;
+  for (const a of ["A", "B"]) for (const h of arms[a].children) if (h.userData && h.userData.gid) h.position.x = explodeOff(h.userData.layer) * MM;
+}
+
+// ------------------------------------------------------------------------------------------------ colours
+function statusOf(ids) {
+  const its = ids.map(i => ITEM[i]).filter(it => it && per(it));
+  if (!its.length) return "none";
+  const order = ["open", "todo", "wait", "ok"];
+  return its.map(it => (STATE[it.state] || ["todo"])[0]).sort((x, y) => order.indexOf(x) - order.indexOf(y))[0];
+}
+function colorFor(g, arm) {
+  if (colorBy === "sec") return cssv(SECCOL[g.sec] || "--muted") || "#888";
+  if (colorBy === "status") return STCOL[statusOf(itemsOf(g, arm))];
+  if (colorBy === "src") return SRC[g.src || "guess"][1];
+  return null;
+}
+function recolor() {
+  for (const m of meshes) {
+    const g = GROUP[m.userData.gid], on = sel && !sel.route && sel.g === g.id && (!sel.arm || !m.userData.arm || sel.arm === m.userData.arm);
+    m.material = material(m.userData.mkey, colorFor(g, m.userData.arm), on);
+  }
+  for (const h of [...lab.children, ...rollG.children, ...arms.A.children, ...arms.B.children]) {
+    const g = h.userData && GROUP[h.userData.gid]; if (g) h.visible = !hiddenSec.has(g.sec);
+  }
+  buildRoutes();
+}
+
+// ------------------------------------------------------------------------------------------------ clearance check
+// World boxes of every solid of the parts that move with the stand, against the fixed parts with clash=true, in both
+// stand positions. A ring (a tube around the beam axis) is checked by its radius, not by its box.
+function colliders(holders) {
+  const out = [];
+  for (const h of holders) {
+    if (!h.visible) continue;
+    const g = GROUP[h.userData.gid];
+    h.traverse(o => {
+      if (!o.isMesh) return;
+      const s = o.userData.solid;
+      if (s && s.k === "tube" && s.ax === 2 && s.ri > 100) out.push({ g, arm: h.userData.arm, ring: { ri: s.ri, ro: s.ro, z0: s.c[2] - s.L / 2, z1: s.c[2] + s.L / 2 } });
+      else if (!(s && (s.m === "gas" || s.m === "ghost" || s.m === "ghostmetal" || s.m === "floorzone"))) out.push({ g, arm: h.userData.arm, box: new THREE.Box3().setFromObject(o) });
+    });
+  }
+  return out;
+}
+function boxDist(a, b) { // mm; negative = overlap depth
+  const d = ["x", "y", "z"].map(k => Math.max(a.min[k] - b.max[k], b.min[k] - a.max[k]));
+  const out = d.filter(v => v > 0);
+  return out.length ? Math.hypot(...out) / MM : Math.max(...d) / MM;
+}
+function ringDist(r, b) { // a ring around the beam axis (lab z) against a world box
+  const zmin = -b.max.z / MM, zmax = -b.min.z / MM, dz = Math.max(r.z0 - zmax, zmin - r.z1, 0);
+  const cx = Math.max(b.min.x, Math.min(0, b.max.x)), cy = Math.max(b.min.y, Math.min(0, b.max.y));
+  const rmin = Math.hypot(cx, cy) / MM, rmax = Math.max(...[b.min.x, b.max.x].flatMap(x => [b.min.y, b.max.y].map(y => Math.hypot(x, y)))) / MM;
+  const dr = Math.max(r.ri - rmax, rmin - r.ro, 0);
+  return dz > 0 || dr > 0 ? Math.hypot(dz, dr) : -1;
+}
+function computeClear() {
+  const keep = roll, res = {};
+  const fixed = lab.children.filter(h => GROUP[h.userData.gid] && GROUP[h.userData.gid].clash);
+  const fixedC = () => colliders(fixed);
+  for (const [pos, ang] of [["beam", 0], ["cosmic", Math.PI / 2]]) {
+    roll = ang; applyRoll(); root.updateMatrixWorld(true);
+    const mov = colliders([...rollG.children.filter(h => h.userData.gid), ...arms.A.children.filter(h => h.userData.gid), ...arms.B.children.filter(h => h.userData.gid)]);
+    const fx = fixedC(), pairs = new Map();
+    for (const a of mov) for (const b of fx) {
+      if (a.g.id.startsWith("stand") && b.g.id.startsWith("stand")) continue;
+      const d = a.ring ? ringDist(a.ring, b.box) : boxDist(a.box, b.box);
+      const k = a.g.id + "|" + (a.arm || "") + "|" + b.g.id;
+      if (!pairs.has(k) || d < pairs.get(k).d) pairs.set(k, { a: a.g, arm: a.arm, b: b.g, d });
+    }
+    let floor = { d: 1e9 };
+    for (const a of mov) if (a.box) { const d = (a.box.min.y / MM) + M.beam_h; if (d < floor.d && !a.g.id.startsWith("stand")) floor = { d, a: a.g, arm: a.arm }; }
+    // supports: distance of each support part from the target
+    const sup = [];
+    for (const h of [...rollG.children, ...arms.A.children, ...arms.B.children, ...lab.children]) {
+      const g = GROUP[h.userData.gid]; if (!g || !g.support || !h.visible) continue;
+      let d = 1e9; h.traverse(o => { if (o.isMesh) d = Math.min(d, new THREE.Box3().setFromObject(o).distanceToPoint(new THREE.Vector3()) / MM); });
+      sup.push({ g, arm: h.userData.arm, d });
+    }
+    const near = [...pairs.values()].sort((x, y) => x.d - y.d);
+    res[pos] = { near, floor, sup: sup.sort((x, y) => x.d - y.d) };
+  }
+  roll = keep; applyRoll(); clear = res;
+}
+
+// ------------------------------------------------------------------------------------------------ panel
+const cm = mm => (mm / 10).toFixed(mm < 100 ? 1 : 0) + " cm";
+const nameOf = (g, arm) => g.name + (arm ? `, arm ${arm}` : "");
+function sizeOf(sel) {
+  const hs = [];
+  const pool = sel.route ? routeG.children : [...lab.children, ...rollG.children, ...arms.A.children, ...arms.B.children];
+  for (const h of pool) if (h.userData.gid === sel.g && (!sel.arm || h.userData.arm === sel.arm)) hs.push(h);
+  if (!hs.length) return "";
+  const b = new THREE.Box3(); hs.forEach(h => b.expandByObject(h));
+  const s = b.getSize(new THREE.Vector3());
+  const c = b.getCenter(new THREE.Vector3());
+  return `${cm(s.x / MM)} wide × ${cm(s.y / MM)} high × ${cm(s.z / MM)} along the beam; centre ${(c.x / MM / 1000).toFixed(2)}, ${(c.y / MM / 1000).toFixed(2)}, ${(-c.z / MM / 1000).toFixed(2)} m from the target (x, y, z)`;
+}
+function clearRows(pos) {
+  const r = clear && clear[pos]; if (!r) return "";
+  const byB = new Map(); for (const x of r.near) if (!byB.has(x.b.id)) byB.set(x.b.id, x); // nearest approach to each fixed part
+  const list = [...byB.values()], bad = list.filter(x => x.d < 30);
+  const row = x => `<li class="${x.d < 0 ? "bad" : x.d < 30 ? "warn" : ""}">${esc(x.b.name)}: ${x.d < 0 ? "<b>overlap</b>" : `<b>${cm(x.d)}</b>`} from ${esc(nameOf(x.a, x.arm))}</li>`;
+  const sup = r.sup.filter(x => x.d < 270);
+  return `<ul class="m3clr">${bad.length ? "" : `<li class="ok">No part of the arms or the stand touches a fixed part.</li>`}
+    ${list.slice(0, Math.max(5, bad.length)).map(row).join("")}
+    <li>Floor: <b>${cm(r.floor.d)}</b> below the lowest part of an arm (${esc(nameOf(r.floor.a, r.floor.arm))})</li>
+    <li class="${sup.length ? "warn" : "ok"}">${sup.length ? `Supports nearer than 27 cm to the target: ${sup.map(x => `${esc(nameOf(x.g, x.arm))} (${cm(x.d)})`).join(", ")}` : `Every support is at least 27 cm from the target (nearest: ${esc(r.sup[0] ? nameOf(r.sup[0].g, r.sup[0].arm) : "")}, ${r.sup[0] ? cm(r.sup[0].d) : ""}).`}</li></ul>`;
+}
+function renderPanel() {
+  const P = document.getElementById("m3panel"); if (!P) return;
+  if (sel) {
+    const g = sel.route ? ROUTE[sel.g] : GROUP[sel.g];
+    const ids = sel.route ? g.items : itemsOf(g, sel.arm);
+    const its = ids.map(i => ITEM[i]).filter(it => it && per(it));
+    const src = SRC[sel.route ? "guess" : g.src] || SRC.guess;
+    const sup = clear && !sel.route && g.support ? ["beam", "cosmic"].map(p => clear[p].sup.find(x => x.g.id === g.id && (!sel.arm || !x.arm || x.arm === sel.arm))).filter(Boolean) : [];
+    P.innerHTML = `<button class="btn tiny" data-m3back style="margin-bottom:10px">← All parts</button>
+      <h2><span class="sw" style="background:var(${SECCOL[g.sec] || "--muted"})"></span>${esc(nameOf(g, sel.arm))}</h2>
+      <p class="blurb">${esc(SEC[g.sec] ? SEC[g.sec].name : "")}${sel.route ? " · cable or gas route" : ""}</p>
+      ${g.dims ? `<p class="small" style="margin:6px 0"><b>Size:</b> ${esc(g.dims)}</p>` : ""}
+      <p class="small muted" style="margin:6px 0">As drawn: ${sizeOf(sel)}</p>
+      ${sel.route ? `<p class="small muted">Routes are drawn to show where cables and lines run; their path is a guess.</p>` : `<p class="small" style="margin:6px 0"><span class="srcb" style="--c:${src[1]}">${esc(src[0])}</span></p>`}
+      ${g.note ? `<p class="small" style="margin:6px 0">${esc(g.note)}</p>` : ""}
+      ${sup.length ? `<p class="small" style="margin:6px 0"><b>Distance from the target:</b> ${sup.map((x, i) => `${i ? "cosmic" : "beam"} position ${cm(x.d)}`).join(", ")}${sup.some(x => x.d < 270) ? ' <span class="st open">below the 27 cm asked for</span>' : ""}</p>` : ""}
+      <div class="acts" style="margin:8px 0 4px"><button class="btn tiny" data-m3zoom>Zoom to it</button></div>
+      ${its.length ? `<div class="dvgh"><span>Items</span><span>${eur(its.reduce((a, it) => a + (it.prio === "need" ? per(it).eur : 0), 0))} needed</span></div>${its.map(dvItemHTML).join("")}`
+        : `<p class="small muted">No item of the list for this set-up.</p>`}`;
+    return;
+  }
+  const s = sums(active()), cov = M.coverage[cfg];
+  const secs = [...new Set(M.groups.filter(inCfg).map(g => g.sec).concat(M.routes.map(r => r.sec)))].filter(id => SEC[id]);
+  const srcN = {}; M.groups.filter(inCfg).forEach(g => { srcN[g.src] = (srcN[g.src] || 0) + 1; });
+  const legend = colorBy === "status" ? Object.entries(STCOL).map(([k, c]) => `<span class="lg"><i style="background:${c}"></i>${STNAME[k]}</span>`).join("")
+    : colorBy === "src" ? Object.entries(SRC).map(([k, [n, c]]) => `<span class="lg"><i style="background:${c}"></i>${n} <span class="muted">${srcN[k] || 0}</span></span>`).join("")
+    : "";
+  P.innerHTML = `<h2>The set-up in 3D</h2>
+    <p class="blurb">Every part of the test drawn at its size, in the hall. Click a part for its items; drag to turn, scroll to zoom, right-drag to pan.
+      Nothing here is a mechanical design: the stand, the rack and the gas panel are place-holders to see the space they need.</p>
+    <div class="dvstats"><div><div class="k">Needed</div><div class="v">${eur(s.need)}</div></div>
+      <div><div class="k">Items drawn</div><div class="v">${cov.drawn.length}<span class="small muted" style="font-weight:400">/${cov.drawn.length + cov.missing.length}</span></div></div>
+      <div><div class="k">Parts</div><div class="v">${M.groups.filter(inCfg).length}</div></div></div>
+    ${legend ? `<div class="m3legend">${legend}</div>` : ""}
+    <div class="dvgh"><span>Show</span><span></span></div>
+    <div class="m3secs">${secs.map(id => `<label><input type="checkbox" data-m3sec="${id}" ${hiddenSec.has(id) ? "" : "checked"}><i style="background:var(${SECCOL[id] || "--muted"})"></i>${esc(SEC[id].name)}</label>`).join("")}</div>
+    <div class="dvgh"><span>Clearance, beam position (arms left and right)</span><span></span></div>${clearRows("beam")}
+    <div class="dvgh"><span>Clearance, cosmic position (arms above and below)</span><span></span></div>${clearRows("cosmic")}
+    <p class="small muted" style="margin:4px 0 0">Checked between the arms with the rolling stand and the fixed parts (beam line, target, γ monitor and mounts,
+      pipe support, rack, gas, trays), on the boxes of the drawn solids. It is only as good as the guessed sizes and places.</p>
+    <div class="dvgh"><span>Not drawn</span><span>${cov.missing.length} items</span></div>
+    <p class="small" style="margin:4px 0 0">${cov.missing.map(i => `<a href="#it-${i}" data-jump="${i}">${esc(ITEM[i].name)}</a>`).join(" · ") || "Nothing."}</p>`;
+}
+
+// ------------------------------------------------------------------------------------------------ toolbar
+function renderTop() {
+  const T = document.getElementById("m3top"); if (!T) return;
+  const seg = (name, cur, opts) => `<span class="seg" role="group" aria-label="${name}">${opts.map(([v, l, t]) => `<button data-m3${name}="${v}" aria-pressed="${String(v) === String(cur)}"${t ? ` title="${esc(t)}"` : ""}>${l}</button>`).join("")}</span>`;
+  T.innerHTML = `<span class="lab small muted">Set-up</span>${cfgSeg()}
+    <span class="lab small muted">Stand</span>${seg("roll", rollTarget ? 1 : 0, [[0, "Beam position", "Arms left and right of the target (the beam days)"], [1, "Cosmic position", "Rolled by 90°: arms above and below (the cosmic nights)"]])}
+    <span class="lab small muted">Colour</span>${seg("col", colorBy, [["look", "Materials"], ["sec", "Section"], ["status", "Status"], ["src", "Size from"]])}
+    <label class="small muted m3rng">Explode <input type="range" min="0" max="1" step="0.01" value="${explode}" data-m3explode></label>
+    <span class="seg" role="group" aria-label="View">${[["iso", "3D"], ["beam", "Along the beam"], ["side", "Side"], ["top", "Top"]].map(([v, l]) => `<button data-m3view="${v}">${l}</button>`).join("")}</span>
+    <label class="small muted"><input type="checkbox" data-m3labels ${showLabels ? "checked" : ""}> Labels</label>
+    <label class="small muted"><input type="checkbox" data-m3routes ${showRoutes ? "checked" : ""}> Cables and gas lines</label>`;
+}
+
+// ------------------------------------------------------------------------------------------------ camera
+const CT = new THREE.Vector3(0, -0.35, 0);
+function view(v) {
+  const d = { iso: [3.9, 2.3, 4.4], beam: [0, 0.15, 5.6], side: [6.2, 0.3, 0], top: [0, 7.0, 0.01] }[v] || [3.9, 2.3, 4.4];
+  controls.target.copy(CT); camera.position.set(CT.x + d[0], CT.y + d[1], CT.z + d[2]); controls.update();
+}
+function zoomTo(s) {
+  const hs = (s.route ? routeG.children : [...lab.children, ...rollG.children, ...arms.A.children, ...arms.B.children]).filter(h => h.userData.gid === s.g && (!s.arm || !h.userData.arm || h.userData.arm === s.arm));
+  if (!hs.length) return;
+  const b = new THREE.Box3(); hs.forEach(h => b.expandByObject(h));
+  const c = b.getCenter(new THREE.Vector3()), r = Math.max(0.25, b.getSize(new THREE.Vector3()).length());
+  const dir = camera.position.clone().sub(controls.target).normalize();
+  controls.target.copy(c); camera.position.copy(c.clone().add(dir.multiplyScalar(r * 2.3))); controls.update();
+}
+
+// ------------------------------------------------------------------------------------------------ picking
+const ray = new THREE.Raycaster(), ptr = new THREE.Vector2();
+function pick(ev) {
+  const r = renderer.domElement.getBoundingClientRect();
+  ptr.set(((ev.clientX - r.left) / r.width) * 2 - 1, -((ev.clientY - r.top) / r.height) * 2 + 1);
+  ray.setFromCamera(ptr, camera);
+  const objs = [...meshes.filter(m => { let o = m; while (o) { if (!o.visible) return false; o = o.parent; } return true; }), ...routeG.children];
+  const hit = ray.intersectObjects(objs, false).find(h => {
+    const ud = h.object.userData, k = ud.mkey; // let the eye pass through the faint volumes
+    return ud.route || !["gas", "ghost", "floorzone", "ghostmetal"].includes(k);
+  });
+  if (!hit) return null;
+  const ud = hit.object.userData;
+  return { g: ud.gid, arm: ud.arm || null, route: !!ud.route };
+}
+function tipText(p) {
+  const g = p.route ? ROUTE[p.g] : GROUP[p.g];
+  return nameOf(g, p.arm) + (g.dims ? " — " + g.dims : "");
+}
+
+// ------------------------------------------------------------------------------------------------ init and loop
+function init() {
+  box = document.getElementById("m3canvas"); if (!box) return;
+  inited = true;
+  renderer = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true });
+  renderer.setPixelRatio(Math.min(devicePixelRatio, 2)); renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+  renderer.outputColorSpace = THREE.SRGBColorSpace;
+  box.appendChild(renderer.domElement);
+  lrend = new CSS2DRenderer(); lrend.domElement.className = "m3labels"; box.appendChild(lrend.domElement);
+  scene = new THREE.Scene();
+  camera = new THREE.PerspectiveCamera(40, 1, 0.02, 60);
+  controls = new OrbitControls(camera, renderer.domElement); controls.enableDamping = true; controls.dampingFactor = 0.12;
+  controls.maxPolarAngle = Math.PI * 0.495;
+  scene.add(new THREE.HemisphereLight(0xffffff, 0x8a8a80, 1.4));
+  const sun = new THREE.DirectionalLight(0xffffff, 1.6); sun.position.set(2.5, 4, 3); sun.castShadow = true;
+  sun.shadow.mapSize.set(2048, 2048); Object.assign(sun.shadow.camera, { left: -4, right: 4, top: 4, bottom: -4, near: 0.5, far: 12 }); sun.shadow.bias = -0.0004;
+  scene.add(sun);
+  const floorY = -M.beam_h * MM;
+  const floor = new THREE.Mesh(new THREE.PlaneGeometry(9, 9), new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.95 }));
+  floor.rotation.x = -Math.PI / 2; floor.position.y = floorY - 0.001; floor.receiveShadow = true; floor.userData.floor = true; scene.add(floor);
+  const grid = new THREE.GridHelper(9, 18, 0x000000, 0x000000); grid.position.y = floorY; grid.material.transparent = true; grid.material.opacity = 0.12; scene.add(grid);
+  const axisM = new THREE.LineDashedMaterial({ color: 0xc2412d, dashSize: 0.05, gapSize: 0.04 });
+  const ax = new THREE.Line(new THREE.BufferGeometry().setFromPoints([V([0, 0, -2600]), V([0, 0, 0])]), axisM); ax.computeLineDistances(); scene.add(ax);
+  const head = new THREE.Mesh(new THREE.ConeGeometry(0.018, 0.06, 16), new THREE.MeshBasicMaterial({ color: 0xc2412d }));
+  head.rotation.x = -Math.PI / 2; head.position.copy(V([0, 0, -700])); scene.add(head); // beam direction (downstream)
+  themeColors(floor, grid);
+  const q = new URLSearchParams(location.search);
+  if (q.get("m3roll") === "1") roll = rollTarget = Math.PI / 2;
+  if (["look", "sec", "status", "src"].includes(q.get("m3col"))) colorBy = q.get("m3col");
+  if (q.get("m3explode")) explode = Math.max(0, Math.min(1, +q.get("m3explode") || 0));
+  build(); view(q.get("m3view") || "iso"); renderTop();
+  const qs0 = q.get("m3sel"); if (qs0 && (GROUP[qs0] || ROUTE[qs0])) { sel = { g: qs0, arm: GROUP[qs0] && GROUP[qs0].frame === "arm" ? "B" : null, route: !!ROUTE[qs0] }; recolor(); renderPanel(); zoomTo(sel); }
+
+  let down = null;
+  renderer.domElement.addEventListener("pointerdown", e => { down = [e.clientX, e.clientY]; });
+  renderer.domElement.addEventListener("pointerup", e => {
+    if (!down || Math.hypot(e.clientX - down[0], e.clientY - down[1]) > 5) return;
+    const p = pick(e);
+    sel = p && !(sel && sel.g === p.g && sel.arm === p.arm) ? p : null;
+    dvItem = null; recolor(); renderPanel();
+  });
+  renderer.domElement.addEventListener("dblclick", e => { const p = pick(e); if (p) zoomTo(p); });
+  const tip = document.getElementById("tip");
+  renderer.domElement.addEventListener("pointermove", e => {
+    if (e.buttons) { tip.style.display = "none"; return; }
+    const p = pick(e); hover = p;
+    renderer.domElement.style.cursor = p ? "pointer" : "grab";
+    if (!p) { tip.style.display = "none"; return; }
+    tip.textContent = tipText(p); tip.style.display = "block";
+    tip.style.left = Math.min(e.clientX + 14, innerWidth - tip.offsetWidth - 8) + "px"; tip.style.top = (e.clientY + 16) + "px";
+  });
+  renderer.domElement.addEventListener("pointerleave", () => { tip.style.display = "none"; });
+  new ResizeObserver(resize).observe(box); resize();
+  loop();
+}
+function themeColors(floor, grid) {
+  const bg = new THREE.Color(cssv("--surface") || "#fcfcfb");
+  scene.background = bg;
+  const dark = bg.getHSL({}).l < 0.4;
+  if (floor) floor.material.color.set(dark ? 0x26262a : 0xf1f0ea);
+  if (grid) { grid.material.color.set(dark ? 0xffffff : 0x000000); grid.material.opacity = dark ? 0.10 : 0.12; }
+  scene.userData.floor = floor; scene.userData.grid = grid;
+}
+function resize() {
+  const w = box.clientWidth, h = box.clientHeight; if (!w || !h) return;
+  renderer.setSize(w, h); lrend.setSize(w, h); camera.aspect = w / h; camera.updateProjectionMatrix();
+}
+function setLabelVis() { labels.forEach(l => { l.visible = showLabels; l.element.style.display = showLabels ? "" : "none"; }); }
+let last = performance.now();
+function loop() {
+  requestAnimationFrame(loop);
+  if (!visible) return;
+  const now = performance.now(), dt = Math.min(0.05, (now - last) / 1000); last = now;
+  if (Math.abs(roll - rollTarget) > 1e-4) {
+    roll += Math.sign(rollTarget - roll) * Math.min(Math.abs(rollTarget - roll), dt * 1.6);
+    applyRoll(); buildRoutes();
+  }
+  controls.update(); renderer.render(scene, camera); lrend.render(scene, camera);
+}
+
+// ------------------------------------------------------------------------------------------------ events and API
+document.addEventListener("click", e => {
+  const t = e.target; let b;
+  if (!t.closest || !t.closest("#p-model")) return;
+  if ((b = t.closest("[data-m3roll]"))) { rollTarget = b.dataset.m3roll === "1" ? Math.PI / 2 : 0; renderTop(); return; }
+  if ((b = t.closest("[data-m3col]"))) { colorBy = b.dataset.m3col; recolor(); renderTop(); renderPanel(); return; }
+  if ((b = t.closest("[data-m3view]"))) { view(b.dataset.m3view); return; }
+  if (t.closest("[data-m3back]")) { sel = null; recolor(); renderPanel(); return; }
+  if (t.closest("[data-m3zoom]")) { if (sel) zoomTo(sel); return; }
+});
+document.addEventListener("input", e => {
+  const t = e.target;
+  if (t.matches && t.matches("[data-m3explode]")) { explode = +t.value; applyRoll(); buildRoutes(); }
+});
+document.addEventListener("change", e => {
+  const t = e.target; if (!t.closest || !t.closest("#p-model")) return;
+  if (t.matches("[data-m3sec]")) { t.checked ? hiddenSec.delete(t.dataset.m3sec) : hiddenSec.add(t.dataset.m3sec); recolor(); computeClear(); renderPanel(); }
+  if (t.matches("[data-m3labels]")) { showLabels = t.checked; setLabelVis(); }
+  if (t.matches("[data-m3routes]")) { showRoutes = t.checked; buildRoutes(); }
+});
+let builtCfg = null;
+window.M3 = {
+  show() {
+    visible = true;
+    if (!inited) { init(); builtCfg = cfg; }
+    else if (builtCfg !== cfg) { builtCfg = cfg; sel = null; build(); }
+    renderTop(); renderPanel(); resize();
+    const L = document.getElementById("m3load"); if (L) L.remove();
+  },
+  hide() { visible = false; const tip = document.getElementById("tip"); if (tip) tip.style.display = "none"; },
+  refresh() { if (!inited) return; if (builtCfg !== cfg) { builtCfg = cfg; sel = null; build(); } renderTop(); renderPanel(); },
+  panel() { renderPanel(); },
+  theme() { if (inited) { themeColors(scene.userData.floor, scene.userData.grid); matCache.clear(); recolor(); } },
+  has(id) { return M.groups.some(g => itemsOf(g).includes(id)) || M.routes.some(r => r.items.includes(id)); },
+  focusItem(id) {
+    const g = M.groups.find(g => inCfg(g) && itemsOf(g).includes(id) && g.frame === "lab") || M.groups.find(g => inCfg(g) && itemsOf(g).includes(id));
+    const r = !g && M.routes.find(r => r.items.includes(id));
+    if (!g && !r) return;
+    const arm = g && !Array.isArray(g.items) ? (g.items.A.includes(id) ? "A" : "B") : g && g.frame === "arm" ? "B" : null;
+    sel = g ? { g: g.id, arm, route: false } : { g: r.id, arm: null, route: true };
+    dvItem = id; recolor(); renderPanel(); zoomTo(sel);
+  },
+};
+if (tab === "model") M3.show();
