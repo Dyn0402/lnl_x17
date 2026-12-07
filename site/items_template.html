@@ -132,6 +132,11 @@ input[type=search] { min-width: 230px; flex: 1 1 230px; max-width: 360px; }
 .idet dt { color: var(--muted); font-size: 12.5px; } .idet dd { margin: 0; }
 .idet .ask { background: var(--warn-wash); border-radius: 8px; padding: 6px 10px; margin-top: 10px; }
 .idet .acts { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 8px; }
+.idet .links a { white-space: nowrap; } .idet .links a::after { content: " ↗"; font-size: 11px; color: var(--muted); }
+.idet .pic { float: right; margin: 0 0 8px 12px; text-align: center; }
+.idet .pic img { display: block; max-width: 120px; max-height: 90px; border-radius: 6px; border: 1px solid var(--grid); background: #fff; object-fit: contain; }
+.idet .pic span { font-size: 11px; color: var(--muted); }
+.irow, .sec { scroll-margin-top: var(--stick, 110px); }
 @media (max-width: 860px) {
   .ihead { display: none; }
   .irow { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; }
@@ -386,7 +391,7 @@ async function loadComments() {
     if (j.ok) { COMMENTS = j.comments.filter(c => String(c.item_id || "").startsWith(PFX)); store.set("cm-cache", COMMENTS); cmState = "ok"; }
     else cmState = "error";
   } catch (e) { cmState = "error"; }
-  renderAll();
+  renderAll(); repin();
 }
 let cmCtx = null;
 function openComment(kind, itemId) {
@@ -770,10 +775,11 @@ function detHTML(it) {
       ${dd("Needed by", esc(it.need || ""))}
       ${dd("Cash", it.how === "have" ? "none, in hand" : `${eur(p.eur)}${p.lo !== p.hi ? ` (${eur(p.lo)} to ${eur(p.hi)})` : ""} <span class="muted">· ${PCONF[it.pconf] || ""}</span>`)}
       ${dd("Price basis", hl(it.basis))}
+      ${dd("Links", (it.links || []).length ? `<span class="links">${it.links.map(l => `<a href="${esc(l.u)}" target="_blank" rel="noopener">${esc(l.t)}</a>`).join(" · ")}</span>` : "")}
       ${dd("If the loan fails", p.fallback ? `${eur(p.fallback)}${it.fb_basis ? ` <span class="muted">· ${hl(it.fb_basis)}</span>` : ""}` : "")}
       ${dd("In the plan", it.hw ? `<a href="lnl-feasibility.html#hardware">Hardware tab</a>, line <span class="mono">${esc(it.hw)}</span>` : "")}
     </dl>${it.ask ? `<div class="ask"><b>Open question:</b> ${hl(it.ask)}</div>` : ""}</div>
-    <div><b class="small">Comments${cm.length ? ` (${cm.length})` : ""}</b>
+    <div>${it.img ? `<a class="pic" href="lnl/items/${esc(it.img.f)}" target="_blank" rel="noopener" title="${esc(it.img.t)} (picture from ${esc(it.img.u)})"><img src="lnl/items/${esc(it.img.f)}" alt="${esc(it.img.t)}" loading="lazy"><span>${esc(it.img.t)}</span></a>` : ""}<b class="small">Comments${cm.length ? ` (${cm.length})` : ""}</b>
       <div class="cmts">${cm.map(cmHTML).join("") || '<span class="small muted">None yet.</span>'}</div>
       ${EP ? `<div class="acts"><button class="btn good" data-c="offer" data-it="${it.id}">✋ I have this / can lend it</button><button class="btn" data-c="item" data-it="${it.id}">💬 Comment or correct</button>
       <button class="btn tiny" data-link="${it.id}" title="Copy a link to this item">🔗 Link</button></div>` : ""}</div></div>`;
@@ -923,13 +929,23 @@ function jump(id) {
   if (!per(it)) { cfg = Object.keys(it.per).find(k => it.per[k]) || cfg; }
   fHow.clear(); fOpen = false; fUp = true; q = ""; collapsed.delete(it.sec); openItem = id;
   setTab("items", false); renderAll(); history.replaceState(null, "", "#it-" + id);
-  const el = $("it-" + id); if (el) el.scrollIntoView({ block: "center" });
+  pinned = "it-" + id; repin();
 }
-function scrollToSec(id) { // the section header just below the sticky tabs and toolbar
-  const el = $("sec-" + id); if (!el) return;
-  const sticky = ($("tabs") ? $("tabs").offsetHeight : 0) + ($("toolbar") && getComputedStyle($("toolbar")).position === "sticky" ? $("toolbar").offsetHeight : 0);
-  window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY - sticky - 10 });
+function stickyH() { // height of the sticky tabs and toolbar at the top of the window
+  const tb = $("toolbar");
+  const h = ($("tabs") ? $("tabs").offsetHeight : 0) + (tb && tb.offsetParent && getComputedStyle(tb).position === "sticky" ? tb.offsetHeight : 0);
+  document.documentElement.style.setProperty("--stick", (h + 10) + "px");
+  return h;
 }
+function scrollToEl(el) { if (el) window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY - stickyH() - 10 }); }
+function scrollToSec(id) { pinned = null; scrollToEl($("sec-" + id)); } // the section header just below the sticky bars
+// A linked item stays just below the sticky bars while the page settles (the browser's own jump to the #anchor, the
+// comments arriving and re-rendering, late fonts), until the reader scrolls, clicks or types.
+let pinned = null;
+function repin() { if (pinned) scrollToEl($(pinned)); }
+["wheel", "touchstart", "keydown", "mousedown"].forEach(ev => addEventListener(ev, () => { pinned = null; }, { passive: true }));
+addEventListener("load", () => { repin(); setTimeout(repin, 300); });
+setTimeout(() => { pinned = null; }, 8000);
 function setCfg(c) { cfg = c; store.set("cfg", c); if (openItem && !per(ITEM[openItem])) openItem = null; renderAll(); }
 document.addEventListener("click", e => {
   const t = e.target;
@@ -970,9 +986,9 @@ $("themebtn").addEventListener("click", () => {
   renderView();
 });
 $("csvbtn").addEventListener("click", () => {
-  const cols = ["section", "item", "spec", "qty", "unit", "how", "from", "contact", "status", "priority", "cash_eur", "low_eur", "high_eur", "if_loan_fails_eur", "price_basis", "needed_by", "count", "note", "open_question"];
+  const cols = ["section", "item", "spec", "qty", "unit", "how", "from", "contact", "status", "priority", "cash_eur", "low_eur", "high_eur", "if_loan_fails_eur", "price_basis", "needed_by", "count", "note", "open_question", "links"];
   const cell = v => { v = String(v == null ? "" : v); return /[",\n]/.test(v) ? '"' + v.replace(/"/g, '""') + '"' : v; };
-  const rows = active().map(it => { const p = per(it); return [SEC[it.sec].name, it.name, it.spec, p.qty, it.unit, it.how, it.frm, it.who, it.state, it.prio, p.eur, p.lo, p.hi, p.fallback || 0, it.basis, it.need, it.calc, it.note, it.ask].map(cell).join(","); });
+  const rows = active().map(it => { const p = per(it); return [SEC[it.sec].name, it.name, it.spec, p.qty, it.unit, it.how, it.frm, it.who, it.state, it.prio, p.eur, p.lo, p.hi, p.fallback || 0, it.basis, it.need, it.calc, it.note, it.ask, (it.links || []).map(l => l.u).join(" ")].map(cell).join(","); });
   const blob = new Blob(["﻿" + cols.join(",") + "\n" + rows.join("\n")], { type: "text/csv" });
   const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = `lnl_two_arm_test_items_${cfg}_${DATA.updated}.csv`; a.click();
 });
@@ -989,6 +1005,7 @@ $("tagline").textContent = DATA.tagline;
 $("foot").innerHTML = `Source: <code>lnl_x17/planning/test_items.py</code> (built by <code>site/build_page.py</code>). ${esc(DATA.foot || "")} Updated ${esc(DATA.updated)}.`;
 if (DATA.banner) $("banner").innerHTML = `<div class="banner">${esc(DATA.banner)}</div>`;
 const h = location.hash.slice(1);
+if ("scrollRestoration" in history) history.scrollRestoration = "manual";
 renderAll();
 if (h.startsWith("it-") && ITEM[h.slice(3)]) jump(h.slice(3)); else setTab(h || "overview", false);
 loadComments();

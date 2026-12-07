@@ -248,17 +248,17 @@ item("gas_run", "gas", "Premix bottles for the LNL run", spec="Ar/CO₂/iC₄H�
           "Central 3 L/h per chamber: 5.3 m³ = 1 bottle in use + 1 on the change-over side. High (5 L/h per chamber): 3 bottles",
      note="Gas fixed to Ar/CO₂/iC₄H₁₀ 93/5/2 for the budget (Dylan, 7 Dec 2026). The methane premix Ar/CH₄/CO₂ 93/5/2 holds 10 m³ for CHF 582 "
           "(half the price per m³) and stays the fallback if the bench test goes badly. The lead time is 35 working days: order by mid-April.",
-     ask="Valve outlet and fill pressure of the bottle (they decide the regulator)? May CERN-store bottles leave CERN, and is there a rental for the cylinder? Does LNL stock an argon premix?")
-item("gas_reg", "gas", "Two-stage pressure regulators", spec="outlet ~2 bar, high-pressure gauge port; inlet to match the bottle valve", qty=2, unit="regulators", how="buy", org=BUY,
-     frm="to order", who="Dylan", state="to order", need="2027-04-01", hw="gas", each=(564, 500, 650), pconf="catalogue", basis="HPT601, £490 (budget/items.py gas)",
-     calc="a change-over pair, so that a bottle can be swapped with the gas flowing", ask="Bottle valve outlet (above). Does LNL lend regulators?")
+     ask="May CERN-store bottles leave CERN, and is there a rental for the cylinder (the store page lists none)? Does LNL stock an argon premix?")
+item("gas_reg", "gas", "Two-stage pressure regulators", spec="outlet ~2 bar, high-pressure gauge port; inlet W21.8 × 1/14″ left-hand (DIN 477 No. 1), as on the CERN-store premix bottle", qty=2, unit="regulators", how="buy", org=BUY,
+     frm="to order", who="Dylan", state="to order", need="2027-04-01", hw="gas", each=(564, 500, 650), pconf="catalogue", basis="HPT601, £490 (budget/items.py gas); a price reference only, since its UK BS 341 inlet does not fit the bottle valve",
+     calc="a change-over pair, so that a bottle can be swapped with the gas flowing", ask="Does LNL or CEA lend regulators with this inlet?")
 item("gas_gauge", "gas", "Logged bottle-pressure gauges", spec="WIKA A-10, 0–250 bar", qty=2, unit="gauges", how="buy", org=BUY, frm="to order", who="Dylan", state="to order",
      need="2027-04-01", hw="gas", each=(200, 140, 260), pconf="catalogue", basis="x17_facility_search slow_control/SENSOR_OPTIONS.md §3.4", calc="1 per regulator",
      note="They show the consumption and when to change a bottle.")
 item("gas_mfc", "gas", "Mass-flow controller", spec="0–200 mL/min (0–12 L/h), argon premix; Vögtlin red-y, Sensirion SFC5500 or Alicat", qty=1, unit="controller", how="buy", org=BUY,
      frm="to order", who="Dylan", state="to order", need="2027-04-01", hw="gas", lump=(1200, 800, 2000), pconf="estimate", basis="slow_control/GAS_PANEL.md §6.1",
      note="Sets and logs the total flow. The n_TOF controllers belonged to the CERN gas group and cannot come.", ask="Does LNL have a flow controller to lend?")
-item("gas_rota", "gas", "Needle valve and rotameter per chamber", spec="rotameter 0–10 L/h class (RS 198-2903)", qty=3, unit="sets", how="buy", org=BUY, frm="to order", who="Dylan",
+item("gas_rota", "gas", "Needle valve and rotameter per chamber", spec="rotameter 0–10 L/h class; RS 198-2903 (the price basis) reads 6–72 L/h, too coarse for 2–5 L/h", qty=3, unit="sets", how="buy", org=BUY, frm="to order", who="Dylan",
      state="to order", need="2027-04-01", hw="gas", each=(164, 60, 200), pconf="catalogue", basis="rotameter €114 (budget/items.py gas) + needle valve", calc="1 per chamber × 2, + 1 spare",
      note="The chambers are fed in parallel; these split the flow.")
 item("gas_bypass", "gas", "Flushing bypass", spec="needle valve + 0–60 L/h rotameter around the flow controller", qty=1, unit="set", how="buy", org=BUY, frm="to order", who="Dylan",
@@ -639,6 +639,48 @@ def cable_totals() -> dict:
     return out
 
 
+# ----------------------------------------------------------------------------------------------
+# Where to buy or read about an item: store and maker pages (checked 7 Dec 2026), and an optional picture.
+# A picture lives in site/img/items/<file> and is served at facilities/lnl/items/<file> (site/build_page.py copies it);
+# `src` names where it was taken from. Only the item's detail panel shows these.
+EDH = "https://edh.cern.ch/edhcat/Browser?command=searchItems&scem="
+SHOP = {
+    "gas_run": dict(links=[("CERN store 61.03.05.309.8 (CERN login)", EDH + "61.03.05.309.8")]),
+    "gas_bench": dict(links=[("CERN store 61.03.05.309.8 (CERN login)", EDH + "61.03.05.309.8")]),
+    "gas_reg": dict(links=[("Spec Master HPT601, price reference only: its BS 341 inlet does not fit the bottle",
+                            "https://www.weldingandwelder.com/product/specmaster-hpt601-inert-gas-regulator/")]),
+    "gas_gauge": dict(links=[("WIKA A-10", "https://www.wika.com/en-en/a_10.WIKA")]),
+    "gas_mfc": dict(links=[("Vögtlin red-y smart", "https://www.voegtlin.com/en/mass-flow-meters-and-controllers-for-gases/red-y-smart-series/"),
+                           ("Sensirion SFC5500 at RS (this listing is the 10 L/min version)", "https://befr.rs-online.com/web/p/flow-controllers/2211595")]),
+    "gas_rota": dict(links=[("Key MR3000 at RS, 198-2903 (6–72 L/h)", "https://ie.rs-online.com/web/p/flow-sensors/1982903")]),
+    "gas_tube": dict(links=[("Synflex 1300-04403 at Motion", "https://www.motion.com/products/sku/06328680"),
+                            ("Synflex 75 m coils at Flowtech (UK)", "https://punchout.flowtech.co.uk/category/section-12-hose-tubing-couplings/eaton-synflex-pneumatic-tubing/imperial-eaton-synflex/75-metre-coils")]),
+    "sc_logger": dict(links=[("Raspberry Pi 5", "https://www.raspberrypi.com/products/raspberry-pi-5/")]),
+    "sc_cells": dict(links=[("Sensirion SHT85", "https://sensirion.com/products/catalog/SHT85"), ("Adafruit BMP585 board", "https://www.adafruit.com/product/6413")],
+                     img=("sc_cells.jpg", "Sensirion SHT85", "https://sensirion.com/products/catalog/SHT85")),
+    "sc_hall": dict(links=[("Yoctopuce Yocto-Meteo-V2", "https://www.yoctopuce.com/EN/products/usb-environmental-sensors/yocto-meteo-v2")]),
+    "sc_pt100": dict(links=[("RS PRO Pt100, 4-wire, 123-5589", "https://uk.rs-online.com/web/p/platinum-resistance-temperature-sensors/1235589/"),
+                            ("Adafruit MAX31865 board", "https://www.adafruit.com/product/3328")]),
+    "sc_o2": dict(links=[("AII XLT-12-333", "https://www.processsensing.com/en-us/sensors/XLT-12-333.htm")]),
+    "pdu": dict(links=[("NETIO PowerPDU 4KS", "https://www.netio-products.com/en/device/powerpdu-4ks")]),
+    "n1081": dict(links=[("CAEN N1081B", "https://www.caen.it/products/n1081b/")]),
+    "timer": dict(links=[("CAEN N93B", "https://www.caen.it/products/n93b/")]),
+    "fifo": dict(links=[("CAEN N625", "https://www.caen.it/products/n625/")]),
+    "nimbin": dict(links=[("CAEN NIM8303 (to buy)", "https://www.caen.it/products/nim8303/")]),
+    "gmon_daq": dict(links=[("CAEN DT5720", "https://www.caen.it/products/dt5720/")]),
+    "lv": dict(links=[("Delta Elektronika SM1500 series (SM35-45)", "https://www.deltaelektronika.com/en/products/sm1500-series"),
+                      ("TDK-Lambda GEN6-100 (to buy)", "https://www.datatec.eu/de/en/tdk-lambda-gen6-100-ln")]),
+    "dig": dict(links=[("CAEN V1742", "https://www.caen.it/products/v1742/"), ("CAEN DT5730", "https://www.caen.it/products/dt5730/")]),
+    "vme": dict(links=[("CAEN VME8004B", "https://www.caen.it/products/vme8004b/"), ("CAEN A4818", "https://www.caen.it/products/a4818/")]),
+    "hv_mm": dict(links=[("CAEN DT1471ET (to buy)", "https://www.caen.it/products/dt1471et/")]),
+    "hv_pmt": dict(links=[("CAEN N1470", "https://www.caen.it/products/n1470/")]),
+    "grease": dict(links=[("Eljen EJ-550", "https://eljentechnology.com/products/accessories/ej-550-ej-552")]),
+    "pmt3": dict(links=[("Hamamatsu R6091", "https://www.hamamatsu.com/eu/en/product/optical-sensors/pmt/pmt_tube-alone/head-on-type/R6091.html")]),
+    **{k: dict(links=[("LEMO 00 cables made to length, koax24", "https://www.koax24.de/en/assembled-cables/lemo-00-plug/lemo-00-plug.html")])
+       for k in ("lemo16", "lemo5", "lemo2", "lemo1")},
+}
+
+
 def hw_sums(cfg: str = DEFAULT_CONFIG) -> tuple[dict, dict]:
     """For plan.py: cash (central, low, high, [prios], n) by `cash_hw`, and the loan fallback by `hw`, for one set-up."""
     cash, fb = {}, {}
@@ -676,12 +718,19 @@ def data() -> dict:
         assert it["sec"] in secs, it["id"]
         assert it["org"] in ORGS, it["id"]
         assert all(len(it["id"]) <= 30 for it in K.ITEMS)
+    assert all(k in ids for k in SHOP), [k for k in SHOP if k not in ids]
+    for k, v in SHOP.items():
+        assert set(v) <= {"links", "img"}, k
+        assert all(u.startswith("https://") for _, u in v.get("links", [])), k
+        assert "img" not in v or (HERE.parent / "site" / "img" / "items" / v["img"][0]).exists(), k
     kinds = {k["id"] for k in CABLE_KINDS}
     assert all(c["kind"] in kinds for c in K.CABLES)
     assert all(k["item"] in ids for k in CABLE_KINDS)
     return dict(
         updated=UPDATED, feedback_endpoint=FEEDBACK_ENDPOINT, configs=CONFIGS, default_config=DEFAULT_CONFIG, sections=SECTIONS, orgs=ORGS,
-        items=[{k: v for k, v in it.items() if k != "cash_hw"} for it in K.ITEMS],
+        items=[dict({k: v for k, v in it.items() if k != "cash_hw"}, links=[dict(t=t, u=u) for t, u in SHOP.get(it["id"], {}).get("links", [])],
+                    img=(dict(f=SHOP[it["id"]]["img"][0], t=SHOP[it["id"]]["img"][1], u=SHOP[it["id"]]["img"][2]) if "img" in SHOP.get(it["id"], {}) else None))
+               for it in K.ITEMS],
         cables=[dict(c, len=LEN[c["kind"]]) for c in K.CABLES], cable_totals=cable_totals(), logic=LOGIC, digmap=DIGMAP,
         open=[dict(who=w, q=q) for w, q in OPEN],
         tagline="Everything the two-arm feasibility test at the LNL CN accelerator (June–July 2027) needs: each item with its count, who provides it, "

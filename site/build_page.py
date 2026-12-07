@@ -61,6 +61,13 @@ def main() -> None:
     dst.mkdir(parents=True, exist_ok=True)
     pdf = ROOT / "proposal" / "latex" / "proposal.pdf"
     zp = ROOT / "proposal" / "out" / "lnl_x17_pac_proposal.zip"
+    # Item pictures (planning/test_items.py SHOP): site/img/items -> facilities/lnl/items, next to the page.
+    pics = sorted((S / "img" / "items").glob("*"))
+    if pics:
+        (dst / "items").mkdir(exist_ok=True)
+        for f in pics:
+            shutil.copy2(f, dst / "items" / f.name)
+        print(f"copied {len(pics)} item picture(s) ->", dst / "items")
     for src, name in [(pdf, "lnl_x17_pac_proposal.pdf"), (zp, "lnl_x17_pac_proposal.zip")]:
         if src.exists():
             shutil.copy2(src, dst / name)

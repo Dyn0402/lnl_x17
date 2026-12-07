@@ -150,7 +150,9 @@
      "hi": 0,
      "fallback": 0
     }
-   }
+   },
+   "links": [],
+   "img": null
   },
   {
    "id": "mmB",
@@ -199,7 +201,9 @@
      "hi": 0,
      "fallback": 0
     }
-   }
+   },
+   "links": [],
+   "img": null
   },
   {
    "id": "mmB_fix",
@@ -248,7 +252,9 @@
      "hi": 1000,
      "fallback": 0
     }
-   }
+   },
+   "links": [],
+   "img": null
   },
   {
    "id": "m1_cern",
@@ -297,7 +303,9 @@
      "hi": 0,
      "fallback": 0
     }
-   }
+   },
+   "links": [],
+   "img": null
   },
   {
    "id": "m1_ital",
@@ -346,7 +354,9 @@
      "hi": 0,
      "fallback": 0
     }
-   }
+   },
+   "links": [],
+   "img": null
   },
   {
    "id": "win",
@@ -395,7 +405,9 @@
      "hi": 2500,
      "fallback": 0
     }
-   }
+   },
+   "links": [],
+   "img": null
   },
   {
    "id": "m1_new",
@@ -444,7 +456,9 @@
      "hi": 10000,
      "fallback": 0
     }
-   }
+   },
+   "links": [],
+   "img": null
   },
   {
    "id": "feu",
@@ -493,7 +507,9 @@
      "hi": 0,
      "fallback": 0
     }
-   }
+   },
+   "links": [],
+   "img": null
   },
   {
    "id": "feu_spare",
@@ -542,7 +558,9 @@
      "hi": 0,
      "fallback": 0
     }
-   }
+   },
+   "links": [],
+   "img": null
   },
   {
    "id": "feu_cab",
@@ -591,7 +609,9 @@
      "hi": 0,
      "fallback": 14400
     }
-   }
+   },
+   "links": [],
+   "img": null
   },
   {
    "id": "tcm",
@@ -640,7 +660,9 @@
      "hi": 0,
      "fallback": 0
     }
-   }
+   },
+   "links": [],
+   "img": null
   },
   {
    "id": "tcm_links",
@@ -689,7 +711,9 @@
      "hi": 0,
      "fallback": 0
     }
-   }
+   },
+   "links": [],
+   "img": null
   },
   {
    "id": "feu_crate",
@@ -738,7 +762,9 @@
      "hi": 0,
      "fallback": 0
     }
-   }
+   },
+   "links": [],
+   "img": null
   },
   {
    "id": "busy",
@@ -787,7 +813,9 @@
      "hi": 40,
      "fallback": 0
     }
-   }
+   },
+   "links": [],
+   "img": null
   },
   {
    "id": "pc",
@@ -836,7 +864,9 @@
      "hi": 0,
      "fallback": 4000
     }
-   }
+   },
+   "links": [],
+   "img": null
   },
   {
    "id": "walls",
@@ -885,7 +915,9 @@
      "hi": 0,
      "fallback": 0
     }
-   }
+   },
+   "links": [],
+   "img": null
   },
   {
    "id": "wall_boards",
@@ -934,7 +966,9 @@
      "hi": 0,
      "fallback": 0
     }
-   }
+   },
+   "links": [],
+   "img": null
   },
   {
    "id": "wall_bias",
@@ -983,7 +1017,9 @@
      "hi": 0,
      "fallback": 750
     }
-   }
+   },
+   "links": [],
+   "img": null
   },
   {
    "id": "wall_bias_cab",
@@ -1032,7 +1068,9 @@
      "hi": 0,
      "fallback": 0
     }
-   }
+   },
+   "links": [],
+   "img": null
   },
   {
    "id": "wall_support",
@@ -1081,7 +1119,9 @@
      "hi": 400,
      "fallback": 0
     }
-   }
+   },
+   "links": [],
+   "img": null
   },
   {
    "id": "wall_dark",
@@ -1130,7 +1170,9 @@
      "hi": 2500,
      "fallback": 0
     }
-   }
+   },
+   "links": [],
+   "img": null
   },
   {
    "id": "plast",
@@ -1165,7 +1207,9 @@
     },
     "liq2": null,
     "liq3": null
-   }
+   },
+   "links": [],
+   "img": null
   },
   {
    "id": "pmt2",
@@ -1207,7 +1251,9 @@
      "fallback": 17600
     },
     "liq3": null
-   }
+   },
+   "links": [],
+   "img": null
   },
   {
    "id": "pmt3",
@@ -1242,7 +1288,14 @@
      "hi": 51600,
      "fallback": 0
     }
-   }
+   },
+   "links": [
+    {
+     "t": "Hamamatsu R6091",
+     "u": "https://www.hamamatsu.com/eu/en/product/optical-sensors/pmt/pmt_tube-alone/head-on-type/R6091.html"
+    }
+   ],
+   "img": null
   },
   {
    "id": "liquid",
@@ -1284,7 +1337,9 @@
      "hi": 0,
      "fallback": 0
     }
-   }
+   },
+   "links": [],
+   "img": null
   },
   {
    "id": "fluor",
@@ -1326,7 +1381,9 @@
      "hi": 0,
      "fallback": 0
     }
-   }
+   },
+   "links": [],
+   "img": null
   },
   {
    "id": "bars",
@@ -1368,7 +1425,9 @@
      "hi": 5000,
      "fallback": 0
     }
-   }
+   },
+   "links": [],
+   "img": null
   },
   {
    "id": "wrap",
@@ -1410,7 +1469,9 @@
      "hi": 570,
      "fallback": 0
     }
-   }
+   },
+   "links": [],
+   "img": null
   },
   {
    "id": "housing",
@@ -1452,7 +1513,9 @@
      "hi": 4000,
      "fallback": 0
     }
-   }
+   },
+   "links": [],
+   "img": null
   },
   {
    "id": "grease",
@@ -1494,7 +1557,14 @@
      "hi": 600,
      "fallback": 0
     }
-   }
+   },
+   "links": [
+    {
+     "t": "Eljen EJ-550",
+     "u": "https://eljentechnology.com/products/accessories/ej-550-ej-552"
+    }
+   ],
+   "img": null
   },
   {
    "id": "n2kit",
@@ -1536,7 +1606,9 @@
      "hi": 500,
      "fallback": 0
     }
-   }
+   },
+   "links": [],
+   "img": null
   },
   {
    "id": "fillkit",
@@ -1578,7 +1650,9 @@
      "hi": 400,
      "fallback": 0
     }
-   }
+   },
+   "links": [],
+   "img": null
   },
   {
    "id": "trays",
@@ -1620,7 +1694,9 @@
      "hi": 900,
      "fallback": 0
     }
-   }
+   },
+   "links": [],
+   "img": null
   },
   {
    "id": "hv_mm",
@@ -1669,7 +1745,14 @@
      "hi": 0,
      "fallback": 6260
     }
-   }
+   },
+   "links": [
+    {
+     "t": "CAEN DT1471ET (to buy)",
+     "u": "https://www.caen.it/products/dt1471et/"
+    }
+   ],
+   "img": null
   },
   {
    "id": "hv_pmt",
@@ -1718,7 +1801,14 @@
      "hi": 0,
      "fallback": 19120
     }
-   }
+   },
+   "links": [
+    {
+     "t": "CAEN N1470",
+     "u": "https://www.caen.it/products/n1470/"
+    }
+   ],
+   "img": null
   },
   {
    "id": "shv_mm",
@@ -1767,7 +1857,9 @@
      "hi": 0,
      "fallback": 384
     }
-   }
+   },
+   "links": [],
+   "img": null
   },
   {
    "id": "shv_pmt",
@@ -1816,7 +1908,9 @@
      "hi": 0,
      "fallback": 896
     }
-   }
+   },
+   "links": [],
+   "img": null
   },
   {
    "id": "lv",
@@ -1865,7 +1959,18 @@
      "hi": 107,
      "fallback": 1850
     }
-   }
+   },
+   "links": [
+    {
+     "t": "Delta Elektronika SM1500 series (SM35-45)",
+     "u": "https://www.deltaelektronika.com/en/products/sm1500-series"
+    },
+    {
+     "t": "TDK-Lambda GEN6-100 (to buy)",
+     "u": "https://www.datatec.eu/de/en/tdk-lambda-gen6-100-ln"
+    }
+   ],
+   "img": null
   },
   {
    "id": "lv_cab",
@@ -1914,7 +2019,9 @@
      "hi": 200,
      "fallback": 0
     }
-   }
+   },
+   "links": [],
+   "img": null
   },
   {
    "id": "mains",
@@ -1963,7 +2070,9 @@
      "hi": 200,
      "fallback": 0
     }
-   }
+   },
+   "links": [],
+   "img": null
   },
   {
    "id": "gas_run",
@@ -1985,7 +2094,7 @@
    "need": "2027-06-01",
    "hw": "gas",
    "note": "Gas fixed to Ar/CO₂/iC₄H₁₀ 93/5/2 for the budget (Dylan, 7 Dec 2026). The methane premix Ar/CH₄/CO₂ 93/5/2 holds 10 m³ for CHF 582 (half the price per m³) and stays the fallback if the bench test goes badly. The lead time is 35 working days: order by mid-April.",
-   "ask": "Valve outlet and fill pressure of the bottle (they decide the regulator)? May CERN-store bottles leave CERN, and is there a rental for the cylinder? Does LNL stock an argon premix?",
+   "ask": "May CERN-store bottles leave CERN, and is there a rental for the cylinder (the store page lists none)? Does LNL stock an argon premix?",
    "only": "",
    "per": {
     "plast": {
@@ -2012,13 +2121,20 @@
      "hi": 1756,
      "fallback": 0
     }
-   }
+   },
+   "links": [
+    {
+     "t": "CERN store 61.03.05.309.8 (CERN login)",
+     "u": "https://edh.cern.ch/edhcat/Browser?command=searchItems&scem=61.03.05.309.8"
+    }
+   ],
+   "img": null
   },
   {
    "id": "gas_reg",
    "sec": "gas",
    "name": "Two-stage pressure regulators",
-   "spec": "outlet ~2 bar, high-pressure gauge port; inlet to match the bottle valve",
+   "spec": "outlet ~2 bar, high-pressure gauge port; inlet W21.8 × 1/14″ left-hand (DIN 477 No. 1), as on the CERN-store premix bottle",
    "unit": "regulators",
    "calc": "a change-over pair, so that a bottle can be swapped with the gas flowing",
    "how": "buy",
@@ -2029,12 +2145,12 @@
    "conf": "",
    "prio": "need",
    "pconf": "catalogue",
-   "basis": "HPT601, £490 (budget/items.py gas)",
+   "basis": "HPT601, £490 (budget/items.py gas); a price reference only, since its UK BS 341 inlet does not fit the bottle valve",
    "fb_basis": "",
    "need": "2027-04-01",
    "hw": "gas",
    "note": "",
-   "ask": "Bottle valve outlet (above). Does LNL lend regulators?",
+   "ask": "Does LNL or CEA lend regulators with this inlet?",
    "only": "",
    "per": {
     "plast": {
@@ -2061,7 +2177,14 @@
      "hi": 1300,
      "fallback": 0
     }
-   }
+   },
+   "links": [
+    {
+     "t": "Spec Master HPT601, price reference only: its BS 341 inlet does not fit the bottle",
+     "u": "https://www.weldingandwelder.com/product/specmaster-hpt601-inert-gas-regulator/"
+    }
+   ],
+   "img": null
   },
   {
    "id": "gas_gauge",
@@ -2110,7 +2233,14 @@
      "hi": 520,
      "fallback": 0
     }
-   }
+   },
+   "links": [
+    {
+     "t": "WIKA A-10",
+     "u": "https://www.wika.com/en-en/a_10.WIKA"
+    }
+   ],
+   "img": null
   },
   {
    "id": "gas_mfc",
@@ -2159,13 +2289,24 @@
      "hi": 2000,
      "fallback": 0
     }
-   }
+   },
+   "links": [
+    {
+     "t": "Vögtlin red-y smart",
+     "u": "https://www.voegtlin.com/en/mass-flow-meters-and-controllers-for-gases/red-y-smart-series/"
+    },
+    {
+     "t": "Sensirion SFC5500 at RS (this listing is the 10 L/min version)",
+     "u": "https://befr.rs-online.com/web/p/flow-controllers/2211595"
+    }
+   ],
+   "img": null
   },
   {
    "id": "gas_rota",
    "sec": "gas",
    "name": "Needle valve and rotameter per chamber",
-   "spec": "rotameter 0–10 L/h class (RS 198-2903)",
+   "spec": "rotameter 0–10 L/h class; RS 198-2903 (the price basis) reads 6–72 L/h, too coarse for 2–5 L/h",
    "unit": "sets",
    "calc": "1 per chamber × 2, + 1 spare",
    "how": "buy",
@@ -2208,7 +2349,14 @@
      "hi": 600,
      "fallback": 0
     }
-   }
+   },
+   "links": [
+    {
+     "t": "Key MR3000 at RS, 198-2903 (6–72 L/h)",
+     "u": "https://ie.rs-online.com/web/p/flow-sensors/1982903"
+    }
+   ],
+   "img": null
   },
   {
    "id": "gas_bypass",
@@ -2257,7 +2405,9 @@
      "hi": 200,
      "fallback": 0
     }
-   }
+   },
+   "links": [],
+   "img": null
   },
   {
    "id": "gas_dryer",
@@ -2306,7 +2456,9 @@
      "hi": 400,
      "fallback": 0
     }
-   }
+   },
+   "links": [],
+   "img": null
   },
   {
    "id": "gas_bubbler",
@@ -2355,7 +2507,9 @@
      "hi": 300,
      "fallback": 0
     }
-   }
+   },
+   "links": [],
+   "img": null
   },
   {
    "id": "gas_valves",
@@ -2404,7 +2558,9 @@
      "hi": 0,
      "fallback": 0
     }
-   }
+   },
+   "links": [],
+   "img": null
   },
   {
    "id": "gas_tube",
@@ -2453,7 +2609,18 @@
      "hi": 108,
      "fallback": 0
     }
-   }
+   },
+   "links": [
+    {
+     "t": "Synflex 1300-04403 at Motion",
+     "u": "https://www.motion.com/products/sku/06328680"
+    },
+    {
+     "t": "Synflex 75 m coils at Flowtech (UK)",
+     "u": "https://punchout.flowtech.co.uk/category/section-12-hose-tubing-couplings/eaton-synflex-pneumatic-tubing/imperial-eaton-synflex/75-metre-coils"
+    }
+   ],
+   "img": null
   },
   {
    "id": "gas_cu",
@@ -2502,7 +2669,9 @@
      "hi": 80,
      "fallback": 0
     }
-   }
+   },
+   "links": [],
+   "img": null
   },
   {
    "id": "gas_fit",
@@ -2551,7 +2720,9 @@
      "hi": 490,
      "fallback": 0
     }
-   }
+   },
+   "links": [],
+   "img": null
   },
   {
    "id": "gas_leak",
@@ -2600,7 +2771,9 @@
      "hi": 40,
      "fallback": 0
     }
-   }
+   },
+   "links": [],
+   "img": null
   },
   {
    "id": "gas_site",
@@ -2649,7 +2822,9 @@
      "hi": 0,
      "fallback": 0
     }
-   }
+   },
+   "links": [],
+   "img": null
   },
   {
    "id": "sc_logger",
@@ -2698,7 +2873,14 @@
      "hi": 300,
      "fallback": 0
     }
-   }
+   },
+   "links": [
+    {
+     "t": "Raspberry Pi 5",
+     "u": "https://www.raspberrypi.com/products/raspberry-pi-5/"
+    }
+   ],
+   "img": null
   },
   {
    "id": "sc_cells",
@@ -2747,6 +2929,21 @@
      "hi": 450,
      "fallback": 0
     }
+   },
+   "links": [
+    {
+     "t": "Sensirion SHT85",
+     "u": "https://sensirion.com/products/catalog/SHT85"
+    },
+    {
+     "t": "Adafruit BMP585 board",
+     "u": "https://www.adafruit.com/product/6413"
+    }
+   ],
+   "img": {
+    "f": "sc_cells.jpg",
+    "t": "Sensirion SHT85",
+    "u": "https://sensirion.com/products/catalog/SHT85"
    }
   },
   {
@@ -2796,7 +2993,9 @@
      "hi": 120,
      "fallback": 0
     }
-   }
+   },
+   "links": [],
+   "img": null
   },
   {
    "id": "sc_hall",
@@ -2845,7 +3044,14 @@
      "hi": 150,
      "fallback": 0
     }
-   }
+   },
+   "links": [
+    {
+     "t": "Yoctopuce Yocto-Meteo-V2",
+     "u": "https://www.yoctopuce.com/EN/products/usb-environmental-sensors/yocto-meteo-v2"
+    }
+   ],
+   "img": null
   },
   {
    "id": "sc_pt100",
@@ -2894,7 +3100,18 @@
      "hi": 160,
      "fallback": 0
     }
-   }
+   },
+   "links": [
+    {
+     "t": "RS PRO Pt100, 4-wire, 123-5589",
+     "u": "https://uk.rs-online.com/web/p/platinum-resistance-temperature-sensors/1235589/"
+    },
+    {
+     "t": "Adafruit MAX31865 board",
+     "u": "https://www.adafruit.com/product/3328"
+    }
+   ],
+   "img": null
   },
   {
    "id": "sc_o2",
@@ -2943,7 +3160,14 @@
      "hi": 1200,
      "fallback": 0
     }
-   }
+   },
+   "links": [
+    {
+     "t": "AII XLT-12-333",
+     "u": "https://www.processsensing.com/en-us/sensors/XLT-12-333.htm"
+    }
+   ],
+   "img": null
   },
   {
    "id": "sc_ref",
@@ -2992,7 +3216,9 @@
      "hi": 300,
      "fallback": 0
     }
-   }
+   },
+   "links": [],
+   "img": null
   },
   {
    "id": "holder",
@@ -3041,7 +3267,9 @@
      "hi": 0,
      "fallback": 0
     }
-   }
+   },
+   "links": [],
+   "img": null
   },
   {
    "id": "films",
@@ -3090,7 +3318,9 @@
      "hi": 0,
      "fallback": 0
     }
-   }
+   },
+   "links": [],
+   "img": null
   },
   {
    "id": "backings",
@@ -3139,7 +3369,9 @@
      "hi": 0,
      "fallback": 0
     }
-   }
+   },
+   "links": [],
+   "img": null
   },
   {
    "id": "transfer",
@@ -3188,7 +3420,9 @@
      "hi": 0,
      "fallback": 0
     }
-   }
+   },
+   "links": [],
+   "img": null
   },
   {
    "id": "line",
@@ -3237,7 +3471,9 @@
      "hi": 0,
      "fallback": 0
     }
-   }
+   },
+   "links": [],
+   "img": null
   },
   {
    "id": "current",
@@ -3286,7 +3522,9 @@
      "hi": 0,
      "fallback": 0
     }
-   }
+   },
+   "links": [],
+   "img": null
   },
   {
    "id": "pipe_stand",
@@ -3335,7 +3573,9 @@
      "hi": 500,
      "fallback": 0
     }
-   }
+   },
+   "links": [],
+   "img": null
   },
   {
    "id": "fastvalve",
@@ -3384,7 +3624,9 @@
      "hi": 0,
      "fallback": 7500
     }
-   }
+   },
+   "links": [],
+   "img": null
   },
   {
    "id": "gmon",
@@ -3433,7 +3675,9 @@
      "hi": 0,
      "fallback": 0
     }
-   }
+   },
+   "links": [],
+   "img": null
   },
   {
    "id": "gmon_mount",
@@ -3482,7 +3726,9 @@
      "hi": 300,
      "fallback": 0
     }
-   }
+   },
+   "links": [],
+   "img": null
   },
   {
    "id": "alcap",
@@ -3531,7 +3777,9 @@
      "hi": 4000,
      "fallback": 0
     }
-   }
+   },
+   "links": [],
+   "img": null
   },
   {
    "id": "stand",
@@ -3580,7 +3828,9 @@
      "hi": 8000,
      "fallback": 0
     }
-   }
+   },
+   "links": [],
+   "img": null
   },
   {
    "id": "frames",
@@ -3622,7 +3872,9 @@
      "hi": 4500,
      "fallback": 0
     }
-   }
+   },
+   "links": [],
+   "img": null
   },
   {
    "id": "plast_mount",
@@ -3657,7 +3909,9 @@
     },
     "liq2": null,
     "liq3": null
-   }
+   },
+   "links": [],
+   "img": null
   },
   {
    "id": "survey",
@@ -3706,7 +3960,9 @@
      "hi": 0,
      "fallback": 0
     }
-   }
+   },
+   "links": [],
+   "img": null
   },
   {
    "id": "gas_bench",
@@ -3755,7 +4011,14 @@
      "hi": 1171,
      "fallback": 0
     }
-   }
+   },
+   "links": [
+    {
+     "t": "CERN store 61.03.05.309.8 (CERN login)",
+     "u": "https://edh.cern.ch/edhcat/Browser?command=searchItems&scem=61.03.05.309.8"
+    }
+   ],
+   "img": null
   },
   {
    "id": "proto_bar",
@@ -3797,7 +4060,9 @@
      "hi": 0,
      "fallback": 0
     }
-   }
+   },
+   "links": [],
+   "img": null
   },
   {
    "id": "bench_led",
@@ -3839,7 +4104,9 @@
      "hi": 0,
      "fallback": 300
     }
-   }
+   },
+   "links": [],
+   "img": null
   },
   {
    "id": "bench_cuvette",
@@ -3881,7 +4148,9 @@
      "hi": 200,
      "fallback": 0
     }
-   }
+   },
+   "links": [],
+   "img": null
   },
   {
    "id": "sources",
@@ -3930,7 +4199,9 @@
      "hi": 0,
      "fallback": 0
     }
-   }
+   },
+   "links": [],
+   "img": null
   },
   {
    "id": "scope",
@@ -3979,7 +4250,9 @@
      "hi": 0,
      "fallback": 0
     }
-   }
+   },
+   "links": [],
+   "img": null
   },
   {
    "id": "ship",
@@ -4028,7 +4301,9 @@
      "hi": 4000,
      "fallback": 0
     }
-   }
+   },
+   "links": [],
+   "img": null
   },
   {
    "id": "customs",
@@ -4077,7 +4352,9 @@
      "hi": 0,
      "fallback": 0
     }
-   }
+   },
+   "links": [],
+   "img": null
   },
   {
    "id": "insurance",
@@ -4126,7 +4403,9 @@
      "hi": 0,
      "fallback": 0
     }
-   }
+   },
+   "links": [],
+   "img": null
   },
   {
    "id": "access",
@@ -4175,7 +4454,9 @@
      "hi": 0,
      "fallback": 0
     }
-   }
+   },
+   "links": [],
+   "img": null
   },
   {
    "id": "safety_file",
@@ -4224,7 +4505,9 @@
      "hi": 0,
      "fallback": 0
     }
-   }
+   },
+   "links": [],
+   "img": null
   },
   {
    "id": "spill",
@@ -4266,7 +4549,9 @@
      "hi": 150,
      "fallback": 0
     }
-   }
+   },
+   "links": [],
+   "img": null
   },
   {
    "id": "ground",
@@ -4315,7 +4600,9 @@
      "hi": 300,
      "fallback": 0
     }
-   }
+   },
+   "links": [],
+   "img": null
   },
   {
    "id": "consum",
@@ -4364,7 +4651,9 @@
      "hi": 500,
      "fallback": 0
     }
-   }
+   },
+   "links": [],
+   "img": null
   },
   {
    "id": "tools",
@@ -4413,7 +4702,9 @@
      "hi": 0,
      "fallback": 0
     }
-   }
+   },
+   "links": [],
+   "img": null
   },
   {
    "id": "travel",
@@ -4462,7 +4753,9 @@
      "hi": 0,
      "fallback": 0
     }
-   }
+   },
+   "links": [],
+   "img": null
   },
   {
    "id": "n1081",
@@ -4511,7 +4804,14 @@
      "hi": 1505,
      "fallback": 34900
     }
-   }
+   },
+   "links": [
+    {
+     "t": "CAEN N1081B",
+     "u": "https://www.caen.it/products/n1081b/"
+    }
+   ],
+   "img": null
   },
   {
    "id": "n1081_spare",
@@ -4560,7 +4860,9 @@
      "hi": 0,
      "fallback": 0
     }
-   }
+   },
+   "links": [],
+   "img": null
   },
   {
    "id": "timer",
@@ -4609,7 +4911,14 @@
      "hi": 64,
      "fallback": 2720
     }
-   }
+   },
+   "links": [
+    {
+     "t": "CAEN N93B",
+     "u": "https://www.caen.it/products/n93b/"
+    }
+   ],
+   "img": null
   },
   {
    "id": "fifo",
@@ -4658,7 +4967,14 @@
      "hi": 315,
      "fallback": 11450
     }
-   }
+   },
+   "links": [
+    {
+     "t": "CAEN N625",
+     "u": "https://www.caen.it/products/n625/"
+    }
+   ],
+   "img": null
   },
   {
    "id": "nimbin",
@@ -4707,7 +5023,14 @@
      "hi": 390,
      "fallback": 10220
     }
-   }
+   },
+   "links": [
+    {
+     "t": "CAEN NIM8303 (to buy)",
+     "u": "https://www.caen.it/products/nim8303/"
+    }
+   ],
+   "img": null
   },
   {
    "id": "rack",
@@ -4756,7 +5079,9 @@
      "hi": 0,
      "fallback": 0
     }
-   }
+   },
+   "links": [],
+   "img": null
   },
   {
    "id": "dig",
@@ -4805,7 +5130,18 @@
      "hi": 0,
      "fallback": 1065
     }
-   }
+   },
+   "links": [
+    {
+     "t": "CAEN V1742",
+     "u": "https://www.caen.it/products/v1742/"
+    },
+    {
+     "t": "CAEN DT5730",
+     "u": "https://www.caen.it/products/dt5730/"
+    }
+   ],
+   "img": null
   },
   {
    "id": "vme",
@@ -4854,7 +5190,18 @@
      "hi": 0,
      "fallback": 250
     }
-   }
+   },
+   "links": [
+    {
+     "t": "CAEN VME8004B",
+     "u": "https://www.caen.it/products/vme8004b/"
+    },
+    {
+     "t": "CAEN A4818",
+     "u": "https://www.caen.it/products/a4818/"
+    }
+   ],
+   "img": null
   },
   {
    "id": "dig_link",
@@ -4903,7 +5250,9 @@
      "hi": 0,
      "fallback": 0
     }
-   }
+   },
+   "links": [],
+   "img": null
   },
   {
    "id": "gmon_daq",
@@ -4952,7 +5301,14 @@
      "hi": 231,
      "fallback": 0
     }
-   }
+   },
+   "links": [
+    {
+     "t": "CAEN DT5720",
+     "u": "https://www.caen.it/products/dt5720/"
+    }
+   ],
+   "img": null
   },
   {
    "id": "switch",
@@ -5001,7 +5357,9 @@
      "hi": 0,
      "fallback": 0
     }
-   }
+   },
+   "links": [],
+   "img": null
   },
   {
    "id": "eth",
@@ -5050,7 +5408,9 @@
      "hi": 150,
      "fallback": 0
     }
-   }
+   },
+   "links": [],
+   "img": null
   },
   {
    "id": "pdu",
@@ -5099,7 +5459,14 @@
      "hi": 800,
      "fallback": 0
     }
-   }
+   },
+   "links": [
+    {
+     "t": "NETIO PowerPDU 4KS",
+     "u": "https://www.netio-products.com/en/device/powerpdu-4ks"
+    }
+   ],
+   "img": null
   },
   {
    "id": "ups",
@@ -5148,7 +5515,9 @@
      "hi": 1000,
      "fallback": 0
     }
-   }
+   },
+   "links": [],
+   "img": null
   },
   {
    "id": "pulser",
@@ -5197,7 +5566,9 @@
      "hi": 0,
      "fallback": 0
     }
-   }
+   },
+   "links": [],
+   "img": null
   },
   {
    "id": "lemo16",
@@ -5246,7 +5617,14 @@
      "hi": 0,
      "fallback": 1862
     }
-   }
+   },
+   "links": [
+    {
+     "t": "LEMO 00 cables made to length, koax24",
+     "u": "https://www.koax24.de/en/assembled-cables/lemo-00-plug/lemo-00-plug.html"
+    }
+   ],
+   "img": null
   },
   {
    "id": "lemo5",
@@ -5295,7 +5673,14 @@
      "hi": 0,
      "fallback": 2156
     }
-   }
+   },
+   "links": [
+    {
+     "t": "LEMO 00 cables made to length, koax24",
+     "u": "https://www.koax24.de/en/assembled-cables/lemo-00-plug/lemo-00-plug.html"
+    }
+   ],
+   "img": null
   },
   {
    "id": "lemo2",
@@ -5344,7 +5729,14 @@
      "hi": 0,
      "fallback": 3479
     }
-   }
+   },
+   "links": [
+    {
+     "t": "LEMO 00 cables made to length, koax24",
+     "u": "https://www.koax24.de/en/assembled-cables/lemo-00-plug/lemo-00-plug.html"
+    }
+   ],
+   "img": null
   },
   {
    "id": "lemo1",
@@ -5393,7 +5785,14 @@
      "hi": 0,
      "fallback": 539
     }
-   }
+   },
+   "links": [
+    {
+     "t": "LEMO 00 cables made to length, koax24",
+     "u": "https://www.koax24.de/en/assembled-cables/lemo-00-plug/lemo-00-plug.html"
+    }
+   ],
+   "img": null
   },
   {
    "id": "lemo_t",
@@ -5442,7 +5841,9 @@
      "hi": 0,
      "fallback": 420
     }
-   }
+   },
+   "links": [],
+   "img": null
   },
   {
    "id": "term",
@@ -5491,7 +5892,9 @@
      "hi": 0,
      "fallback": 400
     }
-   }
+   },
+   "links": [],
+   "img": null
   },
   {
    "id": "bnc_lemo",
@@ -5540,7 +5943,9 @@
      "hi": 0,
      "fallback": 384
     }
-   }
+   },
+   "links": [],
+   "img": null
   },
   {
    "id": "mcx",
@@ -5589,7 +5994,9 @@
      "hi": 1560,
      "fallback": 0
     }
-   }
+   },
+   "links": [],
+   "img": null
   },
   {
    "id": "split",
@@ -5638,7 +6045,9 @@
      "hi": 1700,
      "fallback": 0
     }
-   }
+   },
+   "links": [],
+   "img": null
   }
  ],
  "cables": [
