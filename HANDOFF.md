@@ -68,6 +68,9 @@ about the SiPM wall CAD and the LNL beam-line end.
 
 ## The 3D model of the two-arm test — updated 2026-12-07 (dylan-MS-7C84)
 
+*Note (7 Dec, stand session): the rolling-ring stand described below is replaced by the n_TOF frame on trestles; see
+"The stand: the n_TOF frame on its side" above. Mentions of rings and rolling here are history.*
+
 **Resume:** 3D model live (7 Dec late: Total War navigation, full screen, gas blue/yellow, rack panels fixed). Next: ask LNL about
 the desk and network run; measure the wall enclosure width; replace the guesses.
 
