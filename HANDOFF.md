@@ -15,6 +15,12 @@ documented costs or a daily allowance, LNL guest house). Both questions are in `
   ~€520 (~2,900 km) + tolls ~€440 (Mont Blanc) = **€2.8k (2.0–4.0k)**, was a €2k guess. Picking up the CERN items on
   the way avoids a second transport. Open: may a French hire van go to Italy; CEA vehicle; gas bottles in the van (ADR).
 - Needed cash: plastics €11.2k → €15.7k, liquid 2 bars €18.4k → €22.9k (+€4.5k).
+- Later (Dylan): a **DREAM loan card** on the Overview, €72k, the value we answer for as at n_TOF (`dream_loan` in
+  test_items.py data; source x17_facility_search `budget/items.py` `dream`). Top row: cash needed, DREAM loan, at risk,
+  secured; "Line items", "Still to ask" and "Optional upgrades" moved under the section cards.
+- Van options (estimates, no quotes; in the `ship` note): one automatic van ~5 weeks ≈ €2.8k; two short hires with flights
+  in between ≈ €3.1k + 4 more driving days (the empty legs double fuel and tolls); carrier ≈ €1–1.5k but DREAM travels
+  without us. A 6–9 m³ van under 2 m tall is probably enough (volume not checked). Dylan has asked PF about the logistics.
 - Items page Overview: "How to use" and "What the three set-ups are" are now closed `<details>` under the section
   cards; the page opens on **Small plastics** (`PAGE_CONFIG` in test_items.py; the stored choice moved to key `cfg2` so
   everyone sees the new default once). **plan.py still prices the liquid, 2 bars set-up** (`DEFAULT_CONFIG`), so the

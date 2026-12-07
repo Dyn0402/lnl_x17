@@ -4413,7 +4413,7 @@
    "fb_basis": "",
    "need": "2027-06-01",
    "hw": "ship",
-   "note": "Dylan's plan (7 Dec): Stephan drives the van out with the chambers, DREAM and the PC, picks up the CERN items on the way (one night near Geneva), leaves the van at LNL (it is also his car there), flies home after the installation, flies back for the beam and drives everything back. Stephan's own costs are the next line. Pierfrancesco (21 Oct): LNL has a carrier, but its prices are high.",
+   "note": "Dylan's plan (7 Dec): Stephan drives the van out with the chambers, DREAM and the PC, picks up the CERN items on the way (one night near Geneva), leaves the van at LNL (it is also his car there), flies home after the installation, flies back for the beam and drives everything back. Stephan's own costs are the next line. Pierfrancesco (21 Oct): LNL has a carrier, but its prices are high. Options compared (7 Dec, estimates, no quotes): one automatic van kept ~5 weeks ≈ €2.8k; two short hires (drive out and back empty at the start, empty out and back loaded at the end, flights in between) ≈ €3.1k plus 4 more days of driving, since the empty legs double the fuel and tolls; a carrier for pallets ≈ €1–1.5k both ways, the cheapest, but DREAM and the chambers travel without us. A smaller van (6–9 m³, under 2 m tall) is probably enough and pays the class-1 tolls (volume not checked).",
    "ask": "Can CEA lend a vehicle instead of a hire? May a van hired in France go to Italy for 5 weeks? Do the premix bottles ride in it (ADR class 2.2: two 50 L bottles are under the small-quantity exemption, to check) or come from an Italian supplier?",
    "only": "",
    "per": {
@@ -7207,6 +7207,10 @@
    "q": "Valve outlet and fill pressure of the two premix bottles; can they be shipped to Italy and to Saclay?"
   }
  ],
+ "dream_loan": {
+  "value": 72000,
+  "basis": "as at n_TOF: the full DREAM system (8 FEUs, TCM, cables) was lent with a liability of €72k (x17_facility_search budget/items.py). This test takes 4 FEUs + a spare, the TCM and 36 cables."
+ },
  "tagline": "Everything the two-arm feasibility test at the LNL CN accelerator (June–July 2027) needs: each item with its count, who provides it, where it stands and what it costs. Audit of 6 December 2026.",
  "config_note": "The proposal still describes the small plastics with thin liquid cells. Whether the liquid calorimeter replaces the plastics is not decided yet.",
  "cable_note": "One row per group of identical cables, for two arms. Lengths are delays at about 5 ns per metre. The detector runs assume that the rack stands within about 3 m of the detectors: the LNL layout is not known yet, and no file gives the n_TOF lengths. The totals add 20 % spares, at least 2 of each.",

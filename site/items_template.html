@@ -88,6 +88,7 @@ details.fold[open] > summary { margin-bottom: 10px; }
 .tile .k { font-size: 12.5px; color: var(--muted); }
 .tile .v { font-size: 25px; font-weight: 650; letter-spacing: -0.01em; font-variant-numeric: tabular-nums; line-height: 1.25; }
 .tile .s { font-size: 12.5px; color: var(--ink-2); }
+.tile.lead { border-color: var(--s1); box-shadow: inset 4px 0 0 var(--s1); }
 .note { font-size: 13.5px; color: var(--ink-2); border-left: 3px solid var(--grid); padding: 2px 0 2px 10px; margin: 10px 0; }
 .banner { background: var(--warn-wash); border: 1px solid var(--warning); border-radius: 10px; padding: 9px 13px; font-size: 13.5px; margin: 0 0 14px; }
 /* chips */
@@ -595,12 +596,10 @@ function renderOverview() {
   $("p-overview").innerHTML = `
     <div class="trow" style="margin-bottom:10px"><span class="lab">Set-up</span>${cfgSeg()}<span class="small muted">${esc(C.desc)}</span></div>
     <div class="tiles">
-      <div class="tile"><div class="k">Line items</div><div class="v">${s.n}</div><div class="s">in ${secRows.length} sections</div></div>
-      <div class="tile"><div class="k">Secured</div><div class="v">${s.ok} <span class="small muted">of ${s.n}</span></div><div class="s">in hand or agreed; ${s.wait} asked</div></div>
-      <div class="tile"><div class="k">Still to ask, find or decide</div><div class="v">${asks.length}</div><div class="s"><a href="#who" data-go="who">see who to ask</a></div></div>
       <div class="tile"><div class="k">Cash, needed for the test</div><div class="v">${eur(s.need)}</div><div class="s">range ${eur(s.needLo)} to ${eur(s.needHi)}</div></div>
-      <div class="tile"><div class="k">Cash, optional upgrades</div><div class="v">${eur(s.up)}</div><div class="s">range ${eur(s.upLo)} to ${eur(s.upHi)}</div></div>
+      <div class="tile lead" data-tip="${esc(DATA.dream_loan.basis)}"><div class="k">DREAM loan from CEA</div><div class="v">${eur(DATA.dream_loan.value)}</div><div class="s">value we answer for, as at n_TOF; no cash unless it breaks</div></div>
       <div class="tile"><div class="k">At risk if every loan fails</div><div class="v">${eur(s.fb)}</div><div class="s">price to buy or rent instead</div></div>
+      <div class="tile"><div class="k">Secured</div><div class="v">${s.ok} <span class="small muted">of ${s.n}</span></div><div class="s">in hand or agreed; ${s.wait} asked</div></div>
     </div>
     <div class="trow" style="justify-content:space-between;margin:26px 0 10px"><h2 style="margin:0">Progress and cash by section</h2>
       <span class="trow"><span class="seg" role="group" aria-label="Order">${[["order", "Section order"], ["cost", "Most expensive first"]].map(([k, l]) => `<button data-secsort="${k}" aria-pressed="${secSort === k}">${l}</button>`).join("")}</span>
@@ -621,6 +620,11 @@ function renderOverview() {
           <tr class="tot"><td>Total</td><td>${s.n}</td><td><span class="small">${s.ok}/${s.n}</span></td><td></td><td class="num">${eur(s.need)}</td><td class="num">+${eur(s.fb)}</td></tr>
         </tbody></table></div>
     </div>`}
+    <div class="tiles" style="margin-top:18px">
+      <div class="tile"><div class="k">Line items</div><div class="v">${s.n}</div><div class="s">in ${secRows.length} sections</div></div>
+      <div class="tile"><div class="k">Still to ask, find or decide</div><div class="v">${asks.length}</div><div class="s"><a href="#who" data-go="who">see who to ask</a></div></div>
+      <div class="tile"><div class="k">Cash, optional upgrades</div><div class="v">${eur(s.up)}</div><div class="s">range ${eur(s.upLo)} to ${eur(s.upHi)}</div></div>
+    </div>
     <div class="grid2" style="margin-top:22px">
       <details class="card fold" data-fold="use"${foldOpen.use ? " open" : ""}>
         <summary><h3>How to use this page</h3></summary>

@@ -479,7 +479,11 @@ item("ship", "log", "Transport to LNL and back: a van driven by Stephan", spec="
      basis="estimate, no quote. budget/items.py transport: van hire €49–86/day; a pallet France → Italy €134 (the carrier alternative)",
      note="Dylan's plan (7 Dec): Stephan drives the van out with the chambers, DREAM and the PC, picks up the CERN items on the way (one night near Geneva), "
           "leaves the van at LNL (it is also his car there), flies home after the installation, flies back for the beam and drives everything back. "
-          "Stephan's own costs are the next line. Pierfrancesco (21 Oct): LNL has a carrier, but its prices are high.",
+          "Stephan's own costs are the next line. Pierfrancesco (21 Oct): LNL has a carrier, but its prices are high. "
+          "Options compared (7 Dec, estimates, no quotes): one automatic van kept ~5 weeks ≈ €2.8k; two short hires (drive out and back empty "
+          "at the start, empty out and back loaded at the end, flights in between) ≈ €3.1k plus 4 more days of driving, since the empty legs "
+          "double the fuel and tolls; a carrier for pallets ≈ €1–1.5k both ways, the cheapest, but DREAM and the chambers travel without us. "
+          "A smaller van (6–9 m³, under 2 m tall) is probably enough and pays the class-1 tolls (volume not checked).",
      ask="Can CEA lend a vehicle instead of a hire? May a van hired in France go to Italy for 5 weeks? Do the premix bottles ride in it (ADR class 2.2: two 50 L bottles are "
          "under the small-quantity exemption, to check) or come from an Italian supplier?")
 item("mission_cea", "log", "Stephan's mission to LNL, paid by INFN", spec="two trips: installation (12–18 Jun 2027) and the beam with the teardown (4–19 Jul 2027)",
@@ -846,6 +850,10 @@ def data() -> dict:
                for it in K.ITEMS],
         cables=[dict(c, len=LEN[c["kind"]]) for c in K.CABLES], cable_totals=cable_totals(), logic=LOGIC, digmap=DIGMAP,
         open=[dict(who=w, q=q) for w, q in OPEN],
+        # The DREAM loan from CEA: no cash if all goes well, but the value we answer for if it breaks or is lost. Assumed the same
+        # as at n_TOF (x17_facility_search budget/items.py `dream`: liability €72k for the full 8-FEU system; Dylan, 7 Dec).
+        dream_loan=dict(value=72000, basis="as at n_TOF: the full DREAM system (8 FEUs, TCM, cables) was lent with a liability of €72k "
+                                           "(x17_facility_search budget/items.py). This test takes 4 FEUs + a spare, the TCM and 36 cables."),
         tagline="Everything the two-arm feasibility test at the LNL CN accelerator (June–July 2027) needs: each item with its count, who provides it, "
                 "where it stands and what it costs. Audit of 6 December 2026.",
         config_note="The proposal still describes the small plastics with thin liquid cells. Whether the liquid calorimeter replaces the plastics is not decided yet.",
