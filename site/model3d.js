@@ -14,7 +14,7 @@ const MM = 1 / 1000;
 const V = (p) => new THREE.Vector3(p[0] * MM, p[1] * MM, -p[2] * MM);
 const GROUP = Object.fromEntries(M.groups.map(g => [g.id, g]));
 const ROUTE = Object.fromEntries(M.routes.map(r => [r.id, r]));
-const SRC = { geant: ["Geant4 as built", "#2a78d6"], spec: ["item list / liquid plan", "#1baf7a"], data: ["standard size / datasheet", "#7d62d6"], guess: ["guess: no number yet", "#eb6834"] };
+const SRC = { geant: ["Geant4 as built", "#2a78d6"], spec: ["item list / liquid plan", "#1baf7a"], data: ["standard size / datasheet", "#7d62d6"], photo: ["scaled from an n_TOF photo", "#0e9fa3"], guess: ["guess: no number yet", "#eb6834"] };
 const STCOL = { ok: "#1baf7a", wait: "#eda100", todo: "#9a9890", open: "#e34948", none: "#c9c8c0" };
 const STNAME = { ok: "secured", wait: "asked or ordered", todo: "to ask, order or make", open: "to find or decide", none: "no item" };
 
@@ -38,7 +38,8 @@ const LOOK = {
   binover: { c: "#e34948", o: 0.45 }, nim: { c: "#cfd2d6", metal: 0.3 }, nimhv: { c: "#e3c766", metal: 0.2 },
   bottle: { c: "#5d8a68", metal: 0.3, rough: 0.4 }, chain: { c: "#7a7a7a" }, panelboard: { c: "#ddd6c4" }, gauge: { c: "#f2f2f2" },
   sensor: { c: "#e87ba4" }, tray: { c: "#9aa0a6", o: 0.55 }, person: { c: "#b9b7c6", rough: 0.8 },
-  cable: { c: "#2b2d31" },
+  cable: { c: "#2b2d31" }, lvpanel: { c: "#c9cbcc", metal: 0.3 }, nimpsu: { c: "#c8322b", metal: 0.2 }, netpanel: { c: "#4b5563" },
+  feu: { c: "#e9e2c6" }, feuspare: { c: "#e9e2c6", o: 0.55 }, tcm: { c: "#ee8a1c" }, blank: { c: "#b9bdc2", metal: 0.4 },
 };
 const LINE = { cable: "#2b2d31", gas: "#2e9e5b", gasret: "#a87a2a", copper: "#c07a43", net: "#2a78d6" };
 const matCache = new Map();
@@ -327,7 +328,7 @@ function renderTop() {
     <span class="lab small muted">Stand</span>${seg("roll", rollTarget ? 1 : 0, [[0, "Beam position", "Arms left and right of the target (the beam days)"], [1, "Cosmic position", "Rolled by 90°: arms above and below (the cosmic nights)"]])}
     <span class="lab small muted">Colour</span>${seg("col", colorBy, [["look", "Materials"], ["sec", "Section"], ["status", "Status"], ["src", "Size from"]])}
     <label class="small muted m3rng">Explode <input type="range" min="0" max="1" step="0.01" value="${explode}" data-m3explode></label>
-    <span class="seg" role="group" aria-label="View">${[["iso", "3D"], ["beam", "Along the beam"], ["side", "Side"], ["top", "Top"]].map(([v, l]) => `<button data-m3view="${v}">${l}</button>`).join("")}</span>
+    <span class="seg" role="group" aria-label="View">${[["iso", "3D"], ["beam", "Along the beam"], ["side", "Side"], ["top", "Top"], ["racks", "Racks"]].map(([v, l]) => `<button data-m3view="${v}">${l}</button>`).join("")}</span>
     <label class="small muted"><input type="checkbox" data-m3labels ${showLabels ? "checked" : ""}> Labels</label>
     <label class="small muted"><input type="checkbox" data-m3routes ${showRoutes ? "checked" : ""}> Cables and gas lines</label>`;
 }
@@ -335,7 +336,10 @@ function renderTop() {
 // ------------------------------------------------------------------------------------------------ camera
 const CT = new THREE.Vector3(0, -0.35, 0);
 function view(v) {
-  const d = { iso: [3.9, 2.3, 4.4], beam: [0, 0.15, 5.6], side: [6.2, 0.3, 0], top: [0, 7.0, 0.01] }[v] || [3.9, 2.3, 4.4];
+  if (v === "racks") { // the rack fronts face the stand: look at them from downstream, past the stand
+    controls.target.copy(V([1250, -660, 660])); camera.position.copy(V([-450, -380, 660])); controls.update(); return;
+  }
+  const d = { iso: [3.9, 2.3, 4.4], beam: [0, 0.15, 5.6], side: [-6.2, 0.3, 0], top: [0, 7.0, 0.01] }[v] || [3.9, 2.3, 4.4];
   controls.target.copy(CT); camera.position.set(CT.x + d[0], CT.y + d[1], CT.z + d[2]); controls.update();
 }
 function zoomTo(s) {
@@ -384,6 +388,7 @@ function init() {
   const sun = new THREE.DirectionalLight(0xffffff, 1.6); sun.position.set(2.5, 4, 3); sun.castShadow = true;
   sun.shadow.mapSize.set(2048, 2048); Object.assign(sun.shadow.camera, { left: -4, right: 4, top: 4, bottom: -4, near: 0.5, far: 12 }); sun.shadow.bias = -0.0004;
   scene.add(sun);
+  const fill = new THREE.DirectionalLight(0xffffff, 0.7); fill.position.set(-3, 1.5, -1); scene.add(fill); // lights the rack fronts (facing -x)
   const floorY = -M.beam_h * MM;
   const floor = new THREE.Mesh(new THREE.PlaneGeometry(9, 9), new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.95 }));
   floor.rotation.x = -Math.PI / 2; floor.position.y = floorY - 0.001; floor.receiveShadow = true; floor.userData.floor = true; scene.add(floor);

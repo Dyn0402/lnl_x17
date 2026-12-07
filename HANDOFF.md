@@ -30,6 +30,17 @@
 - The γ monitor cannot sit below the target (as drawn in the 2D Detector view): the lower arm is there in the cosmic
   position. The model puts it on the beam axis 20 cm downstream (a guess, to ask PF).
 
+**Later the same day: the DREAM rack from two n_TOF photos** (Dylan's, 29 Jun and 1 Jul 2026; scaled copies in
+`planning/model3d_ref/`, not published). A second cabinet (~20 U, ~60 × 80 × 103 cm on castors, src "photo", scaled
+from the 19″ width) downstream of the main rack, fronts ~50 cm from the stand's rings. Bottom to top, as Dylan asked:
+Delta LV (~2 U), red NIM supply + fan tray (~2 U), NIM bin with the 5 N1081Bs (10 of 12 slots), the 1 U network card,
+the FEU crate (~7 U: 4 FEUs, the spare, the orange TCM, blanks). FEU cables leave from the crate front to the M1 cards.
+The main rack (32 U, guess) keeps the VME digitizer, PC, switch, shelf and a NIM bin for the timer, FIFOs and HV: with
+HV as N1470 modules it needs 13 (2 bars) / 16 (3 bars) of 12 slots, drawn as a red overflow bin. New "Racks" view
+(front of the DREAM rack); a fill light for the rack fronts. Open questions put to Dylan: is the network card a separate
+1 U unit or the card with network ports in the FEU crate; whose is the cabinet, and does it travel; should the network
+card and the cabinet become items.
+
 **Guesses to replace (colour by "Size from"):** the stand (whole design), wall housing, light-tight housing, arm frames,
 rack place (downstream of arm B, ~2 m), gas place (upstream of arm A), gas panel layout, FEU housing size and place,
 pipe-support and fast-valve place, γ monitor diameter and place, beam height 1.2 m, cable routes. M1 card orientation

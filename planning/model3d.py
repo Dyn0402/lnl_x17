@@ -286,87 +286,135 @@ grp("gmon_mount", "Mount for the γ monitor", "target", ["gmon_mount"], "lab", [
     box((0, FLOOR + 6, 760), (250, 12, 250), m="metal")], src="guess", clash=True, support=True,
     dims="a rod along the beam axis to a floor post 76 cm downstream (guess)")
 
-# ------------------------------------------------------------------------------------------------- the rack
-# A 19-inch rack, 600 x 800 mm, 42 U (1 U = 44.45 mm), standard sizes; its place "within ~3 m of the detectors"
-# (test_items.py "rack") is a guess: downstream of arm B, its front facing the beam axis. Contents from test_items.py by set-up.
+# ------------------------------------------------------------------------------------------------- the racks
+# Two racks side by side beside arm B (the DREAM rack downstream), fronts facing the stand (-x) ~50 cm from its rings, as at n_TOF where the DREAM rack stood right next to
+# the stand with the FEU cables going from its front into the arms (photos of 29 June and 1 July 2026, Dylan, 7 Dec:
+# planning/model3d_ref/). 1 U = 44.45 mm; a NIM bin has 12 slots of 34.4 mm and 222 mm (5 U) high modules.
 U = 44.45
-RX, RZ, RW, RD = 1500.0, 1300.0, 600.0, 800.0
-RH = 42 * U + 100
-FRONT = RX - RD / 2           # the rack's front face (x), facing -x
-grp("rack", "Rack next to the stand", "trig", ["rack", "mains", "ground"], "lab", [
-    box((RX, FLOOR + RH / 2, RZ - RW / 2 + 15), (RD, RH, 30), m="rackside"),
-    box((RX, FLOOR + RH / 2, RZ + RW / 2 - 15), (RD, RH, 30), m="rackside"),
-    box((RX + RD / 2 - 10, FLOOR + RH / 2, RZ), (20, RH, RW), m="rackside"),
-    box((RX, FLOOR + RH - 15, RZ), (RD, 30, RW), m="rackside"), box((RX, FLOOR + 25, RZ), (RD, 50, RW), m="rackside")],
-    src="data", clash=True, dims="42 U, 60 × 80 × 200 cm; place guess (within ~3 m of the stand)",
-    note="With the rack within ~3 m, n_TOF's 16 ns cables reach the detectors and only network cables go to the control room.",
-    anchors=dict(top=(FRONT + 40, FLOOR + RH + 40, RZ), front=(FRONT - 30, FLOOR + 1300, RZ), low=(FRONT - 30, FLOOR + 900, RZ),
-                 back=(RX + RD / 2, FLOOR + RH - 100, RZ)), label="Rack")
-
-
-def unit(id, name, sec, items, u0, nu, *, src="data", dims="", note="", only=None, m="module", depth=500, anchors=None):
-    """A 19-inch unit in the rack from U u0 (0 = bottom), nu U high."""
-    y = FLOOR + 60 + (u0 + nu / 2) * U
-    grp(id, name, sec, items, "lab", [box((FRONT + depth / 2 + 5, y, RZ), (depth, nu * U - 3, 482), m=m),
-                                       box((FRONT + 2, y, RZ), (4, nu * U - 3, 482), m="panel")],
-        src=src, dims=dims, note=note, only=only, anchors=anchors)
-
-
-unit("ups", "UPS for the PC", "daq", ["ups"], 0, 2, dims="2 U", note="Optional upgrade.")
-unit("pdu", "Switched power distribution", "daq", ["pdu"], 2, 2, dims="2 × 1 U, NETIO PowerPDU class",
-     note="Optional upgrade: power-cycles the N1081B servers remotely.")
-unit("lv", "DREAM low-voltage supply", "power", ["lv", "lv_cab"], 4, 3, dims="Delta Elektronika SM3545-D, 3 U, 19″")
-unit("vme", "VME crate with the V1742 digitizer", "daq", ["vme", "dig", "dig_link"], 7, 6,
-     dims="CAEN VME8004B (6 U assumed) with a 32-channel V1742", note="Only for a VME digitizer; four desktop units otherwise.")
-unit("pc", "DAQ PC", "dream", ["pc"], 13, 4, dims="4 U (CEA's MX17 PC; a tower on a shelf if it is not rack-mounted)")
-unit("switch", "Network switch", "daq", ["switch", "eth"], 17, 1, dims="1 U, ≥ 16 ports")
-unit("feu_crate", "DREAM: 4 FEUs + TCM in their housing", "dream", ["feu", "feu_spare", "tcm", "tcm_links", "feu_crate", "busy"], 18, 6,
-     src="guess", dims="housing size and place unknown (6 U guess)",
-     note="Where the FEUs sit is to be asked: the length of the FEU–M1 cables decides whether they go on the stand or in the rack.")
-unit("shelf", "Shelf: SiPM bias, current integrator, sensor logger", "walls", ["wall_bias", "current", "sc_logger"], 24, 3,
-     src="guess", dims="3 U shelf", m="shelf")
-
-# NIM bins: 12 slots of 34.4 mm, the modules 5 U high (222 mm). test_items.py: N1081B double width, N93B, LeCroy 428F,
-# and the HV as CAEN N1470 (4 channels, double width): the HV channels are counted in hv_mm and hv_pmt. Two bins (nimbin).
 SLOT = 34.4
-BIN_U0 = 27
+
+
+def cabinet(id, name, sec, items, cx, cz, nU, *, W=600.0, D=800.0, base=100.0, src="data", dims="", note="", label=None,
+            anchors=None):
+    """A 19-inch cabinet centred at (cx, cz), front facing -x; returns a function that places units in it."""
+    H = base + nU * U + 40
+    front = cx - D / 2
+    grp(id, name, sec, items, "lab", [
+        box((cx, FLOOR + H / 2, cz - W / 2 + 15), (D, H, 30), m="rackside"),
+        box((cx, FLOOR + H / 2, cz + W / 2 - 15), (D, H, 30), m="rackside"),
+        box((cx + D / 2 - 10, FLOOR + H / 2, cz), (20, H, W), m="rackside"),
+        box((cx, FLOOR + H - 20, cz), (D, 40, W), m="rackside"),
+        box((cx, FLOOR + base / 2 + 20, cz), (D, base - 40, W), m="rackside")]
+        + [cyl((cx + sx * (D / 2 - 60), FLOOR + 30, cz + sz * (W / 2 - 60)), 30, 30, 2, m="dark") for sx in (-1, 1) for sz in (-1, 1)],
+        src=src, clash=True, dims=dims or f"{nU} U, {W / 10:.0f} × {D / 10:.0f} × {H / 10:.0f} cm", note=note, label=label,
+        anchors=dict(top=(front + 40, FLOOR + H + 40, cz), front=(front - 30, FLOOR + H * 0.65, cz),
+                     back=(cx + D / 2, FLOOR + H - 100, cz), side=(cx, FLOOR + H * 0.6, cz + W / 2), **(anchors or {})))
+
+    def unit(id, name, sec, items, u0, nu, *, src="data", dims="", note="", only=None, m="module", depth=500, panel="panel",
+             cards=None, anchors=None):
+        """A unit from U u0 (0 = the lowest) nu U high; cards = [(slot width in mm, material)] drawn on its front."""
+        y = FLOOR + base + (u0 + nu / 2) * U
+        sol = [box((front + depth / 2 + 5, y, cz), (depth, nu * U - 3, 482), m=m)]
+        if cards:
+            zc = cz - 225.0
+            for w, cm_ in cards:
+                sol.append(box((front + 4, y, zc + w / 2), (8, nu * U - 14, w - 1.5), m=cm_))
+                zc += w
+        else:
+            sol.append(box((front + 2, y, cz), (4, nu * U - 3, 482), m=panel))
+        grp(id, name, sec, items, "lab", sol, src=src, dims=dims, note=note, only=only,
+            anchors={k: (front - 20, y, cz + v) for k, v in (anchors or {}).items()})
+        return y
+    unit.front, unit.y = front, (lambda u: FLOOR + base + u * U)
+    return unit
+
+
+# The DREAM rack: from n_TOF photos (29 Jun, 1 Jul 2026). Bottom to top: the Delta LV (~2 U), the NIM bin with its red
+# supply and fan tray below it (~2 U + 5 U), a 1 U slot (the network card, Dylan 7 Dec), the FEU crate (~7 U). The
+# cabinet (~60 × 80 × 100 cm on castors) is scaled from the photo using the 19-inch width; heights to +-1 U.
+DX, DZ = 1650.0, 660.0
+du = cabinet("dream_rack", "DREAM rack (as at n_TOF)", "dream", [], DX, DZ, 20, src="photo",
+             dims="~20 U cabinet on castors, ~60 × 80 × 103 cm (scaled from the n_TOF photos)",
+             note="The small mobile cabinet that held DREAM at n_TOF, next to the stand. Bottom to top: LV, NIM bin with the "
+                  "N1081Bs, the network card, the FEU crate. Whose cabinet it is and whether it travels to LNL is to be asked; "
+                  "it is not in the item list.", label="DREAM rack")
+du("lv", "DREAM low-voltage supply", "power", ["lv", "lv_cab"], 0, 2, src="photo",
+   dims="Delta Elektronika SM3545-D, 0–35 V / 45 A at 5.4 V; ~2 U in the photo", m="module", panel="lvpanel")
+du("nim_psu", "NIM bin supply and fan tray", "trig", ["nimbin"], 2.5, 2, src="photo", dims="~2 U, red front (photo)", panel="nimpsu",
+   note="The power supply and fans under the NIM bin, as in the n_TOF photo.")
+
+FEU_U0 = 10.5
+du("dream_net", "DREAM network card", "dream", [], 9.5, 1, src="photo", dims="1 U (place from Dylan, 7 Dec; size a guess)", panel="netpanel",
+   note="Between the NIM bin and the FEU crate. Not in the item list yet: is it a separate unit, or the card with the "
+        "network ports inside the FEU crate (photo)?", anchors=dict(net=0))
+feu_cards = [(30, "feu")] * 4 + [(30, "feuspare"), (30, "tcm")] + [(30, "blank")] * 9
+du("feu_crate", "DREAM: FEU crate with 4 FEUs, a spare and the TCM", "dream",
+   ["feu", "feu_spare", "tcm", "tcm_links", "feu_crate", "busy"], FEU_U0, 7, src="photo",
+   dims="~7 U crate (photo; at n_TOF it held 8 FEUs); 4 FEUs + 1 spare + the TCM (orange)", cards=feu_cards, depth=300,
+   note="The FEU front panels carry the M1 cable connectors, so the FEU cables leave from the front of the rack, towards the "
+        "arms, as in the photo.", anchors=dict(cab=-120))
+
+# The main rack beside it: digitizers, PC, network, HV and the rest of the NIM modules. Size and contents a guess.
+RX, RZ = 1650.0, 0.0
+ru = cabinet("rack", "Rack next to the stand", "trig", ["rack", "mains", "ground"], RX, RZ, 32, src="guess",
+             note="With the racks within ~3 m, n_TOF's 16 ns cables reach the detectors and only network cables go to the "
+                  "control room. Size and contents a guess.", label="Rack")
+FRONT = ru.front
+ru("ups", "UPS for the PC", "daq", ["ups"], 0, 2, dims="2 U", note="Optional upgrade.")
+ru("pdu", "Switched power distribution", "daq", ["pdu"], 2, 2, dims="2 × 1 U, NETIO PowerPDU class",
+   note="Optional upgrade: power-cycles the N1081B servers remotely.")
+ru("vme", "VME crate with the V1742 digitizer", "daq", ["vme", "dig", "dig_link"], 4, 6,
+   dims="CAEN VME8004B (6 U assumed) with a 32-channel V1742", note="Only for a VME digitizer; four desktop units otherwise.")
+ru("pc", "DAQ PC", "dream", ["pc"], 10, 4, dims="4 U (CEA's MX17 PC; a tower on a shelf if it is not rack-mounted)")
+ru("switch", "Network switch", "daq", ["switch", "eth"], 14, 1, dims="1 U, ≥ 16 ports", anchors=dict(net=0))
+ru("shelf", "Shelf: SiPM bias, current integrator, sensor logger", "walls", ["wall_bias", "current", "sc_logger"], 15, 3,
+   src="guess", dims="3 U shelf", m="shelf")
+
+# NIM modules. The DREAM rack's bin holds the N1081Bs (Dylan, 7 Dec); the main rack's bin the timer, the FIFOs and, if the
+# HV comes as CAEN N1470 NIM modules (4 channels, 2 slots), the HV. A bin that cannot hold its modules gets a red extra bin.
+
+
+def nim_bin(cfg, unit, u0, mods, gid, title):
+    slots, b, s = [], 0, 0
+    for it, nm, w in mods:
+        if s + w > 12:
+            b, s = b + 1, 0
+        slots.append((it, nm, w, b, s))
+        s += w
+    used = sum(m[2] for m in mods)
+    bins = []
+    front = unit.front
+    cz = DZ if unit is du else RZ
+    for i in range(b + 1):
+        y = unit.y(u0 + i * 6 + 2.5)
+        bins.append(box((front + 142, y, cz), (260, 5 * U + 4, 486), m="bin" if i == 0 else "binover"))
+    grp(gid, title, "trig", ["nimbin"], "lab", bins, src="data", only=[cfg],
+        dims=f"12 slots, 5 U; {used} slots in use{' — more than one bin holds: the red bin is the overflow' if b else ''}")
+    by = {}
+    for it, nm, w, bi, s in slots:
+        y = unit.y(u0 + bi * 6 + 2.5)
+        zc = cz - 6 * SLOT + (s + w / 2) * SLOT
+        by.setdefault(it, (nm, []))[1].append(box((front + 125, y, zc), (245, 222, w * SLOT - 2), m="nim" if not it.startswith("hv") else "nimhv"))
+    return by
 
 
 def nim_parts():
+    names = dict(n1081="CAEN N1081B logic units", timer="Dual timer N93B", fifo="Linear fan-in/fan-outs 428F",
+                 hv_mm="HV for the Micromegas (as N1470)", hv_pmt="HV for the PMTs (as N1470)")
+    secs = dict(n1081="trig", timer="trig", fifo="trig", hv_mm="power", hv_pmt="power")
+    items = dict(n1081=["n1081", "n1081_spare", "lemo2", "lemo1"], timer=["timer"], fifo=["fifo", "split", "lemo_t", "term"],
+                 hv_mm=["hv_mm"], hv_pmt=["hv_pmt"])
     for cfg in CFGS:
-        mods = ([("n1081", "N1081B", 2)] * QTY["n1081"][cfg] + [("timer", "N93B", 1)] * QTY["timer"][cfg]
-                + [("fifo", "428F", 1)] * QTY["fifo"][cfg]
-                + [("hv_mm", "N1470", 2)] * math.ceil(QTY["hv_mm"][cfg] / 4) + [("hv_pmt", "N1470", 2)] * math.ceil(QTY["hv_pmt"][cfg] / 4))
-        nb = max(QTY["nimbin"][cfg], 1)
-        slots, b, s = [], 0, 0
-        for it, nm, w in mods:
-            if s + w > 12:
-                b, s = b + 1, 0
-            slots.append((it, nm, w, b, s))
-            s += w
-        used = sum(w for *_, w in [(m[0], m[1], m[2]) for m in mods])
-        over = b + 1 > nb
-        bins = []
-        for i in range(max(nb, b + 1)):
-            y = FLOOR + 60 + (BIN_U0 + i * 6 + 3) * U
-            bins.append(box((FRONT + 130, y, RZ), (260, 6 * U - 3, 482), m="bin" if i < nb else "binover"))
-        grp(f"nimbin_{cfg}", "NIM bins", "trig", ["nimbin"], "lab", bins, src="data", only=[cfg],
-            dims=f"{nb} bins of 12 slots (5 U + fan tray); {used} slots in use{' — more than the bins hold' if over else ''}",
-            note=(f"Modules counted from the item list: {QTY['n1081'][cfg]} N1081B (2 slots each), {QTY['timer'][cfg]} N93B, "
-                  f"{QTY['fifo'][cfg]} 428F FIFOs and, if the HV comes as NIM modules, {math.ceil(QTY['hv_mm'][cfg] / 4)} + "
-                  f"{math.ceil(QTY['hv_pmt'][cfg] / 4)} N1470 (4 channels, 2 slots each). The bins' item counts "
-                  f"{QTY['nimbin'][cfg]} bins for the logic alone (14–16 slots); with the HV in NIM it is {used} of 24 slots."))
-        by = {}
-        for it, nm, w, bi, s in slots:
-            y = FLOOR + 60 + (BIN_U0 + bi * 6 + 3) * U
-            zc = RZ - 6 * SLOT + (s + w / 2) * SLOT
-            by.setdefault(it, (nm, []))[1].append(box((FRONT + 125, y, zc), (245, 222, w * SLOT - 2), m="nim" if not it.startswith("hv") else "nimhv"))
-        names = dict(n1081="CAEN N1081B logic units", timer="Dual timer N93B", fifo="Linear fan-in/fan-outs 428F",
-                     hv_mm="HV for the Micromegas (as N1470)", hv_pmt="HV for the PMTs (as N1470)")
-        secs = dict(n1081="trig", timer="trig", fifo="trig", hv_mm="power", hv_pmt="power")
-        items = dict(n1081=["n1081", "n1081_spare", "lemo2", "lemo1"], timer=["timer"], fifo=["fifo", "split", "lemo_t", "term"],
-                     hv_mm=["hv_mm"], hv_pmt=["hv_pmt"])
-        for it, (nm, sol) in by.items():
+        nhv = (math.ceil(QTY["hv_mm"][cfg] / 4), math.ceil(QTY["hv_pmt"][cfg] / 4))
+        by = nim_bin(cfg, du, 4.5, [("n1081", "N1081B", 2)] * QTY["n1081"][cfg], f"nimbin_d_{cfg}", "NIM bin of the DREAM rack (N1081Bs)")
+        by2 = nim_bin(cfg, ru, 19, [("timer", "N93B", 1)] * QTY["timer"][cfg] + [("fifo", "428F", 1)] * QTY["fifo"][cfg]
+                      + [("hv_mm", "N1470", 2)] * nhv[0] + [("hv_pmt", "N1470", 2)] * nhv[1], f"nimbin_r_{cfg}",
+                      "NIM bin of the main rack (timer, FIFOs, HV)")
+        GROUPS[-1]["note"] = (f"{QTY['timer'][cfg]} N93B, {QTY['fifo'][cfg]} 428F FIFOs and, if the HV comes as NIM modules, "
+                              f"{nhv[0]} + {nhv[1]} N1470 (4 channels, 2 slots each). The item list counts "
+                              f"{QTY['nimbin'][cfg]} bins in all (one per rack); the HV may come as a CAEN mainframe instead. The DREAM rack's bin "
+                              f"has {12 - 2 * QTY['n1081'][cfg]} free slots.")
+        for it, (nm, sol) in {**by, **by2}.items():
             grp(f"nim_{it}_{cfg}", names[it], secs[it], items[it], "lab", sol, src="data", only=[cfg],
                 dims=f"{len(sol)} × {nm}, NIM, 222 mm high",
                 note="The HV channels may come as a CAEN mainframe instead (LNL pool, to ask)." if it.startswith("hv") else "")
@@ -377,7 +425,7 @@ nim_parts()
 # ------------------------------------------------------------------------------------------------- the gas
 # 50 L cylinders: Ø 230 mm, ~1.6 m with the valve (standard size; test_items.py gas_run, 2 bottles). The panel, the
 # bottle stand and their place are guesses, on the side of arm A, away from the rack.
-GX, GZ = -1700.0, -1300.0
+GX, GZ = -1700.0, -1700.0
 nbot = {c: QTY["gas_run"][c] for c in CFGS}
 for n in sorted(set(nbot.values())):
     sol = []
@@ -392,10 +440,10 @@ for n in sorted(set(nbot.values())):
 grp("gas_site", "Bottle stand, restraint and exhaust point", "gas", ["gas_site"], "lab", [
     box((GX - 300, FLOOR + 800, GZ - 220), (30, 1600, 900), m="profile"),
     box((GX - 150, FLOOR + 1200, GZ - 220), (330, 30, 880), m="chain"), box((GX - 150, FLOOR + 600, GZ - 220), (330, 30, 880), m="chain"),
-    cyl((GX - 300, FLOOR + 2300, -1500), 60, 300, 0, m="metal")], src="guess", clash=True,
+    cyl((GX - 300, FLOOR + 2300, -1900), 60, 300, 0, m="metal")], src="guess", clash=True,
     dims="chain bracket for 2–3 bottles; a vent to the hall extraction (place guess)",
-    anchors=dict(vent=(GX - 150, FLOOR + 2300, -1500)))
-PX, PZ = GX + 60, -600.0     # the panel, facing +x (the stand)
+    anchors=dict(vent=(GX - 150, FLOOR + 2300, -1900)))
+PX, PZ = GX + 60, -900.0     # the panel, facing +x (the stand)
 panel = [box((PX, FLOOR + 1300, PZ), (20, 900, 700), m="panelboard"),
          box((PX, FLOOR + 425, PZ - 300), (40, 850, 40), m="profile"), box((PX, FLOOR + 425, PZ + 300), (40, 850, 40), m="profile")]
 grp("gas_panel", "Gas panel", "gas", ["gas_bypass", "gas_valves", "gas_fit", "gas_leak"], "lab", panel, src="guess", clash=True,
@@ -425,7 +473,7 @@ onpanel("sc_cells", "Gas cells: water and pressure", ["sc_cells", "sc_o2", "sc_r
         [box((PX + 40, FLOOR + 1060, PZ - 230), (50, 50, 70), m="sensor"), box((PX + 40, FLOOR + 1060, PZ - 130), (50, 50, 70), m="sensor")],
         "SHT85 + BMP585 in a ¼″ stainless cell; inlet cell and O₂ cell on the panel, one more on each chamber outlet")
 grp("sc_hall", "Hall temperature, humidity and pressure", "slow", ["sc_hall"], "lab",
-    [box((RX - 100, FLOOR + RH + 40, RZ + 150), (80, 60, 80), m="sensor")], src="guess", dims="a small sensor box on the rack (place guess)")
+    [box((RX - 100, FLOOR + 100 + 32 * U + 70, RZ + 150), (80, 60, 80), m="sensor")], src="guess", dims="a small sensor box on the rack (place guess)")
 grp("sc_pt100", "Chamber temperature (PT100)", "slow", ["sc_pt100"], "arm",
     [box((R0 + 46, 0, -238), (14, 40, 14), m="sensor")], src="guess", layer=0, dims="one probe on each chamber's frame")
 
@@ -453,24 +501,31 @@ lemo16 = {c: next((x["used"] for x in ct[c] if x.get("item") == "lemo16"), 0) fo
 TRAY_Y = 450.0    # cables leave the rack top and hang from a cable tray above the stand (guess)
 for arm in ("A", "B"):
     route(f"lemo_{arm}", f"LEMO 16 ns cables to arm {arm}", "cab", ["lemo16", "lemo5", "bnc_lemo", "mcx"],
-          ("lab", "rack", "top"), ("arm", arm, "walls", "sig_dn"), [(1100, TRAY_Y + 100, 1000), (0, TRAY_Y + 150, 500)], 9,
+          ("lab", "rack", "top"), ("arm", arm, "walls", "sig_dn"), [(1100, TRAY_Y, 0), (0, TRAY_Y + 150, 520)], 9,
           dims="half of the detector-to-rack LEMO cables (3.2 m each)",
           note="Every cable length assumes the rack within ~3 m of the stand. The arms roll, so the bundle needs slack.")
     route(f"shv_{arm}", f"SHV cables to arm {arm}", "power", ["shv_mm", "shv_pmt", "wall_bias_cab"],
-          ("lab", "rack", "front"), ("arm", arm, "mm", "hv"), [(1000, TRAY_Y, 1000), (0, TRAY_Y + 100, 450)], 6)
+          ("lab", "rack", "front"), ("arm", arm, "mm", "hv"), [(1100, TRAY_Y - 100, -100), (0, TRAY_Y + 100, 480)], 6)
     route(f"feu_{arm}", f"FEU ↔ M1 cables, arm {arm}", "dream", ["feu_cab"],
-          ("lab", "feu_crate", None), ("arm", arm, "m1", "out_z"), [(1050, TRAY_Y + 50, 1100), (0, TRAY_Y + 200, 560)], 8,
-          note="The length of these cables is the open question that places the FEUs.")
+          ("lab", "feu_crate", "cab"), ("arm", arm, "m1", "out_t"),
+          [(900, -400, 300)] if arm == "B" else [(900, -750, 300), (0, -820, 150)], 8,
+          note="From the FEU front panels in the DREAM rack to the M1 cards, as at n_TOF (blue flat cables in the photo).")
     route(f"gasin_{arm}", f"Gas supply to chamber {arm}", "gas", ["gas_tube", "gas_valves"],
-          ("lab", "gas_panel", f"in{arm}"), ("arm", arm, "mm", "gas_in"), [(-1100, -300, -650), (0, -900, -560)], 4, m="gas")
+          ("lab", "gas_panel", f"in{arm}"), ("arm", arm, "mm", "gas_in"), [(-1100, -300, -900), (0, -900, -560)], 4, m="gas")
     route(f"gasout_{arm}", f"Gas return from chamber {arm}", "gas", ["gas_tube", "sc_cells"],
-          ("lab", "gas_panel", f"out{arm}"), ("arm", arm, "mm", "gas_out"), [(-1100, -400, -450), (0, -950, 600)], 4, m="gasret")
+          ("lab", "gas_panel", f"out{arm}"), ("arm", arm, "mm", "gas_out"), [(-1100, -400, -700), (0, -950, 600)], 4, m="gasret")
 route("gas_hp", "Bottle to regulator", "gas", ["gas_cu"], ("lab", None, (GX - 150, FLOOR + 1580, GZ - 350)),
       ("lab", "gas_panel", "hp"), [(GX - 60, FLOOR + 1700, GZ)], 4, m="copper")
 route("gas_ex", "Exhaust to the vent", "gas", ["gas_cu", "gas_site"], ("lab", "gas_panel", "ex"), ("lab", "gas_site", "vent"),
       [(PX + 20, FLOOR + 2100, PZ + 300)], 4, m="copper")
-route("net", "Network to the control room", "daq", ["eth", "dig_link"], ("lab", "rack", "back"), ("lab", None, (2800, FLOOR + 2400, 2500)),
-      [(2300, FLOOR + 2300, 1300)], 5, m="net")
+route("dream_net", "DREAM network to the switch", "dream", ["tcm_links", "eth"], ("lab", "dream_net", "net"),
+      ("lab", "switch", "net"), [(1200, -560, 330)], 5, m="net")
+route("trig_xrack", "LEMO between the two racks (trigger)", "cab", ["lemo5", "lemo2"], ("lab", None, (1250, -800, 460)),
+      ("lab", None, (1250, -300, 200)), [(1190, -560, 330)], 7,
+      note="With the N1081Bs in the DREAM rack and the FIFOs, timer and digitizer in the other, the trigger inputs and "
+           "outputs cross between the racks: the racks should stand side by side.")
+route("net", "Network to the control room", "daq", ["eth", "dig_link"], ("lab", "rack", "back"), ("lab", None, (2800, FLOOR + 2400, -1500)),
+      [(2300, FLOOR + 2000, -300)], 5, m="net")
 
 
 def coverage() -> dict:
