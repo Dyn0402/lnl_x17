@@ -555,16 +555,18 @@ PIPES = [
     [(-400, 1040), (-400, 950), (250, 950)], [(-300, 1040), (-300, 950)],   # returns A, B - exhaust manifold - O2 cell - bubbler
     [(250, 1060), (450, 1060), (450, 1850)],                # bubbler - vent
 ]
+NSUPPLY = 11   # the first 11 runs carry fresh gas (drawn blue); the rest are exhaust (yellow)
 
 
 def pipes():
     sol, nuts = [], set()
-    for pl in PIPES:
+    for i, pl in enumerate(PIPES):
+        m = "gasin" if i < NSUPPLY else "gasex"
         for (u0, v0), (u1, v1) in zip(pl, pl[1:]):
             if u0 == u1:
-                sol.append(cyl(P(u0, (v0 + v1) / 2, DP), 3.2, abs(v1 - v0), 1, m="steel"))
+                sol.append(cyl(P(u0, (v0 + v1) / 2, DP), 3.2, abs(v1 - v0), 1, m=m))
             else:
-                sol.append(cyl(P((u0 + u1) / 2, v0, DP), 3.2, abs(u1 - u0), 2, m="steel"))
+                sol.append(cyl(P((u0 + u1) / 2, v0, DP), 3.2, abs(u1 - u0), 2, m=m))
         nuts.update(pl)
     for u, v in sorted(nuts):
         sol.append(box(P(u, v, DP), (14, 14, 14), m="brass"))
@@ -721,9 +723,9 @@ for i in range(2):   # the pigtails: bottle valve -> regulator inlet, flexible s
     bx, by, bz = BOT[i]
     route(f"gas_pig{i + 1}", f"High-pressure pigtail, bottle {i + 1}", "gas", ["gas_pig"], ("lab", None, (bx, by - 20, bz + 60)),
           ("lab", None, P((-430, -320)[i], 1680, 45)), [(bx + 60, by + 160 + 40 * i, bz + 200), (PX + 40, FLOOR + 1760 + 40 * i, PZ + (-430, -320)[i] - 120)],
-          6, m="hose", sys="gas", note="Flexible stainless hose with a check valve, from the bottle valve to the regulator on the panel.")
+          6, m="gas", sys="gas", note="Flexible stainless hose with a check valve, from the bottle valve to the regulator on the panel.")
 route("gas_ex", "Exhaust to the vent", "gas", ["gas_cu", "gas_site"], ("lab", None, P(450, 1850, DP)), ("lab", "gas_site", "vent"),
-      [(PX + 40, FLOOR + 2050, PZ + 500)], 4, m="copper", sys="gas")
+      [(PX + 40, FLOOR + 2050, PZ + 500)], 4, m="gasret", sys="gas")
 route("dream_net", "DREAM network to the switch", "dream", ["tcm_links", "eth"], ("lab", "dream_net", "net"),
       ("lab", "switch", "net"), [(1200, -560, 330)], 5, m="net", sys="racks")
 route("trig_xrack", "LEMO between the two racks (trigger)", "cab", ["lemo5", "lemo2"], ("lab", None, (1250, -800, 460)),

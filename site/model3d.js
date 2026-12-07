@@ -52,8 +52,10 @@ const LOOK = {
   knob: { c: "#1d1f22", rough: 0.5 }, can: { c: "#2f6fb5", metal: 0.4, rough: 0.4 }, desk: { c: "#d8c7a6", rough: 0.75 },
   screen: { c: "#14161a", rough: 0.4 }, seat: { c: "#33373d", rough: 0.85 }, tower: { c: "#202226", metal: 0.3 }, paper: { c: "#fbfbf6" },
   ghost: { c: "#9a9a96", o: 0.07 },
+  gasin: { c: "#1f6fe0", metal: 0.3, rough: 0.4 }, gasex: { c: "#f2c200", metal: 0.3, rough: 0.4 },
 };
-const LINE = { cable: "#2b2d31", gas: "#2e9e5b", gasret: "#a87a2a", copper: "#c07a43", net: "#2a78d6", hose: "#9ea4ab", fibre: "#f08c00" };
+// Gas: everything carrying fresh gas is blue, everything carrying exhaust is yellow (lines, panel tubes, pigtails).
+const LINE = { cable: "#2b2d31", gas: "#1f6fe0", gasret: "#f2c200", copper: "#c07a43", net: "#8a63d2", hose: "#9ea4ab", fibre: "#f08c00" };
 const matCache = new Map();
 function material(key, colOverride, sel, glow) {
   const L = LOOK[key] || { c: "#999" }, gl = glow ? Math.round(glow * 10) / 10 : 0, k = key + "|" + (colOverride || "") + "|" + (sel ? 1 : 0) + "|" + gl;
