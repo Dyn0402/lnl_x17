@@ -24,8 +24,15 @@ about the SiPM wall CAD and the LNL beam-line end.
 
 ## The gas system for the budget — updated 2026-12-07 (dylan-MS-7C84)
 
-**Resume:** gas system set for the budget (7 Dec, Dylan's choices). Next: ask LNL for the regulators, the table and the
-exhaust point; ask CEA (Stephan) which flow controller and bubbler can travel; decide on a spare sensor module.
+**Resume:** gas system done for the budget (series, relief bubbler needed, PT100s optional). Next: ask LNL/CEA for the loans.
+
+**Next steps:**
+1. Ask LNL (Pierfrancesco): 2 regulators for the W21.8 LH bottle valve, a table next to the bottles, the exhaust point.
+2. Ask CEA (Stephan): which analog flow controller (range, gas) and which oil bubbler can travel to LNL; the windows'
+   largest overpressure, which sets the relief bubbler's dip depth (16 cm placeholder).
+3. Decide on a fourth (spare) gas sensor module.
+4. Optionally bring `x17_facility_search/slow_control/GAS_PANEL.md` and `gas/GAS_STUDY.md` §6 in line (they still say
+   parallel feeds and a dryer).
 
 **Decided (Dylan, 7 Dec), in `planning/test_items.py` section 9 and `sc_cells`:**
 - Chain: 2 premix bottles → a regulator on each bottle (**borrowed from LNL**) → 6 mm low-permeation tube → **analog flow

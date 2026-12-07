@@ -107,7 +107,7 @@ item("win", "mm", "New aluminised-mylar drift windows", spec="aluminised mylar o
      qty=2, unit="windows", how="buy", org=CEA, frm="CEA Saclay", who="Stephan", state="to ask", prio="upgrade", need="2027-03-31", hw="win",
      lump=(1250, 500, 2500), pconf="estimate", basis="budget/items.py windows: €2.5k for four, × 2/4",
      calc="1 per chamber × 2", note="Less material per crossing and a better water barrier. Not needed for the test.",
-     ask="Largest overpressure the windows may see (sets the oil height of the exhaust bubbler and the relief bubbler, an upgrade)?")
+     ask="Largest overpressure the windows may see (sets the dip depth of the relief bubbler, now ~16 cm of oil ≈ 13 hPa)?")
 item("m1_new", "mm", "New CERN-design M1 cards for B", spec="produced to order", qty=4, unit="cards", how="buy", org=BUY, frm="CERN design, produced to order",
      who="Dylan", state="to decide", prio="upgrade", need="2027-03-31", hw="m1new", each=(2000, 1500, 2500), pconf="estimate",
      basis="budget/items.py m1: 12 cards €24k", note="Removes the noise of B's Italian cards. A step toward the full experiment.")
@@ -263,12 +263,13 @@ item("mains", "power", "Mains distribution", spec="power strips and plug adapter
 # ==============================================================================================
 # 9. Gas supply, table and lines
 # The gas system of the test (Dylan, 7 Dec 2026): bottle - regulator on the bottle (borrowed from LNL) - 6 mm low-permeation
-# tube - analog flow controller (borrowed from CEA Saclay) - gas sensor 1 - chamber A - gas sensor 2 - chamber B - gas
+# tube - analog flow controller (borrowed from CEA Saclay) - gas sensor 1 - relief bubbler on a tee - chamber A - gas sensor 2 - chamber B - gas
 # sensor 3 - oil bubbler (borrowed from CEA Saclay) - exhaust. The chambers are fed in series; the flow controller, the
 # first sensor and the bubbler stand on a table next to the bottles. No dryer: most of the water comes in through the
 # chambers' mylar windows (gas/GAS_STUDY.md §6, slow_control/SENSOR_OPTIONS.md §7.5), not through the lines.
 # Optional upgrades (prio="upgrade", plan.py line "gasup"): a two-inlet change-over regulator, an electronic mass-flow
-# controller (with its supply and a flush bypass), logged bottle gauges, a relief bubbler and parallel feeds.
+# controller (with its supply and a flush bypass), logged bottle gauges and parallel feeds. The relief bubbler on a tee of
+# the supply line is needed (Dylan, 7 Dec, follow-up).
 item("gas_run", "gas", "Premix bottles for the LNL run", spec="Ar/CO₂/iC₄H₁₀ 93/5/2, CERN store SCEM 61.03.05.309.8: 50 L at 107.5 bar, 5.5 m³, CHF 547; non-flammable",
      qty=2, unit="bottles", how="buy", org=STORE, frm="CERN gas store, shipped as ADR class 2.2; or an Italian supplier through LNL", who="Dylan / LNL", state="to order",
      need="2027-06-01", hw="gas", lump=(1171, 1171, 1756), pconf="catalogue",

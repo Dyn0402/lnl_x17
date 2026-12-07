@@ -378,7 +378,7 @@
    "need": "2027-03-31",
    "hw": "win",
    "note": "Less material per crossing and a better water barrier. Not needed for the test.",
-   "ask": "Largest overpressure the windows may see (sets the oil height of the exhaust bubbler and the relief bubbler, an upgrade)?",
+   "ask": "Largest overpressure the windows may see (sets the dip depth of the relief bubbler, now ~16 cm of oil ≈ 13 hPa)?",
    "only": "",
    "per": {
     "plast": {
