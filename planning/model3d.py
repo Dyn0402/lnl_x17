@@ -4,13 +4,15 @@
 
 The page (site/model3d.js, the "3D model" tab of lnl-test-items.html) draws what this file lists. Nothing here is a CAD
 design: it is a mock-up to see how the parts fit together, how big the arms are with their PMTs, where the rack and the
-gas go, and what touches what when the stand rolls from the beam position (arms left and right) to the cosmic position
-(arms above and below the target).
+gas go, and what touches what in the beam position (arms left and right) and in the cosmic position (arms above and below
+the target). The stand is the n_TOF arm frame on its side, on two trestles (mechanics/STAND_REUSE.md): the arms are
+remounted from the side slots to the top and bottom slots, so the page turns them by 90 degrees about the beam while the
+frame stays.
 
 Frames (mm). Lab: origin at the target, x to the right when looking downstream, y up, z along the beam (downstream).
 The floor is at y = -BEAM_H. Arm parts are given once in the arm frame (r, t, z): r = distance from the beam axis along
 the arm's outward normal, t = the tangential direction, z = along the beam. The page places arm B on +x and arm A on -x
-(the Detector view: A left, B right, beam into the page), and rolls both about the beam.
+(the Detector view: A left, B right, beam into the page), and turns both by 90 degrees about the beam for the cosmics.
 
 Each group has `src`, the origin of its dimensions:
   geant  MX17_Geant shared/MX17ModuleGeometry.hh AsBuiltSpec, or the sim2arm Geant4 beam-line model;
@@ -22,9 +24,12 @@ from __future__ import annotations
 
 import json
 import math
+import sys
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE.parent / "mechanics"))
+import ntof_frame as NF  # noqa: E402  (the n_TOF frame's size, shared with mechanics/stand_reuse.py)
 OUT = HERE / "out"
 ITEMS = json.loads((OUT / "test_items.json").read_text(encoding="utf-8"))
 QTY = {it["id"]: {c: (p or {}).get("qty", 0) or 0 for c, p in it["per"].items()} for it in ITEMS["items"]}
@@ -50,7 +55,8 @@ def grp(id, name, sec, items, frame, solids, *, src, dims="", note="", only=None
     """One clickable part.
 
     items    item ids of test_items.py; for an arm part a dict {"A": [...], "B": [...]} when the arms differ
-    frame    "arm" (drawn on both arms, rolls with the stand), "roll" (the rolling part of the stand, drawn once) or "lab"
+    frame    "arm" (drawn on both arms, moves with them between the positions), "roll" (moves with the arms, drawn once;
+             unused since the n_TOF frame replaced the rolling stand) or "lab" (fixed)
     solids   shapes (box, frame, cyl, tube, hemi, wedge) in that frame
     only     set-up ids that have this part (None: all)
     layer    explode index of an arm part (0 = the chamber, outwards)
@@ -65,7 +71,7 @@ def grp(id, name, sec, items, frame, solids, *, src, dims="", note="", only=None
                        sys=sys))
 
 
-def box(c, s, **k):            # centre, size; arm frame: (r, t, z), lab: (x, y, z)
+def box(c, s, **k):            # centre, size; arm frame: (r, t, z), lab: (x, y, z); optional rot=[rx, ry, rz] (degrees, lab axes)
     return dict(k="box", c=list(c), s=list(s), **k)
 
 
@@ -187,12 +193,14 @@ grp("mm_brackets", "Black brackets, chamber to wall", "mech", ["stand"], "arm", 
 
 # ------------------------------------------------------------------------------------------------- the liquid bars
 # liquid/LIQUID_PLAN.md and test_items.py "bars": 55 x 55 x 8 cm of liquid per arm right behind the wall, in 2 bars
-# (inside 27.5 x 55 x 8 cm) or 3 bars (18.3 x 55 x 8 cm) of clear cast PMMA, 10 mm walls (LIQUID_PLAN; 3 mm is
-# recommended by the Geant4 study, HANDOFF next step 3), a PMT at each end. The long side runs across the arm (t).
-LD, LW, AC = 80.0, 550.0, 10.0
-L_IN0 = W0 + WD + 15 + AC   # the light-tight housing's front (15 mm before the acrylic) touches the wall's back (r = 34.9 cm):
-#                             the liquid starts at r = 37.4 cm (sim2arm leg_layout.py: "right behind the SiPM wall (~37 cm)")
+# (2" PMTs) or 3 bars (3" PMTs) of clear cast PMMA, 10 mm walls (LIQUID_PLAN; 3 mm is recommended by the Geant4 study,
+# HANDOFF next step 3), a PMT at each end. The long side runs across the arm (t).
+# With the n_TOF frame as the stand (mechanics/STAND_REUSE.md section 3) the PMTs run past the frame's corner posts, so the
+# liquid starts where its PMTs pass outside the posts (ntof_frame.liquid_start) and its face grows to cover the same
+# angle as 55 cm at 37.4 cm (ntof_frame.liquid_face). Both follow the frame's size, an ESTIMATE until it is measured.
+LD, AC = 80.0, 10.0
 PMT = {2: dict(r=26.0, rb=29.0, Lg=95.0, Lb=110.0), 3: dict(r=38.5, rb=41.0, Lg=120.0, Lb=130.0)}  # glass, base radii and lengths
+LIQ_GEO = {}
 
 
 def pmt_solids(t_face, rc, zc, inch, sign, along=1):
@@ -204,10 +212,13 @@ def pmt_solids(t_face, rc, zc, inch, sign, along=1):
 
 
 for cfg, nb, inch in (("liq2", 2, 2), ("liq3", 3, 3)):
+    p = PMT[inch]
+    r0 = NF.liquid_start(LD, p["rb"])
+    LW = NF.liquid_face(r0)
     zin = LW / nb                          # inside length along the beam of one bar
     zo = zin + 2 * AC
     zs = [(-(nb - 1) / 2 + i) * zo for i in range(nb)]
-    rc = L_IN0 + LD / 2
+    rc = r0 + LD / 2
     sol, pm = [], []
     for zc in zs:
         sol.append(box((rc, 0, zc), (LD + 2 * AC, LW + 2 * AC, zo), m="acrylic"))
@@ -215,36 +226,55 @@ for cfg, nb, inch in (("liq2", 2, 2), ("liq3", 3, 3)):
         for sg in (-1, 1):
             pm += pmt_solids(sg * (LW / 2 + AC), rc, zc, inch, sg)
     span = nb * zo
+    litres = LD * LW * LW / 1e6
+    tend = LW / 2 + AC + p["Lg"] + p["Lb"]
+    rback = rc + LD / 2 + AC
+    LIQ_GEO[cfg] = dict(r0=r0, LW=LW, rc=rc, tend=tend, rback=rback, span=span, litres=litres)
+    moved = (f"It starts at {r0 / 10:.1f} cm instead of 37.4 cm, so that its PMTs pass outside the n_TOF frame's corner posts, "
+             f"and its face is {LW / 10:.1f} cm instead of 55 cm to cover the same angle (mechanics/STAND_REUSE.md §3; "
+             f"{'measured frame' if NF.MEASURED else 'frame size ESTIMATED from photos'}).") if r0 > NF.LIQ_R0_PLAN else ""
     grp(f"bars_{cfg}", "Liquid calorimeter: acrylic bars", "calo", ["bars", "liquid", "fluor", "wrap", "grease"], "arm", sol,
         src="spec", layer=2, clash=True, only=[cfg],
-        dims=f"{nb} bars per arm, inside {zin / 10:.1f} × 55 × 8 cm each; 55 × 55 × 8 cm = 24 L of liquid per arm; 10 mm acrylic",
+        dims=f"{nb} bars per arm, inside {zin / 10:.1f} × {LW / 10:.1f} × 8 cm each; {LW / 10:.1f} × {LW / 10:.1f} × 8 cm = "
+             f"{litres:.1f} L of liquid per arm; 10 mm acrylic",
         note="Clear walls keep the light by total internal reflection. The long side runs across the arm, a PMT at each end "
-             "(liquid/LIQUID_PLAN.md §5). The liquid starts at r = 37.4 cm: its housing touches the back of the SiPM wall.",
+             "(liquid/LIQUID_PLAN.md §5). " + moved,
         anchors=dict(fill=(rc + LD / 2 + AC, 0, -span / 2 + 40)))
-    p = PMT[inch]
-    tend = LW / 2 + AC + p["Lg"] + p["Lb"]
     grp(f"pmts_{cfg}", f"{inch}″ PMTs with bases", "calo", ["pmt2" if inch == 2 else "pmt3", "hv_pmt"], "arm", pm,
         src="data", layer=2, clash=True, only=[cfg],
         dims=f"{2 * nb} per arm, Ø {2 * p['rb']:.0f} mm, {p['Lg'] + p['Lb']:.0f} mm long with the base (typical {inch}″ class)",
-        note=f"The PMTs stick out {(p['Lg'] + p['Lb']) / 10:.0f} cm at both ends: with them an arm is {2 * tend / 10:.0f} cm wide.",
+        note=f"The PMTs stick out {(p['Lg'] + p['Lb']) / 10:.0f} cm at both ends: with them an arm is {2 * tend / 10:.0f} cm wide. "
+             f"They pass {NF.MARGIN:.0f} mm outside the frame's corner posts, so each is sealed against light at its own window "
+             "(black sleeve or tape) instead of inside the housing.",
         anchors=dict(sig_l=(rc, -tend, 0), sig_r=(rc, tend, 0)))
     hz = span + 40
     grp(f"housing_{cfg}", "Light-tight housing", "calo", ["housing"], "arm",
-        [box((rc, 0, 0), (LD + 2 * AC + 30, 2 * tend + 40, hz), m="housing")],
+        [box((rc, 0, 0), (LD + 2 * AC + 30, LW + 2 * AC + 30, hz), m="housing")],
         src="guess", layer=2, clash=True, only=[cfg],
-        dims=f"one box per arm, ~{(LD + 2 * AC + 30) / 10:.0f} × {(2 * tend + 40) / 10:.0f} × {hz / 10:.0f} cm (guess)",
-        note="It also carries the PMTs, so that no PMT hangs on a glued acrylic joint.")
-    grp(f"frames_{cfg}", "Arm frame for the liquid", "mech", ["frames"], "arm", [
-        box((rc + LD / 2 + AC + 40, sg * (tend - 60), 0), (40, 40, hz + 120), m="profile") for sg in (-1, 1)] + [
-        box((rc + LD / 2 + AC + 40, 0, sz * (hz / 2 + 40)), (40, 2 * tend - 80, 40), m="profile") for sz in (-1, 1)],
+        dims=f"one box per arm around the bars, ~{(LD + 2 * AC + 30) / 10:.0f} × {(LW + 2 * AC + 30) / 10:.0f} × {hz / 10:.0f} cm (guess)",
+        note="Around the bars only: a box that also enclosed the PMTs would hit the frame's corner posts. The PMTs are held by the "
+             "holder behind (the next part), so that no PMT hangs on a glued acrylic joint.")
+    # holder (mechanics/stand_reuse.py liquid_holder): 30 x 30 profile, two rails along the beam behind the housing at the
+    # PMT positions, two cross bars at the frame's end squares spanning the face, four stand-offs to the corner posts
+    HP = 30.0
+    r_rail = rback + 15 + HP / 2
+    zc_bar = NF.HOLDER_Z          # between the trestles: at the ends of the posts the trestles carry the frame (cosmic position)
+    hold = [box((r_rail, sg * (tend - 80), 0), (HP, HP, 2 * zc_bar + HP), m="profile") for sg in (-1, 1)]
+    hold += [box((r_rail, 0, sz * zc_bar), (HP, NF.CUBE_S + 2 * HP, HP), m="profile") for sz in (-1, 1)]
+    Ls = r_rail - HP / 2 - NF.CUBE_S / 2
+    hold += [box((NF.CUBE_S / 2 + Ls / 2, sg * (NF.CUBE_S / 2 - NF.CUBE_P / 2), sz * zc_bar), (Ls, HP, HP), m="profile")
+             for sg in (-1, 1) for sz in (-1, 1)]
+    grp(f"stand_hold_{cfg}", "Holder for the liquid (30 × 30 profile)", "mech", ["frames"], "arm", hold,
         src="guess", layer=2, only=[cfg], support=True, sys="stand",
-        dims="40 × 40 mm aluminium profiles behind the housing (guess); carries ~33 kg of liquid and acrylic + the PMTs",
-        note="Each arm then weighs 40–45 kg, about 2.5 times the n_TOF arm (test_items.py frames).")
+        dims=f"2 rails along the beam {r_rail / 10:.0f} cm from the beam, 2 cross bars at ±{zc_bar / 10:.0f} cm along the beam, "
+             "4 stand-offs to the corner posts; 30 × 30 Bosch profile as the n_TOF liquid-cell holders (mechanics/stand_reuse.py)",
+        note="Bolted to the outside of the n_TOF frame's face; it moves with the arm between the side and the top/bottom slots. "
+             "Each arm then weighs 40–45 kg, about 2.5 times the n_TOF arm (test_items.py frames).")
 
-# ------------------------------------------------------------------------------------------------- the small plastics
 # test_items.py "plast": 2 per arm, 20 x 30 x 2 cm PVT with light guides; Geant4 (sim2arm events3d.py): r 414-434 mm,
-# 197 mm across, 300 mm along the beam, 3 mm gap; the PMT at the outer end (Detector view).
-P0 = 414.0
+# 197 mm across, 300 mm along the beam, 3 mm gap; the PMT at the outer end (Detector view). With the n_TOF frame as the
+# stand their PMTs also run past the corner posts: the plastics move out until the PMTs pass outside (ntof_frame).
+P0 = max(414.0, NF.start_outside_posts(10.0, 29.0))
 pl, pp = [], []
 for sg in (-1, 1):
     tc = sg * (1.5 + 98.5)
@@ -259,48 +289,47 @@ grp("pmts_plast", "2″ PMTs with bases", "calo", ["pmt2", "hv_pmt"], "arm", pp,
     dims="1 per plastic, Ø 58 mm, 205 mm long with the base (typical 2″ class)",
     anchors=dict(sig_l=(P0 + 10, -520, 0), sig_r=(P0 + 10, 520, 0)))
 
-# ------------------------------------------------------------------------------------------------- the stand (a concept)
-# test_items.py "stand": arms at +-204 mm, rolls 90 deg about the beam, every support >= 27 cm from the target, a rotation
-# lock and a lifting point. Nobody has designed it; this is one way to do it, sized to clear the widest arm (the liquid
-# with 3" PMTs): two rings around the beam on rollers, rails between the rings carrying the arms.
-RING_Z, RING_RI, RING_RO = 470.0, 690.0, 750.0
-roll = [tube((0, 0, sz * RING_Z), RING_RI, RING_RO, 50, 2, m="profile") for sz in (-1, 1)]
-BACK_R, BACK_T, POST_T, POST_Z = 565.0, 460.0, 330.0, 345.0   # behind the liquid frames (r ≤ 524), outside the wall (|t|, |z| ≤ 310)
-
-
-def arm_xy(ang, r_, t_):
-    a = math.radians(ang)
-    return r_ * math.cos(a) - t_ * math.sin(a), r_ * math.sin(a) + t_ * math.cos(a)
-
-
-for ang in (0, 180):    # behind each arm: a back frame of rails tied to both rings, and four posts down to the chamber
-    bx, by = arm_xy(ang, BACK_R, 0)
-    for sg in (-1, 1):
-        x, y = arm_xy(ang, BACK_R, sg * BACK_T)
-        roll.append(box((x, y, 0), (40, 40, 2 * RING_Z + 50), m="profile"))
-    for sz in (-1, 1):
-        roll.append(box((bx, by, sz * RING_Z), (40 if ang % 180 == 0 else 2 * BACK_T + 40, 2 * BACK_T + 40 if ang % 180 == 0 else 40, 40), m="profile"))
-        for sg in (-1, 1):
-            r_mid = (R0 + 50 + BACK_R) / 2
-            x, y = arm_xy(ang, r_mid, sg * POST_T)
-            L = BACK_R - R0 - 50
-            roll.append(box((x, y, sz * POST_Z), (L, 30, 30), m="profile"))
-            x2, y2 = arm_xy(ang, R0 + 50, sg * (POST_T - 40))
-            roll.append(box((x2, y2, sz * (POST_Z - 50)), (16, 110, 130), m="metal"))
-grp("stand_roll", "Two-arm stand: rolling part", "mech", ["stand"], "roll", roll, src="guess", support=True,
-    dims=f"two rings Ø {2 * RING_RO / 10:.0f} cm at ±{RING_Z / 10:.0f} cm from the target; per arm a back frame of 40 × 40 mm rails at {BACK_R / 10:.0f} cm "
-         f"and four posts down to the chamber (concept)",
-    note="A concept only, to see the space it needs: the arms on rails between two rings that roll on four rollers, "
-         "turned by hand by 90° between the beam position and the cosmic position, with a lock in each.")
-base = [box((sx * 520, FLOOR + 30, 0), (60, 60, 2 * RING_Z + 260), m="profile") for sx in (-1, 1)]
-base += [box((0, FLOOR + 30, sz * (RING_Z + 60)), (1100, 60, 60), m="profile") for sz in (-1, 1)]
-yr = -math.sqrt((RING_RO + 45) ** 2 - 330 ** 2)
+# ------------------------------------------------------------------------------------------------- the stand
+# The n_TOF arm frame on its side, on two new trestles (Dylan, 7 Dec 2026; mechanics/STAND_REUSE.md, mechanics/stand_reuse.py).
+# The frame is an aluminium profile box with four arm slots around the beam; its size is in mechanics/ntof_frame.py,
+# ESTIMATED from the photos of 2-22 Jul 2026 until its CAD arrives. It stays fixed: the arms are remounted from the side
+# slots (beam days) to the top and bottom slots (cosmic nights).
+S, P, L = NF.CUBE_S, NF.CUBE_P, NF.CUBE_L
+h = S / 2 - P / 2
+cube = [box((sx * h, sy * h, 0), (P, P, L), m="profile") for sx in (-1, 1) for sy in (-1, 1)]
+for sz in (-1, 1):
+    z = sz * (L / 2 - P / 2)
+    cube += [box((0, sy * h, z), (S - 2 * P, P, P), m="profile") for sy in (-1, 1)]
+    cube += [box((sx * h, 0, z), (P, S - 2 * P, P), m="profile") for sx in (-1, 1)]
+grp("stand_frame", "n_TOF arm frame, on its side", "mech", ["stand"], "lab", cube, src="photo" if not NF.MEASURED else "spec",
+    clash=True, support=True,
+    dims=f"{S / 10:.0f} × {S / 10:.0f} × {L / 10:.0f} cm, {P:.0f} mm profile "
+         f"({'measured' if NF.MEASURED else 'ESTIMATED from photos, 78–86 cm; CAD asked from Pierfrancesco'})",
+    note="The frame that held the four arms around the vertical n_TOF beam. On its side the beam is horizontal and its four "
+         "slots are left, right, above and below the target. The arms sit in the side slots for the beam days and are "
+         "remounted in the top and bottom slots for the cosmic nights. The black brackets hold each chamber and wall in "
+         "its slot, as at n_TOF.", label="n_TOF frame", lpos=(0, S / 2 + 120, -L / 2))
+BP, BW = NF.BASE_P, NF.BASE_W
+y_top, y_floor = -S / 2 - BP / 2, FLOOR + 40 + BP / 2
+zt, Lleg, ym = L / 2 - P / 2, (-S / 2 - BP) - (FLOOR + 40 + BP), ((-S / 2 - BP / 2) + (FLOOR + 40 + BP / 2)) / 2
+base = []
+for sz in (-1, 1):
+    base += [box((0, y_top, sz * zt), (BW, BP, BP), m="profile"), box((0, y_floor, sz * zt), (BW, BP, BP), m="profile")]
+    for sx in (-1, 1):
+        base.append(box((sx * (BW / 2 - BP / 2), ym, sz * zt), (BP, Lleg, BP), m="profile"))
+        lb, ang = math.hypot(Lleg, BW / 2 - 2 * BP), math.degrees(math.atan2(BW / 2 - 2 * BP, Lleg))
+        base.append(box((sx * (BW / 4 - BP / 2), ym, sz * zt), (BP, lb, BP), m="profile", rot=[0, 0, sx * ang]))
+        base.append(box((sx * (BW / 2 - BP / 2), FLOOR + 20, sz * zt), (60, 40, 60), m="dark"))
+Lf = 2 * zt - BP
 for sx in (-1, 1):
-    for sz in (-1, 1):
-        base.append(box((sx * 330, (FLOOR + 60 + yr - 45) / 2, sz * RING_Z), (50, yr - 45 - FLOOR - 60, 50), m="profile"))
-        base.append(cyl((sx * 330, yr, sz * RING_Z), 45, 60, 2, m="dark"))
-grp("stand_base", "Two-arm stand: base and rollers", "mech", ["stand", "survey"], "lab", base, src="guess", support=True,
-    dims="~1.1 × 1.2 m on the floor (concept)", note="The fixed part: a floor frame, four posts and the rollers.",
+    base.append(box((sx * (BW / 2 - BP / 2), y_floor, 0), (BP, BP, Lf), m="profile"))
+    base.append(box((sx * (BW / 2 - BP / 2), ym, 0), (BP, math.hypot(Lleg, Lf), BP), m="profile",
+                    rot=[math.degrees(math.atan2(Lf, Lleg)), 0, 0]))
+grp("stand_base", "Two trestles under the frame", "mech", ["stand", "survey"], "lab", base, src="guess", clash=True, support=True,
+    dims=f"two A-frames of {BP:.0f} × {BP:.0f} profile, {BW / 10:.0f} cm wide, under the frame's end squares; floor rails and a "
+         f"diagonal on each side; levelling feet; beam at {BEAM_H / 1000:.1f} m",
+    note="New, ~€1.3k with the fixings (mechanics/STAND_REUSE.md §4). The space under the frame stays open: in the cosmic "
+         "position the bottom arm hangs below the frame, between the trestles. A full rectangular base clashed with it.",
     label="Stand")
 
 # ------------------------------------------------------------------------------------------------- target and beam line
@@ -327,7 +356,7 @@ grp("pipe_stand", "Beam-pipe support, moved upstream", "target", ["pipe_stand"],
     box((0, -45, -760), (110, 30, 70), m="metal"), box((0, FLOOR + 6, -760), (300, 12, 300), m="metal")],
     src="guess", clash=True, support=True, dims="a column to the pipe 76 cm upstream of the target (guess)",
     note="On the photographed line the pipe's floor stand goes through the lower arm; it must sit ≥ 27 cm upstream "
-         "(≥ ~50 cm with liquid bars). Here at 76 cm, just outside the stand's ring and base.")
+         "(≥ ~50 cm with liquid bars). Here at 76 cm, upstream of the frame and its trestles.")
 grp("fastvalve", "Fast-closing valve + vacuum sensor", "target", ["fastvalve"], "lab", [
     box((0, 0, -1500), (120, 170, 90), m="metal"), cyl((0, 140, -1500), 35, 110, 1, m="dark")], src="guess", clash=True,
     dims="position and size unknown (guess)", note="The 300 µm target wall is the vacuum wall and the beam stop.")
@@ -336,7 +365,7 @@ grp("fastvalve", "Fast-closing valve + vacuum sensor", "target", ["fastvalve"], 
 grp("gmon", "γ-yield monitor (BaF₂ + PMT)", "target", ["gmon", "gmon_daq"], "lab", [
     cyl((0, 0, 210), 25.4, 20, 2, m="crystal"), cyl((0, 0, 290), 28, 140, 2, m="dark")], src="guess", clash=True,
     dims="BaF₂ 2 cm thick (Ø 5 cm guess), 20 cm downstream on the beam axis (place guess)",
-    note="Normalises every pair rate. It must stay in place when the stand rolls, so it is fixed to the floor, not to the arms.",
+    note="Normalises every pair rate. It must stay in place when the arms are moved, so it is fixed to the floor, not to the arms.",
     anchors=dict(sig=(0, 0, 360)), label="γ monitor", lpos=(0, 150, 330))
 grp("gmon_mount", "Mount for the γ monitor", "target", ["gmon_mount"], "lab", [
     cyl((0, 0, 560), 15, 400, 2, m="profile"), box((0, (FLOOR + 6) / 2 - 10, 760), (40, -FLOOR - 30, 40), m="profile"),
@@ -634,19 +663,20 @@ grp("lnl_socket", "LNL network socket", "daq", ["eth"], "lab", [
     dims="a wall or floor socket near the desk (guess)", note="How a PC is registered on the LNL network is to be asked.",
     anchors=dict(p=(DKX + 820, FLOOR + 300, DKZ + 400)))
 
-# The trays: a retention tray under each arm (test_items.py trays). In the beam position the arms are side by side, so
-# the tray sits on the floor under each; in the cosmic position the lower arm drips straight onto the target.
+# The trays: a retention tray under each arm (test_items.py trays), on the floor between the two trestles. In the beam
+# position each arm stands over one; in the cosmic position the lower arm drips straight onto the target.
 grp("trays", "Retention trays under the arms", "calo", ["trays", "spill"], "lab",
-    [box((sx * 650, FLOOR + 40, 0), (600, 80, 1000), m="tray") for sx in (-1, 1)], src="guess", only=LIQ, clash=True, sys="stand",
-    dims="2 × ~60 × 100 × 8 cm, 24 L each (guess)", note="A leak would drip onto the target, the lower arm and the electronics.")
+    [box((sx * 275, FLOOR + 60, 0), (520, 100, 660), m="tray") for sx in (-1, 1)], src="guess", only=LIQ, clash=True, sys="stand",
+    dims="2 × ~52 × 66 × 10 cm, ~34 L each, on the floor between the trestles (guess)",
+    note="A leak would drip onto the target, the lower arm and the electronics.")
 
 # ------------------------------------------------------------------------------------------------- scale
 grp("person", "A person, 1.75 m", "log", [], "lab", [dict(k="person", c=[-900, FLOOR, 1500], h=1750)], src="data", sys="scale",
     dims="for scale", note="Standing 1.5 m downstream of the target.")
 
 # ------------------------------------------------------------------------------------------------- cables and gas lines
-# A route goes from a lab point or an anchor to another, through lab way-points; the page redraws it when the stand
-# rolls. Radius from the number of cables (LEMO 00 ~3 mm, SHV ~5 mm, the FEU cables flat, ~10 mm per pair, guess).
+# A route goes from a lab point or an anchor to another, through lab way-points; the page redraws it when the arms move
+# between the positions. Radius from the number of cables (LEMO 00 ~3 mm, SHV ~5 mm, the FEU cables flat, ~10 mm per pair, guess).
 
 
 def route(id, name, sec, items, a, b, via, rad, *, m="cable", only=None, note="", dims="", sys=("racks", "det")):
@@ -662,7 +692,7 @@ for arm in ("A", "B"):
     route(f"lemo_{arm}", f"LEMO 16 ns cables to arm {arm}", "cab", ["lemo16", "lemo5", "bnc_lemo", "mcx"],
           ("lab", "rack", "top"), ("arm", arm, "walls", "sig_dn"), [(1100, TRAY_Y, 0), (0, TRAY_Y + 150, 520)], 9,
           dims="half of the detector-to-rack LEMO cables (3.2 m each)",
-          note="Every cable length assumes the rack within ~3 m of the stand. The arms roll, so the bundle needs slack.")
+          note="Every cable length assumes the rack within ~3 m of the stand. The arms move between the side and the top/bottom slots, so the bundle needs slack.")
     route(f"shv_{arm}", f"SHV cables to arm {arm}", "power", ["shv_mm", "shv_pmt", "wall_bias_cab"],
           ("lab", "rack", "front"), ("arm", arm, "mm", "hv"), [(1100, TRAY_Y - 100, -100), (0, TRAY_Y + 100, 480)], 6)
     route(f"feu_{arm}", f"FEU ↔ M1 cables, arm {arm}", "dream", ["feu_cab"],
@@ -677,7 +707,7 @@ route("gas_feed", "Gas from the bottle to the flow controller", "gas", ["gas_tub
       note="6 mm low-permeation tube from the regulator of the bottle in use. To change a bottle, this end moves to the other regulator.")
 route("gasin_A", "Gas supply to chamber A", "gas", ["gas_tube"], ("lab", "gas_relief", "tee"), ("arm", "A", "gas_chin", "end"),
       [(FX + 150, TY + 40, SZ + 200), (TX + 450, FLOOR + 300, -500), (-900, -300, -450), (-500, 500, -300)], 4, m="gas", sys="gas",
-      note="From the relief bubbler's tee on the table to chamber A's inlet valve. The tube leaves slack at the stand, which rolls.")
+      note="From the relief bubbler's tee on the table to chamber A's inlet valve. The tube leaves slack at the stand: the arm moves between slots.")
 route("gas_relief_ex", "Relief bubbler outlet to the exhaust", "gas", ["gas_tube"], ("lab", "gas_relief", "out"), ("lab", "gas_vent", "vent"),
       [(LX, TY + 600, LZ - 100)], 3, m="gasret", sys="gas",
       note="Carries gas only when the relief opens; it joins the exhaust to the vent.")

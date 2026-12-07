@@ -1,7 +1,8 @@
 # The LNL two-arm stand from the n_TOF frame
 
 *7 December 2026. A concept, not a design. The n_TOF frame is drawn from photos, because its CAD is missing
-(`CAD_INVENTORY.md` §3). Numbers marked ESTIMATE change once the frame is measured. Script: `stand_reuse.py`.*
+(`CAD_INVENTORY.md` §3). Numbers marked ESTIMATE change once the frame is measured. Script: `stand_reuse.py`. The frame's
+size: `ntof_frame.py`, read by the script, the 3D model of the page and the item list.*
 
 ## 1. The idea
 
@@ -66,8 +67,14 @@ the liquid out by 2 cm costs roughly 13 % of the pairs, and by 5 cm roughly 30 %
 
 For this reason we enlarge the face as we move it out, so that it covers the same angle from the target. For a 0.8 m
 frame the face becomes 58 × 58 cm instead of 55 × 55 cm. This takes 2.7 L more liquid per arm, so 54 L for two arms,
-which the 70 L of JUNO liquid covers. The PMTs, the acrylic and the housing do not change. This should be checked in
-sim2arm (`leg_layout.py`) once the frame size is known.
+which the 70 L of JUNO liquid covers. The PMTs and the acrylic do not change. The housing now encloses the bars only,
+since a box around the PMTs would hit the posts. Each PMT is sealed against light at its own window instead. This should
+be checked in sim2arm (`leg_layout.py`) once the frame size is known.
+
+The 3″ PMTs of the 3-bar build are wider (base radius 41 mm against 29 mm). For a 0.8 m frame that build starts at
+40.6 cm with a 60 × 60 cm face, 28.8 L per arm. The liquid then becomes tight. With 2 bars per arm, the two arms, the
+risers and an extra prototype bar take about 68 L of the 70 L (`planning/test_items.py`, item "liquid"). With 3 bars it
+is about 63 L.
 
 Other fixes exist, but they cost more: a 90° light guide that turns each PMT outwards before the post, or new corner
 posts further out.
@@ -79,10 +86,12 @@ The cube itself is reused. We build only:
 1. **A base: two A-frame trestles of 45 × 45 profile**, one under each end square of the frame, joined at the floor and
    braced on each side. It puts the beam at 1.2 m. The space under the frame stays open. This matters in the cosmic
    position: the bottom arm, with its liquid and PMTs, hangs below the frame between the trestles. A first version with
-   a full rectangular base clashed with that arm. The trestles are 1.2 m wide, so that the PMTs of the bottom arm
-   (out to ±0.5 m) pass inside the legs.
+   a full rectangular base clashed with that arm. The trestles are 1.3 m wide, so that the PMTs of the bottom arm
+   (out to ±0.56 m with 3″ PMTs) pass inside the legs.
 2. **A holder per liquid arm, of 30 × 30 profile**, as the n_TOF liquid-cell holders: two rails along the beam behind
-   the housing, two cross bars that span the frame's face, and four short stand-offs to the corner posts. A 30 × 30
+   the housing, two cross bars that span the frame's face, and four short stand-offs to the corner posts. The cross
+   bars and the stand-offs sit 33 cm upstream and downstream of the target, inside the trestles. At the ends of the
+   posts the trestles carry the frame, and in the cosmic position the bottom arm's holder would land on them. A 30 × 30
    rail sags roughly 1 mm under its 22 kg (hand estimate). This is fine for a calorimeter, and 45 × 45 is the fallback.
 
 The clash check (`stand_reuse.py`, on the real solids) finds no overlap between the frame, the module, the wall, the
@@ -94,13 +103,13 @@ feet and the plates are not in that offer, so they are guesses.
 
 | part | members | CHF | source |
 |---|---|---|---|
-| Trestles: rails, legs, braces, floor rails, side diagonals (45 × 45) | 16, 14 m | ~480 | guess (CHF 30/m) |
-| Liquid holders, two arms (30 × 30) | 16, 7.7 m | ~160 | OC26-0450 |
+| Trestles: rails, legs, braces, floor rails, side diagonals (45 × 45) | 16, 15 m | ~500 | guess (CHF 30/m) |
+| Liquid holders, two arms (30 × 30) | 16, 7.0 m | ~150 | OC26-0450 |
 | Brackets 30 × 30, fixing brackets | | ~180 | OC26-0450 |
 | Brackets 45 × 45 | | ~290 | guess |
 | Feet, Al plates (frame to base, slot adapters) | | ~340 | guess |
 | Packing and delivery | | 67 | OC26-0450 |
-| **Total** | | **~1,510 (~€1,620)** | `out/stand_reuse_bom.csv` |
+| **Total** | | **~1,520 (~€1,630)** | `out/stand_reuse_bom.csv` |
 
 In `planning/test_items.py` this becomes €1.3k for the stand (€0.8–3k) and €200 per liquid holder (€150–600). The
 high end covers building a new profile frame with machined chamber brackets, in case the n_TOF frame cannot come. Even
@@ -117,7 +126,13 @@ the profile.
 - **Material near the target.** The frame's corner posts run along the beam at ~54 cm from it, between the arms and
   outside their acceptance. The end squares are ≥ 36 cm upstream and downstream. Both respect the "every support ≥ 27 cm
   from the target" rule. They still go into the Geant4 geometry (task R3).
-- **The 3D model.** `planning/model3d.py` still draws the ring concept. It should switch to this one.
+- **The 3D model.** Since 7 Dec `planning/model3d.py` draws this concept: the frame and the trestles are fixed parts,
+  and the page's "Cosmic position" turns the arms by 90°, which stands for remounting them in the top and bottom
+  slots. Its clearance check finds every arm part at least 5 mm from the frame and the trestles in both positions, for
+  all three set-ups. The closest parts are the PMTs passing the corner posts (5–8 mm, the margin we chose) and the
+  housing of the bottom 3-bar arm above a trestle rail (8 mm).
+- **The plastics.** In the small-plastics set-up the plastics' PMTs also run past the corner posts. The plastics
+  therefore start at 42.4 cm instead of 41.4 cm.
 
 ## 6. What would settle it
 
@@ -134,6 +149,7 @@ the profile.
 ```
 
 It needs CadQuery (`python3 -m venv ~/.venvs/cq && ~/.venvs/cq/bin/pip install cadquery`) and the CAD in
-`$WORK_DATA/lnl_x17/cad` (from EOS `/eos/experiment/ntof/data/x17/cad`). The frame size is `CUBE_S` at the top of the
-script. It writes the clash table and the parts list to the terminal, `out/stand_reuse_bom.csv`, the figures, and the
+`$WORK_DATA/lnl_x17/cad` (from EOS `/eos/experiment/ntof/data/x17/cad`). The frame size is in `ntof_frame.py`. Set
+`MEASURED = True` there once the numbers come from the CAD or a tape measure, then rerun this script,
+`planning/test_items.py`, `planning/model3d.py` and `site/build_page.py`. It writes the clash table and the parts list to the terminal, `out/stand_reuse_bom.csv`, the figures, and the
 two STEP files to `$WORK_DATA/lnl_x17/cad/concepts/`. Copy those to EOS by hand.

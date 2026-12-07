@@ -218,6 +218,13 @@ the SiPM wall (R ≈ 35 cm) and 1.19 for 75 cm, so 55 × 55 cm is enough there. 
 the same cone needs about 80 cm. **We therefore put the liquid right behind the SiPM wall, where the small plastics are
 now.** The small plastics are then not needed for the energy. Their eight 2" PMTs become free for the liquid.
 
+**Update, 7 Dec 2026.** The arms now go in the n_TOF frame, turned on its side (`mechanics/STAND_REUSE.md`). The PMTs
+at the ends of the bars run past the frame's corner posts. For this reason the liquid starts 2 to 3 cm further out than
+"right behind the wall", and its face grows to cover the same angle. For a 0.8 m frame (an estimate from photos) the
+face is 58 × 58 cm with 2" PMTs (26.9 L per arm) and 60 × 60 cm with 3" PMTs (28.8 L per arm). With 2 bars per arm and
+a prototype bar this takes about 68 L of the 70 L. The tables below still use 55 cm, and the relative days should not
+change much, since the angle is kept.
+
 All the builds below have a 55 × 55 cm face per arm. They differ in the depth, in the number of bars and in the PMTs.
 A bar has clear acrylic walls, an air gap and a wrap, and a PMT on the acrylic end window at each end
 (`toy/builds.py`, `out/liquid_builds.csv`). The days are relative to 10 pe/MeV at full depth, two arms. Figure 3 shows

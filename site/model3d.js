@@ -3,8 +3,8 @@
    SECCOL, per, eur, esc, cssv, dvItemHTML, sums, active.
    Frames: model3d.py lab (mm): x right looking downstream, y up, z along the beam. three.js (m): X = x, Y = y, Z = -z,
    so a camera on +Z looks downstream. Arm frame (r, t, z) -> (X, Y, Z) = (r, t, -z) inside the arm's group, which is
-   turned about the beam axis: arm B at 0, arm A at 180 degrees; the whole stand rolls by +90 degrees for the cosmics
-   (B on top). */
+   turned about the beam axis: arm B at 0, arm A at 180 degrees; for the cosmics both arms turn by +90 degrees (B on top),
+   which stands for remounting them in the top and bottom slots of the n_TOF frame (the frame itself is a fixed lab part). */
 import * as THREE from "three";
 import { OrbitControls } from "three/addons/controls/OrbitControls.js";
 import { CSS2DRenderer, CSS2DObject } from "three/addons/renderers/CSS2DRenderer.js";
@@ -226,6 +226,8 @@ function addSolids(g, parent, arm) {
     if (s.k === "person") { const p = personGroup(s); p.traverse(o => { if (o.isMesh) { o.userData = { gid: g.id, arm, mkey: "person" }; meshes.push(o); } }); holder.add(p); continue; }
     const geo = geomOf(s), mesh = new THREE.Mesh(geo, matOf(s, s.m, null, false));
     if (!geo.userData.abs) mesh.position.copy(V(s.c));
+    // optional rotation (degrees about the lab axes); three.js Z = -lab z, so the x and y angles change sign
+    if (s.rot) mesh.rotation.set(-s.rot[0] * Math.PI / 180, -s.rot[1] * Math.PI / 180, s.rot[2] * Math.PI / 180);
     mesh.userData = { gid: g.id, arm, mkey: s.m, solid: s };
     const op = (LOOK[s.m] || {}).o; mesh.castShadow = op == null || op > 0.5; mesh.receiveShadow = true;
     if (op != null && op < 0.3) mesh.renderOrder = 2;
@@ -483,8 +485,8 @@ function renderPanel() {
     <div class="m3secs">${secs.map(id => `<label><input type="checkbox" data-m3sec="${id}" ${hiddenSec.has(id) ? "" : "checked"}><i style="background:var(${SECCOL[id] || "--muted"})"></i>${esc(SEC[id].name)}</label>`).join("")}</div>
     <div class="dvgh"><span>Clearance, beam position (arms left and right)</span><span></span></div>${clearRows("beam")}
     <div class="dvgh"><span>Clearance, cosmic position (arms above and below)</span><span></span></div>${clearRows("cosmic")}
-    <p class="small muted" style="margin:4px 0 0">Checked between the arms with the rolling stand and the fixed parts (beam line, target, γ monitor and mounts,
-      pipe support, rack, gas, trays), on the boxes of the drawn solids. It is only as good as the guessed sizes and places.</p>
+    <p class="small muted" style="margin:4px 0 0">Checked between the arms (with their holders) and the fixed parts (the n_TOF frame and its trestles, beam line, target,
+      γ monitor and mounts, pipe support, rack, gas, trays), on the boxes of the drawn solids. It is only as good as the guessed sizes and places.</p>
     <div class="dvgh"><span>Not drawn</span><span>${cov.missing.length} items</span></div>
     <p class="small" style="margin:4px 0 0">${cov.missing.map(i => `<a href="#it-${i}" data-jump="${i}">${esc(ITEM[i].name)}</a>`).join(" · ") || "Nothing."}</p>`;
 }
@@ -516,7 +518,7 @@ function renderTop() {
   const T = document.getElementById("m3top"); if (!T) return;
   const seg = (name, cur, opts) => `<span class="seg" role="group" aria-label="${name}">${opts.map(([v, l, t]) => `<button data-m3${name}="${v}" aria-pressed="${String(v) === String(cur)}"${t ? ` title="${esc(t)}"` : ""}>${l}</button>`).join("")}</span>`;
   T.innerHTML = `<span class="lab small muted">Set-up</span>${cfgSeg()}
-    <span class="lab small muted">Stand</span>${seg("roll", rollTarget ? 1 : 0, [[0, "Beam position", "Arms left and right of the target (the beam days)"], [1, "Cosmic position", "Rolled by 90°: arms above and below (the cosmic nights)"]])}
+    <span class="lab small muted">Stand</span>${seg("roll", rollTarget ? 1 : 0, [[0, "Beam position", "Arms left and right of the target (the beam days)"], [1, "Cosmic position", "Arms remounted in the frame's top and bottom slots (the cosmic nights)"]])}
     <span class="lab small muted">Colour</span>${seg("col", colorBy, [["look", "Materials"], ["sec", "Section"], ["status", "Status"], ["src", "Size from"], ["cost", "€ and loans", "Bright parts still cost money (orange) or wait for a loan (violet)"]])}
     <span class="m3br"></span>
     <span class="lab small muted">Show only</span><span class="seg" role="group" aria-label="Show only">

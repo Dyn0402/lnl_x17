@@ -682,7 +682,7 @@ function drawView() {
   o.push(hot("mech", `<rect class="hl" x="${CX - 44 * SC}" y="${yB}" width="${88 * SC}" height="13" rx="4" fill="${col("mech")}" fill-opacity="0.18" stroke="${col("mech")}" stroke-width="1.4"/>`
     + [-1, 1].map(sd => `<rect x="${CX + sd * 36 * SC - 4}" y="${CY + 28 * SC}" width="8" height="${yB - CY - 28 * SC}" fill="${col("mech")}" fill-opacity="0.25"/>`
       + `<circle cx="${CX + sd * 38 * SC}" cy="${yB + 19}" r="6" fill="none" stroke="${col("mech")}" stroke-width="1.4"/>`).join("")
-    + `<text x="${CX}" y="${yB + 34}" text-anchor="middle" font-size="12.5" fill="${cssv("--ink-2")}">Two-arm stand, rolls by 90° · <tspan font-weight="650" fill="${cssv("--ink")}">${eur(secSums.mech.need)}</tspan></text>`));
+    + `<text x="${CX}" y="${yB + 34}" text-anchor="middle" font-size="12.5" fill="${cssv("--ink-2")}">Two-arm stand: the n_TOF frame on two trestles · <tspan font-weight="650" fill="${cssv("--ink")}">${eur(secSums.mech.need)}</tspan></text>`));
   for (const [side, nm] of [[-1, "A"], [1, "B"]]) {
     // Micromegas with the M1 cards at its ends
     o.push(hot("mm", R(side, G.mm0, G.mm0 + G.mmD, -G.mmU, G.mmU, fillA("mm", 0.3))

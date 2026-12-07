@@ -10,12 +10,12 @@
   {
    "id": "liq2",
    "name": "Liquid, 2 bars per arm",
-   "desc": "The plan of 4 Dec: a liquid calorimeter 55 × 55 × 8 cm behind each wall, in place of the small plastics, made of 2 acrylic bars per arm with a PMT at each end: 8 PMTs (2″), 48 L of liquid."
+   "desc": "The plan of 4 Dec: a liquid calorimeter 55 × 55 × 8 cm behind each wall (58–60 cm since the arms sit in the n_TOF frame, 7 Dec), in place of the small plastics, made of 2 acrylic bars per arm with a PMT at each end: 8 PMTs (2″), 54 L of liquid."
   },
   {
    "id": "liq3",
    "name": "Liquid, 3 bars per arm",
-   "desc": "The same calorimeter with 3 bars per arm and 3″ PMTs: 12 PMTs, 48 L of liquid. About twice the light (toy estimate)."
+   "desc": "The same calorimeter with 3 bars per arm and 3″ PMTs: 12 PMTs, 58 L of liquid. About twice the light (toy estimate)."
   }
  ],
  "default_config": "liq2",
@@ -1354,7 +1354,7 @@
    "name": "Liquid scintillator",
    "spec": "LAB-based, from the German JUNO group; 70 L exist",
    "unit": "litres",
-   "calc": "4 or 6 bars = 48.4 L, + ~5 L for risers and filling losses, + 7.9 L for the prototype bar when it is an extra bar (2 bars per arm)",
+   "calc": "two arms of 58 × 58 × 8 cm (2 bars, 2″ PMTs) = 53.8 L or 60 × 60 × 8 cm (3 bars, 3″ PMTs) = 57.6 L (n_TOF frame size estimated from photos), + ~5 L for risers and filling losses, + 9.0 L for the prototype bar when it is an extra bar (2 bars per arm). Was 48.4 L for 55 cm faces before the arms moved into the n_TOF frame (7 Dec).",
    "how": "have",
    "frm": "the n_TOF liquid (70 L, Pierfrancesco 26 Nov)",
    "org": "INFN LNL (Pierfrancesco)",
@@ -1367,22 +1367,22 @@
    "fb_basis": "",
    "need": "2027-02-15",
    "hw": "ls",
-   "note": "Enough on paper. Two doubts: 16–26 L sat in the n_TOF cans since July and should not be reused, and the June handling procedure names plain LAB with no fluor.",
+   "note": "Just enough on paper: 68 L of the 70 L with 2 bars per arm. Two doubts: 16–26 L sat in the n_TOF cans since July and should not be reused, and the June handling procedure names plain LAB with no fluor. Without that liquid the prototype bar would have to be one of the arm bars.",
    "ask": "Where is the liquid, how much never sat in a can, was it kept dark and under nitrogen, and is it LAB + PPO + bis-MSB or plain LAB?",
    "only": "",
    "per": {
     "plast": null,
     "liq2": {
-     "qty": 61,
-     "n": 61,
+     "qty": 68,
+     "n": 68,
      "eur": 0,
      "lo": 0,
      "hi": 0,
      "fallback": 0
     },
     "liq3": {
-     "qty": 53,
-     "n": 53,
+     "qty": 63,
+     "n": 63,
      "eur": 0,
      "lo": 0,
      "hi": 0,
@@ -1398,7 +1398,7 @@
    "name": "Fluors, only if the liquid is plain LAB",
    "spec": "PPO 2.5 g/L and bis-MSB 3 mg/L (JUNO recipe)",
    "unit": "PPO + bis-MSB",
-   "calc": "2.5 g/L × 61 L ≈ 150 g of PPO; 3 mg/L × 61 L ≈ 0.2 g of bis-MSB",
+   "calc": "2.5 g/L × 68 L ≈ 170 g of PPO; 3 mg/L × 68 L ≈ 0.2 g of bis-MSB",
    "how": "buy",
    "frm": "chemical supplier, or the German group",
    "org": "To buy",
@@ -1417,7 +1417,7 @@
    "per": {
     "plast": null,
     "liq2": {
-     "qty": "150 g + 0.2 g",
+     "qty": "170 g + 0.2 g",
      "n": 1,
      "eur": 0,
      "lo": 0,
@@ -1425,7 +1425,7 @@
      "fallback": 0
     },
     "liq3": {
-     "qty": "150 g + 0.2 g",
+     "qty": "170 g + 0.2 g",
      "n": 1,
      "eur": 0,
      "lo": 0,
@@ -1440,9 +1440,9 @@
    "id": "bars",
    "sec": "calo",
    "name": "Acrylic bars for the liquid",
-   "spec": "clear cast PMMA, polished, bonded; inside 27.5 × 55 × 8 cm (2 per arm) or 18.3 × 55 × 8 cm (3 per arm); PMT window at each end, riser and fill port",
+   "spec": "clear cast PMMA, polished, bonded; inside 29.0 × 58 × 8 cm (2 per arm) or 20.0 × 60 × 8 cm (3 per arm); PMT window at each end, riser and fill port",
    "unit": "bars",
-   "calc": "bars per arm × 2 arms; 55 × 55 × 8 cm of liquid per arm",
+   "calc": "bars per arm × 2 arms; 58 × 58 × 8 cm (2 bars) or 60 × 60 × 8 cm (3 bars) of liquid per arm (n_TOF frame size estimated from photos): the planned 55 × 55 cm, moved out so that the PMTs pass the n_TOF frame's corner posts and enlarged to keep the same angle (mechanics/STAND_REUSE.md §3)",
    "how": "make",
    "frm": "LNL workshop or a plastics supplier",
    "org": "INFN LNL (Pierfrancesco)",
@@ -1486,7 +1486,7 @@
    "name": "Wrap for the bars",
    "spec": "Tyvek or ESR reflector outside an air gap, then black film",
    "unit": "m²",
-   "calc": "the outer area of the bars, plus the prototype bar",
+   "calc": "the outer area of the bars (58 or 60 cm faces), plus the prototype bar with 2 bars per arm",
    "how": "buy",
    "frm": "to order",
    "org": "To buy",
@@ -1505,19 +1505,19 @@
    "per": {
     "plast": null,
     "liq2": {
-     "qty": 2.1,
-     "n": 2.1,
-     "eur": 315,
-     "lo": 130,
-     "hi": 630,
+     "qty": 2.3,
+     "n": 2.3,
+     "eur": 345,
+     "lo": 140,
+     "hi": 690,
      "fallback": 0
     },
     "liq3": {
-     "qty": 1.9,
-     "n": 1.9,
-     "eur": 285,
-     "lo": 115,
-     "hi": 570,
+     "qty": 2.2,
+     "n": 2.2,
+     "eur": 330,
+     "lo": 130,
+     "hi": 660,
      "fallback": 0
     }
    },
@@ -1528,7 +1528,7 @@
    "id": "housing",
    "sec": "calo",
    "name": "Light-tight housing for the bars and PMTs",
-   "spec": "one box per arm; the PMTs stick out 15–20 cm at both ends",
+   "spec": "one box per arm around the bars; the PMTs stay outside it, sealed at their windows",
    "unit": "boxes",
    "calc": "1 per arm × 2",
    "how": "make",
@@ -1543,7 +1543,7 @@
    "fb_basis": "",
    "need": "2027-04-01",
    "hw": "ls",
-   "note": "It also carries the PMTs, so that no PMT hangs on a glued acrylic joint.",
+   "note": "The PMTs stick out 20–25 cm at both ends and pass just outside the n_TOF frame's corner posts, so a box around them would hit the posts. The liquid holder carries the PMTs, so that no PMT hangs on a glued acrylic joint.",
    "ask": "",
    "only": "",
    "per": {
@@ -1709,7 +1709,7 @@
    "id": "trays",
    "sec": "calo",
    "name": "Retention trays",
-   "spec": "sized for one arm's 24 L",
+   "spec": "sized for one arm's 27–29 L, on the floor between the trestles",
    "unit": "trays",
    "calc": "1 under each arm + 1 for the bench",
    "how": "buy",
@@ -3991,7 +3991,7 @@
    "fb_basis": "",
    "need": "2027-05-17",
    "hw": "stand",
-   "note": "The liquid sits just outside the frame: its PMTs must pass outside the frame's corner posts, so the liquid starts 1–5 cm further out than planned and its face grows to keep the same angle (58 × 58 cm for a 0.8 m frame, +3 L per arm). Each arm weighs 40–45 kg; in the cosmic week one is overhead.",
+   "note": "The liquid sits just outside the frame: its PMTs must pass outside the frame's corner posts, so the liquid starts 1–5 cm further out than planned and its face grows to keep the same angle (58 × 58 cm with 2″ PMTs, 60 × 60 cm with 3″, for a 0.8 m frame; +3–5 L per arm). Each arm weighs 40–45 kg; in the cosmic week one is overhead.",
    "ask": "",
    "only": "",
    "per": {

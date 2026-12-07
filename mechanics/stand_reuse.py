@@ -23,6 +23,9 @@ import sys
 import cadquery as cq
 import numpy as np
 
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import ntof_frame as NF  # noqa: E402  (the frame's size: one place for this script and planning/model3d.py)
+
 HERE = os.path.dirname(os.path.abspath(__file__))
 OUT, FIG = os.path.join(HERE, "out"), os.path.join(HERE, "figures")
 CAD = os.path.join(os.environ.get("WORK_DATA", "/media/ucla/work"), "lnl_x17", "cad")
@@ -37,10 +40,8 @@ PMT2 = dict(r=26.0, rb=29.0, Lg=95.0, Lb=110.0)   # 2-inch PMT with base: model3
 N_BARS = 2                                        # baseline liq2: 2 bars along the beam, PMT at each end across the arm
 HOUSING_GAP = 15.0                                # housing front to acrylic, model3d.py
 
-# The n_TOF cube. ESTIMATES from the photos of 2-22 Jul 2026 (CAD_INVENTORY.md section 3): the outer square across
-# the beam is ~0.78-0.86 m (the SiPM walls, 62 cm wide at r = 31-35 cm, sit inside it), the profile ~40 mm, the length
-# along the beam taken equal to the width. Replace with the CAD or a tape measure.
-CUBE_S, CUBE_P, CUBE_L = 800.0, 40.0, 800.0
+# The n_TOF cube: mechanics/ntof_frame.py (ESTIMATES from the photos until the CAD or a tape measure replaces them)
+CUBE_S, CUBE_P, CUBE_L = NF.CUBE_S, NF.CUBE_P, NF.CUBE_L
 CUBE_S_RANGE = (780.0, 860.0)
 
 # Prices: New Ingenia offer OC26-0450, 22 Jun 2026, CHF, CERN conditions (Bosch Rexroth profile)
@@ -78,9 +79,8 @@ def mx17_module():
 
 
 def scaled_width(liq_r0):
-    """Liquid face (mm) that covers the same angle from the target as the planned 550 mm face at r = 374 mm,
-    rounded up to 5 mm."""
-    return math.ceil(LW * liq_r0 / 374.0 / 5.0) * 5.0
+    """Liquid face (mm) that covers the same angle from the target as the planned 550 mm face at r = 374 mm."""
+    return NF.liquid_face(liq_r0)
 
 
 def arm_parts(liq_r0, lw=LW):
@@ -129,10 +129,10 @@ def cube(S=CUBE_S, P=CUBE_P, L=CUBE_L):
 def base(S=CUBE_S, L=CUBE_L):
     """A new base of 45 x 45 profile: two A-frame trestles, one under each end square of the cube, joined by floor
     rails and one diagonal per side. The space under the cube stays free, because in the cosmic position the bottom
-    arm (liquid, PMTs, holder) hangs below the cube, between the trestles. 1200 mm wide, so that the PMTs of the
+    arm (liquid, PMTs, holder) hangs below the cube, between the trestles. NF.BASE_W wide, so that the PMTs of the
     bottom arm (out to |x| ~ 0.5 m) pass inside the legs. The beam axis ends at BEAM_H."""
     P, m = 45.0, []
-    W = 1200.0
+    W = NF.BASE_W
     y_top = -S / 2 - P / 2                    # the top rails carry the cube's end bars
     y_floor = -BEAM_H + 40 + P / 2            # 40 mm levelling feet
     zt = L / 2 - CUBE_P / 2                   # under the cube's end squares
@@ -158,20 +158,22 @@ def base(S=CUBE_S, L=CUBE_L):
 
 def liquid_holder(arm, S=CUBE_S):
     """Per liquid arm, 30 x 30 profile (as the n_TOF liquid-cell holders): two rails along the beam behind the
-    housing, bolted at both ends to two cross bars that span the cube's corner posts on that face, plus two
-    short stand-offs at each end. Arm frame, slot +x. The housing rests on the rails."""
+    housing, two cross bars spanning the frame's face, and four stand-offs to the corner posts. The cross bars and the
+    stand-offs sit at +-NF.HOLDER_Z along the beam, between the trestles: at the ends of its posts the frame rests on the
+    trestles, and in the cosmic position the bottom arm's holder must not land there. Arm frame, slot +x."""
     P, m = 30.0, []
     r_rail = arm["_rback"] + 15 + P / 2
-    L_rail = CUBE_L + 2 * P
+    zh = NF.HOLDER_Z
+    L_rail = 2 * zh + P
     for sg in (-1, 1):
         m.append(("holder rail", box(r_rail, sg * (arm["_tend"] - 80), 0, P, P, L_rail), L_rail, P))
     span = S + 2 * P
     for sz in (-1, 1):
-        m.append(("holder cross bar", box(r_rail, 0, sz * (CUBE_L / 2 + P / 2 + 5), P, span, P), span, P))
+        m.append(("holder cross bar", box(r_rail, 0, sz * zh, P, span, P), span, P))
         Ls = r_rail - P / 2 - S / 2
         if Ls > 5:
             for sg in (-1, 1):
-                m.append(("holder stand-off", box(S / 2 + Ls / 2, sg * (S / 2 - CUBE_P / 2), sz * (CUBE_L / 2 + P / 2 + 5), Ls, P, P), Ls, P))
+                m.append(("holder stand-off", box(S / 2 + Ls / 2, sg * (S / 2 - CUBE_P / 2), sz * zh, Ls, P, P), Ls, P))
     return m
 
 

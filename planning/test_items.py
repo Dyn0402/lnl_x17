@@ -27,6 +27,17 @@ from test_items_core import item, cable, cable_count, with_spares
 
 HERE = Path(__file__).resolve().parent
 OUT = HERE / "out"
+
+# The liquid's face follows the n_TOF frame the arms sit in (mechanics/ntof_frame.py, mechanics/STAND_REUSE.md section 3):
+# the liquid starts where its PMTs pass outside the frame's corner posts and its face keeps the angle of 55 cm at 37.4 cm.
+import sys  # noqa: E402
+sys.path.insert(0, str(HERE.parent / "mechanics"))
+import ntof_frame as NF  # noqa: E402
+LIQ_FACE = {2: NF.liquid_face(NF.liquid_start(80.0, 29.0)) / 10, 3: NF.liquid_face(NF.liquid_start(80.0, 41.0)) / 10}  # cm: 2" / 3" PMTs
+LIQ_L = {n: 2 * 8 * LIQ_FACE[n] ** 2 / 1000 for n in (2, 3)}             # litres in two arms, 8 cm deep
+LIQ_PROTO = LIQ_FACE[2] / 3 * LIQ_FACE[2] * 8 / 1000                     # a 3-bar-size prototype bar, extra in the 2-bar build
+LIQ_TOT = {2: round(LIQ_L[2] + 5 + LIQ_PROTO), 3: round(LIQ_L[3] + 5)}
+FRAME_NOTE = "" if NF.MEASURED else " (n_TOF frame size estimated from photos)"
 UPDATED = "2026-12-07"
 CHF = 1.07
 
@@ -41,10 +52,10 @@ CONFIGS = [
          desc="Two small plastic scintillators (20 × 30 × 2 cm) behind each SiPM wall, one PMT each: 4 PMTs. No liquid. "
               "This is the n_TOF arrangement and the fallback if the liquid calorimeter is not built."),
     dict(id="liq2", name="Liquid, 2 bars per arm",
-         desc="The plan of 4 Dec: a liquid calorimeter 55 × 55 × 8 cm behind each wall, in place of the small plastics, made of "
-              "2 acrylic bars per arm with a PMT at each end: 8 PMTs (2″), 48 L of liquid."),
+         desc="The plan of 4 Dec: a liquid calorimeter 55 × 55 × 8 cm behind each wall (58–60 cm since the arms sit in the n_TOF frame, 7 Dec), in place of the small plastics, made of "
+              f"2 acrylic bars per arm with a PMT at each end: 8 PMTs (2″), {LIQ_L[2]:.0f} L of liquid."),
     dict(id="liq3", name="Liquid, 3 bars per arm",
-         desc="The same calorimeter with 3 bars per arm and 3″ PMTs: 12 PMTs, 48 L of liquid. About twice the light (toy estimate)."),
+         desc=f"The same calorimeter with 3 bars per arm and 3″ PMTs: 12 PMTs, {LIQ_L[3]:.0f} L of liquid. About twice the light (toy estimate)."),
 ]
 DEFAULT_CONFIG = "liq2"
 K.CONFIG_IDS[:] = [c["id"] for c in CONFIGS]
@@ -179,26 +190,33 @@ item("pmt3", "calo", "3″ PMTs with bases and mu-metal", spec="R6091 or ET 9305
      basis="trigger_scint/costs.py PMT 3″ (model, no quote)", calc="3 bars × 2 ends × 2 arms = 12",
      note="About twice the light of the 2″ tubes (23 against 11 pe/MeV in the toy). The largest single cost of this set-up.",
      ask="Does anybody have 3″ tubes to lend? One is wanted for the prototype bench.")
-item("liquid", "calo", "Liquid scintillator", spec="LAB-based, from the German JUNO group; 70 L exist", qty={L2: 61, L3: 53}, unit="litres", how="have", org=LNL,
+item("liquid", "calo", "Liquid scintillator", spec="LAB-based, from the German JUNO group; 70 L exist", qty={L2: LIQ_TOT[2], L3: LIQ_TOT[3]}, unit="litres", how="have", org=LNL,
      frm="the n_TOF liquid (70 L, Pierfrancesco 26 Nov)", who="Pierfrancesco", state="to ask", need="2027-02-15", hw="ls",
-     calc="4 or 6 bars = 48.4 L, + ~5 L for risers and filling losses, + 7.9 L for the prototype bar when it is an extra bar (2 bars per arm)",
-     note="Enough on paper. Two doubts: 16–26 L sat in the n_TOF cans since July and should not be reused, and the June handling procedure names plain LAB with no fluor.",
+     calc=f"two arms of {LIQ_FACE[2]:.0f} × {LIQ_FACE[2]:.0f} × 8 cm (2 bars, 2″ PMTs) = {LIQ_L[2]:.1f} L or {LIQ_FACE[3]:.0f} × {LIQ_FACE[3]:.0f} × 8 cm "
+          f"(3 bars, 3″ PMTs) = {LIQ_L[3]:.1f} L{FRAME_NOTE}, + ~5 L for risers and filling losses, + {LIQ_PROTO:.1f} L for the prototype bar when it is an "
+          "extra bar (2 bars per arm). Was 48.4 L for 55 cm faces before the arms moved into the n_TOF frame (7 Dec).",
+     note=f"Just enough on paper: {LIQ_TOT[2]} L of the 70 L with 2 bars per arm. Two doubts: 16–26 L sat in the n_TOF cans since July and should not be reused, "
+          "and the June handling procedure names plain LAB with no fluor. Without that liquid the prototype bar would have to be one of the arm bars.",
      ask="Where is the liquid, how much never sat in a can, was it kept dark and under nitrogen, and is it LAB + PPO + bis-MSB or plain LAB?")
-item("fluor", "calo", "Fluors, only if the liquid is plain LAB", spec="PPO 2.5 g/L and bis-MSB 3 mg/L (JUNO recipe)", qty={L2: 1, L3: 1}, qty_txt="150 g + 0.2 g", unit="PPO + bis-MSB",
+item("fluor", "calo", "Fluors, only if the liquid is plain LAB", spec="PPO 2.5 g/L and bis-MSB 3 mg/L (JUNO recipe)", qty={L2: 1, L3: 1}, qty_txt=f"{2.5 * LIQ_TOT[2]:.0f} g + 0.2 g", unit="PPO + bis-MSB",
      how="buy", org=BUY, frm="chemical supplier, or the German group", who="Pierfrancesco", state="to decide", need="2027-04-01", hw="ls",
-     calc="2.5 g/L × 61 L ≈ 150 g of PPO; 3 mg/L × 61 L ≈ 0.2 g of bis-MSB", note="Plain LAB gives far less light. Not needed if the liquid already has its fluors.")
-item("bars", "calo", "Acrylic bars for the liquid", spec="clear cast PMMA, polished, bonded; inside 27.5 × 55 × 8 cm (2 per arm) or 18.3 × 55 × 8 cm (3 per arm); "
-     "PMT window at each end, riser and fill port", qty={L2: 4, L3: 6}, unit="bars", how="make", org=LNL, frm="LNL workshop or a plastics supplier", who="Pierfrancesco",
+     calc=f"2.5 g/L × {LIQ_TOT[2]} L ≈ {2.5 * LIQ_TOT[2]:.0f} g of PPO; 3 mg/L × {LIQ_TOT[2]} L ≈ 0.2 g of bis-MSB", note="Plain LAB gives far less light. Not needed if the liquid already has its fluors.")
+item("bars", "calo", "Acrylic bars for the liquid", spec=f"clear cast PMMA, polished, bonded; inside {LIQ_FACE[2] / 2:.1f} × {LIQ_FACE[2]:.0f} × 8 cm (2 per arm) or "
+     f"{LIQ_FACE[3] / 3:.1f} × {LIQ_FACE[3]:.0f} × 8 cm (3 per arm); PMT window at each end, riser and fill port", qty={L2: 4, L3: 6}, unit="bars", how="make", org=LNL, frm="LNL workshop or a plastics supplier", who="Pierfrancesco",
      state="to make", need="2027-04-01", hw="ls", lump=(2500, 1000, 5000), pconf="guess", basis="no quote. Material alone is ~€250–450 (about 2 m² of 10 mm cast sheet); the rest is machining, polishing and bonding",
-     calc="bars per arm × 2 arms; 55 × 55 × 8 cm of liquid per arm",
+     calc=f"bars per arm × 2 arms; {LIQ_FACE[2]:.0f} × {LIQ_FACE[2]:.0f} × 8 cm (2 bars) or {LIQ_FACE[3]:.0f} × {LIQ_FACE[3]:.0f} × 8 cm (3 bars) of "
+          f"liquid per arm{FRAME_NOTE}: the planned 55 × 55 cm, moved out so that the PMTs pass the n_TOF frame's corner posts and enlarged to keep "
+          "the same angle (mechanics/STAND_REUSE.md §3)",
      note="Clear walls keep the light by total internal reflection: the n_TOF cans (aluminium liner, one PMT) collected about 1 pe/MeV (liquid/LIQUID_PLAN.md).",
      ask="Who builds, bonds and leak-tests them? Front wall 10 mm (LIQUID_PLAN) or 3 mm (the newer Geant4 study in nTof_x17/ntof_liquid_study says a 10 mm wall stops most 3 MeV electrons)?")
-item("wrap", "calo", "Wrap for the bars", spec="Tyvek or ESR reflector outside an air gap, then black film", qty={L2: 2.1, L3: 1.9}, unit="m²", how="buy", org=BUY, frm="to order",
-     who="Dylan", state="to order", need="2027-02-15", hw="ls", lump={L2: (315, 130, 630), L3: (285, 115, 570)}, pconf="estimate",
-     basis="trigger_scint/costs.py: €60–300 per m², reflector and black film", calc="the outer area of the bars, plus the prototype bar")
-item("housing", "calo", "Light-tight housing for the bars and PMTs", spec="one box per arm; the PMTs stick out 15–20 cm at both ends", qty={L2: 2, L3: 2}, unit="boxes", how="make",
+item("wrap", "calo", "Wrap for the bars", spec="Tyvek or ESR reflector outside an air gap, then black film", qty={L2: 2.3, L3: 2.2}, unit="m²", how="buy", org=BUY, frm="to order",
+     who="Dylan", state="to order", need="2027-02-15", hw="ls", lump={L2: (345, 140, 690), L3: (330, 130, 660)}, pconf="estimate",
+     basis="trigger_scint/costs.py: €60–300 per m², reflector and black film",
+     calc="the outer area of the bars (58 or 60 cm faces), plus the prototype bar with 2 bars per arm")
+item("housing", "calo", "Light-tight housing for the bars and PMTs", spec="one box per arm around the bars; the PMTs stay outside it, sealed at their windows", qty={L2: 2, L3: 2}, unit="boxes", how="make",
      org=MAKE, frm="LNL workshop or us", who="Dylan / Pierfrancesco", state="to make", need="2027-04-01", hw="ls", each=(800, 300, 2000), pconf="estimate",
-     basis="trigger_scint/costs.py: €300–2,000 per housing", calc="1 per arm × 2", note="It also carries the PMTs, so that no PMT hangs on a glued acrylic joint.")
+     basis="trigger_scint/costs.py: €300–2,000 per housing", calc="1 per arm × 2", note="The PMTs stick out 20–25 cm at both ends and pass just outside the n_TOF frame's corner posts, so a box around "
+     "them would hit the posts. The liquid holder carries the PMTs, so that no PMT hangs on a glued acrylic joint.")
 item("grease", "calo", "Optical grease", spec="EJ-550, 150 g tube", qty={L2: 1, L3: 1}, unit="tube", how="buy", org=BUY, frm="TNE (Eljen in Italy); INFN Torino may have some left",
      who="Pierfrancesco", state="to ask", need="2027-02-15", hw="ls", lump=(590, 0, 600), pconf="quote", basis="TNE offer 00200-A/2026: €440 + €150 shipping",
      calc="one tube covers 8–14 PMT couplings and the bench", ask="Is there grease left from the wall bars in Torino?")
@@ -207,7 +225,7 @@ item("n2kit", "calo", "Nitrogen bubbling kit", spec="N₂ bottle, regulator, PTF
      note="Bubbling nitrogen removes the oxygen before filling: about 11 % more light (LIQUID_PLAN §7.5).", ask="Is nitrogen available in the lab where the bars are filled?")
 item("fillkit", "calo", "Filling kit and storage containers", spec="pump or funnel, PTFE or FEP tubing, sealed dark containers", qty={L2: 1, L3: 1}, unit="kit", how="buy", org=BUY, frm="to order",
      who="Pierfrancesco / Dylan", state="to order", need="2027-05-01", hw="ls", lump=(250, 100, 400), pconf="guess", basis="no quote", ask="In what containers is the liquid now?")
-item("trays", "calo", "Retention trays", spec="sized for one arm's 24 L", qty={L2: 3, L3: 3}, unit="trays", how="buy", org=BUY, frm="to order or make", who="Dylan",
+item("trays", "calo", "Retention trays", spec="sized for one arm's 27–29 L, on the floor between the trestles", qty={L2: 3, L3: 3}, unit="trays", how="buy", org=BUY, frm="to order or make", who="Dylan",
      state="to order", need="2027-05-01", hw="ls", each=(200, 100, 300), pconf="guess", basis="no quote", calc="1 under each arm + 1 for the bench",
      note="A leak would drip onto the target, the lower arm and the electronics.", ask="LNL rule for ~50 L of LAB in a laboratory and in the hall?")
 
@@ -418,7 +436,7 @@ item("frames", "mech", "Holders for the liquid bars (30 × 30 profile, as the n_
      basis="mechanics/stand_reuse.py BOM: 2 rails, 2 cross bars, 4 stand-offs, brackets, CHF ~170 per arm at OC26-0450 prices; high: 45 × 45 profile and machined plates",
      calc="1 per arm × 2",
      note="The liquid sits just outside the frame: its PMTs must pass outside the frame's corner posts, so the liquid starts 1–5 cm further out than planned and "
-          "its face grows to keep the same angle (58 × 58 cm for a 0.8 m frame, +3 L per arm). Each arm weighs 40–45 kg; in the cosmic week one is overhead.")
+          "its face grows to keep the same angle (58 × 58 cm with 2″ PMTs, 60 × 60 cm with 3″, for a 0.8 m frame; +3–5 L per arm). Each arm weighs 40–45 kg; in the cosmic week one is overhead.")
 item("plast_mount", "mech", "Mounts for the small plastics", spec="2 plastics behind each wall", qty={P: 2}, unit="sets", how="make", org=LNL, frm="LNL mechanics", who="Pierfrancesco",
      state="to decide", need="2027-05-17", hw="stand", only="small plastics only", lump=(300, 100, 600), pconf="guess", basis="no quote", calc="1 set per arm × 2")
 item("survey", "mech", "Survey of the arms and the target", spec="in the final orientation and under load; target position under vacuum", qty=2, unit="surveys", how="borrow", org=LNL,

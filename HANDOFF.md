@@ -1,5 +1,27 @@
 # Handoff
 
+## The stand: the n_TOF frame on its side — updated 2026-12-07 (dylan-MS-7C84)
+
+**Resume:** everything now uses the n_TOF frame concept (`mechanics/STAND_REUSE.md`). Waiting for Pierfrancesco's frame
+CAD (Dylan emailed him 7 Dec). Then set the three sizes in `mechanics/ntof_frame.py`, `MEASURED = True`, and rerun
+`~/.venvs/cq/bin/python mechanics/stand_reuse.py`, `planning/test_items.py`, `planning/plan.py`, `planning/model3d.py`,
+`site/build_page.py`, then build and deploy dylan-cern-site. Add the CAD to EOS `x17/cad/ntof_frame/`. Dylan will also ask
+about the SiPM wall CAD and the LNL beam-line end.
+
+- `mechanics/ntof_frame.py` is the one place for the frame size (0.8 × 0.8 × 0.8 m, 40 mm profile, ESTIMATED from
+  photos), the trestles (1.3 m wide, 45 × 45) and the rule that moves the liquid out until its PMTs pass the corner
+  posts (5 mm margin) and enlarges the face to keep the angle. The concept script, the 3D model and the item list read it.
+- Liquid: 2 bars + 2″ PMTs start at 39.4 cm, 58 × 58 cm, 26.9 L per arm; 3 bars + 3″ start at 40.6 cm, 60 × 60 cm,
+  28.8 L per arm. **The liquid is now tight: about 68 L of the 70 L** with 2 bars, risers and an extra prototype bar.
+  The housing encloses the bars only; each PMT is sealed at its window. Plastics (small-plastic set-up) move to 42.4 cm.
+- 3D model: `stand_frame` (fixed) and `stand_base` (trestles) replace the rolling rings; holders `stand_hold_liq*` move
+  with the arms; "Cosmic position" turns the arms 90°, standing for remounting them in the top/bottom slots. Box solids
+  may carry `rot` (degrees, lab axes), used for the braces. Clearance (page and a Python replica): PMTs 5–8 mm from the
+  posts, the bottom arm's housing 8 mm (3 bars) / 27 mm (2 bars) above a trestle rail.
+- Correction (Dylan): the CEA "pince scintillateur" clamps in `assembly of scintillators.stp` were not used at n_TOF;
+  new clamps were printed and the cans zip-tied (`mechanics/CAD_INVENTORY.md`).
+- Not yet checked: sim2arm acceptance with the moved, larger liquid (`STAND_REUSE.md` §6).
+
 ## The gas system for the budget — updated 2026-12-07 (dylan-MS-7C84)
 
 **Resume:** gas system set for the budget (7 Dec, Dylan's choices). Next: ask LNL for the regulators, the table and the
