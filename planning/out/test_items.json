@@ -869,6 +869,57 @@
    "img": null
   },
   {
+   "id": "daq_desk",
+   "sec": "dream",
+   "name": "Desk, monitors, keyboard and chair for the DAQ PC",
+   "spec": "a table ~1.6 × 0.8 m, two monitors, keyboard and mouse, a chair; a few metres from the racks",
+   "unit": "desk",
+   "calc": "",
+   "how": "borrow",
+   "frm": "LNL",
+   "org": "INFN LNL (Pierfrancesco)",
+   "who": "Pierfrancesco",
+   "state": "to ask",
+   "conf": "",
+   "prio": "need",
+   "pconf": "none",
+   "basis": "",
+   "fb_basis": "two 24″ monitors ~€150 each + keyboard and mouse ~€50 + a folding table ~€150 (guess)",
+   "need": "2027-06-01",
+   "hw": "",
+   "note": "As at n_TOF, the PC sits away from the set-up on its own table, joined to the rack's switch by one network cable. The shifter works there.",
+   "ask": "Is there a desk at the line end, or does the PC go to a control room? How long is the network run?",
+   "only": "",
+   "per": {
+    "plast": {
+     "qty": 1,
+     "n": 1,
+     "eur": 0,
+     "lo": 0,
+     "hi": 0,
+     "fallback": 500
+    },
+    "liq2": {
+     "qty": 1,
+     "n": 1,
+     "eur": 0,
+     "lo": 0,
+     "hi": 0,
+     "fallback": 500
+    },
+    "liq3": {
+     "qty": 1,
+     "n": 1,
+     "eur": 0,
+     "lo": 0,
+     "hi": 0,
+     "fallback": 500
+    }
+   },
+   "links": [],
+   "img": null
+  },
+  {
    "id": "walls",
    "sec": "walls",
    "name": "SiPM walls",
@@ -2769,6 +2820,261 @@
      "eur": 20,
      "lo": 10,
      "hi": 40,
+     "fallback": 0
+    }
+   },
+   "links": [],
+   "img": null
+  },
+  {
+   "id": "gas_pig",
+   "sec": "gas",
+   "name": "High-pressure pigtails with check valves",
+   "spec": "flexible stainless hose ~1 m, bottle nut W21.8 × 1/14″ LH (DIN 477 No. 1) to ¼″, with a non-return valve",
+   "unit": "pigtails",
+   "calc": "1 per bottle of the change-over pair",
+   "how": "buy",
+   "frm": "to order",
+   "org": "To buy",
+   "who": "Dylan",
+   "state": "to order",
+   "conf": "",
+   "prio": "need",
+   "pconf": "guess",
+   "basis": "no quote",
+   "fb_basis": "",
+   "need": "2027-04-01",
+   "hw": "gas",
+   "note": "The bottles stand on the chain and the regulators sit on the panel, so a hose joins them. The check valve stops the gas of the full bottle from venting through the empty side while a bottle is changed.",
+   "ask": "",
+   "only": "",
+   "per": {
+    "plast": {
+     "qty": 2,
+     "n": 2,
+     "eur": 300,
+     "lo": 180,
+     "hi": 500,
+     "fallback": 0
+    },
+    "liq2": {
+     "qty": 2,
+     "n": 2,
+     "eur": 300,
+     "lo": 180,
+     "hi": 500,
+     "fallback": 0
+    },
+    "liq3": {
+     "qty": 2,
+     "n": 2,
+     "eur": 300,
+     "lo": 180,
+     "hi": 500,
+     "fallback": 0
+    }
+   },
+   "links": [],
+   "img": null
+  },
+  {
+   "id": "gas_iso",
+   "sec": "gas",
+   "name": "Isolation ball valves on the panel",
+   "spec": "¼″ brass quarter-turn ball valves",
+   "unit": "valves",
+   "calc": "1 after each regulator (to change a bottle with the gas flowing) + 1 before and 1 after the flow controller (so that the bypass can take the flush) = 4",
+   "how": "buy",
+   "frm": "to order",
+   "org": "To buy",
+   "who": "Dylan",
+   "state": "to order",
+   "conf": "",
+   "prio": "need",
+   "pconf": "guess",
+   "basis": "no quote",
+   "fb_basis": "",
+   "need": "2027-04-01",
+   "hw": "gas",
+   "note": "",
+   "ask": "",
+   "only": "",
+   "per": {
+    "plast": {
+     "qty": 4,
+     "n": 4,
+     "eur": 240,
+     "lo": 140,
+     "hi": 360,
+     "fallback": 0
+    },
+    "liq2": {
+     "qty": 4,
+     "n": 4,
+     "eur": 240,
+     "lo": 140,
+     "hi": 360,
+     "fallback": 0
+    },
+    "liq3": {
+     "qty": 4,
+     "n": 4,
+     "eur": 240,
+     "lo": 140,
+     "hi": 360,
+     "fallback": 0
+    }
+   },
+   "links": [],
+   "img": null
+  },
+  {
+   "id": "gas_pfilt",
+   "sec": "gas",
+   "name": "Particle filter after the dryer",
+   "spec": "inline 7 µm sintered filter, ¼″",
+   "unit": "filter",
+   "calc": "",
+   "how": "buy",
+   "frm": "to order",
+   "org": "To buy",
+   "who": "Dylan",
+   "state": "to order",
+   "conf": "",
+   "prio": "need",
+   "pconf": "guess",
+   "basis": "no quote",
+   "fb_basis": "",
+   "need": "2027-04-01",
+   "hw": "gas",
+   "note": "Keeps the dust of the molecular sieve out of the flow controller. Filters belong on the inlet side, where their pressure drop does no harm (slow_control/GAS_PANEL.md §6.3).",
+   "ask": "",
+   "only": "",
+   "per": {
+    "plast": {
+     "qty": 1,
+     "n": 1,
+     "eur": 80,
+     "lo": 40,
+     "hi": 120,
+     "fallback": 0
+    },
+    "liq2": {
+     "qty": 1,
+     "n": 1,
+     "eur": 80,
+     "lo": 40,
+     "hi": 120,
+     "fallback": 0
+    },
+    "liq3": {
+     "qty": 1,
+     "n": 1,
+     "eur": 80,
+     "lo": 40,
+     "hi": 120,
+     "fallback": 0
+    }
+   },
+   "links": [],
+   "img": null
+  },
+  {
+   "id": "gas_mfcpsu",
+   "sec": "gas",
+   "name": "Supply and readout cable of the flow controller",
+   "spec": "24 V DC supply and an RS-485 (or USB) cable to the sensor logger",
+   "unit": "set",
+   "calc": "",
+   "how": "buy",
+   "frm": "to order",
+   "org": "To buy",
+   "who": "Dylan",
+   "state": "to order",
+   "conf": "",
+   "prio": "need",
+   "pconf": "guess",
+   "basis": "no quote",
+   "fb_basis": "",
+   "need": "2027-04-01",
+   "hw": "gas",
+   "note": "The flow is logged by the same logger as the gas cells.",
+   "ask": "",
+   "only": "",
+   "per": {
+    "plast": {
+     "qty": 1,
+     "n": 1,
+     "eur": 60,
+     "lo": 30,
+     "hi": 100,
+     "fallback": 0
+    },
+    "liq2": {
+     "qty": 1,
+     "n": 1,
+     "eur": 60,
+     "lo": 30,
+     "hi": 100,
+     "fallback": 0
+    },
+    "liq3": {
+     "qty": 1,
+     "n": 1,
+     "eur": 60,
+     "lo": 30,
+     "hi": 100,
+     "fallback": 0
+    }
+   },
+   "links": [],
+   "img": null
+  },
+  {
+   "id": "gas_board",
+   "sec": "gas",
+   "name": "Panel board, clips and labels",
+   "spec": "aluminium plate ~1 × 1 m on two legs (or on a wall), tube clips, a printed flow diagram",
+   "unit": "panel",
+   "calc": "",
+   "how": "make",
+   "frm": "our own build",
+   "org": "To make (our own work)",
+   "who": "Dylan",
+   "state": "to make",
+   "conf": "",
+   "prio": "need",
+   "pconf": "guess",
+   "basis": "no quote",
+   "fb_basis": "",
+   "need": "2027-04-01",
+   "hw": "gas",
+   "note": "Built and leak-tested at CEA Saclay with the bench test, then shipped as one piece.",
+   "ask": "Does LNL prefer the panel on a wall or free-standing?",
+   "only": "",
+   "per": {
+    "plast": {
+     "qty": 1,
+     "n": 1,
+     "eur": 150,
+     "lo": 80,
+     "hi": 250,
+     "fallback": 0
+    },
+    "liq2": {
+     "qty": 1,
+     "n": 1,
+     "eur": 150,
+     "lo": 80,
+     "hi": 250,
+     "fallback": 0
+    },
+    "liq3": {
+     "qty": 1,
+     "n": 1,
+     "eur": 150,
+     "lo": 80,
+     "hi": 250,
      "fallback": 0
     }
    },

@@ -132,6 +132,11 @@ item("pc", "dream", "DAQ PC (DREAM and run control)", spec="CEA's MX17 PC, with 
      qty=1, unit="PC", how="borrow", org=CEA, frm="CEA Saclay, kept for MX17", who="Stephan", state="agreed", conf="agreed", need="2027-04-01", hw="pc",
      fb=4000, fb_basis="budget/items.py daqpc: €2–6k", note="Runs DREAM and the run control, as at n_TOF.",
      ask="Is the TX401 card still in the PC? How is a PC registered on the LNL network?")
+item("daq_desk", "dream", "Desk, monitors, keyboard and chair for the DAQ PC", spec="a table ~1.6 × 0.8 m, two monitors, keyboard and mouse, a chair; a few metres from the racks",
+     qty=1, unit="desk", how="borrow", org=LNL, frm="LNL", who="Pierfrancesco", state="to ask", need="2027-06-01", hw="", fb=500,
+     fb_basis="two 24″ monitors ~€150 each + keyboard and mouse ~€50 + a folding table ~€150 (guess)",
+     note="As at n_TOF, the PC sits away from the set-up on its own table, joined to the rack's switch by one network cable. The shifter works there.",
+     ask="Is there a desk at the line end, or does the PC go to a control room? How long is the network run?")
 
 # ==============================================================================================
 # 3. SiPM walls
@@ -283,6 +288,27 @@ item("gas_fit", "gas", "Compression fittings and short jumpers", spec="brass com
      calc="panel ~10 ends + 2 chambers × 6 + exhaust 6 + bypass 4 + relief 2 + tees ~5 = ~39")
 item("gas_leak", "gas", "Leak-test kit", spec="leak-detection spray; pressure-hold test with the chamber valves", qty=1, unit="kit", how="buy", org=BUY, frm="to order", who="Dylan",
      state="to order", need="2027-04-01", hw="gas", lump=(20, 10, 40), pconf="guess", basis="no quote", note="Leaks were the problem of the May 2026 test.")
+# The parts of the panel itself, added on 7 Dec 2026 while drawing the panel in the 3D model (planning/model3d.py). The
+# flow order is slow_control/GAS_PANEL.md §2.5 and §7: bottle - pigtail - regulator - dryer - filter - MFC (with bypass) -
+# inlet cell - relief bubbler - needle valves - chambers - exhaust cells - exhaust manifold - O2 cell - oil bubbler - vent.
+item("gas_pig", "gas", "High-pressure pigtails with check valves", spec="flexible stainless hose ~1 m, bottle nut W21.8 × 1/14″ LH (DIN 477 No. 1) to ¼″, with a non-return valve",
+     qty=2, unit="pigtails", how="buy", org=BUY, frm="to order", who="Dylan", state="to order", need="2027-04-01", hw="gas", each=(150, 90, 250), pconf="guess",
+     basis="no quote", calc="1 per bottle of the change-over pair",
+     note="The bottles stand on the chain and the regulators sit on the panel, so a hose joins them. The check valve stops the gas of the full bottle from "
+          "venting through the empty side while a bottle is changed.")
+item("gas_iso", "gas", "Isolation ball valves on the panel", spec="¼″ brass quarter-turn ball valves", qty=4, unit="valves", how="buy", org=BUY, frm="to order",
+     who="Dylan", state="to order", need="2027-04-01", hw="gas", each=(60, 35, 90), pconf="guess", basis="no quote",
+     calc="1 after each regulator (to change a bottle with the gas flowing) + 1 before and 1 after the flow controller (so that the bypass can take the flush) = 4")
+item("gas_pfilt", "gas", "Particle filter after the dryer", spec="inline 7 µm sintered filter, ¼″", qty=1, unit="filter", how="buy", org=BUY, frm="to order", who="Dylan",
+     state="to order", need="2027-04-01", hw="gas", lump=(80, 40, 120), pconf="guess", basis="no quote",
+     note="Keeps the dust of the molecular sieve out of the flow controller. Filters belong on the inlet side, where their pressure drop does no harm "
+          "(slow_control/GAS_PANEL.md §6.3).")
+item("gas_mfcpsu", "gas", "Supply and readout cable of the flow controller", spec="24 V DC supply and an RS-485 (or USB) cable to the sensor logger", qty=1, unit="set",
+     how="buy", org=BUY, frm="to order", who="Dylan", state="to order", need="2027-04-01", hw="gas", lump=(60, 30, 100), pconf="guess", basis="no quote",
+     note="The flow is logged by the same logger as the gas cells.")
+item("gas_board", "gas", "Panel board, clips and labels", spec="aluminium plate ~1 × 1 m on two legs (or on a wall), tube clips, a printed flow diagram", qty=1, unit="panel",
+     how="make", org=MAKE, frm="our own build", who="Dylan", state="to make", need="2027-04-01", hw="gas", lump=(150, 80, 250), pconf="guess", basis="no quote",
+     note="Built and leak-tested at CEA Saclay with the bench test, then shipped as one piece.", ask="Does LNL prefer the panel on a wall or free-standing?")
 item("gas_site", "gas", "Bottle stand, restraint and exhaust point in the hall", spec="chain or bracket for 2–3 bottles; a vent to the hall extraction", qty=1, unit="place", how="borrow", org=LNL,
      frm="LNL", who="Pierfrancesco", state="to ask", need="2027-06-01", hw="gas", note="Part of the gas safety file (task L2).",
      ask="What does LNL need for bottles in the hall: storage, exhaust, an oxygen-deficiency monitor?")

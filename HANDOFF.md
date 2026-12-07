@@ -2,7 +2,8 @@
 
 ## The 3D model of the two-arm test — 2026-12-07 (dylan-MS-7C84)
 
-**Resume:** 3D model live (7 Dec; SiPM wall space, FEU crate on top, front panels). Next: measure the wall enclosure width; replace the guesses.
+**Resume:** 3D model live (7 Dec, evening: DAQ desk, "Show only", € and loans colour, detailed gas panel). Next: ask LNL about the
+desk and the network run; measure the wall enclosure width; replace the guesses.
 
 **Goal:** Dylan asked (7 Dec) whether a 3D model of all the pieces fitting together is feasible, and to take a shot at it.
 
@@ -63,8 +64,30 @@ card and the cabinet become items.
   pdu, vme, pc, switch, shelf, n1081b, n93b, 428f, n1470, gaspanel, bottle. The panels show only when colouring by
   materials.
 
+**Evening (7 Dec): DAQ desk, "Show only", colour by € and loans, the gas panel in detail.** Dylan asked for all four.
+- *DAQ desk.* The PC left the main rack. It is a tower under a 1.6 × 0.8 m table ~2.5 m beyond the racks (lab x 2.9 m, z 2.6 m,
+  a guess), with two monitors (DREAM run control and trigger screens), keyboard, mouse, chair and an LNL network socket. One
+  Cat6a cable (switch → PC, ~6 m on the floor) and the digitizer's A4818 optical link run to it, as at n_TOF where the PC sat away
+  from the set-up. New item `daq_desk` (borrow from LNL, to ask, €500 fallback). Views "DAQ desk" and "Fit".
+- *Show only.* Each part has `sys` (model3d.py SYSTEMS: det, stand, beam, racks, gas, daq; default from its section). The
+  buttons show one system (shift-click adds more); "Others faint" draws the rest as ghosts. A cable is drawn when all of
+  its systems are shown (LEMO needs racks + detectors). Showing one system frames it from its working side. The clearance
+  check ignores "Show only" (only the section checkboxes take parts out of it). URL: `?m3only=gas,det&m3faint=1`.
+- *€ and loans* (`?m3col=cost`). Per part: cash still to spend (central price, not in hand or ordered, upgrades included) in
+  orange, and loans or rentals not yet agreed at their fallback price in violet; log scale €100–€20k, glowing above ~€1.5k;
+  an item drawn in several parts is split between them. The panel lists what lights up most (N1081Bs €750 + €37k of loan,
+  the PMTs, the 428Fs, the M1 cards...), clickable.
+- *Gas panel.* Redrawn in the order of the flow (slow_control/GAS_PANEL.md §2.5, §6.3, §7): pigtails from the bottles,
+  change-over regulators with the logged gauges, ball valves, 3A dryer, particle filter, MFC with its flush bypass, inlet cell,
+  relief bubbler, needle valves and rotameters (A, B, spare); returns into the exhaust manifold, O₂ cell, oil bubbler, copper to
+  the vent. On each chamber's -t edge: inlet valve + filter, and on the outlet the exhaust cell, then filter and valve. Tubes
+  as straight ¼″ runs with brass nuts; a printed board with the step numbers. New items (all "guess", no quote): `gas_pig`
+  2 × €150, `gas_iso` 4 × €60, `gas_pfilt` €80, `gas_mfcpsu` €60, `gas_board` €150 (make): needed cash (liquid, 2 bars)
+  €26,156 → €26,986. View "Gas panel".
+- Checked with Playwright (8 states, the three set-ups): no console errors, no new clash, pick and shift-click work.
+
 **Guesses to replace (colour by "Size from"):** the stand (whole design), light-tight housing, arm frames, wall board towers,
-rack place (downstream of arm B, ~2 m), gas place (upstream of arm A), gas panel layout, FEU housing size and place,
+rack place (downstream of arm B, ~2 m), gas place (upstream of arm A), gas panel layout, DAQ desk place, FEU housing size and place,
 pipe-support and fast-valve place, γ monitor diameter and place, beam height 1.2 m, cable routes. M1 card orientation
 on the stand is not decided.
 

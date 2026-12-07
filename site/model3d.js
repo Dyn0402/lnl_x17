@@ -22,6 +22,12 @@ let inited = false, visible = false;
 let renderer, lrend, scene, camera, controls, box, root, lab, rollG, arms = {}, routeG, labels = [];
 let roll = 0, rollTarget = 0, explode = 0, colorBy = "look", showLabels = true, showRoutes = true;
 const hiddenSec = new Set();
+const only = new Set();                  // the systems shown on their own (empty: all); model3d.py SYSTEMS
+let faintRest = false;                   // draw the other parts as faint ghosts instead of hiding them
+const SYS = Object.fromEntries(M.systems);
+const shownG = g => !only.size || (g.sys || []).some(x => only.has(x));
+const shownR = r => !only.size || (r.sys || []).every(x => only.has(x));
+const secOn = g => !hiddenSec.has(g.sec);
 let sel = null, hover = null;           // {g: group id or route id, arm: "A" | "B" | null, route: bool}
 const meshes = [];                       // every pickable mesh: userData {gid, arm, route, base material}
 let clear = null;                        // clearance results for both stand positions
@@ -41,18 +47,24 @@ const LOOK = {
   cable: { c: "#2b2d31" }, lvpanel: { c: "#c9cbcc", metal: 0.3 }, nimpsu: { c: "#c8322b", metal: 0.2 }, netpanel: { c: "#4b5563" },
   feu: { c: "#e9e2c6" }, blank: { c: "#b9bdc2", metal: 0.4 },
   tape: { c: "#1b1c1f", o: 0.42, rough: 0.9 }, bracket: { c: "#17181a", rough: 0.7 },
+  brass: { c: "#c9a43e", metal: 0.7, rough: 0.35 }, steel: { c: "#c3c8ce", metal: 0.75, rough: 0.3 }, redlever: { c: "#d6332b", rough: 0.5 },
+  dryer: { c: "#5a7fa8", metal: 0.4, rough: 0.4 }, glass2: { c: "#e6f4ff", o: 0.32 }, oil: { c: "#d9a72b", o: 0.7 }, float: { c: "#2d3035" },
+  knob: { c: "#1d1f22", rough: 0.5 }, can: { c: "#2f6fb5", metal: 0.4, rough: 0.4 }, desk: { c: "#d8c7a6", rough: 0.75 },
+  screen: { c: "#14161a", rough: 0.4 }, seat: { c: "#33373d", rough: 0.85 }, tower: { c: "#202226", metal: 0.3 }, paper: { c: "#fbfbf6" },
+  ghost: { c: "#9a9a96", o: 0.07 },
 };
-const LINE = { cable: "#2b2d31", gas: "#2e9e5b", gasret: "#a87a2a", copper: "#c07a43", net: "#2a78d6" };
+const LINE = { cable: "#2b2d31", gas: "#2e9e5b", gasret: "#a87a2a", copper: "#c07a43", net: "#2a78d6", hose: "#9ea4ab", fibre: "#f08c00" };
 const matCache = new Map();
-function material(key, colOverride, sel) {
-  const L = LOOK[key] || { c: "#999" }, k = key + "|" + (colOverride || "") + "|" + (sel ? 1 : 0);
+function material(key, colOverride, sel, glow) {
+  const L = LOOK[key] || { c: "#999" }, gl = glow ? Math.round(glow * 10) / 10 : 0, k = key + "|" + (colOverride || "") + "|" + (sel ? 1 : 0) + "|" + gl;
   if (matCache.has(k)) return matCache.get(k);
   const op = L.o == null ? 1 : L.o;
   const m = new THREE.MeshStandardMaterial({ color: colOverride || L.c, metalness: colOverride ? 0.1 : (L.metal || 0.05), roughness: colOverride ? 0.7 : (L.rough || 0.65),
     transparent: op < 1, opacity: colOverride && op >= 0.2 ? Math.max(op, op < 1 ? 0.35 : 1) : op, depthWrite: op >= 1, side: op < 1 ? THREE.DoubleSide : THREE.FrontSide,
-    emissive: sel ? new THREE.Color(cssv("--accent") || "#2a78d6") : new THREE.Color(0), emissiveIntensity: sel ? 0.55 : 0 });
+    emissive: sel ? new THREE.Color(cssv("--accent") || "#2a78d6") : gl ? new THREE.Color(colOverride) : new THREE.Color(0), emissiveIntensity: sel ? 0.55 : gl * 0.75 });
   matCache.set(k, m); return m;
 }
+const GHOST = new THREE.MeshStandardMaterial({ color: 0x9a9a96, transparent: true, opacity: 0.07, depthWrite: false, roughness: 0.9 });
 
 // ------------------------------------------------------------------------------------------------ front panels
 // Front panels, screens, knobs, connectors and printed names drawn on a canvas and put on one face of a box (or around a
@@ -105,15 +117,36 @@ const FACE = (() => {
     "428f"(c, W, H, f) { R(c, 0, 0, W, H, "#cfd2d6", "#888"); T(c, "428F", W / 2, 9, 6, "#222", "center"); for (let s = 0; s < 4; s++) { R(c, 3, 18 + s * 50, W - 6, 46, "#c2c6cb", "#999"); for (let i = 0; i < 6; i++) lemo(c, W / 2 + (i % 2 ? 6 : -6), 26 + s * 50 + Math.floor(i / 2) * 14); } },
     n1470(c, W, H, f) { R(c, 0, 0, W, H, "#e3c766", "#8a7530"); T(c, "N1470", W / 2, 9, 7, "#222", "center"); disp(c, 6, 16, W - 12, 22, "1500 V", "#7f7"); knob(c, W / 2, 54, 7);
       for (let i = 0; i < 4; i++) { C(c, W / 2, 80 + i * 32, 7, "#d6d6d6", "#c33"); C(c, W / 2, 80 + i * 32, 2.4, "#333"); led(c, W / 2 + 14, 80 + i * 32, "#3c3"); } T(c, "SHV", W / 2, H - 10, 5, "#222", "center"); },
-    gaspanel(c, W, H, f) { R(c, 0, 0, W, H, "#ddd6c4", "#998"); T(c, f.n || "GAS PANEL", W / 2, 34, 30, "#333", "center");
-      T(c, "IN ← bottles", 40, 110, 20, "#2e7d4f"); T(c, "regulators", 40, 400, 20, "#555"); T(c, "flow, chambers A and B", 40, 560, 20, "#555"); T(c, "→ return / exhaust", 40, H - 50, 20, "#a87a2a"); },
+    gaspanel(c, W, H, f) { R(c, 0, 0, W, H, "#e4e1d8", "#998"); c.strokeStyle = "#c9c5b8"; c.lineWidth = 1; for (let x = 50; x < W; x += 50) { c.beginPath(); c.moveTo(x, 0); c.lineTo(x, H); c.stroke(); }
+      for (const [x, y] of [[12, 12], [W - 12, 12], [12, H - 12], [W - 12, H - 12]]) C(c, x, y, 5, "#aaa", "#666");
+      T(c, f.n || "GAS PANEL", W / 2 + 150, H - 18, 19, "#333", "center");   // panel coordinates: x = u + W/2, y = v1 - v
+      const band = (v0, v1, col) => { c.fillStyle = col; c.fillRect(4, (f.v1 - v1), W - 8, v1 - v0); };
+      band(1450, 1845, "rgba(46,125,79,0.07)"); band(1100, 1440, "rgba(42,120,214,0.07)"); band(860, 1095, "rgba(168,122,42,0.08)");
+      T(c, "SUPPLY", 10, f.v1 - 1838, 12, "#2e7d4f", "left"); T(c, "TO THE CHAMBERS", 10, f.v1 - 1435, 12, "#2a78d6", "left"); T(c, "EXHAUST", 10, f.v1 - 1090, 12, "#a87a2a", "left");
+      for (const [u, v, s, al] of (f.lab || [])) T(c, s, u + W / 2, f.v1 - v, 15, "#222", al || "center"); },
+    gauge(c, W, H, f) { C(c, W / 2, H / 2, W / 2, "#f6f6f2", "#444"); T(c, f.n || "bar", W / 2, H * 0.7, W * 0.16, "#333", "center", "normal");
+      c.strokeStyle = "#c22"; c.lineWidth = W * 0.05; c.beginPath(); c.moveTo(W / 2, H / 2); c.lineTo(W * 0.25, H * 0.3); c.stroke(); C(c, W / 2, H / 2, W * 0.06, "#222"); },
+    mfc(c, W, H, f) { R(c, 0, 0, W, H, "#e8eaed", "#888"); R(c, 0, 0, W, 22, "#d0202c"); T(c, "red-y", 8, 11, 12, "#fff"); T(c, "0–200 mL/min", W - 6, 11, 8, "#fff", "right", "normal");
+      disp(c, 12, 34, W - 24, 30, "48.0", "#2f2"); T(c, "mL/min", W / 2, 76, 9, "#333", "center", "normal"); led(c, 18, 96, "#3c3"); T(c, "Ar/CO₂/iC₄H₁₀", W / 2 + 8, 96, 8, "#333", "center", "normal"); },
+    psu24(c, W, H, f) { R(c, 0, 0, W, H, "#9ea3a9", "#555"); T(c, "24 V DC", W / 2, 14, 10, "#111", "center"); led(c, W / 2, 30, "#3c3"); for (let i = 0; i < 4; i++) R(c, 10 + i * 26, H - 18, 18, 12, "#2a2d31"); },
+    o2(c, W, H, f) { R(c, 0, 0, W, H, "#f0e1ea", "#888"); T(c, "O₂", W / 2, 16, 14, "#222", "center"); disp(c, 10, 28, W - 20, 24, "12 ppm", "#f84"); T(c, "trace oxygen", W / 2, 66, 8, "#333", "center", "normal"); },
+    screen(c, W, H, f) { R(c, 0, 0, W, H, "#16181c"); R(c, 10, 10, W - 20, H - 20, "#0f1d2c"); R(c, 10, 10, W - 20, 18, "#25364a"); T(c, f.n === "trig" ? "Trigger · N1081B scalers · digitizer" : "DREAM run control · online", 18, 19, 10, "#cfe3ff");
+      if (f.n === "trig") { for (let i = 0; i < 16; i++) { const h = 30 + 90 * Math.abs(Math.sin(i * 1.7)); R(c, 30 + i * 30, H - 30 - h, 20, h, i % 4 ? "#3b82f6" : "#f59f00"); }
+        c.strokeStyle = "#6ee7b7"; c.lineWidth = 2; c.beginPath(); for (let x = 0; x < 230; x++) { const y = 80 - 40 * Math.exp(-((x - 90) ** 2) / 200) + 3 * Math.sin(x); x ? c.lineTo(300 + x, y) : c.moveTo(300 + x, y); } c.stroke(); }
+      else { for (let r = 0; r < 2; r++) for (let q = 0; q < 2; q++) { const x0 = 22 + q * 255, y0 = 38 + r * 140; R(c, x0, y0, 240, 130, "#0a1420", "#2d4a66");
+          c.strokeStyle = ["#60a5fa", "#f472b6", "#34d399", "#fbbf24"][r * 2 + q]; c.lineWidth = 2; c.beginPath();
+          for (let x = 0; x < 230; x += 3) { const y = y0 + 120 - 100 * Math.exp(-((x - 60 - 50 * q - 30 * r) ** 2) / (300 + 400 * r)); x ? c.lineTo(x0 + 5 + x, y) : c.moveTo(x0 + 5 + x, y); } c.stroke(); } } },
+    kbd(c, W, H, f) { R(c, 0, 0, W, H, "#26282c"); for (let r = 0; r < 5; r++) for (let k = 0; k < 15; k++) R(c, 10 + k * 25 + (r % 2) * 6, 10 + r * 24, 21, 20, "#3a3d42", "#18191c"); },
+    tower(c, W, H, f) { R(c, 0, 0, W, H, "#202226"); R(c, 20, 20, W - 40, 80, "#2b2e33", "#555"); R(c, 20, 110, W - 40, 26, "#2b2e33", "#555"); C(c, W / 2, H - 60, 12, "#2b2e33", "#3c3");
+      for (let i = 0; i < 18; i++) R(c, 30, 160 + i * 12, W - 60, 5, "#15161a"); T(c, "MX17 DAQ", W / 2, H - 25, 14, "#ddd", "center"); },
+    socket(c, W, H, f) { R(c, 0, 0, W, H, "#e9e9e4", "#888"); rj45(c, W / 2 - 6, H / 2 - 14); rj45(c, W / 2 - 6, H / 2 + 4); T(c, "LNL", W / 2, 10, 9, "#2a78d6", "center"); },
     bottle(c, W, H, f) { R(c, 0, 0, W, H, "#5d8a68"); R(c, 0, 0, W, 90, "#d8d8d8"); for (const x0 of [0, W / 2]) { R(c, x0 + 30, 300, W / 2 - 60, 260, "#f2f0e8", "#999");
       T(c, "Ar / CO₂ / iC₄H₁₀", x0 + W / 4, 360, 30, "#222", "center"); T(c, "93 / 5 / 2", x0 + W / 4, 420, 36, "#222", "center"); T(c, "50 L · 107.5 bar", x0 + W / 4, 490, 22, "#444", "center", "normal"); } },
   };
   const cache = new Map();
   return function tex(f, Wmm, Hmm) {
     const key = JSON.stringify(f) + "|" + Wmm + "|" + Hmm; if (cache.has(key)) return cache.get(key);
-    const k = Math.min(4, 1024 / Math.max(Wmm, Hmm)), cv = document.createElement("canvas");
+    const k = Math.min(4, (f.t === "gaspanel" ? 2048 : 1024) / Math.max(Wmm, Hmm)), cv = document.createElement("canvas");
     cv.width = Math.max(4, Math.round(Wmm * k)); cv.height = Math.max(4, Math.round(Hmm * k));
     const c = cv.getContext("2d"); c.scale(k, k);
     (D[f.t] || ((c, W, H, f) => { R(c, 0, 0, W, H, "#9aa0a6", "#555"); T(c, f.n || f.t, W / 2, H / 2, Math.min(12, H / 3), "#111", "center"); }))(c, Wmm, Hmm, f);
@@ -122,18 +155,23 @@ const FACE = (() => {
   };
 })();
 const faceMats = new Map();
+// Box faces in three.js order: +X, -X, +Y, -Y, +Z, -Z. Lab +z is three -Z. Each texture is drawn as seen from outside the
+// face, upright (for +y: the far side, lab +z, at the top). A cylinder's dial (gauge) goes on the cap that faces +x (ax 0).
+const SIDE = { "+x": [0, 2, 1], "-x": [1, 2, 1], "+y": [2, 0, 2], "-z": [4, 0, 1], "+z": [5, 0, 1] };
 function faceMaterial(s, sel) {   // the material array of a solid with a face: the face drawn, the rest plain
   const key = JSON.stringify(s.f) + "|" + (s.s || [s.r, s.L]).join(",") + "|" + (sel ? 1 : 0);
   if (faceMats.has(key)) return faceMats.get(key);
   const base = material(s.m, null, sel), em = sel ? new THREE.Color(cssv("--accent") || "#2a78d6") : new THREE.Color(0);
-  const fm = s.k === "cyl" ? new THREE.MeshStandardMaterial({ map: FACE(s.f, 2 * Math.PI * s.r, s.L), metalness: 0.3, roughness: 0.45, emissive: em, emissiveIntensity: sel ? 0.4 : 0 })
-    : new THREE.MeshStandardMaterial({ map: FACE(s.f, s.s[2], s.s[1]), metalness: 0.15, roughness: 0.6, emissive: em, emissiveIntensity: sel ? 0.4 : 0 });
+  const dial = s.k === "cyl" && s.f.t === "gauge", sd = SIDE[s.f.side] || SIDE["+x"];
+  const fm = new THREE.MeshStandardMaterial({ map: s.k === "cyl" ? (dial ? FACE(s.f, 2 * s.r, 2 * s.r) : FACE(s.f, 2 * Math.PI * s.r, s.L)) : FACE(s.f, s.s[sd[1]], s.s[sd[2]]),
+    metalness: s.k === "cyl" && !dial ? 0.3 : 0.15, roughness: s.k === "cyl" ? 0.45 : 0.6, emissive: em, emissiveIntensity: sel ? 0.4 : 0 });
   let arr;
-  if (s.k === "cyl") arr = [fm, base, base];
-  else { arr = Array(6).fill(base); arr[s.f.side === "+x" ? 0 : 1] = fm; }
+  if (dial) arr = [base, base, fm];
+  else if (s.k === "cyl") arr = [fm, base, base];
+  else { arr = Array(6).fill(base); arr[sd[0]] = fm; }
   faceMats.set(key, arr); return arr;
 }
-const matOf = (s, mkey, col, sel) => s && s.f && !col ? faceMaterial(s, sel) : material(mkey, col, sel);
+const matOf = (s, mkey, col, sel, glow) => s && s.f && !col ? faceMaterial(s, sel) : material(mkey, col, sel, glow);
 
 // ------------------------------------------------------------------------------------------------ geometry
 const SWAP = new THREE.Matrix4().set(0, 0, 1, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 1); // (sx, sy, ez) -> (ez, sx, sy)
@@ -204,13 +242,13 @@ function build() {
   rollG.add(arms.A, arms.B);
   for (const g of M.groups) {
     if (!inCfg(g)) continue;
-    if (g.frame === "lab") { const h = addSolids(g, lab, null); if (g.label) { const L = label(g.label); L.position.copy(g.lpos ? V(g.lpos) : labelPos(h)); lab.add(L); } }
+    if (g.frame === "lab") { const h = addSolids(g, lab, null); if (g.label) { const L = label(g.label); L.userData.gid = g.id; L.position.copy(g.lpos ? V(g.lpos) : labelPos(h)); lab.add(L); } }
     else if (g.frame === "roll") addSolids(g, rollG, null);
     else for (const a of ["A", "B"]) addSolids(g, arms[a], a);
   }
   for (const a of ["A", "B"]) { const L = label("Arm " + a, "arm"); L.position.set(0.62, 0, 0); arms[a].add(L); }
   routeG = new THREE.Group(); root.add(routeG);
-  applyRoll(); buildRoutes(); recolor(); computeClear(); renderPanel(); setLabelVis();
+  countShares(); applyRoll(); buildRoutes(); recolor(); computeClear(); renderPanel(); setLabelVis();
 }
 function labelPos(h) { const b = new THREE.Box3().setFromObject(h), c = b.getCenter(new THREE.Vector3()); c.y = b.max.y + 0.08; return c; }
 function dropLabels(o) { o.traverse(x => { if (x.isCSS2DObject && x.element.parentNode) x.element.parentNode.removeChild(x.element); }); }
@@ -235,15 +273,16 @@ function buildRoutes() {
   while (routeG.children.length) { const c = routeG.children.pop(); c.geometry.dispose(); }
   if (!showRoutes) return;
   for (const r of M.routes) {
-    if (hiddenSec.has(r.sec)) continue;
+    if (hiddenSec.has(r.sec) || (r.only && !r.only.includes(cfg))) continue;
+    const ghost = !shownR(r); if (ghost && !faintRest) continue;
     const a = anchorPos(r.a), b = anchorPos(r.b); if (!a || !b) continue;
     const pts = [a, ...r.via.map(V), b];
     const curve = new THREE.CatmullRomCurve3(pts, false, "centripetal", 0.5);
     const isSel = sel && sel.route && sel.g === r.id;
-    const m = colorBy === "look" ? new THREE.MeshStandardMaterial({ color: LINE[r.m] || "#333", roughness: 0.6, emissive: isSel ? new THREE.Color(cssv("--accent")) : 0, emissiveIntensity: isSel ? 0.6 : 0 })
-      : material("cable", colorFor(r, null), isSel);
+    const m = ghost ? GHOST : colorBy === "look" ? new THREE.MeshStandardMaterial({ color: LINE[r.m] || "#333", roughness: 0.6, emissive: isSel ? new THREE.Color(cssv("--accent")) : 0, emissiveIntensity: isSel ? 0.6 : 0 })
+      : material("cable", colorFor(r, null), isSel, glowFor(r, null));
     const mesh = new THREE.Mesh(new THREE.TubeGeometry(curve, 80, r.rad * MM, 8), m);
-    mesh.userData = { gid: r.id, route: true }; mesh.castShadow = true; routeG.add(mesh);
+    mesh.userData = { gid: r.id, route: true, ghost }; mesh.castShadow = !ghost; routeG.add(mesh);
   }
 }
 const explodeOff = layer => explode * (layer || 0) * 260;
@@ -263,17 +302,61 @@ function colorFor(g, arm) {
   if (colorBy === "sec") return cssv(SECCOL[g.sec] || "--muted") || "#888";
   if (colorBy === "status") return STCOL[statusOf(itemsOf(g, arm))];
   if (colorBy === "src") return SRC[g.src || "guess"][1];
+  if (colorBy === "cost") return heat(stakeOf(itemsOf(g, arm))).c;
   return null;
 }
+const glowFor = (g, arm) => colorBy === "cost" ? heat(stakeOf(itemsOf(g, arm))).t : 0;
+
+// "€ and loans": what each part still costs. Cash = the item's central price for this set-up, unless it is in hand or
+// ordered. Loan = an item to borrow or rent that is not yet in hand or agreed; it counts with what it would cost if the
+// loan failed (the item list's fallback). An item drawn in several parts (both arms, several cables) is split between them.
+const PAID = new Set(["in hand", "ordered"]), LENT = new Set(["in hand", "agreed"]);
+let share = {};
+function countShares() {
+  share = {};
+  const add = ids => ids.forEach(i => { share[i] = (share[i] || 0) + 1; });
+  for (const g of M.groups) if (inCfg(g)) (g.frame === "arm" ? ["A", "B"] : [null]).forEach(a => add(itemsOf(g, a)));
+  for (const r of M.routes) if (!r.only || r.only.includes(cfg)) add(r.items);
+}
+function stakeOf(ids) {
+  let spend = 0, loan = 0, nLoan = 0;
+  for (const i of ids) {
+    const it = ITEM[i], p = it && per(it); if (!p) continue;
+    const k = share[i] || 1;
+    if (!PAID.has(it.state)) spend += (p.eur || 0) / k;
+    if ((it.how === "borrow" || it.how === "rent") && !LENT.has(it.state)) { loan += (p.fallback || 0) / k; nLoan++; }
+  }
+  return { spend, loan, nLoan };
+}
+const EUR0 = 100, EUR1 = 20000;  // the colour scale: log from €100 to €20k
+const tOf = v => v <= EUR0 ? 0 : Math.min(1, Math.log(v / EUR0) / Math.log(EUR1 / EUR0));
+const RAMP = { spend: ["#e9e3d6", "#f59f00", "#e03131"], loan: ["#e2deef", "#845ef7", "#4c2db3"] };
+function ramp(stops, t) {
+  const c = new THREE.Color(), i = t < 0.5 ? 0 : 1, f = t < 0.5 ? t * 2 : (t - 0.5) * 2;
+  return c.set(stops[i]).lerp(new THREE.Color(stops[i + 1]), f);
+}
+function heat(st) {
+  const tot = st.spend + st.loan;
+  let t = tOf(tot); if (st.nLoan && t < 0.45) t = 0.45;        // a loan to secure shows even with no fallback price
+  if (!tot && !st.nLoan) return { c: "#cfcec8", t: 0 };
+  const fl = st.loan + (st.nLoan && !st.loan ? 1 : 0), f = fl / (st.spend + fl || 1);
+  const c = ramp(RAMP.spend, t).lerp(ramp(RAMP.loan, t), f);
+  return { c: "#" + c.getHexString(), t: Math.max(0, (t - 0.45) / 0.55) };   // only the upper half glows
+}
+
 function recolor() {
   for (const m of meshes) {
     const g = GROUP[m.userData.gid], on = sel && !sel.route && sel.g === g.id && (!sel.arm || !m.userData.arm || sel.arm === m.userData.arm);
-    m.material = matOf(m.userData.solid, m.userData.mkey, colorFor(g, m.userData.arm), on);
+    const ghost = !shownG(g);
+    m.userData.ghost = ghost;
+    if (m.userData.shadow == null) m.userData.shadow = m.castShadow;
+    m.castShadow = ghost ? false : m.userData.shadow;
+    m.material = ghost ? GHOST : matOf(m.userData.solid, m.userData.mkey, colorFor(g, m.userData.arm), on, glowFor(g, m.userData.arm));
   }
   for (const h of [...lab.children, ...rollG.children, ...arms.A.children, ...arms.B.children]) {
-    const g = h.userData && GROUP[h.userData.gid]; if (g) h.visible = !hiddenSec.has(g.sec);
+    const g = h.userData && GROUP[h.userData.gid]; if (g) h.visible = secOn(g) && (faintRest || shownG(g));
   }
-  buildRoutes();
+  buildRoutes(); setLabelVis();
 }
 
 // ------------------------------------------------------------------------------------------------ clearance check
@@ -282,8 +365,8 @@ function recolor() {
 function colliders(holders) {
   const out = [];
   for (const h of holders) {
-    if (!h.visible) continue;
     const g = GROUP[h.userData.gid];
+    if (!g || !secOn(g)) continue;      // a section switched off leaves the check; "show only" does not
     h.traverse(o => {
       if (!o.isMesh) return;
       const s = o.userData.solid;
@@ -324,7 +407,7 @@ function computeClear() {
     // supports: distance of each support part from the target
     const sup = [];
     for (const h of [...rollG.children, ...arms.A.children, ...arms.B.children, ...lab.children]) {
-      const g = GROUP[h.userData.gid]; if (!g || !g.support || !h.visible) continue;
+      const g = GROUP[h.userData.gid]; if (!g || !g.support || !secOn(g)) continue;
       let d = 1e9; h.traverse(o => { if (o.isMesh) d = Math.min(d, new THREE.Box3().setFromObject(o).distanceToPoint(new THREE.Vector3()) / MM); });
       sup.push({ g, arm: h.userData.arm, d });
     }
@@ -373,6 +456,7 @@ function renderPanel() {
       <p class="small muted" style="margin:6px 0">As drawn: ${sizeOf(sel)}</p>
       ${sel.route ? `<p class="small muted">Routes are drawn to show where cables and lines run; their path is a guess.</p>` : `<p class="small" style="margin:6px 0"><span class="srcb" style="--c:${src[1]}">${esc(src[0])}</span></p>`}
       ${g.note ? `<p class="small" style="margin:6px 0">${esc(g.note)}</p>` : ""}
+      ${colorBy === "cost" ? `<p class="small" style="margin:6px 0"><b>Still to pay or borrow:</b> ${stakeTxt(stakeOf(ids))}</p>` : ""}
       ${sup.length ? `<p class="small" style="margin:6px 0"><b>Distance from the target:</b> ${sup.map((x, i) => `${i ? "cosmic" : "beam"} position ${cm(x.d)}`).join(", ")}${sup.some(x => x.d < 270) ? ' <span class="st open">below the 27 cm asked for</span>' : ""}</p>` : ""}
       <div class="acts" style="margin:8px 0 4px"><button class="btn tiny" data-m3zoom>Zoom to it</button></div>
       ${its.length ? `<div class="dvgh"><span>Items</span><span>${eur(its.reduce((a, it) => a + (it.prio === "need" ? per(it).eur : 0), 0))} needed</span></div>${its.map(dvItemHTML).join("")}`
@@ -384,6 +468,7 @@ function renderPanel() {
   const srcN = {}; M.groups.filter(inCfg).forEach(g => { srcN[g.src] = (srcN[g.src] || 0) + 1; });
   const legend = colorBy === "status" ? Object.entries(STCOL).map(([k, c]) => `<span class="lg"><i style="background:${c}"></i>${STNAME[k]}</span>`).join("")
     : colorBy === "src" ? Object.entries(SRC).map(([k, [n, c]]) => `<span class="lg"><i style="background:${c}"></i>${n} <span class="muted">${srcN[k] || 0}</span></span>`).join("")
+    : colorBy === "cost" ? costLegend()
     : "";
   P.innerHTML = `<h2>The set-up in 3D</h2>
     <p class="blurb">Every part of the test drawn at its size, in the hall. Click a part for its items; drag to turn, scroll to zoom, right-drag to pan.
@@ -391,7 +476,7 @@ function renderPanel() {
     <div class="dvstats"><div><div class="k">Needed</div><div class="v">${eur(s.need)}</div></div>
       <div><div class="k">Items drawn</div><div class="v">${cov.drawn.length}<span class="small muted" style="font-weight:400">/${cov.drawn.length + cov.missing.length}</span></div></div>
       <div><div class="k">Parts</div><div class="v">${M.groups.filter(inCfg).length}</div></div></div>
-    ${legend ? `<div class="m3legend">${legend}</div>` : ""}
+    ${legend ? `<div class="m3legend">${legend}</div>` : ""}${colorBy === "cost" ? costTop() : ""}
     <div class="dvgh"><span>Show</span><span></span></div>
     <div class="m3secs">${secs.map(id => `<label><input type="checkbox" data-m3sec="${id}" ${hiddenSec.has(id) ? "" : "checked"}><i style="background:var(${SECCOL[id] || "--muted"})"></i>${esc(SEC[id].name)}</label>`).join("")}</div>
     <div class="dvgh"><span>Clearance, beam position (arms left and right)</span><span></span></div>${clearRows("beam")}
@@ -402,15 +487,42 @@ function renderPanel() {
     <p class="small" style="margin:4px 0 0">${cov.missing.map(i => `<a href="#it-${i}" data-jump="${i}">${esc(ITEM[i].name)}</a>`).join(" · ") || "Nothing."}</p>`;
 }
 
+function costLegend() {
+  const grad = k => `linear-gradient(90deg, ${[0, 0.25, 0.5, 0.75, 1].map(t => "#" + ramp(RAMP[k], t).getHexString()).join(", ")})`;
+  const ticks = `<span class="m3tk">${[0, 1 / 3, 2 / 3, 1].map(t => `<span>${eur(EUR0 * (EUR1 / EUR0) ** t)}${t === 1 ? "+" : ""}</span>`).join("")}</span>`;
+  return `<div class="m3grad"><span class="m3gl">To spend</span><span class="m3gb" style="background:${grad("spend")}"></span>${ticks}</div>
+    <div class="m3grad"><span class="m3gl">Loans to secure</span><span class="m3gb" style="background:${grad("loan")}"></span>${ticks}</div>
+    <p class="small muted" style="margin:2px 0 0;flex-basis:100%">Deeper colour = more euros at stake; above ~€1.5k the part glows. Orange: cash still to spend
+      (not in hand or ordered; upgrades included).
+      Violet: a loan or rental not yet agreed, at what it would cost if it fell through (a middle shade when the list gives no price).
+      Mixed parts blend the two. Grey: nothing left to pay or borrow. Items shared by several parts are split between them.</p>`;
+}
+function costTop() {
+  const rows = [];
+  for (const g of M.groups) if (inCfg(g) && secOn(g) && shownG(g)) for (const a of (g.frame === "arm" ? ["A", "B"] : [null])) rows.push({ g, arm: a, route: false, st: stakeOf(itemsOf(g, a)) });
+  for (const r of M.routes) if ((!r.only || r.only.includes(cfg)) && secOn(r) && shownR(r)) rows.push({ g: r, arm: null, route: true, st: stakeOf(r.items) });
+  rows.forEach(x => { x.v = x.st.spend + x.st.loan; });
+  const top = rows.filter(x => x.v >= 1 || x.st.nLoan).sort((a, b) => b.v - a.v).slice(0, 12);
+  const sp = rows.reduce((a, x) => a + x.st.spend, 0), ln = rows.reduce((a, x) => a + x.st.loan, 0);
+  return `<div class="dvgh"><span>What lights up${only.size ? " (parts shown)" : ""}</span><span>${eur(sp)} to spend · ${eur(ln)} of loans</span></div>
+    <ul class="m3toplist">${top.map(x => `<li><a href="#" data-m3pick="${x.g.id}|${x.arm || ""}|${x.route ? 1 : ""}"><i style="background:${heat(x.st).c}"></i>${esc(nameOf(x.g, x.arm))}</a>
+      <span class="muted">${x.st.spend >= 1 ? eur(x.st.spend) : ""}${x.st.spend >= 1 && x.st.nLoan ? " + " : ""}${x.st.nLoan ? `<span style="color:#6a4bd0">${x.st.loan >= 1 ? eur(x.st.loan) : "loan"}</span>` : ""}</span></li>`).join("")}</ul>`;
+}
+
 // ------------------------------------------------------------------------------------------------ toolbar
 function renderTop() {
   const T = document.getElementById("m3top"); if (!T) return;
   const seg = (name, cur, opts) => `<span class="seg" role="group" aria-label="${name}">${opts.map(([v, l, t]) => `<button data-m3${name}="${v}" aria-pressed="${String(v) === String(cur)}"${t ? ` title="${esc(t)}"` : ""}>${l}</button>`).join("")}</span>`;
   T.innerHTML = `<span class="lab small muted">Set-up</span>${cfgSeg()}
     <span class="lab small muted">Stand</span>${seg("roll", rollTarget ? 1 : 0, [[0, "Beam position", "Arms left and right of the target (the beam days)"], [1, "Cosmic position", "Rolled by 90°: arms above and below (the cosmic nights)"]])}
-    <span class="lab small muted">Colour</span>${seg("col", colorBy, [["look", "Materials"], ["sec", "Section"], ["status", "Status"], ["src", "Size from"]])}
+    <span class="lab small muted">Colour</span>${seg("col", colorBy, [["look", "Materials"], ["sec", "Section"], ["status", "Status"], ["src", "Size from"], ["cost", "€ and loans", "Bright parts still cost money (orange) or wait for a loan (violet)"]])}
+    <span class="m3br"></span>
+    <span class="lab small muted">Show only</span><span class="seg" role="group" aria-label="Show only">
+      <button data-m3only="" aria-pressed="${!only.size}">All</button>${M.systems.map(([k, n]) => `<button data-m3only="${k}" aria-pressed="${only.has(k)}" title="Show ${esc(n.toLowerCase())} on their own. Shift-click to add or remove one.">${esc(n)}</button>`).join("")}</span>
+    <label class="small muted" title="Draw the other parts as faint outlines instead of hiding them"><input type="checkbox" data-m3faint ${faintRest ? "checked" : ""}> Others faint</label>
+    <span class="m3br"></span>
     <label class="small muted m3rng">Explode <input type="range" min="0" max="1" step="0.01" value="${explode}" data-m3explode></label>
-    <span class="seg" role="group" aria-label="View">${[["iso", "3D"], ["beam", "Along the beam"], ["side", "Side"], ["top", "Top"], ["racks", "Racks"]].map(([v, l]) => `<button data-m3view="${v}">${l}</button>`).join("")}</span>
+    <span class="seg" role="group" aria-label="View">${[["iso", "3D"], ["beam", "Along the beam"], ["side", "Side"], ["top", "Top"], ["racks", "Racks"], ["gas", "Gas panel"], ["desk", "DAQ desk"], ["fit", "Fit"]].map(([v, l]) => `<button data-m3view="${v}">${l}</button>`).join("")}</span>
     <label class="small muted"><input type="checkbox" data-m3labels ${showLabels ? "checked" : ""}> Labels</label>
     <label class="small muted"><input type="checkbox" data-m3routes ${showRoutes ? "checked" : ""}> Cables and gas lines</label>`;
 }
@@ -421,8 +533,30 @@ function view(v) {
   if (v === "racks") { // the rack fronts face the stand: look at them from downstream, past the stand
     controls.target.copy(V([1250, -660, 660])); camera.position.copy(V([-450, -380, 660])); controls.update(); return;
   }
+  if (v === "gas") { // the gas panel's face, from the stand's side
+    const [x, y, z] = M.panel; controls.target.copy(V([x, y - 30, z])); camera.position.copy(V([x + 2350, y + 120, z])); controls.update(); return;
+  }
+  if (v === "desk") { // from behind the shifter's chair
+    const [x, y, z] = M.desk; controls.target.copy(V([x, y + 120, z])); camera.position.copy(V([x - 900, y + 1150, z - 2500])); controls.update(); return;
+  }
+  if (v === "fit") { frameShown(); return; }
   const d = { iso: [3.9, 2.3, 4.4], beam: [0, 0.15, 5.6], side: [-6.2, 0.3, 0], top: [0, 7.0, 0.01] }[v] || [3.9, 2.3, 4.4];
   controls.target.copy(CT); camera.position.set(CT.x + d[0], CT.y + d[1], CT.z + d[2]); controls.update();
+}
+// The direction to look from when a system is shown on its own (lab mm, from the parts towards the camera): rack fronts and
+// the gas panel face the stand, the shifter sits on the -z side of the desk.
+const LOOKDIR = { racks: [-1, 0.35, 0.25], gas: [1, 0.3, 0.35], daq: [-0.45, 0.6, -1] };
+function frameShown() {   // fit the camera to the parts shown; one system on its own is seen from its working side
+  const b = new THREE.Box3();
+  for (const h of [...lab.children, ...rollG.children, ...arms.A.children, ...arms.B.children]) {
+    const g = h.userData && GROUP[h.userData.gid]; if (!g || !secOn(g) || !shownG(g) || g.sys.includes("scale") || g.id === "line_up") continue;
+    b.expandByObject(h);
+  }
+  if (b.isEmpty()) return;
+  const c = b.getCenter(new THREE.Vector3()), r = Math.max(0.3, b.getSize(new THREE.Vector3()).length());
+  const ld = only.size === 1 && LOOKDIR[[...only][0]];
+  const dir = ld ? V(ld).normalize() : camera.position.clone().sub(controls.target).normalize();
+  controls.target.copy(c); camera.position.copy(c.clone().add(dir.multiplyScalar(r * 1.55))); controls.update();
 }
 function zoomTo(s) {
   const hs = (s.route ? routeG.children : [...lab.children, ...rollG.children, ...arms.A.children, ...arms.B.children]).filter(h => h.userData.gid === s.g && (!s.arm || !h.userData.arm || h.userData.arm === s.arm));
@@ -439,7 +573,7 @@ function pick(ev) {
   const r = renderer.domElement.getBoundingClientRect();
   ptr.set(((ev.clientX - r.left) / r.width) * 2 - 1, -((ev.clientY - r.top) / r.height) * 2 + 1);
   ray.setFromCamera(ptr, camera);
-  const objs = [...meshes.filter(m => { let o = m; while (o) { if (!o.visible) return false; o = o.parent; } return true; }), ...routeG.children];
+  const objs = [...meshes.filter(m => { if (m.userData.ghost) return false; let o = m; while (o) { if (!o.visible) return false; o = o.parent; } return true; }), ...routeG.children.filter(m => !m.userData.ghost)];
   const hit = ray.intersectObjects(objs, false).find(h => {
     const ud = h.object.userData, k = ud.mkey; // let the eye pass through the faint volumes
     return ud.route || !["gas", "ghost", "floorzone", "ghostmetal"].includes(k);
@@ -448,8 +582,10 @@ function pick(ev) {
   const ud = hit.object.userData;
   return { g: ud.gid, arm: ud.arm || null, route: !!ud.route };
 }
+const stakeTxt = st => [st.spend >= 1 ? `${eur(st.spend)} to spend` : "", st.nLoan ? `${st.loan >= 1 ? eur(st.loan) + " of " : ""}loans to secure` : ""].filter(Boolean).join(", ") || "nothing left to pay or borrow";
 function tipText(p) {
   const g = p.route ? ROUTE[p.g] : GROUP[p.g];
+  if (colorBy === "cost") return nameOf(g, p.arm) + " — " + stakeTxt(stakeOf(p.route ? g.items : itemsOf(g, p.arm)));
   return nameOf(g, p.arm) + (g.dims ? " — " + g.dims : "");
 }
 
@@ -468,13 +604,13 @@ function init() {
   controls.maxPolarAngle = Math.PI * 0.495;
   scene.add(new THREE.HemisphereLight(0xffffff, 0x8a8a80, 1.4));
   const sun = new THREE.DirectionalLight(0xffffff, 1.6); sun.position.set(2.5, 4, 3); sun.castShadow = true;
-  sun.shadow.mapSize.set(2048, 2048); Object.assign(sun.shadow.camera, { left: -4, right: 4, top: 4, bottom: -4, near: 0.5, far: 12 }); sun.shadow.bias = -0.0004;
+  sun.shadow.mapSize.set(2048, 2048); Object.assign(sun.shadow.camera, { left: -5.5, right: 5.5, top: 5.5, bottom: -5.5, near: 0.5, far: 16 }); sun.shadow.bias = -0.0004;
   scene.add(sun);
   const fill = new THREE.DirectionalLight(0xffffff, 0.7); fill.position.set(-3, 1.5, -1); scene.add(fill); // lights the rack fronts (facing -x)
   const floorY = -M.beam_h * MM;
-  const floor = new THREE.Mesh(new THREE.PlaneGeometry(9, 9), new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.95 }));
+  const floor = new THREE.Mesh(new THREE.PlaneGeometry(10, 10), new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.95 }));
   floor.rotation.x = -Math.PI / 2; floor.position.y = floorY - 0.001; floor.receiveShadow = true; floor.userData.floor = true; scene.add(floor);
-  const grid = new THREE.GridHelper(9, 18, 0x000000, 0x000000); grid.position.y = floorY; grid.material.transparent = true; grid.material.opacity = 0.12; scene.add(grid);
+  const grid = new THREE.GridHelper(10, 20, 0x000000, 0x000000); grid.position.y = floorY; grid.material.transparent = true; grid.material.opacity = 0.12; scene.add(grid);
   const axisM = new THREE.LineDashedMaterial({ color: 0xc2412d, dashSize: 0.05, gapSize: 0.04 });
   const ax = new THREE.Line(new THREE.BufferGeometry().setFromPoints([V([0, 0, -2600]), V([0, 0, 0])]), axisM); ax.computeLineDistances(); scene.add(ax);
   const head = new THREE.Mesh(new THREE.ConeGeometry(0.018, 0.06, 16), new THREE.MeshBasicMaterial({ color: 0xc2412d }));
@@ -482,9 +618,11 @@ function init() {
   themeColors(floor, grid);
   const q = new URLSearchParams(location.search);
   if (q.get("m3roll") === "1") roll = rollTarget = Math.PI / 2;
-  if (["look", "sec", "status", "src"].includes(q.get("m3col"))) colorBy = q.get("m3col");
+  if (["look", "sec", "status", "src", "cost"].includes(q.get("m3col"))) colorBy = q.get("m3col");
+  (q.get("m3only") || "").split(",").filter(k => SYS[k]).forEach(k => only.add(k));
+  if (q.get("m3faint") === "1") faintRest = true;
   if (q.get("m3explode")) explode = Math.max(0, Math.min(1, +q.get("m3explode") || 0));
-  build(); view(q.get("m3view") || "iso"); renderTop();
+  build(); view(q.get("m3view") || "iso"); if (only.size && !q.get("m3view")) frameShown(); renderTop();
   const qs0 = q.get("m3sel"); if (qs0 && (GROUP[qs0] || ROUTE[qs0])) { sel = { g: qs0, arm: GROUP[qs0] && GROUP[qs0].frame === "arm" ? "B" : null, route: !!ROUTE[qs0] }; recolor(); renderPanel(); zoomTo(sel); }
 
   let down = null;
@@ -521,7 +659,13 @@ function resize() {
   const w = box.clientWidth, h = box.clientHeight; if (!w || !h) return;
   renderer.setSize(w, h); lrend.setSize(w, h); camera.aspect = w / h; camera.updateProjectionMatrix();
 }
-function setLabelVis() { labels.forEach(l => { l.visible = showLabels; l.element.style.display = showLabels ? "" : "none"; }); }
+function setLabelVis() {
+  labels.forEach(l => {
+    const g = l.userData.gid && GROUP[l.userData.gid];
+    const on = showLabels && (g ? secOn(g) && shownG(g) : !only.size || only.has("det") || only.has("stand"));
+    l.visible = on; l.element.style.display = on ? "" : "none";
+  });
+}
 let last = performance.now();
 function loop() {
   requestAnimationFrame(loop);
@@ -541,6 +685,16 @@ document.addEventListener("click", e => {
   if ((b = t.closest("[data-m3roll]"))) { rollTarget = b.dataset.m3roll === "1" ? Math.PI / 2 : 0; renderTop(); return; }
   if ((b = t.closest("[data-m3col]"))) { colorBy = b.dataset.m3col; recolor(); renderTop(); renderPanel(); return; }
   if ((b = t.closest("[data-m3view]"))) { view(b.dataset.m3view); return; }
+  if ((b = t.closest("[data-m3only]"))) {
+    const k = b.dataset.m3only;
+    if (!k) only.clear(); else if (e.shiftKey || e.ctrlKey || e.metaKey) { only.has(k) ? only.delete(k) : only.add(k); } else { only.clear(); only.add(k); }
+    if (sel && !(sel.route ? shownR(ROUTE[sel.g]) : shownG(GROUP[sel.g]))) sel = null;
+    recolor(); renderTop(); renderPanel(); frameShown(); return;
+  }
+  if ((b = t.closest("[data-m3pick]"))) {
+    e.preventDefault(); const [g, a, r] = b.dataset.m3pick.split("|");
+    sel = { g, arm: a || null, route: !!r }; recolor(); renderPanel(); zoomTo(sel); return;
+  }
   if (t.closest("[data-m3back]")) { sel = null; recolor(); renderPanel(); return; }
   if (t.closest("[data-m3zoom]")) { if (sel) zoomTo(sel); return; }
 });
@@ -553,6 +707,7 @@ document.addEventListener("change", e => {
   if (t.matches("[data-m3sec]")) { t.checked ? hiddenSec.delete(t.dataset.m3sec) : hiddenSec.add(t.dataset.m3sec); recolor(); computeClear(); renderPanel(); }
   if (t.matches("[data-m3labels]")) { showLabels = t.checked; setLabelVis(); }
   if (t.matches("[data-m3routes]")) { showRoutes = t.checked; buildRoutes(); }
+  if (t.matches("[data-m3faint]")) { faintRest = t.checked; recolor(); }
 });
 let builtCfg = null;
 window.M3 = {

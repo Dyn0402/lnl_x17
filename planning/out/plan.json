@@ -1785,13 +1785,13 @@
    ],
    "note": "No mixer comes from n_TOF. Gas (gas/GAS_STUDY.md §10–12, 26–27 Nov): the chambers have held 1200 V on the drift (A on the bench, A and C at n_TOF), so the two non-flammable premixes in the CERN store bracket the choice at 1000–1200 V: Ar/CO₂/iC₄H₁₀ 93/5/2 (more quencher, less diffusion; named in the proposal) and Ar/CH₄/CO₂ 93/5/2 (steady v). Both need the water below 0.5 %. 7 Dec (Dylan): the budget assumes 93/5/2, 2 bottles for the run and 1 at CEA Saclay (gas check + cosmic bench); the methane premix is the fallback. Until 26 Nov the plan was a low-quencher premix at ≤ 700 V; 95/5 is flammable. Final choice after the bench test (M5).",
    "detail": "Non-flammable (ISO 10156): no flammable-gas file, ADR class 2.2 shipping. Bottles in the hall still need the safety file (L2). Flow high enough to flush water; the water level matters more than the mixture (GAS_STUDY.md §6).",
-   "cash": 5646,
+   "cash": 6476,
    "fallback": 0,
    "tier": "need",
    "inv": [],
-   "lo": 4476,
-   "hi": 8287,
-   "basis": "item list (2026-12-07), 10 lines: Premix bottles for the LNL run; Two-stage pressure regulators; Logged bottle-pressure gauges; Mass-flow controller; Needle valve and rotameter per chamber; Flushing bypass; Molecular-sieve dryer, type 3A; Bubblers; Leak-test kit; Premix bottle for the CEA Saclay bench. Before: items.py gas"
+   "lo": 4946,
+   "hi": 9617,
+   "basis": "item list (2026-12-07), 15 lines: Premix bottles for the LNL run; Two-stage pressure regulators; Logged bottle-pressure gauges; Mass-flow controller; Needle valve and rotameter per chamber; Flushing bypass; Molecular-sieve dryer, type 3A; Bubblers; Leak-test kit; High-pressure pigtails with check valves; Isolation ball valves on the panel; Particle filter after the dryer; Supply and readout cable of the flow controller; Panel board, clips and labels; Premix bottle for the CEA Saclay bench. Before: items.py gas"
   },
   {
    "id": "gaslines",
@@ -2092,7 +2092,7 @@
   {
    "id": "other_loan",
    "part": "Loan fallbacks of the item list not in the lines above",
-   "qty": "5 lines",
+   "qty": "6 lines",
    "grp": "Logistics",
    "status": "borrow",
    "org": "purchase",
@@ -2103,15 +2103,15 @@
    "b": "Loan fallbacks of the item list not in the lines above",
    "place": [],
    "tasks": [],
-   "note": "Items of the detailed list that have no line of their own here: FEU ↔ M1 signal cables; DAQ PC (DREAM and run control); SiPM bias supply; Fast-closing valve upstream of the target; LED pulser.",
+   "note": "Items of the detailed list that have no line of their own here: FEU ↔ M1 signal cables; DAQ PC (DREAM and run control); Desk, monitors, keyboard and chair for the DAQ PC; SiPM bias supply; Fast-closing valve upstream of the target; LED pulser.",
    "detail": "planning/test_items.py",
    "cash": 0,
-   "fallback": 26950,
+   "fallback": 27450,
    "tier": "loan",
    "inv": [],
-   "lo": 26950,
-   "hi": 26950,
-   "basis": "item list (2026-12-07), 5 lines: FEU ↔ M1 signal cables; DAQ PC (DREAM and run control); SiPM bias supply; Fast-closing valve upstream of the target; LED pulser"
+   "lo": 27450,
+   "hi": 27450,
+   "basis": "item list (2026-12-07), 6 lines: FEU ↔ M1 signal cables; DAQ PC (DREAM and run control); Desk, monitors, keyboard and chair for the DAQ PC; SiPM bias supply; Fast-closing valve upstream of the target; LED pulser"
   }
  ],
  "budget": [
@@ -2125,10 +2125,10 @@
   },
   {
    "item": "Gas: premix bottles (run and bench tests), regulators, flow controller, panel",
-   "c": 5646,
-   "lo": 4476,
-   "hi": 8287,
-   "basis": "item list (2026-12-07), 10 lines: Premix bottles for the LNL run; Two-stage pressure regulators; Logged bottle-pressure gauges; Mass-flow controller; Needle valve and rotameter per chamber; Flushing bypass; Molecular-sieve dryer, type 3A; Bubblers; Leak-test kit; Premix bottle for the CEA Saclay bench. Before: items.py gas",
+   "c": 6476,
+   "lo": 4946,
+   "hi": 9617,
+   "basis": "item list (2026-12-07), 15 lines: Premix bottles for the LNL run; Two-stage pressure regulators; Logged bottle-pressure gauges; Mass-flow controller; Needle valve and rotameter per chamber; Flushing bypass; Molecular-sieve dryer, type 3A; Bubblers; Leak-test kit; High-pressure pigtails with check valves; Isolation ball valves on the panel; Particle filter after the dryer; Supply and readout cable of the flow controller; Panel board, clips and labels; Premix bottle for the CEA Saclay bench. Before: items.py gas",
    "tier": "need"
   },
   {
@@ -2324,10 +2324,10 @@
   {
    "item": "Loan fallbacks of the item list not in the lines above",
    "tier": "loan",
-   "c": 26950,
-   "lo": 26950,
-   "hi": 26950,
-   "basis": "item list (2026-12-07), 5 lines: FEU ↔ M1 signal cables; DAQ PC (DREAM and run control); SiPM bias supply; Fast-closing valve upstream of the target; LED pulser"
+   "c": 27450,
+   "lo": 27450,
+   "hi": 27450,
+   "basis": "item list (2026-12-07), 6 lines: FEU ↔ M1 signal cables; DAQ PC (DREAM and run control); Desk, monitors, keyboard and chair for the DAQ PC; SiPM bias supply; Fast-closing valve upstream of the target; LED pulser"
   }
  ],
  "loan_conf": [

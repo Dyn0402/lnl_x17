@@ -296,6 +296,13 @@ mark { background: var(--warn-wash); color: inherit; border-radius: 3px; }
 .m3clr li.bad { color: var(--critical-ink); } .m3clr li.warn { color: var(--warn-ink); } .m3clr li.ok { color: var(--good-ink); }
 .srcb { display: inline-block; font-size: 12px; font-weight: 600; border-radius: 6px; padding: 1px 8px; color: var(--c); border: 1px solid var(--c); }
 .m3foot { margin: 6px 10px 8px; }
+.m3br { flex-basis: 100%; height: 0; }
+.m3grad { display: grid; grid-template-columns: 110px 1fr; align-items: center; gap: 0 8px; flex-basis: 100%; }
+.m3gl { font-size: 12.5px; } .m3gb { height: 10px; border-radius: 5px; border: 1px solid var(--grid); }
+.m3tk { grid-column: 2; display: flex; justify-content: space-between; font-size: 11px; color: var(--muted); }
+.m3toplist { list-style: none; margin: 2px 0 0; padding: 0; font-size: 13px; }
+.m3toplist li { display: flex; justify-content: space-between; gap: 8px; padding: 1px 0; }
+.m3toplist i { display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 6px; vertical-align: -1px; }
 @media (max-width: 900px) { .m3grid { grid-template-columns: 1fr; } #m3canvas { height: 62vh; } }
 </style>
 </head>

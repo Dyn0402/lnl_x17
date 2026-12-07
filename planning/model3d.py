@@ -38,8 +38,15 @@ GROUPS: list[dict] = []
 ROUTES: list[dict] = []
 
 
+# The systems of the "Show only" buttons of the page: a part belongs to one or more. By default from its section.
+SYSTEMS = [("det", "Detectors"), ("stand", "Stand"), ("beam", "Target and beam line"), ("racks", "Racks"), ("gas", "Gas"),
+           ("daq", "DAQ desk")]
+SYS_OF_SEC = dict(mm="det", walls="det", calo="det", mech="stand", target="beam", trig="racks", dream="racks", daq="racks",
+                  power="racks", cab="racks", gas="gas", slow="gas", log="scale")
+
+
 def grp(id, name, sec, items, frame, solids, *, src, dims="", note="", only=None, layer=0, clash=False, support=False,
-        anchors=None, label=None, lpos=None):
+        anchors=None, label=None, lpos=None, sys=None):
     """One clickable part.
 
     items    item ids of test_items.py; for an arm part a dict {"A": [...], "B": [...]} when the arms differ
@@ -50,9 +57,12 @@ def grp(id, name, sec, items, frame, solids, *, src, dims="", note="", only=None
     clash    take part in the clearance check
     support  a support: the check reports its distance from the target (test_items.py "stand": every support >= 27 cm)
     anchors  named points (frame coordinates) where cables and gas lines end
+    sys      the systems it is shown with (SYSTEMS); default from the section
     """
+    sys = [sys] if isinstance(sys, str) else (sys or [SYS_OF_SEC[sec]])
     GROUPS.append(dict(id=id, name=name, sec=sec, items=items, frame=frame, solids=solids, src=src, dims=dims, note=note,
-                       only=only, layer=layer, clash=clash, support=support, anchors=anchors or {}, label=label, lpos=lpos))
+                       only=only, layer=layer, clash=clash, support=support, anchors=anchors or {}, label=label, lpos=lpos,
+                       sys=sys))
 
 
 def box(c, s, **k):            # centre, size; arm frame: (r, t, z), lab: (x, y, z)
@@ -108,6 +118,28 @@ grp("m1", "M1 multiplexing cards", "mm", {"A": ["m1_cern"], "B": ["m1_ital", "m1
          "point away from the other arm's side and the Y cards downstream.",
     anchors=dict(out_t=(R0 + 40, 262, 0), out_z=(R0 + 40, 0, 262)))
 
+# The gas fittings on each chamber (slow_control/GAS_PANEL.md §6.3 and §7): on the inlet an on/off valve and a filter (the
+# filter on the inlet side, where its pressure drop does no harm); on the outlet the exhaust cell sits directly on the
+# chamber, before the outlet filter and valve, so it reads the chamber's own pressure even if the filter clogs, and with
+# both valves shut it measures the chamber's pressure decay. Drawn on the -t edge (the M1 cards are on +t); place a guess.
+GIN, GOUT = (R0 + 20, -235, -200), (R0 + 20, -235, 200)
+grp("gas_chin", "Chamber gas inlet: on/off valve and filter", "gas", ["gas_valves", "gas_fit"], "arm", [
+    cyl((R0 + 20, -245, -200), 3.2, 20, 1, m="steel"), box((R0 + 20, -262, -200), (26, 26, 26), m="brass"),
+    box((R0 + 20 - 24, -262, -200), (30, 8, 10), m="redlever"), cyl((R0 + 20, -300, -200), 11, 46, 1, m="steel"),
+    cyl((R0 + 20, -332, -200), 3.2, 18, 1, m="steel")], src="guess", layer=0, clash=True, sys=["gas", "det"],
+    dims="a ¼″ valve and an inline filter on the chamber's inlet", note="As at n_TOF, where each chamber had a valve and a filter on "
+    "its inlet and its outlet. Who owns them and which fitting is on the chamber (6 mm or ¼″) is still to find.",
+    anchors=dict(end=(R0 + 20, -342, -200)))
+grp("gas_chout", "Chamber gas outlet: exhaust cell, filter and valve", "gas", ["sc_cells", "sc_flow", "gas_valves"], "arm", [
+    cyl((R0 + 20, -242, 200), 3.2, 14, 1, m="steel"), box((R0 + 20, -272, 200), (40, 46, 56), m="sensor"),
+    cyl((R0 + 20, -320, 200), 11, 46, 1, m="steel"), box((R0 + 20, -356, 200), (26, 26, 26), m="brass"),
+    box((R0 + 20 - 24, -356, 200), (30, 8, 10), m="redlever"), cyl((R0 + 20, -378, 200), 3.2, 18, 1, m="steel")],
+    src="guess", layer=0, clash=True, sys=["gas", "det"],
+    dims="exhaust cell (SHT85 + BMP585 + a small flow sensor, ¼″ stainless) on the outlet, then the filter and the valve",
+    note="The cell reads the water this chamber adds (against the inlet cell), the chamber's pressure and its flow. Nothing "
+         "may stand between the chamber and the cell, or the cell no longer reads the chamber's pressure (GAS_PANEL.md §6.3).",
+    anchors=dict(end=(R0 + 20, -388, 200)))
+
 # ------------------------------------------------------------------------------------------------- the SiPM walls
 # Measured at n_TOF (MX17_Full_Geant include/SimConfig.hh and GEOMETRY_COORDINATE_CONVENTION.md §5, survey of 17 Jul
 # 2026, all four walls): the front of the SiPM enclosure is 11.0 cm behind the mylar and the enclosure is 3.5 cm deep,
@@ -146,7 +178,7 @@ grp("wall_boards", "Wall interface and SiPM-power boards", "walls", ["wall_board
 # ~13 cm long, their outer edges flush with the enclosure). The number along the beam and their length are not measured.
 R_MMB = R0 + 49.7
 br = [box(((R_MMB + W0) / 2, sg * (W_U / 2 - 65), sz * 180), (W0 - R_MMB, 130, 30), m="bracket") for sg in (-1, 1) for sz in (-1, 1)]
-grp("mm_brackets", "Black brackets, chamber to wall", "mech", ["stand"], "arm", br, src="photo", layer=0,
+grp("mm_brackets", "Black brackets, chamber to wall", "mech", ["stand"], "arm", br, src="photo", layer=0, sys=["det", "stand"],
     dims="~13 cm across the bars, filling the 6.4 cm between the chamber's support plate and the wall (photo); 2 per edge (guess)",
     note="As at n_TOF: black brackets at the two edges of the wall, across the bars, hold the chamber. Their outer edges "
          "mark the width of the wall's enclosure.")
@@ -203,7 +235,7 @@ for cfg, nb, inch in (("liq2", 2, 2), ("liq3", 3, 3)):
     grp(f"frames_{cfg}", "Arm frame for the liquid", "mech", ["frames"], "arm", [
         box((rc + LD / 2 + AC + 40, sg * (tend - 60), 0), (40, 40, hz + 120), m="profile") for sg in (-1, 1)] + [
         box((rc + LD / 2 + AC + 40, 0, sz * (hz / 2 + 40)), (40, 2 * tend - 80, 40), m="profile") for sz in (-1, 1)],
-        src="guess", layer=2, only=[cfg], support=True,
+        src="guess", layer=2, only=[cfg], support=True, sys="stand",
         dims="40 × 40 mm aluminium profiles behind the housing (guess); carries ~33 kg of liquid and acrylic + the PMTs",
         note="Each arm then weighs 40–45 kg, about 2.5 times the n_TOF arm (test_items.py frames).")
 
@@ -329,12 +361,12 @@ def cabinet(id, name, sec, items, cx, cz, nU, *, W=600.0, D=800.0, base=100.0, s
         box((cx, FLOOR + H - 20, cz), (D, 40, W), m="rackside"),
         box((cx, FLOOR + base / 2 + 20, cz), (D, base - 40, W), m="rackside")]
         + [cyl((cx + sx * (D / 2 - 60), FLOOR + 30, cz + sz * (W / 2 - 60)), 30, 30, 2, m="dark") for sx in (-1, 1) for sz in (-1, 1)],
-        src=src, clash=True, dims=dims or f"{nU} U, {W / 10:.0f} × {D / 10:.0f} × {H / 10:.0f} cm", note=note, label=label,
+        src=src, clash=True, dims=dims or f"{nU} U, {W / 10:.0f} × {D / 10:.0f} × {H / 10:.0f} cm", note=note, label=label, sys="racks",
         anchors=dict(top=(front + 40, FLOOR + H + 40, cz), front=(front - 30, FLOOR + H * 0.65, cz),
                      back=(cx + D / 2, FLOOR + H - 100, cz), side=(cx, FLOOR + H * 0.6, cz + W / 2), **(anchors or {})))
 
     def unit(id, name, sec, items, u0, nu, *, src="data", dims="", note="", only=None, m="module", depth=500, panel="panel",
-             cards=None, anchors=None, face=None):
+             cards=None, anchors=None, face=None, sys=None):
         """A unit from U u0 (0 = the lowest) nu U high; cards = [(slot width in mm, material)] drawn on its front;
         face = the front panel drawn by the page (FACE in site/model3d.js: screens, knobs, connectors, its name)."""
         y = FLOOR + base + (u0 + nu / 2) * U
@@ -351,7 +383,7 @@ def cabinet(id, name, sec, items, cx, cz, nU, *, W=600.0, D=800.0, base=100.0, s
             sol.append(box((front + 1, y, cz), (2, nu * U - 3, 482), m="ghostmetal"))
         else:
             sol.append(box((front + 2, y, cz), (4, nu * U - 3, 482), m=panel, **({"f": face} if face else {})))
-        grp(id, name, sec, items, "lab", sol, src=src, dims=dims, note=note, only=only,
+        grp(id, name, sec, items, "lab", sol, src=src, dims=dims, note=note, only=only, sys=sys or "racks",
             anchors={k: (front - 20, y, cz + v) for k, v in (anchors or {}).items()})
         return y
     unit.front, unit.y = front, (lambda u: FLOOR + base + u * U)
@@ -385,19 +417,21 @@ du("feu_crate", "DREAM: FEU crate with 4 FEUs and the TCM", "dream",
         "arms, as in the photo. The orange card in the n_TOF photo is an FEU without its cover; the spare FEU is kept "
         "out of the crate.", anchors=dict(cab=165))
 
-# The main rack beside it: digitizers, PC, network, HV and the rest of the NIM modules. Size and contents a guess.
+# The main rack beside it: digitizers, network, HV and the rest of the NIM modules. Size and contents a guess. The DAQ PC is
+# not in it: it sits on its own desk a few metres away (DAQ desk below), as at n_TOF (Dylan, 7 Dec).
 RX, RZ = 1650.0, 0.0
 ru = cabinet("rack", "Rack next to the stand", "trig", ["rack", "mains", "ground"], RX, RZ, 32, src="guess",
-             note="With the racks within ~3 m, n_TOF's 16 ns cables reach the detectors and only network cables go to the "
-                  "control room. Size and contents a guess.", label="Rack")
+             note="With the racks within ~3 m, n_TOF's 16 ns cables reach the detectors, and only a network cable and the "
+                  "digitizer's optical link go to the DAQ desk. Size and contents a guess.", label="Rack")
 FRONT = ru.front
 ru("ups", "UPS for the PC", "daq", ["ups"], 0, 2, dims="2 U", face=dict(t="ups"), note="Optional upgrade.")
 ru("pdu", "Switched power distribution", "daq", ["pdu"], 2, 2, dims="2 × 1 U, NETIO PowerPDU class", face=dict(t="pdu", n="PDU (NETIO)"),
    note="Optional upgrade: power-cycles the N1081B servers remotely.")
 ru("vme", "VME crate with the V1742 digitizer", "daq", ["vme", "dig", "dig_link"], 4, 6,
-   dims="CAEN VME8004B (6 U assumed) with a 32-channel V1742", face=dict(t="vme"), note="Only for a VME digitizer; four desktop units otherwise.")
-ru("pc", "DAQ PC", "dream", ["pc"], 10, 4, dims="4 U (CEA's MX17 PC; a tower on a shelf if it is not rack-mounted)", face=dict(t="pc"))
-ru("switch", "Network switch", "daq", ["switch", "eth"], 14, 1, dims="1 U, ≥ 16 ports", anchors=dict(net=0), face=dict(t="switch"))
+   dims="CAEN VME8004B (6 U assumed) with a 32-channel V1742", face=dict(t="vme"), note="Only for a VME digitizer; four desktop units otherwise.",
+   anchors=dict(fibre=-150))
+ru("switch", "Network switch", "daq", ["switch", "eth"], 14, 1, dims="1 U, ≥ 16 ports", anchors=dict(net=0), face=dict(t="switch"),
+   sys=["racks", "daq"], note="Every network device of the set-up plugs in here; one cable goes on to the DAQ PC on its desk.")
 ru("shelf", "Shelf: SiPM bias, current integrator, sensor logger", "walls", ["wall_bias", "current", "sc_logger"], 15, 3,
    src="guess", dims="3 U shelf", m="shelf", face=dict(t="shelf", n="SiPM bias|Current integrator|Sensor logger"))
 
@@ -455,68 +489,199 @@ def nim_parts():
 nim_parts()
 
 # ------------------------------------------------------------------------------------------------- the gas
-# 50 L cylinders: Ø 230 mm, ~1.6 m with the valve (standard size; test_items.py gas_run, 2 bottles). The panel, the
-# bottle stand and their place are guesses, on the side of arm A, away from the rack.
+# The flow (slow_control/GAS_PANEL.md §2.5 and §7, x17_facility_search): bottle - pigtail with check valve - two-stage
+# regulator with a logged HP gauge (change-over pair) - ball valve - 3A dryer - particle filter - ball valve - mass-flow
+# controller (a bypass with needle valve and 0-60 L/h rotameter around it, for the flush) - ball valve - inlet cell (water,
+# pressure) - relief bubbler (10-20 hPa) - one needle valve and rotameter per chamber - chamber inlet valve and filter -
+# chamber - exhaust cell directly on the outlet - outlet filter and valve - exhaust manifold - O2 cell - oil bubbler - vent.
+# 50 L cylinders: Ø 230 mm, ~1.6 m with the valve (standard size; test_items.py gas_run). The panel layout, the bottle stand
+# and their place are guesses, on the side of arm A, away from the racks.
 GX, GZ = -1700.0, -1700.0
+PX, PZ = GX + 60, -900.0      # the gas panel's board (below)
 nbot = {c: QTY["gas_run"][c] for c in CFGS}
+BOT = [(GX - 150, FLOOR + 1580, GZ - 350 + i * 260) for i in range(3)]   # bottle valve outlets
 for n in sorted(set(nbot.values())):
     sol = []
     for i in range(n):
         zc = GZ - 350 + i * 260
-        sol += [cyl((GX - 150, FLOOR + 740, zc), 115, 1480, 1, m="bottle", f=dict(t="bottle")), cyl((GX - 150, FLOOR + 1530, zc), 30, 100, 1, m="metal")]
+        sol += [cyl((GX - 150, FLOOR + 740, zc), 115, 1480, 1, m="bottle", f=dict(t="bottle")), cyl((GX - 150, FLOOR + 1530, zc), 30, 100, 1, m="metal"),
+                cyl((GX - 150, FLOOR + 1560, zc + 45), 14, 40, 2, m="brass")]
     grp(f"bottles_{n}", "Premix bottles, Ar/CO₂/iC₄H₁₀ 93/5/2", "gas", ["gas_run"], "lab", sol, src="data",
         only=[c for c in CFGS if nbot[c] == n], clash=True,
         dims=f"{n} × 50 L at 107.5 bar (5.5 m³ each), Ø 23 cm × 1.6 m with the valve",
-        note="One in use and one on the change-over side. Non-flammable.", anchors=dict(out=(GX - 150, FLOOR + 1580, GZ - 350)),
-        label="Gas")
+        note="One in use and one on the change-over side; a third only in the high estimate. Non-flammable.", label="Gas")
 grp("gas_site", "Bottle stand, restraint and exhaust point", "gas", ["gas_site"], "lab", [
     box((GX - 300, FLOOR + 800, GZ - 220), (30, 1600, 900), m="profile"),
     box((GX - 150, FLOOR + 1200, GZ - 220), (330, 30, 880), m="chain"), box((GX - 150, FLOOR + 600, GZ - 220), (330, 30, 880), m="chain"),
-    cyl((GX - 300, FLOOR + 2300, -1900), 60, 300, 0, m="metal")], src="guess", clash=True,
+    cyl((GX - 250, FLOOR + 2250, PZ + 650), 60, 300, 0, m="metal")], src="guess", clash=True,
     dims="chain bracket for 2–3 bottles; a vent to the hall extraction (place guess)",
-    anchors=dict(vent=(GX - 150, FLOOR + 2300, -1900)))
-PX, PZ = GX + 60, -900.0     # the panel, facing +x (the stand)
-panel = [box((PX, FLOOR + 1300, PZ), (20, 900, 700), m="panelboard", f=dict(t="gaspanel", side="+x")),
-         box((PX, FLOOR + 425, PZ - 300), (40, 850, 40), m="profile"), box((PX, FLOOR + 425, PZ + 300), (40, 850, 40), m="profile")]
-grp("gas_panel", "Gas panel", "gas", ["gas_bypass", "gas_valves", "gas_fit", "gas_leak"], "lab", panel, src="guess", clash=True,
-    dims="~70 × 90 cm board on legs (guess)", note="Bottles → regulators → dryer → mass-flow controller → one rotameter per chamber → chambers → bubbler → vent.",
-    anchors=dict(inA=(PX + 15, FLOOR + 1000, PZ - 200), inB=(PX + 15, FLOOR + 1000, PZ - 120),
-                 outA=(PX + 15, FLOOR + 900, PZ + 150), outB=(PX + 15, FLOOR + 900, PZ + 230), hp=(PX + 15, FLOOR + 1650, PZ - 250),
-                 ex=(PX + 15, FLOOR + 1700, PZ + 200)))
+    anchors=dict(vent=(GX - 100, FLOOR + 2250, PZ + 650)))
+
+# The panel: a 1.0 × 1.05 m board on two legs, facing the stand (+x). Panel coordinates (u, v, d): u across the board from
+# its centre, left to right as seen from the front (= lab z); v the height above the floor; d out from the board's face.
+PV0, PV1, PW = 800.0, 1850.0, 1000.0
 
 
-def onpanel(id, name, items, sol, dims, note="", src="data"):
-    grp(id, name, "gas" if not id.startswith("sc") else "slow", items, "lab", sol, src=src, dims=dims, note=note)
+def P(u, v, d=0.0):
+    return (PX + 10 + d, FLOOR + v, PZ + u)
 
 
-onpanel("gas_reg", "Two-stage regulators (change-over pair)", ["gas_reg", "gas_gauge"],
-        [cyl((PX + 50, FLOOR + 1620, PZ + dz), 32, 70, 0, m="metal") for dz in (-250, -130)]
-        + [cyl((PX + 30, FLOOR + 1690, PZ + dz), 28, 25, 0, m="gauge") for dz in (-250, -130)],
-        "two regulators with their gauges", note="Inlet W21.8 × 1/14″ LH (DIN 477 No. 1), as on the CERN-store bottle.")
-onpanel("gas_dryer", "Molecular-sieve dryer, 3A", ["gas_dryer"], [cyl((PX + 45, FLOOR + 1420, PZ - 10), 35, 280, 1, m="metal")],
-        "a cartridge ~Ø 7 × 28 cm (guess)", src="guess")
-onpanel("gas_mfc", "Mass-flow controller", ["gas_mfc", "sc_flow"], [box((PX + 50, FLOOR + 1480, PZ + 170), (70, 120, 110), m="module")],
-        "0–200 mL/min, ~11 × 12 cm (red-y class)")
-onpanel("gas_rota", "Needle valves and rotameters", ["gas_rota"],
-        [cyl((PX + 35, FLOOR + 1180, PZ - 220 + 90 * i), 14, 200, 1, m="glass") for i in range(3)], "3 × 0–10 L/h, 20 cm tubes")
-onpanel("gas_bubbler", "Bubblers (inlet relief, exhaust oil)", ["gas_bubbler"],
-        [cyl((PX + 55, FLOOR + 1000, PZ + 160 + 90 * i), 40, 200, 1, m="glass") for i in range(2)], "2 × Ø 8 × 20 cm (guess)", src="guess")
-onpanel("sc_cells", "Gas cells: water and pressure", ["sc_cells", "sc_o2", "sc_ref"],
-        [box((PX + 40, FLOOR + 1060, PZ - 230), (50, 50, 70), m="sensor"), box((PX + 40, FLOOR + 1060, PZ - 130), (50, 50, 70), m="sensor")],
-        "SHT85 + BMP585 in a ¼″ stainless cell; inlet cell and O₂ cell on the panel, one more on each chamber outlet")
+DP = 28.0   # the tubes run 28 mm in front of the board
+PANEL_TXT = [(-375, 1828, "1 Regulators"), (-190, 1800, "2 Dryer 3A"), (-92, 1720, "3 Filter", "left"), (40, 1745, "4 Flow controller"),
+             (40, 1505, "bypass (flush)"), (210, 1722, "5 Inlet cell"), (380, 1692, "6 Relief"), (120, 1135, "7 Needle valves + rotameters"),
+             (20, 1350, "A", "left"), (140, 1350, "B", "left"), (260, 1350, "spare", "left"), (-350, 1085, "from A, B"),
+             (-120, 922, "8 Exhaust manifold"), (80, 1018, "9 O₂ cell"), (250, 1122, "10 Oil bubbler"), (436, 1250, "to vent ↑", "right")]
+grp("gas_panel", "Gas panel: board, legs, clips", "gas", ["gas_board"], "lab", [
+    box((PX, FLOOR + (PV0 + PV1) / 2, PZ), (20, PV1 - PV0, PW), m="panelboard",
+        f=dict(t="gaspanel", n="GAS PANEL — Ar/CO₂/iC₄H₁₀ 93/5/2", v1=PV1, lab=PANEL_TXT, side="+x")),
+    box((PX, FLOOR + PV0 / 2 + 10, PZ - 450), (40, PV0 + 20, 40), m="profile"), box((PX, FLOOR + PV0 / 2 + 10, PZ + 450), (40, PV0 + 20, 40), m="profile"),
+    box((PX + 120, FLOOR + 10, PZ - 450), (300, 20, 60), m="profile"), box((PX + 120, FLOOR + 10, PZ + 450), (300, 20, 60), m="profile")],
+    src="guess", clash=True, dims="~1.0 × 1.05 m aluminium board on two legs, its face 0.8–1.85 m above the floor (guess)",
+    note="Everything that sets and measures the gas sits on one board, in the order of the flow, so that it can be built and "
+         "leak-tested at CEA with the bench test and shipped as one piece. The layout is a sketch.", label="Gas panel",
+    anchors=dict(inA=P(0, 1440, DP), inB=P(120, 1440, DP), outA=P(-400, 1040, DP), outB=P(-300, 1040, DP)),
+    lpos=(PX + 40, FLOOR + PV1 + 120, PZ))
+
+# Tubes on the board, as straight runs of ¼″ tube with a brass nut at every bend and joint: (u, v) polylines.
+PIPES = [
+    [(-430, 1680), (-430, 1460), (-190, 1460)],             # regulator 1 - ball valve - tee
+    [(-320, 1680), (-320, 1460)],                           # regulator 2 - ball valve - tee
+    [(-190, 1460), (-190, 1760), (-110, 1760), (-110, 1660), (300, 1660)],   # dryer, filter, valves, MFC, inlet cell
+    [(-80, 1660), (-80, 1470), (160, 1470), (160, 1660)],   # the flush bypass around the MFC
+    [(300, 1660), (380, 1660)],                             # to the relief bubbler
+    [(300, 1660), (300, 1170), (0, 1170)],                  # to the needle-valve manifold
+    [(0, 1170), (0, 1420)], [(120, 1170), (120, 1420)], [(240, 1170), (240, 1420)],
+    [(0, 1420), (0, 1440)], [(120, 1420), (120, 1440)],
+    [(-400, 1040), (-400, 950), (250, 950)], [(-300, 1040), (-300, 950)],   # returns A, B - exhaust manifold - O2 cell - bubbler
+    [(250, 1060), (450, 1060), (450, 1850)],                # bubbler - vent
+]
+
+
+def pipes():
+    sol, nuts = [], set()
+    for pl in PIPES:
+        for (u0, v0), (u1, v1) in zip(pl, pl[1:]):
+            if u0 == u1:
+                sol.append(cyl(P(u0, (v0 + v1) / 2, DP), 3.2, abs(v1 - v0), 1, m="steel"))
+            else:
+                sol.append(cyl(P((u0 + u1) / 2, v0, DP), 3.2, abs(u1 - u0), 2, m="steel"))
+        nuts.update(pl)
+    for u, v in sorted(nuts):
+        sol.append(box(P(u, v, DP), (14, 14, 14), m="brass"))
+    for u in (-430, -320, -80, 160, 300, 0, 240, -400, 450):   # tube clips
+        sol.append(box(P(u, 1300 if u in (-430, -320) else 1000 if u in (-400,) else 1800 if u == 450 else 1300, 12), (24, 10, 24), m="dark"))
+    return sol
+
+
+grp("gas_pipes", "Panel tubing and compression fittings", "gas", ["gas_fit", "gas_cu"], "lab", pipes(), src="guess",
+    dims="¼″ tube with brass compression nuts; ~40 fittings in all, of which ~25 on the board (count in the item list)",
+    note="The tees join the two regulators (change-over), take the bypass around the flow controller, feed the relief "
+         "bubbler and split the flow to the needle valves. The exhaust manifold joins the chamber returns.")
+
+
+def onpanel(id, name, items, sol, dims, note="", src="data", sys="gas"):
+    grp(id, name, "gas" if not id.startswith("sc") else "slow", items, "lab", sol, src=src, dims=dims, note=note, sys=sys)
+
+
+# 1 - regulators with their logged HP gauges, and the pigtails' inlets
+onpanel("gas_reg", "Two-stage regulators (change-over pair)", ["gas_reg"],
+        [cyl(P(u, 1680, 45), 32, 70, 0, m="metal") for u in (-430, -320)] + [cyl(P(u, 1680, 92), 14, 24, 0, m="dark") for u in (-430, -320)]
+        + [cyl(P(u + 45, 1630, 38), 20, 18, 0, m="gauge", f=dict(t="gauge", n="bar")) for u in (-430, -320)],
+        "two regulators, outlet ~2 bar, each with its low-pressure gauge",
+        note="Inlet W21.8 × 1/14″ LH (DIN 477 No. 1), as on the CERN-store bottle. One bottle feeds while the other waits; "
+             "the ball valves below them pick the side.")
+onpanel("gas_gauge", "Logged bottle-pressure gauges", ["gas_gauge"],
+        [cyl(P(u, 1765, 38), 28, 22, 0, m="gauge", f=dict(t="gauge", n="0–250 bar")) for u in (-430, -320)],
+        "WIKA A-10 transmitters with dial, 0–250 bar, one on each regulator's high-pressure port",
+        note="The logger reads the bottle pressure: the consumption and the time to change a bottle.")
+onpanel("gas_iso", "Isolation ball valves", ["gas_iso"],
+        sum([[box(P(u, v, DP), (26, 26, 34), m="brass"), box(P(u, v, DP + 26), (8, 10, 60), m="redlever")]
+             for u, v in ((-430, 1560), (-320, 1560), (-40, 1660), (120, 1660))], []),
+        "4 × ¼″ quarter-turn valves", note="One after each regulator (change a bottle with the gas flowing) and one on each side of "
+        "the flow controller (close both and open the bypass to flush).", src="guess")
+onpanel("gas_dryer", "Molecular-sieve dryer, 3A", ["gas_dryer"], [cyl(P(-190, 1610, 45), 35, 260, 1, m="dryer")],
+        "a cartridge ~Ø 7 × 26 cm (guess)", src="guess", note="Type 3A: 13X and 5A sieves also take up isobutane.")
+onpanel("gas_pfilt", "Particle filter after the dryer", ["gas_pfilt"], [cyl(P(-110, 1710, DP), 11, 60, 1, m="steel")],
+        "inline 7 µm, ¼″", src="guess")
+onpanel("gas_mfc", "Mass-flow controller", ["gas_mfc", "sc_flow"],
+        [box(P(40, 1660, 50), (80, 120, 110), m="module", f=dict(t="mfc", side="+x"))],
+        "0–200 mL/min, ~11 × 12 × 8 cm (red-y class)", note="Sets and logs the total flow into the two chambers.")
+onpanel("gas_mfcpsu", "Flow controller supply and readout cable", ["gas_mfcpsu"],
+        [box(P(-330, 880, 35), (50, 80, 120), m="module", f=dict(t="psu24", side="+x"))],
+        "a 24 V DIN-rail supply under the board (place guess)", src="guess")
+onpanel("gas_bypass", "Flushing bypass (needle valve + 0–60 L/h rotameter)", ["gas_bypass"],
+        [cyl(P(40, 1470, DP + 10), 12, 30, 0, m="knob"), cyl(P(160, 1555, DP), 13, 150, 1, m="glass2")],
+        "around the flow controller", note="To flush at ~30 L/h after a chamber was open, without taking the flow "
+        "controller out of its 0–200 mL/min range.", src="guess")
+onpanel("sc_cells", "Inlet gas cell: water, pressure, temperature", ["sc_cells", "sc_ref"],
+        [box(P(210, 1660, 30), (50, 60, 70), m="sensor")], "SHT85 + BMP585 in a ¼″ stainless cell",
+        note="The reference of the water measurement: each chamber's exhaust cell minus this one is the water that chamber adds.",
+        src="spec")
+onpanel("gas_bubbler", "Bubblers: inlet relief and exhaust oil", ["gas_bubbler"],
+        [cyl(P(380, 1560, 45), 38, 200, 1, m="glass2"), cyl(P(380, 1520, 45), 30, 100, 1, m="oil"),
+         cyl(P(250, 1000, 45), 40, 200, 1, m="glass2"), cyl(P(250, 960, 45), 32, 110, 1, m="oil")],
+        "2 × ~Ø 8 × 20 cm (guess)", src="guess", note="The relief bubbler on the inlet opens at 10–20 hPa and protects the "
+        "glued windows if a valve downstream is shut by mistake. The oil bubbler on the exhaust holds a few hPa of overpressure "
+        "and stops air from diffusing back.")
+onpanel("gas_rota", "Needle valves and rotameters, one per chamber", ["gas_rota"],
+        sum([[cyl(P(u, 1300, DP + 6), 13, 220, 1, m="glass2"), cyl(P(u, 1290, DP + 6), 6, 14, 1, m="float"), cyl(P(u, 1185, DP + 18), 11, 26, 0, m="knob")]
+             for u in (0, 120, 240)], []),
+        "3 × 0–10 L/h, 22 cm tubes; chamber A, chamber B, a spare", note="The chambers are fed in parallel; the needle valves "
+        "split the flow and are set once against the exhaust cells' flow readings.")
+onpanel("sc_o2", "Trace-oxygen cell on the exhaust", ["sc_o2"], [box(P(80, 950, 40), (60, 90, 120), m="sensor", f=dict(t="o2", side="+x"))],
+        "galvanic cell in a flow cell, with its amplifier (an upgrade)", src="guess",
+        note="200 ppm of oxygen attaches 22–46 % of the drifting electrons. On the common exhaust it also tells a leak from permeation.")
+grp("gas_leak", "Leak-test kit", "gas", ["gas_leak"], "lab",
+    [cyl((PX + 160, FLOOR + 110, PZ + 380), 33, 200, 1, m="can"), cyl((PX + 160, FLOOR + 225, PZ + 380), 10, 30, 1, m="redlever")],
+    src="guess", sys="gas", dims="a spray can at the foot of the panel", note="Leaks were the problem of the May 2026 test.")
 grp("sc_hall", "Hall temperature, humidity and pressure", "slow", ["sc_hall"], "lab",
-    [box((RX - 100, FLOOR + 100 + 32 * U + 70, RZ + 150), (80, 60, 80), m="sensor")], src="guess", dims="a small sensor box on the rack (place guess)")
+    [box((RX - 100, FLOOR + 100 + 32 * U + 70, RZ + 150), (80, 60, 80), m="sensor")], src="guess", dims="a small sensor box on the rack (place guess)", sys="racks")
 grp("sc_pt100", "Chamber temperature (PT100)", "slow", ["sc_pt100"], "arm",
-    [box((R0 + 46, 0, -238), (14, 40, 14), m="sensor")], src="guess", layer=0, dims="one probe on each chamber's frame")
+    [box((R0 + 46, 0, -238), (14, 40, 14), m="sensor")], src="guess", layer=0, dims="one probe on each chamber's frame", sys="det")
+
+# ------------------------------------------------------------------------------------------------- the DAQ desk
+# As at n_TOF, the DAQ PC is not in the rack: it sits on its own desk a few metres away, with its monitors and keyboard, and
+# one network cable joins it to the rack's switch (Dylan, 7 Dec). The digitizer's optical link (A4818) runs alongside.
+# Place, desk and screens are guesses: the desk is test_items.py daq_desk (to ask LNL).
+DKX, DKZ = 2900.0, 2600.0     # centre of the desk top; the shifter sits on its -z side, looking downstream at the screens
+DH = 750.0
+desk = [box((DKX, FLOOR + DH - 15, DKZ), (1600, 30, 800), m="desk")]
+desk += [box((DKX + sx * 760, FLOOR + (DH - 30) / 2, DKZ + sz * 360), (40, DH - 30, 40), m="profile") for sx in (-1, 1) for sz in (-1, 1)]
+for i, sx in enumerate((-1, 1)):     # two 24-inch monitors on stands, screens facing the shifter (-z)
+    mx = DKX + sx * 285
+    desk += [box((mx, FLOOR + DH + 5, DKZ + 230), (230, 10, 180), m="dark"), box((mx, FLOOR + DH + 80, DKZ + 260), (60, 150, 25), m="dark"),
+             box((mx, FLOOR + DH + 330, DKZ + 240), (545, 330, 22), m="screen", f=dict(t="screen", n=("dream", "trig")[i], side="-z"))]
+desk += [box((DKX - 40, FLOOR + DH + 10, DKZ - 170), (440, 20, 140), m="dark", f=dict(t="kbd", side="+y")),
+         box((DKX + 260, FLOOR + DH + 15, DKZ - 170), (60, 30, 100), m="dark"),
+         box((DKX - 520, FLOOR + DH + 5, DKZ - 100), (210, 10, 297), m="paper")]           # the run sheet
+chair = [box((DKX, FLOOR + 470, DKZ - 750), (480, 60, 480), m="seat"), box((DKX, FLOOR + 800, DKZ - 1000), (460, 520, 50), m="seat"),
+         cyl((DKX, FLOOR + 250, DKZ - 750), 25, 380, 1, m="metal"), cyl((DKX, FLOOR + 40, DKZ - 750), 300, 30, 1, m="dark"),
+         box((DKX, FLOOR + 560, DKZ - 980), (40, 200, 30), m="metal")]
+grp("desk", "DAQ desk: table, monitors, keyboard and chair", "dream", ["daq_desk"], "lab", desk + chair, src="guess", sys="daq",
+    dims="a 1.6 × 0.8 m table at 75 cm, two 24″ monitors, keyboard and mouse, a chair (guess)",
+    note="Where the shifter works: DREAM's and the trigger's run control, the online plots and the logbook. To ask LNL "
+         "whether there is a desk at the line end or whether the PC goes to a control room.", label="DAQ desk",
+    lpos=(DKX, FLOOR + 1600, DKZ + 200))
+grp("pc", "DAQ PC (DREAM and run control)", "dream", ["pc"], "lab", [
+    box((DKX + 600, FLOOR + 235, DKZ - 60), (210, 450, 470), m="tower", f=dict(t="tower", side="-z"))], src="guess", sys="daq",
+    dims="a tower under the desk, ~21 × 45 × 47 cm (CEA's MX17 PC; size a guess)",
+    note="Runs DREAM and the run control, as at n_TOF. Its 10 GbE card (TP-Link TX401) takes the network cable from the "
+         "rack's switch; its own port goes to the LNL network.",
+    anchors=dict(net=(DKX + 600, FLOOR + 380, DKZ + 180), fibre=(DKX + 560, FLOOR + 300, DKZ + 180),
+                 lnl=(DKX + 650, FLOOR + 420, DKZ + 180)))
+grp("lnl_socket", "LNL network socket", "daq", ["eth"], "lab", [
+    box((DKX + 820, FLOOR + 300, DKZ + 420), (60, 80, 30), m="panel", f=dict(t="socket", side="-z"))], src="guess", sys="daq",
+    dims="a wall or floor socket near the desk (guess)", note="How a PC is registered on the LNL network is to be asked.",
+    anchors=dict(p=(DKX + 820, FLOOR + 300, DKZ + 400)))
 
 # The trays: a retention tray under each arm (test_items.py trays). In the beam position the arms are side by side, so
 # the tray sits on the floor under each; in the cosmic position the lower arm drips straight onto the target.
 grp("trays", "Retention trays under the arms", "calo", ["trays", "spill"], "lab",
-    [box((sx * 650, FLOOR + 40, 0), (600, 80, 1000), m="tray") for sx in (-1, 1)], src="guess", only=LIQ, clash=True,
+    [box((sx * 650, FLOOR + 40, 0), (600, 80, 1000), m="tray") for sx in (-1, 1)], src="guess", only=LIQ, clash=True, sys="stand",
     dims="2 × ~60 × 100 × 8 cm, 24 L each (guess)", note="A leak would drip onto the target, the lower arm and the electronics.")
 
 # ------------------------------------------------------------------------------------------------- scale
-grp("person", "A person, 1.75 m", "log", [], "lab", [dict(k="person", c=[-900, FLOOR, 1500], h=1750)], src="data",
+grp("person", "A person, 1.75 m", "log", [], "lab", [dict(k="person", c=[-900, FLOOR, 1500], h=1750)], src="data", sys="scale",
     dims="for scale", note="Standing 1.5 m downstream of the target.")
 
 # ------------------------------------------------------------------------------------------------- cables and gas lines
@@ -524,8 +689,10 @@ grp("person", "A person, 1.75 m", "log", [], "lab", [dict(k="person", c=[-900, F
 # rolls. Radius from the number of cables (LEMO 00 ~3 mm, SHV ~5 mm, the FEU cables flat, ~10 mm per pair, guess).
 
 
-def route(id, name, sec, items, a, b, via, rad, *, m="cable", only=None, note="", dims=""):
-    ROUTES.append(dict(id=id, name=name, sec=sec, items=items, a=a, b=b, via=via, rad=rad, m=m, only=only, note=note, dims=dims))
+def route(id, name, sec, items, a, b, via, rad, *, m="cable", only=None, note="", dims="", sys=("racks", "det")):
+    """sys: the route is drawn when all these systems are shown (a LEMO bundle needs both the racks and the detectors)."""
+    ROUTES.append(dict(id=id, name=name, sec=sec, items=items, a=a, b=b, via=via, rad=rad, m=m, only=only, note=note, dims=dims,
+                       sys=[sys] if isinstance(sys, str) else list(sys)))
 
 
 ct = ITEMS["cable_totals"]
@@ -542,22 +709,40 @@ for arm in ("A", "B"):
           ("lab", "feu_crate", "cab"), ("arm", arm, "m1", "out_t"),
           [(900, -400, 300)] if arm == "B" else [(900, -750, 300), (0, -820, 150)], 8,
           note="From the FEU front panels in the DREAM rack to the M1 cards, as at n_TOF (blue flat cables in the photo).")
-    route(f"gasin_{arm}", f"Gas supply to chamber {arm}", "gas", ["gas_tube", "gas_valves"],
-          ("lab", "gas_panel", f"in{arm}"), ("arm", arm, "mm", "gas_in"), [(-1100, -300, -900), (0, -900, -560)], 4, m="gas")
-    route(f"gasout_{arm}", f"Gas return from chamber {arm}", "gas", ["gas_tube", "sc_cells"],
-          ("lab", "gas_panel", f"out{arm}"), ("arm", arm, "mm", "gas_out"), [(-1100, -400, -700), (0, -950, 600)], 4, m="gasret")
-route("gas_hp", "Bottle to regulator", "gas", ["gas_cu"], ("lab", None, (GX - 150, FLOOR + 1580, GZ - 350)),
-      ("lab", "gas_panel", "hp"), [(GX - 60, FLOOR + 1700, GZ)], 4, m="copper")
-route("gas_ex", "Exhaust to the vent", "gas", ["gas_cu", "gas_site"], ("lab", "gas_panel", "ex"), ("lab", "gas_site", "vent"),
-      [(PX + 20, FLOOR + 2100, PZ + 300)], 4, m="copper")
+    route(f"gasin_{arm}", f"Gas supply to chamber {arm}", "gas", ["gas_tube"],
+          ("lab", "gas_panel", f"in{arm}"), ("arm", arm, "gas_chin", "end"),
+          [(-1450, -330 if arm == "A" else -400, PZ + (0 if arm == "A" else 120)), (-1100, -900, -700), (0, -950, -560)], 4, m="gas", sys="gas",
+          note="Low-permeation tube from the panel's needle valve to the chamber's inlet valve. The tube runs low and leaves "
+               "slack at the stand, which rolls.")
+    route(f"gasout_{arm}", f"Gas return from chamber {arm}", "gas", ["gas_tube"],
+          ("arm", arm, "gas_chout", "end"), ("lab", "gas_panel", f"out{arm}"),
+          [(0, -1000, 600), (-1100, -1000, -300), (-1450, -760 if arm == "A" else -790, PZ - (400 if arm == "A" else 300))], 4, m="gasret", sys="gas")
+for i in range(2):   # the pigtails: bottle valve -> regulator inlet, flexible stainless hose with a check valve
+    bx, by, bz = BOT[i]
+    route(f"gas_pig{i + 1}", f"High-pressure pigtail, bottle {i + 1}", "gas", ["gas_pig"], ("lab", None, (bx, by - 20, bz + 60)),
+          ("lab", None, P((-430, -320)[i], 1680, 45)), [(bx + 60, by + 160 + 40 * i, bz + 200), (PX + 40, FLOOR + 1760 + 40 * i, PZ + (-430, -320)[i] - 120)],
+          6, m="hose", sys="gas", note="Flexible stainless hose with a check valve, from the bottle valve to the regulator on the panel.")
+route("gas_ex", "Exhaust to the vent", "gas", ["gas_cu", "gas_site"], ("lab", None, P(450, 1850, DP)), ("lab", "gas_site", "vent"),
+      [(PX + 40, FLOOR + 2050, PZ + 500)], 4, m="copper", sys="gas")
 route("dream_net", "DREAM network to the switch", "dream", ["tcm_links", "eth"], ("lab", "dream_net", "net"),
-      ("lab", "switch", "net"), [(1200, -560, 330)], 5, m="net")
+      ("lab", "switch", "net"), [(1200, -560, 330)], 5, m="net", sys="racks")
 route("trig_xrack", "LEMO between the two racks (trigger)", "cab", ["lemo5", "lemo2"], ("lab", None, (1250, -800, 460)),
-      ("lab", None, (1250, -300, 200)), [(1190, -560, 330)], 7,
+      ("lab", None, (1250, -300, 200)), [(1190, -560, 330)], 7, sys="racks",
       note="With the N1081Bs in the DREAM rack and the FIFOs, timer and digitizer in the other, the trigger inputs and "
            "outputs cross between the racks: the racks should stand side by side.")
-route("net", "Network to the control room", "daq", ["eth", "dig_link"], ("lab", "rack", "back"), ("lab", None, (2800, FLOOR + 2400, -1500)),
-      [(2300, FLOOR + 2000, -300)], 5, m="net")
+route("net", "Network cable: switch to the DAQ PC", "daq", ["eth"], ("lab", "switch", "net"), ("lab", "pc", "net"),
+      [(1180, FLOOR + 400, 150), (1150, FLOOR + 15, 330), (1150, FLOOR + 15, 1150), (2300, FLOOR + 15, 1400),
+       (DKX + 600, FLOOR + 15, DKZ + 450)], 5, m="net", sys="daq",
+      dims="~6 m of Cat6a on the floor, under a cable cover (length from the guessed desk place)",
+      note="The only link between the set-up and the desk: DREAM data, the trigger servers, the HV and the logger all reach the "
+           "PC through the switch. At n_TOF the PC also sat away from the set-up.")
+route("fibre", "Digitizer optical link to the DAQ PC", "daq", ["dig_link"], ("lab", "vme", "fibre"), ("lab", "pc", "fibre"),
+      [(1180, FLOOR + 300, -150), (1130, FLOOR + 15, 300), (1130, FLOOR + 15, 1170), (2280, FLOOR + 15, 1430),
+       (DKX + 560, FLOOR + 15, DKZ + 450)], 3, m="fibre", sys="daq",
+      note="The A4818 optical link from the V1742 to the PC. USB from desktop digitizers would reach only a few metres, so with "
+           "the PC on a desk the link is optical (or a small PC stays in the rack).")
+route("lnlnet", "PC to the LNL network", "daq", ["eth"], ("lab", "pc", "lnl"), ("lab", "lnl_socket", "p"),
+      [(DKX + 700, FLOOR + 300, DKZ + 300)], 4, m="net", sys="daq")
 
 
 def coverage() -> dict:
@@ -583,7 +768,8 @@ def main() -> None:
             assert not bad, f"{g['id']}: unknown items {bad}"
     cov = coverage()
     d = dict(frame="lab: x right looking downstream, y up, z along the beam; mm; origin at the target", beam_h=BEAM_H,
-             groups=GROUPS, routes=ROUTES, coverage=cov,
+             groups=GROUPS, routes=ROUTES, coverage=cov, systems=SYSTEMS,
+             desk=[DKX, FLOOR + DH, DKZ], panel=[PX, FLOOR + (PV0 + PV1) / 2, PZ],
              sources=dict(geant="Geant4 as-built geometry (MX17_Geant) or the Geant4 beam-line model",
                           spec="a number in the item list or the liquid plan", data="a standard size or a datasheet",
                           guess="no number yet: a place-holder"))
