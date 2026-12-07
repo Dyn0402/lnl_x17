@@ -1,6 +1,6 @@
 # Handoff
 
-## The 3D model of the two-arm test — 2026-12-07 (dylan-MS-7C84)
+## The 3D model of the two-arm test — updated 2026-12-07 (dylan-MS-7C84)
 
 **Resume:** 3D model live (7 Dec, evening: DAQ desk, "Show only", € and loans colour, detailed gas panel). Next: ask LNL about the
 desk and the network run; measure the wall enclosure width; replace the guesses.
@@ -97,7 +97,7 @@ Rebuild: `python3 planning/plan.py && python3 site/build_page.py`, then deploy a
 
 ## The item list of the two-arm test — updated 2026-12-07 (dylan-MS-7C84)
 
-**Resume:** gas bottles trimmed and store links added (7 Dec). Next: Plan A cuts, next is the gas panel (MFC, regulators).
+**Resume:** gas panel items added from the 3D model (7 Dec: pigtails, ball valves, filter, MFC supply, board). Next: Plan A cuts, quotes for the panel parts.
 
 **Goal:** Dylan asked (6 Dec) for a detailed and accurate budget and item list of the two-detector test, down to the
 LEMO cables, on the site, organised in sections, with collaborator comments. Pierfrancesco asked for this table on 4 Dec.
