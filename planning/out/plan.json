@@ -1776,26 +1776,26 @@
    "who": "Dylan / LNL",
    "state": "to order",
    "need": "2027-04-01",
-   "b": "Gas: premix bottles (run and bench test), leak kit",
+   "b": "Gas: premix bottles (run and bench test), relief bubbler, leak kit",
    "place": [
     "gas"
    ],
    "tasks": [
     "L2"
    ],
-   "note": "The gas system of the test (Dylan, 7 Dec): bottle → regulator on the bottle (borrowed from LNL) → analog flow controller (borrowed from CEA Saclay) → gas sensor → chamber A → gas sensor → chamber B → gas sensor → oil bubbler (borrowed from CEA) → exhaust. The chambers are fed in series, all lines in 6 mm low-permeation tube; the flow controller, the first sensor and the bubbler stand on a table. No dryer: most of the water comes in through the mylar windows. Gas (gas/GAS_STUDY.md §10–12, 26–27 Nov): the chambers have held 1200 V on the drift, so the two non-flammable premixes in the CERN store bracket the choice at 1000–1200 V: Ar/CO₂/iC₄H₁₀ 93/5/2 (more quencher, less diffusion; named in the proposal) and Ar/CH₄/CO₂ 93/5/2 (steady v). Both need the water below 0.5 %. The budget assumes 93/5/2, 2 bottles for the run and 1 at CEA Saclay (gas check + cosmic bench); the methane premix is the fallback. Final choice after the bench test (M5).",
+   "note": "The gas system of the test (Dylan, 7 Dec): bottle → regulator on the bottle (borrowed from LNL) → analog flow controller (borrowed from CEA Saclay) → gas sensor → relief bubbler on a tee (opens at ~13 hPa, protects the windows) → chamber A → gas sensor → chamber B → gas sensor → oil bubbler (borrowed from CEA) → exhaust. The chambers are fed in series (also a good test of the sensors, since B gets A's water), all lines in 6 mm low-permeation tube; the flow controller, the first sensor and the bubbler stand on a table. No dryer: most of the water comes in through the mylar windows. Gas (gas/GAS_STUDY.md §10–12, 26–27 Nov): the chambers have held 1200 V on the drift, so the two non-flammable premixes in the CERN store bracket the choice at 1000–1200 V: Ar/CO₂/iC₄H₁₀ 93/5/2 (more quencher, less diffusion; named in the proposal) and Ar/CH₄/CO₂ 93/5/2 (steady v). Both need the water below 0.5 %. The budget assumes 93/5/2, 2 bottles for the run and 1 at CEA Saclay (gas check + cosmic bench); the methane premix is the fallback. Final choice after the bench test (M5).",
    "detail": "Non-flammable (ISO 10156): no flammable-gas file, ADR class 2.2 shipping. Bottles in the hall still need the safety file (L2). Flow high enough to flush water; the water level matters more than the mixture (GAS_STUDY.md §6). Upgrades in the line 'gasup'.",
-   "cash": 1776,
+   "cash": 1876,
    "fallback": 0,
    "tier": "need",
    "inv": [],
-   "lo": 1766,
-   "hi": 2967,
-   "basis": "item list (2026-12-07), 3 lines: Premix bottles for the LNL run; Leak-test kit; Premix bottle for the CEA Saclay bench. Before: items.py gas"
+   "lo": 1816,
+   "hi": 3117,
+   "basis": "item list (2026-12-07), 4 lines: Premix bottles for the LNL run; Relief bubbler on the inlet; Leak-test kit; Premix bottle for the CEA Saclay bench. Before: items.py gas"
   },
   {
    "id": "gasup",
-   "part": "Gas upgrades: change-over regulator, electronic flow controller, bottle gauges, relief bubbler, parallel feeds",
+   "part": "Gas upgrades: change-over regulator, electronic flow controller, bottle gauges, parallel feeds",
    "qty": "1 set",
    "grp": "Gas & slow control",
    "status": "buy",
@@ -1804,20 +1804,20 @@
    "who": "Dylan",
    "state": "to decide",
    "need": "2027-04-01",
-   "b": "Gas upgrades: change-over regulator, electronic flow controller, bottle gauges, relief bubbler, parallel feeds",
+   "b": "Gas upgrades: change-over regulator, electronic flow controller, bottle gauges, parallel feeds",
    "place": [
     "gas"
    ],
    "tasks": [],
-   "note": "Optional (Dylan, 7 Dec): a two-inlet change-over regulator (swap bottles with the gas flowing), an electronic mass-flow controller (a very nice upgrade: set and log the flow from the PC) with its supply and flush bypass, logged bottle-pressure gauges, a relief bubbler on the inlet (protects the windows) and a needle valve + rotameter per chamber for parallel feeds.",
-   "detail": "planning/test_items.py gas_chg, gas_mfc, gas_mfcpsu, gas_bypass, gas_gauge, gas_relief, gas_rota.",
-   "cash": 3338,
+   "note": "Optional (Dylan, 7 Dec): a two-inlet change-over regulator (swap bottles with the gas flowing), an electronic mass-flow controller (a very nice upgrade: set and log the flow from the PC) with its supply and flush bypass, logged bottle-pressure gauges and a needle valve + rotameter per chamber for parallel feeds. The relief bubbler moved to the needed list (7 Dec).",
+   "detail": "planning/test_items.py gas_chg, gas_mfc, gas_mfcpsu, gas_bypass, gas_gauge, gas_rota.",
+   "cash": 3238,
    "fallback": 0,
    "tier": "low",
    "inv": [],
-   "lo": 2080,
-   "hi": 5170,
-   "basis": "item list (2026-12-07), 7 lines: Two-inlet change-over regulator; Logged bottle-pressure gauges; Electronic mass-flow controller; Supply and readout cable of the flow controller; Flushing bypass; Parallel feeds: needle valve and rotameter per chamber; Relief bubbler on the inlet"
+   "lo": 2030,
+   "hi": 5020,
+   "basis": "item list (2026-12-07), 6 lines: Two-inlet change-over regulator; Logged bottle-pressure gauges; Electronic mass-flow controller; Supply and readout cable of the flow controller; Flushing bypass; Parallel feeds: needle valve and rotameter per chamber"
   },
   {
    "id": "gaslines",
@@ -1892,7 +1892,7 @@
    "tasks": [
     "I1"
    ],
-   "note": "Low-budget upgrade: hall T/p/RH, chamber Pt100s, a CO₂-tolerant trace-oxygen cell (a nice upgrade, not planned for now: 7 Dec), a humidity reference.",
+   "note": "Low-budget upgrade: hall T/p/RH, chamber Pt100s (optional, 7 Dec: the gas sensors read the gas temperature), a CO₂-tolerant trace-oxygen cell (a nice upgrade, not planned for now: 7 Dec), a humidity reference.",
    "detail": "x17_facility_search slow_control/SENSOR_OPTIONS.md §3, §6.",
    "cash": 1460,
    "fallback": 0,
@@ -2150,19 +2150,19 @@
    "tier": "need"
   },
   {
-   "item": "Gas: premix bottles (run and bench test), leak kit",
-   "c": 1776,
-   "lo": 1766,
-   "hi": 2967,
-   "basis": "item list (2026-12-07), 3 lines: Premix bottles for the LNL run; Leak-test kit; Premix bottle for the CEA Saclay bench. Before: items.py gas",
+   "item": "Gas: premix bottles (run and bench test), relief bubbler, leak kit",
+   "c": 1876,
+   "lo": 1816,
+   "hi": 3117,
+   "basis": "item list (2026-12-07), 4 lines: Premix bottles for the LNL run; Relief bubbler on the inlet; Leak-test kit; Premix bottle for the CEA Saclay bench. Before: items.py gas",
    "tier": "need"
   },
   {
-   "item": "Gas upgrades: change-over regulator, electronic flow controller, bottle gauges, relief bubbler, parallel feeds",
-   "c": 3338,
-   "lo": 2080,
-   "hi": 5170,
-   "basis": "item list (2026-12-07), 7 lines: Two-inlet change-over regulator; Logged bottle-pressure gauges; Electronic mass-flow controller; Supply and readout cable of the flow controller; Flushing bypass; Parallel feeds: needle valve and rotameter per chamber; Relief bubbler on the inlet",
+   "item": "Gas upgrades: change-over regulator, electronic flow controller, bottle gauges, parallel feeds",
+   "c": 3238,
+   "lo": 2030,
+   "hi": 5020,
+   "basis": "item list (2026-12-07), 6 lines: Two-inlet change-over regulator; Logged bottle-pressure gauges; Electronic mass-flow controller; Supply and readout cable of the flow controller; Flushing bypass; Parallel feeds: needle valve and rotameter per chamber",
    "tier": "low"
   },
   {

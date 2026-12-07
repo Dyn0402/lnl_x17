@@ -25,11 +25,15 @@ exhaust point; ask CEA (Stephan) which flow controller and bubbler can travel; d
   regulators sit on the bottles, sensors 2 and 3 on the chamber outlets, routes bottle → table → A → B → table → vent,
   and the vent is labelled **"Gas exhaust"**. View button "Gas table". Clearance check clean in all 6 states; no console errors.
 
+- Follow-up (same day, Dylan): the **relief bubbler is needed** (€100, line `gas`), on a tee of the supply line after
+  sensor 1; dip tube ~16 cm under the oil → opens at ~13 hPa (oil ~1.2 cm per hPa); its outlet joins the exhaust. Drawn in
+  3D with the dip tube, two red marks for the 16 cm and an outlet route (`?m3sel=gas_relief#model`). The exhaust bubbler's
+  dip is 2–3 cm, so in normal running no gas goes through the relief. **Series is the plan for the test** (B's extra water
+  is a good test of the sensors). **PT100s optional** (they already were `upgrade`; now "to decide" and no longer drawn).
+  Needed for the whole test: €23.2k.
+
 **Open / for Dylan:**
-- The relief bubbler on the inlet is now an upgrade. In series the whole flow builds up in A if a valve after B is shut;
-  it is cheap (€100) and protects the windows, so it may belong in the needed list.
-- In series B gets A's water; the bottle count assumes twice the per-chamber flow (4–10 L/h) to compensate, so the gas
-  use is unchanged (2 bottles, high 3).
+- The relief's dip depth must come from the windows' largest overpressure (the ask on `win`, to CEA).
 - Not changed: `x17_facility_search/slow_control/GAS_PANEL.md` still describes parallel feeds and a dryer (a design note),
   and `gas/GAS_STUDY.md` §6 recommendations still list a dryer.
 

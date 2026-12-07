@@ -256,7 +256,7 @@ item("gas_run", "gas", "Premix bottles for the LNL run", spec="Ar/CO₂/iC₄H�
      need="2027-06-01", hw="gas", lump=(1171, 1171, 1756), pconf="catalogue",
      basis="CERN store price (scrape of 29 Sep 2026; gas/GAS_STUDY.md §10): 2 × CHF 547 × 1.07; high 3 bottles. No supplier publishes a price for this mixture; "
            "Air Liquide Germany lists P10 (a simpler mixture) at €584 net per 50 L bottle, so the CERN store is likely the cheapest source",
-     calc="4–10 L/h through the two chambers in series (twice the flow one chamber would need, so that B, which also gets A's water, stays as dry), "
+     calc="4–10 L/h through the two chambers in series (B also gets A's water: the upper half of the range keeps it drier), "
           "× ~770 h of gas at LNL (14 June to mid-July) = 3–8 m³, + one day of flushing at 30 L/h (0.7 m³). "
           "Central 6 L/h: 5.3 m³ = 1 bottle in use + 1 to change to. High (10 L/h): 3 bottles",
      note="Gas fixed to Ar/CO₂/iC₄H₁₀ 93/5/2 for the budget (Dylan, 7 Dec 2026). The methane premix Ar/CH₄/CO₂ 93/5/2 holds 10 m³ for CHF 582 "
@@ -297,14 +297,21 @@ item("gas_bypass", "gas", "Flushing bypass", spec="needle valve + 0–60 L/h rot
 item("gas_rota", "gas", "Parallel feeds: needle valve and rotameter per chamber", spec="rotameter 0–10 L/h class; RS 198-2903 (the price basis) reads 6–72 L/h, too coarse for 2–5 L/h", qty=2, unit="sets",
      how="buy", org=BUY, frm="to order", who="Dylan", state="to decide", prio="upgrade", need="2027-04-01", hw="gasup", each=(164, 60, 200), pconf="catalogue",
      basis="rotameter €114 (budget/items.py gas) + needle valve", calc="1 per chamber",
-     note="Upgrade: with parallel feeds each chamber gets fresh gas, so B no longer sees A's water, at half the flow per chamber. For now the "
-          "chambers are wired in series (Dylan, 7 Dec 2026). The tube for parallel feeds is already in gas_tube.")
-item("gas_relief", "gas", "Relief bubbler on the inlet", spec="opens at 10–20 hPa, below what the windows may take", qty=1, unit="bubbler", how="buy", org=BUY, frm="to order or make",
-     who="Dylan", state="to decide", prio="upgrade", need="2027-04-01", hw="gasup", lump=(100, 50, 150), pconf="estimate", basis="slow_control/SENSOR_OPTIONS.md §3.4",
-     note="Protects the glued mylar windows if a valve downstream is shut by mistake: the whole flow would otherwise build up pressure in the chambers.")
+     note="Upgrade: with parallel feeds each chamber gets fresh gas, so B no longer sees A's water. The test runs in series (Dylan, 7 Dec 2026): "
+          "B then gets more water than A, which is also a good test of the sensors. The tube for parallel feeds is already in gas_tube.")
+item("gas_relief", "gas", "Relief bubbler on the inlet", spec="a glass pot of oil on a tee of the supply line; the dip tube ~16 cm under the oil, so it opens at ~13 hPa; its outlet joins the exhaust",
+     qty=1, unit="bubbler", how="buy", org=BUY, frm="to order or make", who="Dylan", state="to order", need="2027-04-01", hw="gas",
+     lump=(100, 50, 150), pconf="estimate", basis="slow_control/SENSOR_OPTIONS.md §3.4: €50–150",
+     calc="1, on the supply line before chamber A: in series it protects both chambers",
+     note="Protects the glued mylar windows (Dylan, 7 Dec: needed). How it works: the supply line has a tee, and the side branch is a tube that dips "
+          "into oil. In normal running the pressure in the line (a few hPa, set by the exhaust bubbler) cannot push the oil down the dip tube, so no gas "
+          "goes this way. If a valve after the chambers is shut by mistake, the pressure rises until it equals the oil column (~1.2 cm of oil per hPa); "
+          "the gas then pushes the oil out of the tube and bubbles through it to the exhaust, so the windows never see more than that.",
+     ask="The dip depth comes from the largest overpressure the windows may take (asked under the windows). Can CEA lend one with the exhaust bubbler?")
 item("gas_bubbler", "gas", "Oil bubbler on the exhaust", spec="analog oil bubbler, free-standing", qty=1, unit="bubbler", how="borrow", org=CEA, frm="CEA Saclay",
      who="Stephan", state="to ask", need="2027-06-01", hw="gas", fb_each=100, fb_basis="slow_control/SENSOR_OPTIONS.md §3.4: €50–150",
-     note="Holds a few hPa of overpressure in the chambers and stops air from diffusing back up the exhaust. It also shows at a glance that gas flows.",
+     note="Holds a few hPa of overpressure in the chambers (a dip tube 2–3 cm under the oil) and stops air from diffusing back up the exhaust. "
+          "It also shows at a glance that gas flows. Its dip is shallower than the relief bubbler's, so the gas normally leaves here.",
      ask="Can the bubbler travel to LNL with the flow controller?")
 item("gas_valves", "gas", "Chamber valves and inline filters", spec="an on/off valve and a filter on each inlet and each outlet", qty=8, unit="parts", how="have", org=MX17,
      frm="on the chambers at n_TOF; owner not written down", who="Dylan / Stephan", state="to find", need="2027-04-01", hw="gas", calc="2 chambers × (2 valves + 2 filters)",
@@ -344,12 +351,14 @@ item("sc_cells", "slow", "Gas sensor modules", spec="our gas sensor module: wate
      calc="1 at the start (after the flow controller) + 1 between the chambers (on A's outlet) + 1 at the end (on B's outlet) = 3. "
           "3 × €230 + €65 = €755, × 1.5 = ~€1,150",
      note="The water in the gas is the quantity that decides whether the chambers are stable. With the chambers in series, sensor 2 minus sensor 1 is the "
-          "water that A adds and sensor 3 minus sensor 2 the water that B adds; the flow readings show a leak between them. Used first in the bench test.",
+          "water that A adds and sensor 3 minus sensor 2 the water that B adds; the flow readings show a leak between them. B starts from A's water, so the "
+          "chain is also a good test of the sensors (Dylan, 7 Dec). Used first in the bench test.",
      ask="The humidity chip must be checked in a gas with 5 % CO₂. A fourth module as a spare?")
 item("sc_hall", "slow", "Hall temperature, humidity and pressure", spec="Yocto-Meteo-V2 (USB)", qty=2, unit="sensors", how="buy", org=BUY, frm="to order", who="Dylan", state="to order",
      prio="upgrade", need="2027-04-30", hw="slowup", each=(65, 60, 75), pconf="catalogue", basis="SENSOR_OPTIONS §3.1", note="The hall humidity drove the water in the gas at n_TOF.")
-item("sc_pt100", "slow", "Chamber temperature", spec="Pt100, 4-wire, with a MAX31865 reader", qty=2, unit="sensors", how="buy", org=BUY, frm="to order", who="Dylan", state="to order",
-     prio="upgrade", need="2027-04-30", hw="slowup", each=(65, 55, 80), pconf="catalogue", basis="SENSOR_OPTIONS §3.1", calc="1 per chamber")
+item("sc_pt100", "slow", "Chamber temperature", spec="Pt100, 4-wire, with a MAX31865 reader", qty=2, unit="sensors", how="buy", org=BUY, frm="to order", who="Dylan", state="to decide",
+     prio="upgrade", need="2027-04-30", hw="slowup", each=(65, 55, 80), pconf="catalogue", basis="SENSOR_OPTIONS §3.1", calc="1 per chamber",
+     note="Optional (Dylan, 7 Dec): not needed for the test. The gas sensors already read the temperature of the gas leaving each chamber.")
 item("sc_o2", "slow", "Trace-oxygen cell", spec="galvanic cell that tolerates CO₂ (AII XLT-12-333 class), flow cell, amplifier", qty=1, unit="cell", how="buy", org=BUY, frm="to order",
      who="Dylan", state="to decide", prio="upgrade", need="2027-04-30", hw="slowup", lump=(1000, 800, 1200), pconf="estimate", basis="SENSOR_OPTIONS §3.3",
      note="200 ppm of oxygen attaches 22–46 % of the drifting electrons (GAS_STUDY §6). It also tells a leak from permeation.")

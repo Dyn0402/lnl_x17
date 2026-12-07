@@ -492,7 +492,7 @@ nim_parts()
 
 # ------------------------------------------------------------------------------------------------- the gas
 # The gas system of the test (Dylan, 7 Dec 2026; test_items.py section 9): bottle - regulator on the bottle (LNL) - 6 mm
-# low-permeation tube - analog flow controller (CEA) - gas sensor 1 - chamber A - gas sensor 2 (on A's outlet) - chamber B -
+# low-permeation tube - analog flow controller (CEA) - gas sensor 1 - relief bubbler on a tee - chamber A - gas sensor 2 (on A's outlet) - chamber B -
 # gas sensor 3 (on B's outlet) - oil bubbler (CEA) - exhaust. The flow controller, sensor 1 and the bubbler are free-standing,
 # so they stand on a table next to the bottles. 50 L cylinders: Ø 230 mm, ~1.6 m with the valve (standard size;
 # test_items.py gas_run). The table, the bottle stand and their place are guesses, on the side of arm A, away from the racks.
@@ -558,13 +558,38 @@ grp("gas_bubbler", "Oil bubbler on the exhaust (from CEA Saclay)", "gas", ["gas_
     box((FX, TY + 8, BZ), (120, 16, 120), m="dark"), cyl((FX, TY + 140, BZ), 40, 250, 1, m="glass2"), cyl((FX, TY + 70, BZ), 32, 110, 1, m="oil"),
     cyl((FX, TY + 280, BZ - 25), 4, 40, 1, m="brass"), cyl((FX, TY + 280, BZ + 25), 4, 40, 1, m="brass")],
     src="guess", dims="a glass oil bubbler on a foot, ~Ø 8 × 25 cm (guess)",
-    note="Holds a few hPa of overpressure in the chambers and stops air from diffusing back. The gas leaves it for the exhaust.",
+    note="Holds a few hPa of overpressure in the chambers (its dip tube 2–3 cm under the oil) and stops air from diffusing back. "
+         "The gas leaves it for the exhaust. Its dip is shallower than the relief bubbler's, so in normal running all the gas comes out here.",
+    label="Exhaust bubbler",
     anchors=dict(inp=(FX, TY + 300, BZ - 25), out=(FX, TY + 300, BZ + 25)))
-# the short 6 mm tube on the table: flow controller -> sensor 1, with a brass nut at each end
+# The relief bubbler (test_items.py gas_relief): a tee on the supply line after sensor 1; its side branch climbs and dips into a
+# glass pot of oil. The dip tube ends ~16 cm under the oil surface (two red marks on the glass), so the gas only bubbles out
+# here once the line is ~13 hPa above the hall (oil ~0.86 g/cm³: ~1.2 cm per hPa); the exhaust bubbler's dip is 2-3 cm, so
+# in normal running the gas goes through the chambers. The pot's outlet joins the exhaust to the vent. Sizes are guesses.
+LX, LZ = TX - 150, SZ + 120          # the pot, on the back of the table; the tee is on the supply line at the same z
+OIL0, DIP = TY + 216, TY + 56        # oil surface and the end of the dip tube
+grp("gas_relief", "Relief bubbler on the supply line", "gas", ["gas_relief"], "lab", [
+    box((LX, TY + 8, LZ), (110, 16, 110), m="dark"), cyl((LX, TY + 176, LZ), 42, 320, 1, m="glass2"),
+    cyl((LX, (TY + 16 + OIL0) / 2, LZ), 36, OIL0 - TY - 16, 1, m="oil"), cyl((LX, TY + 343, LZ), 44, 14, 1, m="dark"),
+    cyl((LX, (DIP + TY + 380) / 2, LZ), 4, TY + 380 - DIP, 1, m="steel"), cyl((LX, TY + 370, LZ + 26), 4, 40, 1, m="brass"),
+    box((LX + 46, OIL0, LZ), (4, 4, 30), m="redlever"), box((LX + 46, DIP, LZ), (4, 4, 30), m="redlever"),
+    box((FX, TY + 40, LZ), (18, 18, 18), m="brass")],
+    src="guess", dims="a glass pot ~Ø 8 × 32 cm with ~18 cm of oil; the dip tube ends 16 cm under the surface (red marks): opens at ~13 hPa",
+    note="How it works: the supply line has a tee (the brass block on the line), and the side branch dips into the oil. In normal running the "
+         "line is only a few hPa above the hall (set by the exhaust bubbler, whose dip is 2–3 cm), which cannot push the oil 16 cm down the "
+         "tube, so no gas goes this way. If a valve after the chambers is shut by mistake, the pressure rises until it pushes the oil out of "
+         "the dip tube; the gas then bubbles up through the oil and leaves by the outlet to the exhaust. The windows therefore never see more "
+         "than ~13 hPa. In series one relief on the supply protects both chambers. The dip depth is set from the windows' limit (to ask CEA).",
+    label="Relief bubbler", anchors=dict(tee=(FX, TY + 40, LZ + 10), out=(LX, TY + 392, LZ + 26)))
+# the short 6 mm tube on the table: flow controller -> sensor 1 -> the tee, and the tee's branch up and into the dip tube
 grp("gas_pipes", "Tube and fittings on the table", "gas", ["gas_fit", "gas_tube"], "lab", [
     cyl((FX, TY + 330, FZ + 75), 3.2, 30, 2, m="gasin"), cyl((FX, TY + 190, FZ + 90), 3.2, 280, 1, m="gasin"),
     cyl((FX, TY + 40, (FZ + 90 + SZ - 45) / 2), 3.2, SZ - 45 - FZ - 90, 2, m="gasin"),
-    box((FX, TY + 40, FZ + 90), (14, 14, 14), m="brass"), box((FX, TY + 330, FZ + 90), (14, 14, 14), m="brass"), box((FX, TY + 40, SZ - 45), (14, 14, 14), m="brass")],
+    box((FX, TY + 40, FZ + 90), (14, 14, 14), m="brass"), box((FX, TY + 330, FZ + 90), (14, 14, 14), m="brass"), box((FX, TY + 40, SZ - 45), (14, 14, 14), m="brass"),
+    cyl((FX, TY + 40, (SZ + 45 + LZ) / 2), 3.2, LZ - SZ - 45, 2, m="gasin"),
+    cyl(((FX + LX + 80) / 2, TY + 40, LZ), 3.2, FX - LX - 80, 0, m="gasin"), cyl((LX + 80, TY + 220, LZ), 3.2, 360, 1, m="gasin"),
+    cyl((LX + 40, TY + 400, LZ), 3.2, 80, 0, m="gasin"), cyl((LX, TY + 390, LZ), 3.2, 20, 1, m="gasin"),
+    box((LX + 80, TY + 40, LZ), (14, 14, 14), m="brass"), box((LX + 80, TY + 400, LZ), (14, 14, 14), m="brass"), box((LX, TY + 400, LZ), (14, 14, 14), m="brass")],
     src="guess", dims="6 mm low-permeation tube with brass compression nuts",
     note="Every line of the test is 6 mm low-permeation tube (Dylan, 7 Dec 2026); the gas sensors take it directly.")
 grp("gas_leak", "Leak-test kit", "gas", ["gas_leak"], "lab",
@@ -572,8 +597,7 @@ grp("gas_leak", "Leak-test kit", "gas", ["gas_leak"], "lab",
     src="guess", sys="gas", dims="a spray can on the table", note="Leaks were the problem of the May 2026 test.")
 grp("sc_hall", "Hall temperature, humidity and pressure", "slow", ["sc_hall"], "lab",
     [box((RX - 100, FLOOR + 100 + 32 * U + 70, RZ + 150), (80, 60, 80), m="sensor")], src="guess", dims="a small sensor box on the rack (place guess)", sys="racks")
-grp("sc_pt100", "Chamber temperature (PT100)", "slow", ["sc_pt100"], "arm",
-    [box((R0 + 46, 0, -238), (14, 40, 14), m="sensor")], src="guess", layer=0, dims="one probe on each chamber's frame", sys="det")
+# The chamber PT100s (sc_pt100) are optional since 7 Dec and not drawn, like the gas upgrades.
 
 # ------------------------------------------------------------------------------------------------- the DAQ desk
 # As at n_TOF, the DAQ PC is not in the rack: it sits on its own desk a few metres away, with its monitors and keyboard, and
@@ -651,9 +675,12 @@ bx, by, bz = BOT[0]
 route("gas_feed", "Gas from the bottle to the flow controller", "gas", ["gas_tube"], ("lab", None, (bx, by - 65, bz + 110)),
       ("lab", "gas_flow", "inp"), [(bx + 150, FLOOR + 1100, bz + 400), (FX - 100, TY + 60, FZ - 250)], 4, m="gas", sys="gas",
       note="6 mm low-permeation tube from the regulator of the bottle in use. To change a bottle, this end moves to the other regulator.")
-route("gasin_A", "Gas supply to chamber A", "gas", ["gas_tube"], ("lab", "gas_s1", "out"), ("arm", "A", "gas_chin", "end"),
+route("gasin_A", "Gas supply to chamber A", "gas", ["gas_tube"], ("lab", "gas_relief", "tee"), ("arm", "A", "gas_chin", "end"),
       [(FX + 150, TY + 40, SZ + 200), (TX + 450, FLOOR + 300, -500), (-900, -300, -450), (-500, 500, -300)], 4, m="gas", sys="gas",
-      note="From sensor 1 on the table to chamber A's inlet valve. The tube leaves slack at the stand, which rolls.")
+      note="From the relief bubbler's tee on the table to chamber A's inlet valve. The tube leaves slack at the stand, which rolls.")
+route("gas_relief_ex", "Relief bubbler outlet to the exhaust", "gas", ["gas_tube"], ("lab", "gas_relief", "out"), ("lab", "gas_vent", "vent"),
+      [(LX, TY + 600, LZ - 100)], 3, m="gasret", sys="gas",
+      note="Carries gas only when the relief opens; it joins the exhaust to the vent.")
 route("gas_AB", "Gas from chamber A to chamber B (in series)", "gas", ["gas_tube"], ("arm", "A", "gas_chout", "end"), ("arm", "B", "gas_chin", "end"),
       [(-500, 500, 300), (-950, -200, 350), (-300, -1050, 0), (450, -700, -300)], 4, m="gas", sys="gas",
       note="The chambers are fed in series (Dylan, 7 Dec 2026): A's outlet, through sensor 2, feeds B. Parallel feeds are an upgrade.")
