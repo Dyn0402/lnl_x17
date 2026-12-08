@@ -15,6 +15,11 @@ beam. Stored per vertex: (dr, t, z) in mm, dr = depth behind the window face, so
 
 The four Samtec GFZ connectors (325k triangles of pins) are drawn as their bounding boxes, and the two O-rings, which sit
 inside the frame and are never seen, are left out.
+
+The Rohacell's 36 screw holes in the STEP are shifted by -30 mm in x and y against the readout board's (and the support
+plate's) 32 M4 holes, so that one row on two sides falls ~16 mm inside the active area (Dylan, budget notes of 8 Dec: "some
+holes in the rohacell that I don't think should exist in the active area"). The real sheet has its holes on the screws: the
+Rohacell is redrawn here as its 470 x 470 x 5 mm sheet with the 4.2 mm holes moved by +30 mm onto the board's holes.
 """
 from __future__ import annotations
 
@@ -34,7 +39,7 @@ from OCP.TCollection import TCollection_ExtendedString
 from OCP.TDF import TDF_Label, TDF_LabelSequence
 from OCP.TDataStd import TDataStd_Name
 from OCP.TDocStd import TDocStd_Document
-from OCP.TopAbs import TopAbs_FACE, TopAbs_REVERSED
+from OCP.TopAbs import TopAbs_FACE, TopAbs_REVERSED, TopAbs_WIRE
 from OCP.TopExp import TopExp_Explorer
 from OCP.TopLoc import TopLoc_Location
 from OCP.TopoDS import TopoDS
@@ -47,13 +52,13 @@ Q = 0.02                                       # mm per int16 step: +-655 mm
 
 # part name (start) -> (model3d.py group, look of the page's LOOK table, what it is)
 PARTS = [
-    ("Mylar window", "mm", "window", "60 µm Mylar window"),
+    ("Mylar window", "mm", "window", "60 µm aluminised Mylar window, glued on the flange"),
     ("window flange", "mm", "alu", "window flange, Al, 5 mm"),
     ("Kapton drift", "mm", "kapton", "Kapton drift cathode"),
     ("Alu gas flange", "mm", "alu", "gas frame, Al, 30 mm: the drift gap"),
     ("drift field PCB", "mm", "pcb", "field-cage PCBs"),
     ("PCB readout", "mm", "pcb", "readout board, 470 × 470 × 1.7 mm"),
-    ("rohacell", "mm", "foam", "Rohacell, 5 mm"),
+    ("rohacell", "mm", "foam", "Rohacell, 5 mm (holes moved onto the board's screw holes)"),
     ("Alu detector support", "mm", "alu", "support plate, Al, 8 mm, 402 mm window"),
     ("multi M1 PCB", "m1", "pcb2", "M1 multiplexing cards"),
     ("GFZ", "m1", "dark", "Samtec GFZ connectors (boxes)"),
@@ -92,6 +97,49 @@ def box_tris(lo, hi):
         V += [v[k] for k in q]
         I += [b, b + 1, b + 2, b, b + 2, b + 3]
     return np.array(V, float), np.array(I, np.int64)
+
+
+ROH_SHIFT = 30.0     # mm: the STEP's Rohacell holes sit at (board hole - 30, board hole - 30)
+
+
+def fix_rohacell(shp):
+    """The Rohacell sheet with its holes moved by +ROH_SHIFT in x and y, onto the readout board's screw holes."""
+    from OCP.BRepAlgoAPI import BRepAlgoAPI_Cut
+    from OCP.BRepPrimAPI import BRepPrimAPI_MakeBox, BRepPrimAPI_MakeCylinder
+    from OCP.BRepTools import BRepTools
+    from OCP.gp import gp_Ax2, gp_Dir, gp_Pnt
+    bb = Bnd_Box()
+    BRepBndLib.Add_s(shp, bb)
+    x0, y0, z0, x1, y1, z1 = bb.Get()
+    tol = bb.GetGap()
+    x0, y0, z0, x1, y1, z1 = x0 + tol, y0 + tol, z0 + tol, x1 - tol, y1 - tol, z1 - tol
+    holes = []
+    ex = TopExp_Explorer(shp, TopAbs_FACE)
+    best = None
+    while ex.More():                     # the big flat face: its inner wires are the holes
+        f = TopoDS.Face_s(ex.Current())
+        b = Bnd_Box()
+        BRepBndLib.Add_s(f, b)
+        a = b.Get()
+        if a[3] - a[0] > 400 and a[4] - a[1] > 400 and a[5] - a[2] < 1:
+            best = f
+            break
+        ex.Next()
+    outer = BRepTools.OuterWire_s(best)
+    w = TopExp_Explorer(best, TopAbs_WIRE)
+    while w.More():
+        if not w.Current().IsSame(outer):
+            b = Bnd_Box()
+            BRepBndLib.Add_s(w.Current(), b)
+            a = b.Get()
+            holes.append(((a[0] + a[3]) / 2 + ROH_SHIFT, (a[1] + a[4]) / 2 + ROH_SHIFT, (a[3] - a[0]) / 2))
+        w.Next()
+    assert len(holes) == 36, len(holes)
+    out = BRepPrimAPI_MakeBox(gp_Pnt(x0, y0, z0), gp_Pnt(x1, y1, z1)).Shape()
+    for x, y, r in holes:
+        cyl = BRepPrimAPI_MakeCylinder(gp_Ax2(gp_Pnt(x, y, z0 - 1), gp_Dir(0, 0, 1)), r, z1 - z0 + 2).Shape()
+        out = BRepAlgoAPI_Cut(out, cyl).Shape()
+    return out
 
 
 def main() -> None:
@@ -147,6 +195,8 @@ def main() -> None:
             B[1].append(I + B[2])
             B[2] += len(V)
             continue
+        if nm.startswith("rohacell"):
+            shp = fix_rohacell(shp)
         small = look in ("steel", "copper", "print")      # screws, connectors, targets: coarse is enough at the page's scale
         BRepMesh_IncrementalMesh(shp, 0.6 if small else 0.4, False, 1.2 if small else 0.7, True)
         ex = TopExp_Explorer(shp, TopAbs_FACE)

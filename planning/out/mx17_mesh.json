@@ -62,7 +62,7 @@
    "ioff": 259632,
    "it": "u16",
    "parts": [
-    "Rohacell, 5 mm"
+    "Rohacell, 5 mm (holes moved onto the board's screw holes)"
    ]
   },
   {
@@ -127,7 +127,7 @@
    "ioff": 509700,
    "it": "u16",
    "parts": [
-    "60 µm Mylar window"
+    "60 µm aluminised Mylar window, glued on the flange"
    ]
   }
  ],

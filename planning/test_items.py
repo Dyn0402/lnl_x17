@@ -169,28 +169,38 @@ item("daq_desk", "dream", "Desk, monitors, keyboard and chair for the DAQ PC", s
 
 # ==============================================================================================
 # 3. SiPM walls
-item("walls", "walls", "SiPM walls", spec="20 EJ-212 bars 3 × 26 × 500 mm each, SiPM arrays at both ends; 16 bars read",
+item("walls", "walls", "SiPM walls", spec="20 EJ-212 bars 3 × 26 × 500 mm each, SiPM arrays at both ends; all 20 bars read (16 at n_TOF)",
      qty=2, unit="walls", how="borrow", org=INFN, frm="INFN (bars bought by INFN Torino)", who="Pierfrancesco", state="agreed", conf="agreed",
      need="2027-04-01", hw="walls", calc="1 wall per arm × 2, of the 4 that exist",
-     note="The trigger and the time of flight between the arms. Pierfrancesco confirmed on 18 Nov that they can be used.",
-     ask="Where are the walls now?")
-item("wall_boards", "walls", "Wall summing and interface boards", spec="gang 16 bars into 8 LEMO outputs per wall (4 segments × top and bottom)",
-     qty=2, unit="sets", how="borrow", org=INFN, frm="INFN, with the walls", who="Pierfrancesco", state="agreed", conf="agreed", need="2027-04-01", hw="walls",
-     calc="1 set per wall", note="They make the 8 signals per wall that go to the digitizer and the trigger.",
-     ask="Are the boards passive, or do they need ±6 V?")
+     note="The trigger and the time of flight between the arms. Pierfrancesco confirmed on 18 Nov that they can be used. All 20 bars are read "
+          "(Dylan, 8 Dec), with 2 boards at each end of the bars: with the wall-only PAIR trigger this gives about 7 times the X17 pairs of the old "
+          "trigger, against 5 times with 16 bars (toy estimate, fresh_look/FRESH_LOOK.md §5.1).",
+     ask="Where are the walls now? Do the 4 bars that were not read at n_TOF have their SiPM arrays and micro-coax connected?")
+item("wall_boards", "walls", "Wall summing boards (INFN Milano \"SiPM gamma-flash recovery\")",
+     spec="12 bar-end inputs (2 micro-coax each) summed in 3 groups of 4 bars: LEMO OUT1–OUT3, a 4th output and an ENABLE input (TTL); "
+          "2 boards at each end of the bars give the 5 segments × 2 ends = 10 LEMO outputs per wall",
+     qty=8, unit="boards", how="borrow", org=INFN, frm="INFN, with the walls (n_TOF had 12)", who="Pierfrancesco", state="agreed", conf="agreed", need="2027-04-01",
+     hw="walls", calc="2 boards per end × 2 ends × 2 walls. n_TOF had 12 on its 4 walls, so the 8 exist",
+     note="Read from Dylan's photos of 17 Jul 2026 at n_TOF and the n_TOF data. Each board sums 4 bar ends per output, 3 outputs per board. At n_TOF "
+          "every wall gave 8 channels (4 segments of 4 bars, top and bottom: detn pairs (1,2)…(7,8), 32 channels for 4 walls, 16 bars per wall). Two walls "
+          "had 2 boards at each end and two had 1; as Dylan recalls it, the second board of a 2-board wall also took one output of the neighbouring wall. A LEMO T "
+          "sat on each output, on the board (Dylan, 8 Dec: the splitters go on the detectors). The ENABLE input blanked the SiPMs for 1 µs at the "
+          "γ flash (an inverted TTL from N1081B M6.C); at LNL there is no flash.",
+     ask="What does the ENABLE input need to keep the SiPMs on with no γ flash (left open, or a constant TTL level)? What is the 4th output (a sum)? "
+         "Do the boards need ±6 V as well as the bias?")
 item("wall_bias", "walls", "SiPM bias supply", spec="~54 V, ~0.2 mA per wall, stable", qty=1, unit="supply", how="borrow", org=INFN, frm="INFN Roma (lent it for n_TOF)",
      who="Pierfrancesco", state="to ask", conf="likely", need="2027-03-01", hw="walls", calc="one supply feeds both walls (2 × ~0.2 mA)",
      fb=750, fb_basis="EA-PS 3080-05 C, €700–1,000 (budget/items.py lvsipm)",
      note="Pierfrancesco (budget page, 21 Oct): the supply came from Rome and can probably be had again.", ask="Which supply was it, and can Rome lend it for February–July 2027?")
 item("wall_bias_cab", "walls", "Bias cables, supply to wall", spec="connector not written down", qty=3, unit="cables", how="borrow", org=INFN, frm="INFN, with the walls",
-     who="Pierfrancesco", state="to ask", need="2027-03-01", hw="walls", calc="1 per wall × 2, + 1 spare", ask="Connector type and length?")
+     who="Pierfrancesco", state="to ask", need="2027-03-01", hw="walls", calc="1 per wall × 2, + 1 spare",
+     note="On the photos each board has its own power lead (red and black, on a 2-pin connector at its corner).",
+     ask="Connector type and length? One cable per wall, chained from board to board, or one per board (4 per wall)?")
 item("wall_support", "walls", "Support sheet under the bars", spec="foam, or a 0.5 mm Al or CFRP skin", qty=2, unit="sheets", how="make", org=MAKE, frm="LNL workshop or us",
      who="Dylan / Pierfrancesco", state="to decide", need="2027-06-01", hw="walls", lump=(250, 100, 400), pconf="guess", basis="no quote",
      calc="1 per wall", note="For the cosmic week the arms are one above the other and the bars lie flat. A bar held only at its ends sags 0.9–4.4 mm "
      "(x17_facility_search mechanics/BRAINSTORM.md §3.2).", ask="How are the bars held in their enclosure now?")
-item("wall_dark", "walls", "Read all 20 bars per wall", spec="light the 4 unread bars of each wall", qty=8, unit="bars", how="make", org=INFN, frm="INFN (C. Cisbani's boards)",
-     who="Pierfrancesco", state="to decide", prio="upgrade", need="2027-03-01", hw="", lump=(1000, 0, 2500), pconf="guess", basis="budget/items.py sipmcomp: €0–2.5k",
-     calc="2 walls × 4 bars", note="With the wall-only PAIR trigger, 20 bars give about 7 times the X17 pairs of the old trigger, against 5 times with 16 bars (toy estimate).")
+
 
 # ==============================================================================================
 # 4. Energy detectors and PMTs
@@ -357,8 +367,12 @@ item("gas_bubbler", "gas", "Oil bubbler on the exhaust", spec="analog oil bubble
      note="Holds a few hPa of overpressure in the chambers (a dip tube 2–3 cm under the oil) and stops air from diffusing back up the exhaust. "
           "It also shows at a glance that gas flows. Its dip is shallower than the relief bubbler's, so the gas normally leaves here.",
      ask="Can the bubbler travel to LNL with the flow controller?")
-item("gas_valves", "gas", "Chamber valves and inline filters", spec="an on/off valve and a filter on each inlet and each outlet", qty=8, unit="parts", how="have", org=MX17,
+item("gas_valves", "gas", "Chamber valves and inline filters", spec="a plastic inline filter and a plastic on/off valve on each inlet and each outlet, on a short tube",
+     qty=8, unit="parts", how="have", org=MX17,
      frm="on the chambers at n_TOF; owner not written down", who="Dylan / Stephan", state="to find", need="2027-04-01", hw="gas", calc="2 chambers × (2 valves + 2 filters)",
+     note="Dylan, 8 Dec: the inlet is just a tube with a plastic filter and a plastic on/off valve; the outlet is the same, with the gas sensor "
+          "next to the chamber. The white plastic fittings show on the photo along the n_TOF beam (2 Jul 2026). The lines to them are the new "
+          "aluminium-barrier tube (gas_tube).",
      ask="Do they stay with the chambers, or were they n_TOF line parts? Which fitting is on the chamber (6 mm or ¼″)?")
 item("gas_tube", "gas", "Low-permeation tube, 6 mm", spec="Synflex 1300 type (aluminium barrier), 6 mm OD; enough for the final experiment", qty=100, unit="m", how="buy", org=BUY,
      frm="to order", who="Dylan", state="to order", need="2027-04-01", hw="gaslines", each=(2.7, 2.2, 4.5), pconf="catalogue",
@@ -571,10 +585,11 @@ item("n1081_spare", "trig", "Spare N1081B", qty=1, unit="unit", how="borrow", or
 item("timer", "trig", "Dual timer", spec="CAEN N93B", qty=1, unit="unit", how="rent", org=POOL, frm="CERN electronics pool, CEP-4869", who="Dylan", state="to ask", conf="hopefully",
      need="2027-04-01", hw="timer", cash_hw="cernrent", each=rent(14.96), pconf="rental", basis="14.96 CHF/month", fb=2720, fb_basis="CAEN offer, €2,720",
      note="The hold gate after each trigger, ORed with DREAM's busy. It is also the fixed 330–350 µs busy if the TCM busy line cannot be used.")
-item("fifo", "trig", "Linear fan-in/fan-outs", spec="LeCroy 428F (4 sections) or CAEN N625", qty={P: 2 + -(-NPL // 4), L2: 4, L3: 5}, unit="units", how="rent", org=POOL,
+item("fifo", "trig", "Linear fan-in/fan-outs", spec="LeCroy 428F (4 sections) or CAEN N625", qty={P: -(-(10 + NPL) // 4), L2: 5, L3: 6}, unit="units", how="rent", org=POOL,
      frm="CERN electronics pool, CEP-4546 (16 in stock)", who="Dylan", state="to ask", conf="hopefully", need="2027-04-01", hw="fifo", cash_hw="cernrent",
      each=rent(14.76), pconf="rental", basis="14.76 CHF/month each", fb_each=2290, fb_basis="CAEN N625, €2,290 each (offer 26OFC.01101)",
-     calc="1 per wall (sums the top and bottom end of each of the 4 segments) × 2, + 1 per 4 PMTs (a copy to the digitizer and one to the trigger): 2 or 3",
+     calc="one section per wall segment (sums its top and bottom ends): 5 per wall × 2 = 10, + one section per PMT (a copy to the digitizer and one to "
+          "the trigger): 8 or 12. 18 or 22 sections / 4 → 5 or 6 units",
      note="The PMTs go through a FIFO because a T split halved the plastic amplitude at n_TOF.")
 item("nimbin_dream", "trig", "NIM bin of the DREAM rack", spec="12 slots, with its red supply and fan tray; in the DREAM rack under the FEU crate",
      qty=1, unit="bin", how="borrow", org=CEA, frm="CEA Saclay, in the DREAM rack kept for MX17", who="Stephan", state="agreed", conf="kept for us",
@@ -594,10 +609,10 @@ item("rack", "trig", "Rack or table next to the stand", spec="for 2 NIM bins, th
 
 # ==============================================================================================
 # 6. Digitizers, computing and network
-item("dig", "daq", "Digitizer channels for the scintillators", spec="≥ 500 MS/s; one CAEN V1742 (32 channels, 5 GS/s) or four 8-channel desktop units",
-     qty={P: 16 + NPL + 1 + 4, L2: 29, L3: 32}, unit="channels", how="borrow", org=LNL, frm="LNL pool and INFN groups", who="Pierfrancesco", state="to find", need="2027-04-01", hw="dig",
-     calc=f"16 wall ends + {NPL}, 8 or 12 PMTs + 1 γ monitor + 4 trigger-word bits (3 bits with 12 PMTs, to stay within 32)",
-     fb={P: 1065, L2: 1065, L3: 1065}, fb_basis="4 × CAEN DT5730SB (8 channels, 500 MS/s) rented from the CERN pool: 124.38 CHF/month each × 2 months. To buy: V1742 €9,500 (CAEN offer)",
+item("dig", "daq", "Digitizer channels for the scintillators", spec="≥ 500 MS/s, 40 channels: five 8-channel desktop units, or a CAEN V1742 (32 channels, 5 GS/s) and one desktop unit",
+     qty={P: 20 + NPL + 1 + 4, L2: 33, L3: 37}, unit="channels", how="borrow", org=LNL, frm="LNL pool and INFN groups", who="Pierfrancesco", state="to find", need="2027-04-01", hw="dig",
+     calc=f"20 wall outputs (10 per wall) + {NPL}, 8 or 12 PMTs + 1 γ monitor + 4 trigger-word bits: 33 to 37, more than the 32 of a V1742",
+     fb={P: 1331, L2: 1331, L3: 1331}, fb_basis="5 × CAEN DT5730SB (8 channels, 500 MS/s) rented from the CERN pool: 124.38 CHF/month each × 2 months. To buy: V1742 €9,500 (CAEN offer)",
      note="Pierfrancesco (budget page, 21 Oct): he has one 8-channel 500 MS/s desktop unit, some tens of channels are in the n_TOF group, one more is in Torino and maybe one in Rome.",
      ask="Which digitizers can be found, and what are their input connectors (MCX or LEMO) and input ranges?")
 item("vme", "daq", "VME crate and optical bridge", spec="CAEN VME8004B + A4818; only for a VME digitizer such as the V1742", qty=1, unit="set", how="borrow", org=LNL, frm="LNL pool",
@@ -644,19 +659,19 @@ CABLE_KINDS = [
     dict(id="1ns", name="LEMO 00 cable, 1 ns (20 cm): between sections of one module", item="lemo1"),
 ]
 PM = {P: NPL, L2: 8, L3: 12}                      # PMTs behind the walls
-WORD = {P: 4, L2: 4, L3: 3}                     # trigger-word bits (3 with 12 PMTs: 32 digitizer channels)
+WORD = {P: 4, L2: 4, L3: 4}                     # trigger-word bits (40 digitizer channels since 8 Dec)
 DIG = "LEMO 00 → digitizer input (MCX on CAEN units: to check)"
 G1, G2, G3, G4, G5 = ("SiPM walls to the digitizer and the trigger", "PMTs to the digitizer and the trigger", "γ monitor",
                       "Trigger logic, between N1081B sections", "Master trigger, busy and trigger word")
-cable(G1, "wall end (8 per wall)", "wall, ganged LEMO outputs", "T split at the rack", 16, "det", conn="LEMO (series to check) → LEMO 00", matched=True,
-      note="All 16 the same length: the top and bottom ends of a segment are summed.")
-cable(G1, "wall end, copy 1", "T split", "digitizer inputs 0–15", 16, "5ns", conn=DIG, matched=True)
-cable(G1, "wall end, copy 2", "T split", "428F inputs (top and bottom of a segment into one section)", 16, "2ns", matched=True)
-cable(G1, "segment sum (4 per wall)", "428F outputs", "N1081B wall OR, arm 1 and arm 2", 8, "2ns", note="Equal within an arm.")
+cable(G1, "wall output, copy 1 (10 per wall)", "LEMO T on the board's output, on the wall", "digitizer inputs 0–19", 20, "det", conn=DIG, matched=True,
+      note="The Ts sit on the boards, as at n_TOF (Dylan, 8 Dec), so each output sends two 16 ns cables to the rack. All 40 the same length.")
+cable(G1, "wall output, copy 2", "LEMO T on the board's output", "428F inputs (top and bottom of a segment into one section)", 20, "det", matched=True)
+cable(G1, "segment sum (5 per wall)", "428F outputs", "N1081B wall OR, arm 1 and arm 2", 10, "2ns", note="Equal within an arm.")
 cable(G2, "PMT anode", "PMT base", "PMT fan-in/fan-out input", PM, "det", conn="BNC on the base → BNC–LEMO adapter → LEMO 00", matched=True, note="Equal within an arm.")
 cable(G2, "PMT, copy 1", "fan-in/fan-out output", "digitizer inputs 16–", PM, "5ns", conn=DIG, matched=True)
 cable(G2, "PMT, copy 2", "fan-in/fan-out output", "N1081B plastic or liquid OR, arm 1 and arm 2", PM, "2ns",
-      note="With 12 PMTs each arm has 6 signals for 4 inputs: two OR sections per arm, chained inside the module.")
+      note="With 12 PMTs each arm has 6 signals: the 6 inputs of one section. The OR takes all 6 inputs (n_TOF ORed input 5 alone on 13 Jul 2026); "
+           "the scalers count only inputs 1–4. To check on the bench (test T1).")
 cable(G3, "γ monitor", "PMT base", "T split at the rack", 1, "det", conn="to check → LEMO 00")
 cable(G3, "γ monitor, copy 1", "T split", "digitizer (or its own self-triggered unit)", 1, "5ns", conn=DIG)
 cable(G3, "γ monitor, copy 2", "T split", "N1081B scaler input, own threshold", 1, "2ns")
@@ -700,14 +715,14 @@ HV_KINDS = [
     dict(id="bias", name="SiPM bias cable", item="wall_bias_cab"),
 ]
 NTOF_STOCK = {"det": 60, "5ns": 60, "2ns": 20, "1ns": 20}     # Dylan's estimate of 25 Nov (inventory lemo_ntof), not a count
-SPLITS = {c: 17 for c in K.CONFIG_IDS}                         # 16 wall ends + the γ monitor
+SPLITS = {c: 21 for c in K.CONFIG_IDS}                         # 20 wall outputs (Ts on the boards) + the γ monitor
 TERMS = {P: 12, L2: 14, L3: 16}                                # estimate: unused fan-out outputs
-MCX = {c: 16 + PM[c] + 1 + WORD[c] for c in K.CONFIG_IDS}      # digitizer inputs in use
+MCX = {c: 20 + PM[c] + 1 + WORD[c] for c in K.CONFIG_IDS}      # digitizer inputs in use
 BNC = {c: PM[c] + 1 for c in K.CONFIG_IDS}                     # PMT bases + γ monitor
 
 # The N1081B sections (Cabling tab). Board.section, function, job.
 LOGIC = [
-    ("1.A / 1.B", "OR", "Wall OR of arm 1 / arm 2: the 4 segment sums of a wall, discriminated at 0.35–0.40 MeV"),
+    ("1.A / 1.B", "OR", "Wall OR of arm 1 / arm 2: the 5 segment sums of a wall on 5 of the section's 6 inputs, discriminated at 0.35–0.40 MeV"),
     ("1.C / 1.D", "OR", f"Plastic or liquid OR of arm 1 / arm 2: its {PLAST_ARM}, 4 or 6 PMTs, discriminated"),
     ("2.A / 2.B", "AND", "Leg of arm 1 / arm 2: wall AND plastic (or liquid) within 20 ns"),
     ("2.C", "OR", "SINGLE = leg 1 OR leg 2"),
@@ -719,16 +734,15 @@ LOGIC = [
     ("4.A", "PULSE GEN", "1 Hz clock (test pulser in test runs)"),
     ("4.B", "FANOUT", "Master trigger copies: digitizer fast triggers, N93B start, accepted-trigger scaler"),
     ("4.C / 4.D / 5.A", "COUNTER", "12 scalers: wall and plastic ORs, legs, SINGLE, PAIR, wall-only PAIR, clock, accepted, γ monitor"),
-    ("5.B / 5.C / 5.D", "spare", "Spare sections (two of them hold the extra liquid ORs with 12 PMTs)"),
+    ("5.B / 5.C / 5.D", "spare", "Spare sections"),
 ]
 DIGMAP = [
-    ("0–7", "wall of arm 1: segments 1–4, top and bottom", "same", "same"),
-    ("8–15", "wall of arm 2", "same", "same"),
-    ("16–19", "4 plastics", "liquid arm 1: 2 bars × 2 ends", "liquid arm 1: bars 1–2"),
-    ("20–23", "γ monitor; 3 spare", "liquid arm 2: 2 bars × 2 ends", "liquid arm 1: bar 3; arm 2: bar 1"),
-    ("24–27", "trigger word (4 bits)", "γ monitor; 3 word bits", "liquid arm 2: bars 2–3"),
-    ("28–31", "4 spare", "1 word bit; 3 spare", "γ monitor; trigger word (3 bits)"),
-    ("in use", "25 of 32", "29 of 32", "32 of 32"),
+    ("0–9", "wall of arm 1: segments 1–5, top and bottom", "same", "same"),
+    ("10–19", "wall of arm 2", "same", "same"),
+    ("20–27", "8 plastics", "liquid: 2 bars × 2 ends × 2 arms", "liquid arm 1: 3 bars × 2 ends; arm 2: bar 1"),
+    ("28–31", "γ monitor; trigger word bits 1–3", "γ monitor; word bits 1–3", "liquid arm 2: bars 2–3"),
+    ("32–39", "word bit 4; 7 spare", "word bit 4; 7 spare", "γ monitor; trigger word (4 bits); 3 spare"),
+    ("in use", "33 of 40", "33 of 40", "37 of 40"),
 ]
 
 # ==============================================================================================
@@ -744,19 +758,21 @@ def _sp(d):
 LEMO = dict(how="borrow", org=NTOF, frm="n_TOF: the cables of the 2026 set-up, returned after the run", who="n_TOF (Dylan)", state="to ask", conf="very likely",
             need="2027-04-01", hw="lemo", fb_each=49, fb_basis="LEMO 00 cable made up, €49 (koax24, budget/quotes/catalog_2026-10-30.md)")
 item("lemo16", "cab", "LEMO 00 cables, 16 ns", spec="~3.2 m; detector to rack", qty=_need("det"), unit="cables", **LEMO,
-     calc=f"16 wall ends + {NPL}, 8 or 12 PMTs + γ monitor + trigger to the TCM + busy from the TCM, + 20 % spares. n_TOF has about 60",
+     calc=f"2 per wall output (the Ts are on the boards) × 20 + {NPL}, 8 or 12 PMTs + γ monitor + trigger to the TCM + busy from the TCM, + 20 % spares. "
+          "n_TOF has about 60: a few may have to be bought (€49 each)",
      note="They reach only if the rack is within ~3 m of the stand. Otherwise the detector runs are longer BNC cables with adapters at both ends.",
      ask="Rack position at LNL? No file gives the n_TOF detector-to-rack lengths.")
 item("lemo5", "cab", "LEMO 00 cables, 5 ns", spec="~1 m; NIM bin to digitizer", qty=_need("5ns"), unit="cables", **LEMO,
-     calc="one per digitizer input in use + 4 trigger and busy lines, + 20 % spares. n_TOF has about 60")
+     calc="one per digitizer input in use except the walls (their 16 ns cables go straight in) + 4 trigger and busy lines, + 20 % spares. n_TOF has about 60")
 item("lemo2", "cab", "LEMO 00 cables, 2 ns", spec="~40 cm; between modules in a bin", qty=_need("2ns"), unit="cables", **LEMO,
-     calc="16 wall copies into the 428Fs, 8 segment sums, the PMT copies and ~22 logic links, + 20 % spares",
+     calc="10 segment sums, the PMT copies and ~22 logic links, + 20 % spares",
      note="n_TOF has only about 20 of this length. The links that are not timing-critical can use 5 ns cables; the matched groups must each be one length.",
      ask="A count of n_TOF's cables by length (the 60 / 60 / 20 / 20 are Dylan's estimate).")
 item("lemo1", "cab", "LEMO 00 cables, 1 ns", spec="~20 cm; between sections of one module", qty=_need("1ns"), unit="cables", **LEMO, calc="9 links inside the N1081Bs, + spares. n_TOF has about 20")
 item("lemo_t", "cab", "LEMO T connectors", spec="one input, two outputs", qty=_sp(SPLITS), unit="Ts", how="borrow", org=NTOF, frm="n_TOF (about 30)", who="n_TOF (Dylan)", state="to ask",
-     conf="very likely", need="2027-04-01", hw="lemo", fb_each=20, fb_basis="€12–30 each", calc="16 wall ends + 1 γ monitor = 17, + 20 % spares",
-     note="Each wall signal goes to the digitizer and to the trigger, as at n_TOF.")
+     conf="very likely", need="2027-04-01", hw="lemo", fb_each=20, fb_basis="€12–30 each", calc="20 wall outputs + 1 γ monitor = 21, + 20 % spares",
+     note="Each wall signal goes to the digitizer and to the trigger. The wall's Ts sit on the boards' outputs, on the detector, as at n_TOF (Dylan, 8 Dec); "
+          "the γ monitor's T is at the rack.")
 item("term", "cab", "LEMO 50 Ω terminators", qty=_sp(TERMS), unit="terminators", how="borrow", org=NTOF, frm="n_TOF's small parts (count not known)", who="n_TOF (Dylan)",
      state="to ask", need="2027-04-01", hw="lemo", fb_each=20, fb_basis="guess, €15–30 each", calc="unused fan-in/fan-out outputs (estimate), + spares. The N1081B inputs are terminated inside")
 item("bnc_lemo", "cab", "BNC → LEMO adapters", spec="for PMT bases with a BNC output", qty=_sp(BNC), unit="adapters", how="borrow", org=NTOF, frm="n_TOF's small parts", who="n_TOF (Dylan)",
@@ -768,7 +784,7 @@ item("mcx", "cab", "LEMO → MCX adapter cables", spec="for CAEN digitizer input
      ask="Input connector of the digitizers that will be used? Do they come with their adapter cables?")
 item("split", "cab", "50 Ω resistive splitters for the wall signals", spec="matched splitters instead of the Ts", qty=20, unit="splitters", how="buy", org=BUY, frm="to order", who="Dylan",
      state="to decide", prio="upgrade", need="2027-04-01", hw="split", lump=(800, 200, 1700), pconf="catalogue", basis="budget/items.py splitters: €10–84 each",
-     calc="16 wall ends + spares", note="A T reflects; a matched splitter does not. n_TOF's Ts do the job for the test.")
+     calc="20 wall outputs", note="A T reflects; a matched splitter does not. n_TOF's Ts do the job for the test.")
 
 # ==============================================================================================
 # Things nobody has decided or written down yet, shown on the Overview tab.
@@ -781,7 +797,7 @@ OPEN = [
     ("Pierfrancesco", "The liquid: where it is, how much never sat in a can, and whether it contains PPO and bis-MSB."),
     ("Pierfrancesco", "The PMTs: who lent the 8 tubes of the plastics, which model they are, and whether HV comes with them."),
     ("Pierfrancesco", "The HV unit at LNL: 4 channels for the Micromegas (2 negative to 1.2 kV, 2 positive) and 5 to 13 negative channels for the PMTs."),
-    ("Pierfrancesco", "Which digitizers can be found (the test needs 25 to 32 channels), and who builds the stand and the acrylic bars."),
+    ("Pierfrancesco", "Which digitizers can be found (the test needs 33 to 37 channels, with all 20 bars of each wall read), and who builds the stand and the acrylic bars."),
     ("Stephan (CEA)", "The DREAM loan: 4 FEUs + 1 spare, 36 cables, the TCM links, the power cables. The repair of B's drift. The chambers' gas fittings and HV connectors."),
     ("Stephan (CEA)", "Can he come for the installation (13–18 June) and the beam (4–17 July), flying both trips? Can CEA lend a vehicle for the van trip?"),
     ("Pierfrancesco", "INFN pays Stephan's mission: which fund, documented costs or a daily allowance, and are there rooms in the LNL guest house?"),
@@ -800,7 +816,7 @@ OPEN = [
 # a BNC -> LEMO adapter (n_TOF's) takes it onto a 16 ns LEMO 00 cable to the rack, where a linear fan-in/fan-out (428F)
 # makes the two copies, one for the digitizer and one for the trigger logic. At n_TOF the plastics were first split with a
 # BNC-T, which halved their amplitude; on 17 Jul 2026 a linear FIFO replaced the T (x17_facility_search daq_trigger/PLAN.md,
-# lesson 5). So the PMTs need no LEMO T; the Ts are for the 16 wall ends and the γ monitor.
+# lesson 5). So the PMTs need no LEMO T; the Ts are for the 20 wall outputs (on the boards) and the γ monitor.
 def ITEM_QTY(i, c):
     p = next(x for x in K.ITEMS if x["id"] == i)["per"][c]
     return p["n"] if p else 0
@@ -840,17 +856,17 @@ CHAINS = [
         ("Power", "Low-voltage cables, supply to FEU", ["lv_cab"], 2, "On the DREAM rack, borrowed with the FEUs."),
     ]),
     dict(id="wall", name="SiPM wall", n={c: 2 for c in K.CONFIG_IDS}, steps=[
-        ("Wall", "SiPM wall: 20 bars, 16 read", ["walls"], 1, ""),
-        ("Bias", "Bias cable, supply to the wall's boards", ["wall_bias_cab"], 1, "Connector not written down."),
-        ("Signal", "Summing boards: 8 LEMO outputs (4 segments × top and bottom ends)", ["wall_boards"], 1, ""),
-        ("Signal", "LEMO 00 cables, 16 ns (3.2 m), wall to the rack", ["lemo16"], 8, "All 16 the same length."),
-        ("Split", "LEMO T connectors at the rack", ["lemo_t"], 8, "n_TOF's Ts, as at n_TOF. Matched splitters are an upgrade."),
-        ("To the digitizer", "LEMO 00 cables, 5 ns (1 m), T to the digitizer", ["lemo5"], 8, ""),
-        ("To the digitizer", "LEMO → MCX adapter cables", ["mcx"], 8, "Only if the digitizer has MCX inputs."),
-        ("To the digitizer", "Digitizer channels", ["dig"], 8, ""),
-        ("To the trigger", "LEMO 00 cables, 2 ns (40 cm), T to the 428F", ["lemo2"], 8, "Top and bottom of a segment into one section."),
-        ("To the trigger", "428F fan-in: sums the two ends of each segment", ["fifo"], 1, "One unit (4 sections) per wall."),
-        ("To the trigger", "LEMO 00 cables, 2 ns, segment sums to the N1081B wall OR", ["lemo2"], 4, ""),
+        ("Wall", "SiPM wall: 20 bars, all read", ["walls"], 1, ""),
+        ("Bias", "Bias cable, supply to the wall's boards", ["wall_bias_cab"], 1, "Connector not written down; one per board is possible."),
+        ("Signal", "Summing boards, 2 at each end of the bars: 10 LEMO outputs (5 segments of 4 bars × the two ends)", ["wall_boards"], 4,
+         "3 outputs per board, so one of the 12 is spare."),
+        ("Split", "LEMO T on each board output, on the wall", ["lemo_t"], 10, "n_TOF's Ts, as at n_TOF. Matched splitters are an upgrade."),
+        ("To the digitizer", "LEMO 00 cables, 16 ns (3.2 m), T to the digitizer", ["lemo16"], 10, "All 40 of the two walls the same length."),
+        ("To the digitizer", "LEMO → MCX adapter cables", ["mcx"], 10, "Only if the digitizer has MCX inputs."),
+        ("To the digitizer", "Digitizer channels", ["dig"], 10, ""),
+        ("To the trigger", "LEMO 00 cables, 16 ns (3.2 m), T to the 428F", ["lemo16"], 10, "Top and bottom of a segment into one section."),
+        ("To the trigger", "428F fan-in sections: sum the two ends of each segment", ["fifo"], 5 / 4, "5 sections per wall (a 428F has 4)."),
+        ("To the trigger", "LEMO 00 cables, 2 ns, segment sums to the N1081B wall OR", ["lemo2"], 5, "5 of the OR section's 6 inputs."),
     ]),
     dict(id="plast", name="Small plastic with its PMT", n={P: NPL}, steps=[("Plastic", "Plastic, 20 × 30 × 2 cm, with its light guide", ["plast"], 1, "")]
          + _pmt_steps(1, "2″ PMT with its base")),

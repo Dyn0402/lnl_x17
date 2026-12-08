@@ -39,7 +39,7 @@ let clear = null;                        // clearance results for both stand pos
 
 // ------------------------------------------------------------------------------------------------ materials
 const LOOK = {
-  window: { c: "#c9ccd2", o: 0.35, metal: 0.6 }, metal: { c: "#a3a9b1", metal: 0.55, rough: 0.45 }, pcb: { c: "#2f7d4f" },
+  window: { c: "#f1f3f6", o: 0.78, metal: 0.08, rough: 0.3, em: "#d5dae0", ei: 0.75, po: 1 },   // aluminised Mylar, 60 µm on the flange face: a light silver sheen from either side metal: { c: "#a3a9b1", metal: 0.55, rough: 0.45 }, pcb: { c: "#2f7d4f" },
   pcb2: { c: "#1f5e3a" }, gas: { c: "#7fb3ff", o: 0.07 }, foam: { c: "#e8e2c8" }, scint: { c: "#9fd8ff", o: 0.75 },
   housing: { c: "#2d3035", o: 0.16 }, acrylic: { c: "#dff3ff", o: 0.22 }, liquid: { c: "#ffd970", o: 0.55 },
   glass: { c: "#c9a95a", metal: 0.4, rough: 0.3 }, dark: { c: "#26282c", rough: 0.6 }, profile: { c: "#b9bec5", metal: 0.5, rough: 0.5 },
@@ -59,7 +59,7 @@ const LOOK = {
   ghost: { c: "#9a9a96", o: 0.07 },
   alu: { c: "#c4c9cf", metal: 0.6, rough: 0.38 }, bellows: { c: "#5d6168", metal: 0.6, rough: 0.35 }, vatlabel: { c: "#f2b705", rough: 0.5 },
   ghostred: { c: "#e34948", o: 0.28 }, hallwall: { c: "#e6dfcc", o: 0.16, rough: 0.95 }, conduit: { c: "#4b5058", o: 0.28 },
-  trench: { c: "#7d8288", o: 0.55, metal: 0.4 }, cabinet: { c: "#b9bdc2", o: 0.25, metal: 0.4 }, kapton: { c: "#d08a2a", o: 0.5 }, print: { c: "#ecebe6", rough: 0.85 },
+  trench: { c: "#7d8288", o: 0.55, metal: 0.4 }, cabinet: { c: "#b9bdc2", o: 0.25, metal: 0.4 }, kapton: { c: "#d08a2a", o: 0.5 }, print: { c: "#ecebe6", rough: 0.85 }, pfit: { c: "#f4f4f1", rough: 0.5 }, pfit2: { c: "#dcdcd6", o: 0.8, rough: 0.4 },
   gasin: { c: "#1f6fe0", metal: 0.3, rough: 0.4 }, gasex: { c: "#f2c200", metal: 0.3, rough: 0.4 },
   hvcable: { c: "#c8322b", rough: 0.55 }, lemo: { c: "#26282c", rough: 0.5 }, adapter: { c: "#d9b44a", metal: 0.75, rough: 0.3 },
   feucable: { c: "#3b6fd8", rough: 0.6 }, ethcable: { c: "#8a63d2", rough: 0.6 }, lvcable: { c: "#e8590c", rough: 0.6 },
@@ -73,7 +73,9 @@ function material(key, colOverride, sel, glow) {
   const op = L.o == null ? 1 : L.o;
   const m = new THREE.MeshStandardMaterial({ color: colOverride || L.c, metalness: colOverride ? 0.1 : (L.metal || 0.05), roughness: colOverride ? 0.7 : (L.rough || 0.65),
     transparent: op < 1, opacity: colOverride && op >= 0.2 ? Math.max(op, op < 1 ? 0.35 : 1) : op, depthWrite: op >= 1, side: op < 1 ? THREE.DoubleSide : THREE.FrontSide,
-    emissive: sel ? new THREE.Color(cssv("--accent") || "#2a78d6") : gl ? new THREE.Color(colOverride) : new THREE.Color(0), emissiveIntensity: sel ? 0.55 : gl * 0.75 });
+    emissive: sel ? new THREE.Color(cssv("--accent") || "#2a78d6") : gl ? new THREE.Color(colOverride) : new THREE.Color(L.em && !colOverride ? L.em : 0),
+    emissiveIntensity: sel ? 0.55 : gl ? gl * 0.75 : (L.em && !colOverride ? L.ei || 0.3 : 0) });
+  if (L.po) { m.polygonOffset = true; m.polygonOffsetFactor = -2; m.polygonOffsetUnits = -4; }   // a foil on a face: draw it in front
   matCache.set(k, m); return m;
 }
 const GHOST = new THREE.MeshStandardMaterial({ color: 0x9a9a96, transparent: true, opacity: 0.07, depthWrite: false, roughness: 0.9 });
@@ -242,7 +244,7 @@ function addSolids(g, parent, arm) {
     // optional rotation (degrees about the lab axes); three.js Z = -lab z, so the x and y angles change sign
     if (s.rot) mesh.rotation.set(-s.rot[0] * Math.PI / 180, -s.rot[1] * Math.PI / 180, s.rot[2] * Math.PI / 180);
     mesh.userData = { gid: g.id, arm, mkey: s.m, solid: s };
-    const op = (LOOK[s.m] || {}).o; mesh.castShadow = op == null || op > 0.5; mesh.receiveShadow = true;
+    const op = (LOOK[s.m] || {}).o; mesh.castShadow = op == null || op > 0.5; mesh.receiveShadow = s.m !== "window";
     if (op != null && op < 0.3) mesh.renderOrder = 2;
     holder.add(mesh); meshes.push(mesh);
   }
@@ -279,7 +281,7 @@ function attachCad() {
     for (const c of cadGeo) if (c.g === g.id) {
       const mesh = new THREE.Mesh(c.geo, material(c.m)), op = (LOOK[c.m] || {}).o;
       mesh.userData = { gid: g.id, arm: a, mkey: c.m, cad: true };
-      mesh.castShadow = op == null || op > 0.5; mesh.receiveShadow = true; if (op != null && op < 0.3) mesh.renderOrder = 2;
+      mesh.castShadow = op == null || op > 0.5; mesh.receiveShadow = c.m !== "window"; if (op != null && op < 0.3) mesh.renderOrder = 2;
       h.add(mesh); meshes.push(mesh);
     }
     h.userData.cadOn = true;
@@ -289,7 +291,7 @@ function attachCad() {
     for (const o of h.children) if (o.isMesh && o.userData.mkey !== "gas") o.visible = false;
     for (const c of cadGeo) if (c.g === g.cadOf) {
       const mesh = new THREE.Mesh(c.geo, material(c.m)); mesh.userData = { gid: g.id, arm: null, mkey: c.m, cad: true };
-      mesh.castShadow = true; mesh.receiveShadow = true; h.add(mesh); meshes.push(mesh);
+      mesh.castShadow = c.m !== "window"; mesh.receiveShadow = c.m !== "window"; h.add(mesh); meshes.push(mesh);
     }
     h.userData.cadOn = true;
   }

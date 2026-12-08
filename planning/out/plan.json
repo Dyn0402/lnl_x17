@@ -549,7 +549,7 @@
    "due": "2027-01-31",
    "who": "Pierfrancesco",
    "status": "todo",
-   "t": "Digitizers: 25–32 channels (16 wall ends + 4–12 PMTs + γ monitor + trigger word) from the LNL pool and INFN groups; else the CERN pool or a CAEN test loan"
+   "t": "Digitizers: 33–37 channels (20 wall outputs, all 20 bars read + 8–12 PMTs + γ monitor + trigger word) from the LNL pool and INFN groups; else the CERN pool or a CAEN test loan"
   },
   {
    "id": "S3",
@@ -1159,7 +1159,7 @@
      "where": "(ask)",
      "cond": "partial",
      "avail_l": "lent on request",
-     "note": "16 of 20 bars read per wall (ganged LEMO outputs). Pierfrancesco: usable for the LNL run (18 Nov 2026)."
+     "note": "16 of 20 bars read per wall at n_TOF (ganged LEMO outputs, 4 bars each). Summing boards: INFN Milano 'SiPM gamma-flash recovery' Rev.01, 12 bar-end inputs, 3 group outputs (OUT1-3), a 4th output and a TTL ENABLE each; 12 at n_TOF (2 per bar end on two walls, 1 on the other two; Dylan's photos of 17 Jul 2026). Pierfrancesco: usable for the LNL run (18 Nov 2026)."
     }
    ],
    "place": [
@@ -1168,7 +1168,7 @@
    "tasks": [
     "R4"
    ],
-   "note": "16 of 20 bars read, ganged as at n_TOF on the summing boards: 8 channels per wall. Bias ~54 V, ~0.2 mA per wall.",
+   "note": "All 20 bars read (16 at n_TOF), ganged by 4 on INFN Milano's summing boards, 2 at each end of the bars: 10 channels per wall (Dylan, 8 Dec). Bias ~54 V, ~0.2 mA per wall.",
    "detail": "EJ-212 bars, 3 × 26 × 500 mm. Pierfrancesco confirmed they can be used (18 Nov 2026).",
    "cash": 0,
    "fallback": 0,
@@ -1295,8 +1295,8 @@
   },
   {
    "id": "dig",
-   "part": "Digitizers, 25–32 channels",
-   "qty": "1 V1742 or 2 × V1730",
+   "part": "Digitizers, 33–37 channels",
+   "qty": "5 desktop units, or 1 V1742 + 1 desktop unit",
    "grp": "Trigger & DAQ",
    "status": "find",
    "org": "INFN / LNL",
@@ -1311,14 +1311,14 @@
    "tasks": [
     "S2"
    ],
-   "note": "16 wall ends + 4, 8 or 12 PMTs + the γ monitor + 3–4 trigger-word bits: 25 channels with the small plastics, 29 with 8 liquid PMTs, 32 with 12 (audit of 6 Dec). A V1742 (32 ch) covers it. '10–20 channels we could find' (Pierfrancesco).",
+   "note": "20 wall outputs (all 20 bars read, 2 boards at each end: Dylan, 8 Dec) + 8 or 12 PMTs + the γ monitor + 4 trigger-word bits: 33 channels with the small plastics or 8 liquid PMTs, 37 with 12. More than a V1742 (32 ch): 40 channels. '10–20 channels we could find' (Pierfrancesco).",
    "detail": "CERN pool options (epool, 25 Nov 2026; x17_facility_search/inventory/CERN_EPOOL.md §4): CAEN DT5730SB desktop, 8 ch, 14 bit, 500 MS/s, 124.38 CHF/month, 5 in stock (4 units = 32 ch, no VME crate needed); CAEN V1720 VME, 8 ch, 12 bit, 250 MS/s, 59.49, only 2 in stock. The pool has no V1742 or V1730. 500 MS/s sampling is 10 times coarser than the V1742; whether it keeps σ_t ≲ 0.5 ns per arm is to check on cosmics (task R4). Price if bought: V1742 €9,500, CAEN offer 26OFC.01101.",
    "cash": 0,
-   "fallback": 1065,
+   "fallback": 1331,
    "tier": "loan",
    "inv": [],
-   "lo": 1065,
-   "hi": 1065,
+   "lo": 1331,
+   "hi": 1331,
    "basis": "item list (2026-12-08), 1 line: Digitizer channels for the scintillators. Before: epool CEP-0579, 124.38 CHF/month each, 5 in stock (25 Nov 2026); 2 months × 1.07 €/CHF; low 3 units (24 ch), high 4 months. If the pool cannot lend off site: V1742 €9,500 (CAEN offer 26OFC.01101)"
   },
   {
@@ -1433,7 +1433,7 @@
   {
    "id": "fifo",
    "part": "Linear fan-in/fan-outs (428F)",
-   "qty": "3 (small plastics), 4 (8 liquid PMTs), 5 (12 PMTs)",
+   "qty": "5 (small plastics, 8 liquid PMTs), 6 (12 PMTs)",
    "grp": "Trigger & DAQ",
    "status": "borrow",
    "org": "CERN (n_TOF / pool)",
@@ -1461,13 +1461,13 @@
    "tasks": [
     "S3"
    ],
-   "note": "As at n_TOF: one per wall sums the top and bottom ends of each segment for the trigger; one fans the 4 plastic PMTs (+2 liquid cells) out to the digitizer and the trigger.",
+   "note": "As at n_TOF: a section per wall segment sums its top and bottom ends for the trigger (5 per wall since all 20 bars are read); a section per PMT gives a copy to the digitizer and one to the trigger.",
    "detail": "x17_facility_search budget item 'fifo': 6 at n_TOF for 4 arms, so 3 for two (4 with the liquid cells). The N625 is €2,290 (CAEN offer 26OFC.01101). CERN pool: LeCroy 428F CEP-4546, 14.76 CHF/month, 16 in stock (epool, 25 Nov 2026).",
    "cash": 0,
-   "fallback": 9160,
+   "fallback": 11450,
    "tier": "loan",
-   "lo": 9160,
-   "hi": 9160,
+   "lo": 11450,
+   "hi": 11450,
    "basis": "item list (2026-12-08), 1 line: Linear fan-in/fan-outs. Before: CAEN offer, €2,290 each"
   },
   {
@@ -1541,12 +1541,12 @@
     "S3"
    ],
    "note": "n_TOF has about 60 × 16 ns, 60 × 5 ns, 20 × 2 ns and 20 × 1 ns LEMO cables and ~30 LEMO Ts, plus the small connectors and adapters (Dylan's estimate, 25 Nov). We can very likely borrow them if we return them. The Ts also do the split of the wall channels, as at n_TOF.",
-   "detail": "The count agrees with the n_TOF set-up: ~120 N1081B inputs and outputs in use (n1081b_module_map.py) plus the wall, plastic and FIFO links, ~150 cables for 4 arms. Two arms need about 110: 16 wall channels to the splitters, digitizer and FIFOs (~50), the FIFO sums and plastics to the trigger and digitizer (~20), ~30 between the 2 N1081Bs, the timer and DREAM, the trigger word and the clock (~10). 16 ns ≈ 3.2 m, 5 ns ≈ 1 m at ~5 ns/m.",
+   "detail": "The count agrees with the n_TOF set-up: ~120 N1081B inputs and outputs in use (n1081b_module_map.py) plus the wall, plastic and FIFO links, ~150 cables for 4 arms. Two arms need about 120: 20 wall outputs, each split by a T on its board into two 16 ns cables to the digitizer and the FIFOs (40), the FIFO sums and plastics to the trigger and digitizer (~20), ~30 between the 2 N1081Bs, the timer and DREAM, the trigger word and the clock (~10). 16 ns ≈ 3.2 m, 5 ns ≈ 1 m at ~5 ns/m.",
    "cash": 0,
-   "fallback": 8374,
+   "fallback": 8180,
    "tier": "loan",
-   "lo": 8374,
-   "hi": 8374,
+   "lo": 8180,
+   "hi": 8180,
    "basis": "item list (2026-12-08), 7 lines: LEMO 00 cables, 16 ns; LEMO 00 cables, 5 ns; LEMO 00 cables, 2 ns; LEMO 00 cables, 1 ns; LEMO T connectors; LEMO 50 Ω terminators; BNC → LEMO adapters. Before: items.py splitters: LEMO 00 cable €25–49 made up; T €12–30; LEMO↔BNC adapter €15–40"
   },
   {
@@ -1560,7 +1560,7 @@
    "who": "Dylan",
    "state": "to decide",
    "need": "2027-04-01",
-   "b": "50 Ω resistive splitters for the 16 wall channels (instead of Ts)",
+   "b": "50 Ω resistive splitters for the 20 wall outputs (instead of Ts)",
    "place": [
     "cables"
    ],
@@ -1731,12 +1731,12 @@
    ],
    "note": "The rental itself: about 285 CHF/month for the set in the CERN epool catalogue (25 Nov 2026), so ~€0.6k for the ~2 months of the LNL run (Dylan, 25 Nov 2026; moved to the June–July run on 25 Nov: shipping in mid-June to the return after the beam in July). Whether rented modules may leave CERN for LNL is still to ask the pool. This covers the feasibility study only. The physics measurement (hoped for winter 2027) will need its own plan for the hardware. The N1081B is a SPECIAL support-category item (5 in stock).",
    "detail": "About mid-June to mid-August 2027. If the pool modules are also used in the full-chain cosmic test (17 May–11 Jun), the rental grows to ~3 months; with the bench tests from February, ~6 months (the high end of the budget line).",
-   "cash": 1177,
+   "cash": 1209,
    "fallback": 0,
    "tier": "need",
    "inv": [],
-   "lo": 1177,
-   "hi": 2354,
+   "lo": 1209,
+   "hi": 2417,
    "basis": "item list (2026-12-08), 6 lines: Low-voltage supply for DREAM; CAEN N1081B programmable logic units; Dual timer; Linear fan-in/fan-outs; NIM bin with supply and fan tray, for the main rack; Self-triggered channel for the γ monitor. Before: CERN epool catalogue monthly fees (read 25 Nov 2026): 2 × N1081B 70.30 + N93B 14.96 + 4 × 428F 14.76 + NIM bin UEN01 12.18 + 300 W PS UEP22M 27.40 + fan tray 6.09 + Delta SM3545-D LV 24.88 = 285 CHF/month; × 2 months (the LNL run, Dylan 25 Nov) × 1.07 €/CHF. Low: 3 FIFOs; high: 2 bins and 4 months (also the June–July cosmic test). Whether the modules may go to LNL is still to ask"
   },
   {
@@ -2130,18 +2130,18 @@
    "tasks": [],
    "note": "Items of the detailed list that have no line of their own here: LEMO connector on the TCM busy output; Support sheet under the bars; Mains distribution; Beam-pipe support moved upstream; Mount for the γ monitor; Grounding kit; Consumables; Network cables: from the DAQ PC, to the N1081Bs and the HV, and spares; LEMO → MCX adapter cables.",
    "detail": "planning/test_items.py",
-   "cash": 2290,
+   "cash": 2415,
    "fallback": 0,
    "tier": "need",
    "inv": [],
-   "lo": 1180,
-   "hi": 3790,
+   "lo": 1255,
+   "hi": 3990,
    "basis": "item list (2026-12-08), 9 lines: LEMO connector on the TCM busy output; Support sheet under the bars; Mains distribution; Beam-pipe support moved upstream; Mount for the γ monitor; Grounding kit; Consumables; Network cables: from the DAQ PC, to the N1081Bs and the HV, and spares; LEMO → MCX adapter cables"
   },
   {
    "id": "other_low",
    "part": "Smaller items of the item list, optional",
-   "qty": "3 lines",
+   "qty": "2 lines",
    "grp": "Logistics",
    "status": "buy",
    "org": "purchase",
@@ -2152,15 +2152,15 @@
    "b": "Smaller items of the item list, optional",
    "place": [],
    "tasks": [],
-   "note": "Items of the detailed list that have no line of their own here: Read all 20 bars per wall; Lighter Al end piece; Uninterruptible supply for the PC.",
+   "note": "Items of the detailed list that have no line of their own here: Lighter Al end piece; Uninterruptible supply for the PC.",
    "detail": "planning/test_items.py",
-   "cash": 3750,
+   "cash": 2750,
    "fallback": 0,
    "tier": "low",
    "inv": [],
    "lo": 1500,
-   "hi": 7500,
-   "basis": "item list (2026-12-08), 3 lines: Read all 20 bars per wall; Lighter Al end piece; Uninterruptible supply for the PC"
+   "hi": 5000,
+   "basis": "item list (2026-12-08), 2 lines: Lighter Al end piece; Uninterruptible supply for the PC"
   },
   {
    "id": "other_loan",
@@ -2214,9 +2214,9 @@
   },
   {
    "item": "CERN pool rental fee: 5 N1081B, N93B, FIFOs, a NIM bin, LV, γ-monitor digitizer",
-   "c": 1177,
-   "lo": 1177,
-   "hi": 2354,
+   "c": 1209,
+   "lo": 1209,
+   "hi": 2417,
    "basis": "item list (2026-12-08), 6 lines: Low-voltage supply for DREAM; CAEN N1081B programmable logic units; Dual timer; Linear fan-in/fan-outs; NIM bin with supply and fan tray, for the main rack; Self-triggered channel for the γ monitor. Before: CERN epool catalogue monthly fees (read 25 Nov 2026): 2 × N1081B 70.30 + N93B 14.96 + 4 × 428F 14.76 + NIM bin UEN01 12.18 + 300 W PS UEP22M 27.40 + fan tray 6.09 + Delta SM3545-D LV 24.88 = 285 CHF/month; × 2 months (the LNL run, Dylan 25 Nov) × 1.07 €/CHF. Low: 3 FIFOs; high: 2 bins and 4 months (also the June–July cosmic test). Whether the modules may go to LNL is still to ask",
    "tier": "need"
   },
@@ -2293,7 +2293,7 @@
    "tier": "loan"
   },
   {
-   "item": "50 Ω resistive splitters for the 16 wall channels (instead of Ts)",
+   "item": "50 Ω resistive splitters for the 20 wall outputs (instead of Ts)",
    "c": 800,
    "lo": 200,
    "hi": 1700,
@@ -2318,9 +2318,9 @@
   },
   {
    "item": "If no LNL digitizer loan: 4 × DT5730SB (32 ch) rented from the CERN pool",
-   "c": 1065,
-   "lo": 1065,
-   "hi": 1065,
+   "c": 1331,
+   "lo": 1331,
+   "hi": 1331,
    "basis": "item list (2026-12-08), 1 line: Digitizer channels for the scintillators. Before: epool CEP-0579, 124.38 CHF/month each, 5 in stock (25 Nov 2026); 2 months × 1.07 €/CHF; low 3 units (24 ch), high 4 months. If the pool cannot lend off site: V1742 €9,500 (CAEN offer 26OFC.01101)",
    "tier": "loan"
   },
@@ -2335,9 +2335,9 @@
   },
   {
    "item": "If no FIFO rental: 4 × CAEN N625",
-   "c": 9160,
-   "lo": 9160,
-   "hi": 9160,
+   "c": 11450,
+   "lo": 11450,
+   "hi": 11450,
    "basis": "item list (2026-12-08), 1 line: Linear fan-in/fan-outs. Before: CAEN offer, €2,290 each",
    "tier": "loan",
    "conf": "hopefully"
@@ -2362,9 +2362,9 @@
   },
   {
    "item": "If no n_TOF LEMO loan: ~150 LEMO cables, 21 Ts, terminators, adapters",
-   "c": 8374,
-   "lo": 8374,
-   "hi": 8374,
+   "c": 8180,
+   "lo": 8180,
+   "hi": 8180,
    "basis": "item list (2026-12-08), 7 lines: LEMO 00 cables, 16 ns; LEMO 00 cables, 5 ns; LEMO 00 cables, 2 ns; LEMO 00 cables, 1 ns; LEMO T connectors; LEMO 50 Ω terminators; BNC → LEMO adapters. Before: items.py splitters: LEMO 00 cable €25–49 made up; T €12–30; LEMO↔BNC adapter €15–40",
    "tier": "loan",
    "conf": "very likely"
@@ -2397,18 +2397,18 @@
   {
    "item": "Smaller items of the item list, needed",
    "tier": "need",
-   "c": 2290,
-   "lo": 1180,
-   "hi": 3790,
+   "c": 2415,
+   "lo": 1255,
+   "hi": 3990,
    "basis": "item list (2026-12-08), 9 lines: LEMO connector on the TCM busy output; Support sheet under the bars; Mains distribution; Beam-pipe support moved upstream; Mount for the γ monitor; Grounding kit; Consumables; Network cables: from the DAQ PC, to the N1081Bs and the HV, and spares; LEMO → MCX adapter cables"
   },
   {
    "item": "Smaller items of the item list, optional",
    "tier": "low",
-   "c": 3750,
+   "c": 2750,
    "lo": 1500,
-   "hi": 7500,
-   "basis": "item list (2026-12-08), 3 lines: Read all 20 bars per wall; Lighter Al end piece; Uninterruptible supply for the PC"
+   "hi": 5000,
+   "basis": "item list (2026-12-08), 2 lines: Lighter Al end piece; Uninterruptible supply for the PC"
   },
   {
    "item": "Loan fallbacks of the item list not in the lines above",
@@ -2555,7 +2555,7 @@
    "r": "Too few digitizer channels",
    "l": "low",
    "i": "med",
-   "m": "Two arms need ~24, PM can find 10–20; CAEN loan; ganged walls keep it at 8 per wall."
+   "m": "Two arms need ~24, PM can find 10–20; CAEN loan; ganged walls keep it at 10 per wall (all 20 bars, 4 per output)."
   },
   {
    "r": "No H₂⁺ beam on the CN, so no 441 keV calibration",

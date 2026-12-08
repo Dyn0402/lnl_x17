@@ -140,9 +140,10 @@ mm_sol = [
 grp("mm", "Micromegas chamber", "mm", {"A": ["mmA", "win"], "B": ["mmB", "mmB_fix", "win"]}, "arm", mm_sol, src="cad", layer=0, clash=True,
     dims="active 40 × 36 cm; window 44 × 44 cm at 204 mm from the beam; 30 mm drift; readout board and Al support plate 47 × 47 cm; "
          "5.0 cm deep from the window to the back of the support plate (CEA CAD v1.3)",
-    note="Drawn from the CEA CAD of the module (v1.3, June 2026): Mylar window on a 5 mm Al flange, the 30 mm Al gas frame "
+    note="Drawn from the CEA CAD of the module (v1.3, June 2026): the 60 µm Mylar window, aluminised (mirror-like on the photo along the n_TOF beam, 2 Jul 2026), glued on a 5 mm Al flange, the 30 mm Al gas frame "
          "with the field-cage boards, the readout board, 5 mm of Rohacell and the 8 mm aluminium support plate at the back, "
-         "with its 40 × 40 cm window. The support plate holds the chamber: the frame screws into it, and it bolts to the black "
+         "with its 40 × 40 cm window. In the CAD the Rohacell's screw holes are 30 mm off the screws, so one row fell inside the active area; here they "
+         "are drawn on the screws. The support plate holds the chamber: the frame screws into it, and it bolts to the black "
          "brackets of the stand. The printed SHV box (2 SHV connectors) sits at one corner, the gas inlet on the "
          "downstream side of the frame and the outlet on the upstream side, 12 cm off the line (each chamber is mounted turned by "
          "180° in its plane, so that the upstream fitting clears the line's pumping branch). The mesh is at ground; the drift and the resistive strips take one HV "
@@ -160,27 +161,32 @@ grp("m1", "M1 multiplexing cards", "mm", {"A": ["m1_cern"], "B": ["m1_ital", "m1
          "by 180° on the stand (for the gas fittings), they are on the +t and +z edges.",
     anchors=dict(out_t=(R0 + 30, -268, 0), out_z=(R0 + 30, 0, -268)), cad=True)
 
-# The gas fittings on each chamber (slow_control/GAS_PANEL.md §6.3 and §7): on the inlet an on/off valve and a filter (the
-# filter on the inlet side, where its pressure drop does no harm); on the outlet a gas sensor sits directly on the chamber,
+# The gas fittings on each chamber (slow_control/GAS_PANEL.md §6.3 and §7; Dylan, 8 Dec: "the inlet gas is just a tube with a
+# plastic filter and plastic on/off switch. Same on the other side, though with sensor"; white plastic on the photo along the
+# n_TOF beam of 2 Jul): on the inlet a short tube, a plastic inline filter and a plastic on/off valve; on the outlet a gas sensor sits directly on the chamber,
 # before the outlet filter and valve, so it reads the chamber's own pressure even if the filter clogs, and with both valves
 # shut it measures the chamber's pressure decay. In series (7 Dec) the sensor on A's outlet is sensor 2 (between the
 # chambers) and the one on B's outlet sensor 3 (the end). The CAD has a gas port on each side of the frame along the beam
 # (z = -234 mm, t = +15 and z = +234, t = -120; which one is the inlet is a guess), so the fittings run along the beam from
 # there, through the open end squares of the n_TOF frame. Written in the CAD's orientation; turned with the chamber below.
 GR_I, GR_O = R0 + 17.1, R0 + 18.1
-grp("gas_chin", "Chamber gas inlet: on/off valve and filter", "gas", ["gas_valves", "gas_fit"], "arm", [
-    cyl((GR_I, 15, -244), 3.2, 20, 2, m="steel"), box((GR_I, 15, -267), (26, 26, 26), m="brass"),
-    box((GR_I - 24, 15, -267), (30, 10, 8), m="redlever"), cyl((GR_I, 15, -303), 11, 46, 2, m="steel"),
-    cyl((GR_I, 15, -335), 3.2, 18, 2, m="steel")], src="guess", layer=0, clash=True, sys=["gas", "det"],
-    dims="a ¼″ valve and an inline filter on the chamber's inlet, on the downstream side of the frame", note="As at n_TOF, where each chamber had a valve and a filter on "
-    "its inlet and its outlet. Who owns them and which fitting is on the chamber (6 mm or ¼″) is still to find.",
-    anchors=dict(end=(GR_I, 15, -345)))
-grp("gas_chout", "Chamber gas outlet: gas sensor, filter and valve", "gas", ["sc_cells", "gas_valves"], "arm", [
-    cyl((GR_O, -120, 241), 3.2, 14, 2, m="steel"), box((GR_O, -120, 271), (40, 56, 46), m="sensor"),
-    cyl((GR_O, -120, 319), 11, 46, 2, m="steel"), box((GR_O, -120, 355), (26, 26, 26), m="brass"),
-    box((GR_O - 24, -120, 355), (30, 10, 8), m="redlever"), cyl((GR_O, -120, 377), 3.2, 18, 2, m="steel")],
-    src="guess", layer=0, clash=True, sys=["gas", "det"],
-    dims="our gas sensor module on the outlet (water, pressure, temperature, flow), then the filter and the valve, on the upstream side of the frame",
+grp("gas_chin", "Chamber gas inlet: tube, plastic filter and plastic on/off valve", "gas", ["gas_valves", "gas_fit"], "arm", [
+    cyl((GR_I, 15, -249), 3.0, 30, 2, m="gasin"), cyl((GR_I, 15, -279), 9, 30, 2, m="pfit"), cyl((GR_I, 15, -279), 6.5, 34, 2, m="pfit2"),
+    cyl((GR_I, 15, -301), 3.0, 14, 2, m="gasin"), box((GR_I, 15, -318), (16, 16, 20), m="pfit"),
+    box((GR_I - 14, 15, -318), (12, 6, 22), m="pfit2"), cyl((GR_I, 15, -337), 3.0, 18, 2, m="gasin")], src="photo", layer=0, clash=True, sys=["gas", "det"],
+    dims="a short 6 mm tube, a white plastic inline filter (~Ø 18 × 30 mm) and a white plastic on/off valve on the chamber's inlet, on the downstream "
+         "side of the frame (sizes a guess)",
+    note="Dylan, 8 Dec: the inlet is just a tube with a plastic filter and a plastic on/off valve, as at n_TOF (white plastic fittings on the photo "
+         "along the beam, 2 Jul 2026). The lines to it are the new aluminium-barrier tube. Who owns the fittings is still to find.",
+    anchors=dict(end=(GR_I, 15, -346)))
+grp("gas_chout", "Chamber gas outlet: gas sensor, plastic filter and plastic valve", "gas", ["sc_cells", "gas_valves"], "arm", [
+    cyl((GR_O, -120, 241), 3.0, 14, 2, m="gasex"), box((GR_O, -120, 271), (40, 56, 46), m="sensor"),
+    cyl((GR_O, -120, 300), 3.0, 12, 2, m="gasex"), cyl((GR_O, -120, 321), 9, 30, 2, m="pfit"), cyl((GR_O, -120, 321), 6.5, 34, 2, m="pfit2"),
+    box((GR_O, -120, 352), (16, 16, 20), m="pfit"), box((GR_O - 14, -120, 352), (12, 6, 22), m="pfit2"),
+    cyl((GR_O, -120, 373), 3.0, 22, 2, m="gasex")],
+    src="photo", layer=0, clash=True, sys=["gas", "det"],
+    dims="our gas sensor module on the outlet (water, pressure, temperature, flow), then the same white plastic filter and on/off valve as the inlet, "
+         "on the upstream side of the frame",
     note="On A this is sensor 2, between the chambers; on B sensor 3, the end of the chain. Each reads the water its chamber adds "
          "(against the sensor before it), the chamber's pressure and the flow, so a leak between two sensors shows. Nothing may "
          "stand between the chamber and the sensor, or it no longer reads the chamber's pressure (GAS_PANEL.md §6.3).",
@@ -204,7 +210,7 @@ if MM_FLIP:
 # Measured at n_TOF (MX17_Full_Geant include/SimConfig.hh and GEOMETRY_COORDINATE_CONVENTION.md §5, survey of 17 Jul
 # 2026, all four walls): the front of the SiPM enclosure is 11.0 cm behind the mylar and the enclosure is 3.5 cm deep,
 # so it fills r = 314-349 mm here. It is 62 cm long along the bars, with the 3 mm bars centred in it (20 bars of
-# 25 x 500 mm, 16 read). The width across the bars is not written down anywhere. From Dylan's photo looking along the
+# 25 x 500 mm; 16 read at n_TOF, all 20 at LNL). The width across the bars is not written down anywhere. From Dylan's photo looking along the
 # n_TOF beam (2 Jul 2026, planning/model3d_ref/ntof_arms_along_beam_20260702.jpg) the black brackets, which mark the
 # width of the black-taped enclosure, span ~62 cm across the bars (900 px at ~14.5 px/cm, scaled from the 46.6 cm
 # chamber support plate next to them; +-3 cm for the perspective). So the wall takes a 62 x 62 x 3.5 cm box with the
@@ -218,22 +224,41 @@ for i in range(20):
     wall.append(box((W0 + WD / 2, (-9.5 + i) * W_BAR, 0), (3, W_BAR - 0.6, 500), m="scint"))
 for zc in (-262, 262):
     wall.append(box((W0 + WD / 2, 0, zc), (12, 20 * W_BAR, 20), m="pcb2"))
-grp("walls", "SiPM wall", "walls", ["walls", "wall_dark"], "arm", wall, src="geant", layer=1, clash=True,
+grp("walls", "SiPM wall", "walls", ["walls"], "arm", wall, src="geant", layer=1, clash=True,
     dims="black-taped enclosure 62 × 62 × 3.5 cm, its front 11.0 cm behind the mylar (r = 31.4–34.9 cm; depth and length "
          "measured, width from a photo); 20 bars 3 × 25 × 500 mm centred in it, 6 cm from each edge",
     note="The bars run along the beam. The trigger and the time of flight between the arms. The enclosure is 12 cm wider "
          "and 12 cm longer than the 50 × 50 cm bar array, with the bars in the middle: that is the space the wall needs.",
-    anchors=dict(sig_up=(W0 + WD / 2, 0, -330), sig_dn=(W0 + WD / 2, 0, 330), bias=(W0 + WD / 2, -200, -330)))
-tw = []
-for sz in (-1, 1):   # the boards in towers at the two ends of the bars (place and size a guess)
-    tw.append(box((W0 + WD / 2, 0, sz * (W_V / 2 + 3)), (WD, W_U - 40, 6), m="metal"))
-    for tc in (-160, 160):
-        tw.append(box((W0 + WD / 2, tc, sz * (W_V / 2 + 6 + 55)), (30, 100, 110), m="pcb2"))
-grp("wall_boards", "Wall interface and SiPM-power boards", "walls", ["wall_boards", "wall_support"], "arm", tw, src="guess",
-    layer=1, clash=True, dims="an aluminium plate at each end of the bars with two towers of boards (~10 × 11 cm each, guess)",
-    note="INFN note of 9 May 2026: 4 towers of 5 boards (LEMO interface and SiPM power) on aluminium plates at the two "
-         "ends of the bars; the SiPM cables come out there. Where they go on the LNL stand is not decided. They are drawn "
-         "just past the bar ends, within the wall's depth, so they add ~12 cm along the beam at each end.")
+    anchors=dict(sig_up=(W0 + WD, 0, -425), sig_dn=(W0 + WD, 0, 425), bias=(W0 + WD / 2, -200, -330)))
+# The summing boards as photographed at n_TOF (Dylan's photos of 17 Jul 2026; test_items.py wall_boards): INFN Milano
+# "SiPM gamma-flash recovery" boards, ~12 x 8 cm, flat on an aluminium plate past each end of the bars, facing out of the
+# arm. Their inputs (the blue micro-coax from the SiPMs) are on the edge towards the bars, the LEMO outputs on the far edge,
+# each with a LEMO T on it (Dylan, 8 Dec: "put the lemo splitters on the detectors themselves"). At LNL all 20 bars are
+# read: 2 boards at each end, 3 outputs per board, 5 of the 6 used. The plate's size and the board positions are read from
+# the photos (+-30 %).
+B_W, B_H, B_Z = 120.0, 80.0, W_V / 2 + 44          # board across the bars (t), along them (z), centre just past the enclosure's end
+B_T = (-70.0, 70.0)                                 # board centres across the bars
+B_R = W0 + WD - 12                                  # the boards' face: board, plate and Ts stay within the wall's depth (r 314-349),
+                                                    # which the n_TOF frame clears (as the old box model of the boards did)
+OUT_DT = (-35.0, -5.0, 25.0)                        # OUT1-OUT3 along the board's far edge
+tw, tees_w, T_OUT = [], [], []          # T_OUT: the two outputs of each T (for the detail view)
+for sz in (-1, 1):
+    tw.append(box((B_R - 4, 0, sz * B_Z), (4, 2 * B_W + 70, B_H + 30), m="metal"))
+    for tc in B_T:
+        tw.append(box((B_R, tc, sz * B_Z), (3, B_W, B_H), m="pcb2"))
+        for k, dt in enumerate(OUT_DT):
+            if tc > 0 and k == 2:
+                continue                            # the 6th output of an end is spare
+            zc = sz * (B_Z + B_H / 2 + 5)
+            tees_w += [cyl((B_R + 6, tc + dt, zc), 3.5, 10, 2, m="steel"), cyl((B_R + 6, tc + dt, zc + sz * 7), 3.5, 20, 1, m="steel")]
+            T_OUT.append(((B_R + 6, tc + dt - 10, zc + sz * 7), (B_R + 6, tc + dt + 10, zc + sz * 7)))
+grp("wall_boards", "Wall summing boards (2 at each end of the bars)", "walls", ["wall_boards", "wall_support"], "arm", tw, src="photo",
+    layer=1, clash=True, dims="2 boards ~12 × 8 cm on an aluminium plate past each end of the bars, facing out of the arm (photos of 17 Jul 2026, ±30 %)",
+    note="INFN Milano \"SiPM gamma-flash recovery\" boards, as at n_TOF: each sums 12 bar ends into 3 LEMO outputs of 4 bars. With 2 boards at "
+         "each end all 20 bars are read: 5 outputs per end, 10 per wall. The blue micro-coax from the SiPMs come in on the edge towards the bars.")
+grp("wall_tees", "LEMO Ts on the wall's board outputs", "cab", ["lemo_t"], "arm", tees_w, src="photo", layer=1, clash=False, sys=["det", "racks"],
+    dims="one T on each of the 10 outputs", note="As at n_TOF, the splitters sit on the detector: each output leaves as two 16 ns LEMO cables, "
+    "one to the digitizer and one to the 428F (Dylan, 8 Dec).")
 # Black brackets between the chamber's support plate and the wall (photo of 2 Jul: one at each end across the bars,
 # ~13 cm long, their outer edges flush with the enclosure). The number along the beam and their length are not measured.
 R_MMB = R0 + 49.7
@@ -828,7 +853,7 @@ ct = ITEMS["cable_totals"]
 lemo16 = {c: next((x["used"] for x in ct[c] if x.get("item") == "lemo16"), 0) for c in CFGS}
 TRAY_Y = 450.0    # cables leave the rack top and hang from a cable tray above the stand (guess)
 for arm in ("A", "B"):
-    route(f"lemo_{arm}", f"LEMO 16 ns cables to arm {arm}", "cab", ["lemo16", "lemo5", "bnc_lemo", "mcx"],
+    route(f"lemo_{arm}", f"LEMO 16 ns cables to arm {arm}", "cab", ["lemo16", "lemo_t", "bnc_lemo", "mcx"],
           ("lab", "rack", "top"), ("arm", arm, "walls", "sig_dn"), [(1100, TRAY_Y, 0), (0, TRAY_Y + 150, 520)], 9,
           dims="half of the detector-to-rack LEMO cables (3.2 m each)",
           note="Every cable length assumes the rack within ~3 m of the stand. The arms move between the side and the top/bottom slots, so the bundle needs slack.")
@@ -848,16 +873,16 @@ route("gasin_A", "Gas supply to chamber A", "gas", ["gas_tube"], ("lab", "gas_re
       [(FX + 150, TY + 40, SZ + 200), (TX + 450, FLOOR + 300, -500), (-900, -300, 300), (-500, 300, 480)], 4, m="gas", sys="gas",
       note="From the relief bubbler's tee on the table to chamber A's inlet valve. The tube leaves slack at the stand: the arm moves between slots.")
 route("gas_relief_ex", "Relief bubbler outlet to the exhaust", "gas", ["gas_tube"], ("lab", "gas_relief", "out"), ("lab", "gas_vent", "vent"),
-      [(LX, TY + 600, LZ - 100)], 3, m="gasret", sys="gas",
+      [(LX, TY + 600, LZ - 100)], 3, m="gasex", sys="gas",
       note="Carries gas only when the relief opens; it joins the exhaust to the vent.")
 route("gas_AB", "Gas from chamber A to chamber B (in series)", "gas", ["gas_tube"], ("arm", "A", "gas_chout", "end"), ("arm", "B", "gas_chin", "end"),
       [(-450, -300, -520), (-300, -1050, -250), (450, -1000, 300), (450, -300, 500)], 4, m="gas", sys="gas",
       note="The chambers are fed in series (Dylan, 7 Dec 2026): A's outlet, through sensor 2, feeds B. Parallel feeds are an upgrade.")
 route("gasout_B", "Gas return from chamber B", "gas", ["gas_tube"], ("arm", "B", "gas_chout", "end"), ("lab", "gas_bubbler", "inp"),
-      [(450, -500, -520), (0, -1050, -650), (-1100, -1000, -700), (FX + 150, TY + 300, BZ - 150)], 4, m="gasret", sys="gas",
+      [(450, -500, -520), (0, -1050, -650), (-1100, -1000, -700), (FX + 150, TY + 300, BZ - 150)], 4, m="gasex", sys="gas",
       note="From sensor 3 on B's outlet back to the bubbler on the table.")
 route("gas_ex", "Gas exhaust to the vent", "gas", ["gas_tube", "gas_site"], ("lab", "gas_bubbler", "out"), ("lab", "gas_vent", "vent"),
-      [(FX, TY + 450, BZ + 100), (VENT[0] + 300, VENT[1] - 300, VENT[2])], 4, m="gasret", sys="gas",
+      [(FX, TY + 450, BZ + 100), (VENT[0] + 300, VENT[1] - 300, VENT[2])], 4, m="gasex", sys="gas",
       note="After the bubbler the gas goes to the hall extraction.")
 route("dream_net", "DREAM network to the switch", "dream", ["switch"], ("lab", "dream_net", "net"),
       ("lab", "switch", "net"), [(1200, -560, 330)], 5, m="net", sys="racks")
@@ -1063,40 +1088,55 @@ hvp, sigp = rack_end(d, 600, 1, split="t", y0=250)
 e_hv, e_sig = pmt_end(d, 0, (0, 215, 0), 1, gmon=True)
 pmt_cables(d, 0, e_hv, e_sig, hvp[0], sigp[0], 1, 400, gmon=True)
 
-# --- a SiPM wall: 8 LEMO outputs (4 segments x the two ends of the bars), split by Ts at the rack
+# --- a SiPM wall: 10 LEMO outputs (5 segments x the two ends of the bars), each split by a T on its board (Dylan, 8 Dec)
 d = detail("wall", "SiPM wall", None,
-           "One SiPM wall with its boards: the 16 read bars are summed into 4 segments, read at both ends of the bars, so 8 "
-           "LEMO outputs per wall. Each goes on a 16 ns LEMO cable to a T at the rack: one copy to the digitizer, one to the 428F "
-           "that sums the two ends of a segment for the wall OR. A bias cable feeds the boards.", look=(1.0, 0.5, 0.25))
+           "One SiPM wall with its boards: all 20 bars are read, summed by 4 into 5 segments at each end of the bars by two "
+           "boards per end, so 10 LEMO outputs per wall. A LEMO T sits on each output, on the board, as at n_TOF: one 16 ns "
+           "cable goes to the digitizer and one to a 428F section that sums the two ends of a segment for the wall OR "
+           "(5 of the N1081B section's 6 inputs). A bias cable feeds the boards.", look=(1.0, 0.5, 0.25))
 xw = W0 + WD / 2
-dpart(d, "wall", "SiPM wall: 20 bars, 16 read", "walls", ["walls"], copy_solids("walls"), src="geant",
+dpart(d, "wall", "SiPM wall: 20 bars, all read", "walls", ["walls"], copy_solids("walls"), src="geant",
       dims="62 × 62 × 3.5 cm enclosure; 20 bars 3 × 25 × 500 mm along the beam")
-dpart(d, "boards", "Summing and interface boards (8 LEMO outputs)", "walls", ["wall_boards"], copy_solids("wall_boards"), src="guess")
-outs, plugs = [], []
-for sz in (-1, 1):
-    for tc in (-160, 160):
-        for dt in (-25, 25):
-            p0 = (xw, tc + dt, sz * (W_V / 2 + 6 + 110 + 6))
-            plugs.append(cyl(p0, 3.5, 12, 2, m="dark"))
-            outs.append(p0)
-dpart(d, "outs", "LEMO outputs of the boards (4 per end)", "walls", ["wall_boards"], plugs, src="guess",
-      note="4 segments × the two ends of the bars; the end sums are made on the boards (INFN note of 9 May 2026).")
-ZR = 1000.0
-hvp, sigp = rack_end(d, ZR, 8, split="t", hv=None, y0=150, sum428=True)
+dpart(d, "boards", "Summing boards, 2 at each end of the bars (10 LEMO outputs)", "walls", ["wall_boards"], copy_solids("wall_boards"), src="photo",
+      dims="~12 × 8 cm each on an aluminium plate (photos of 17 Jul 2026)", note="3 outputs per board of 4 bars each: 5 of an end's 6 are used.")
+dpart(d, "tees", "LEMO T on each output (10), on the boards", "cab", ["lemo_t"], copy_solids("wall_tees"), src="photo", dims="one input, two outputs; n_TOF's")
+ZR, y0, xf = 1000.0, 150.0, 2.0
+zf, zn, zd = ZR + 60, ZR + 200, ZR + 340
+f428 = [mod((-122, y0 + 120, zf + SLOT * u), 1, "428f") for u in range(2)]
+dpart(d, "fifo", "428F fan-ins: 5 sections sum the two ends of each segment", "trig", ["fifo"], f428, src="data",
+      dims="NIM, 4 sections each: the wall takes 5 sections, over two units")
+dpart(d, "n1081", "N1081B logic unit: the wall OR (one section, 5 of its 6 inputs)", "trig", ["n1081"], [mod((-122, y0 + 120, zn), 2, "n1081b")], src="data")
+digs = [box((-80, y0 - 160 - 60 * u, zd), (160, 44, 160), m="module", f=dict(t="dig", side="+x", n="DIGITIZER")) for u in range(2)]
+dpart(d, "dig", "Digitizer inputs (10 per wall: two 8-channel desktop units as drawn)", "daq", ["dig"], digs, src="data",
+      dims="CAEN DT5730-class, 8 inputs (MCX) each; 40 channels for the test")
 dpart(d, "bias", "SiPM bias supply (both walls)", "walls", ["wall_bias"], [box((-80, -350, ZR), (160, 80, 220), m="module", f=dict(t="bias", side="+x", n="SiPM BIAS 54 V"))],
       src="guess", dims="~54 V, ~0.2 mA per wall (INFN Roma's supply, to ask)")
 dpart(d, "biascab", "Bias cable, supply to the wall's boards", "walls", ["wall_bias_cab"],
-      [wire([(2, -350, ZR - 60), (80, -350, ZR - 100), (120, -420, 300), (xw + 60, -260, -W_V / 2 - 40), (xw, -200, -W_V / 2 - 8)], 2.5, "hvcable")], src="guess")
-l16 = []
-for i, (o, s_) in enumerate(zip(outs, sigp)):
-    sz = 1 if o[2] > 0 else -1
-    a = (o[0], o[1], o[2] + sz * 6)
-    via = [(o[0] + 40 + 4 * i, o[1], o[2] + sz * 60), (o[0] + 120 + 6 * i, 380 - 10 * i, 400 if sz > 0 else -200),
-           (s_[0] + 80 + 4 * i, s_[1], s_[2] - 40)]
-    l16.append(wire([a, *via, s_], 1.7, "lemo"))
-dpart(d, "l16", "LEMO 00, 16 ns (3.2 m, drawn short): 8 per wall to the rack", "cab", ["lemo16"], l16, src="spec",
-      note="All 16 of the two walls the same length: the top and bottom ends of a segment are summed at the rack.")
-dlabel(d, "8 LEMO outputs: 4 segments × 2 ends", (xw + 80, 260, W_V / 2 + 140)); dlabel(d, "bias in", (xw + 60, -240, -W_V / 2 - 60))
+      [wire([(2, -350, ZR - 60), (80, -350, ZR - 100), (120, -420, 300), (B_R + 60, -260, -B_Z), (B_R + 3, -200, -B_Z)], 2.5, "hvcable")], src="guess")
+# the outputs in segment order: end (z < 0 first), then t; segment j has its two ends in outputs j (z < 0) and 5 + j (z > 0)
+outs = sorted(T_OUT, key=lambda o: (o[0][2] > 0, o[0][1]))
+c1, c2, mcx, sums = [], [], [], []
+for i, (o1, o2) in enumerate(outs):
+    j, e = i % 5, i // 5                                 # segment, end
+    di = (xf, y0 - 160 - 60 * (i // 8), zd - 63 + 18 * (i % 8))
+    fi = (xf, y0 + 120 + 111 - 26 - 50 * (j % 4) - 14 * e, zf + SLOT * (j // 4) - 6)
+    zt = o1[2]
+    c1.append(wire(path(o1, di, 60 + 5 * i, [(420 + 8 * i, o1[1] - 30, zt + (40 if zt > 0 else -40)), (300 - 6 * i, -60 - 6 * i, 650 + 10 * i)]), 1.6, "lemo"))
+    c2.append(wire(path(o2, fi, 40 + 5 * i, [(440 + 8 * i, o2[1] + 30, zt + (60 if zt > 0 else -60)), (320 - 6 * i, 420 + 6 * i, 650 + 10 * i)]), 1.6, "lemo"))
+    mcx.append(wire([(di[0] + 25, di[1], di[2]), (di[0] + 10, di[1], di[2]), di], 1.4, "adapter"))
+for j in range(5):
+    so = (xf, y0 + 120 + 111 - 26 - 50 * (j % 4) - 28, zf + SLOT * (j // 4) + 6)
+    ni = (xf, y0 + 120 + 85 - 28 * j, zn - 6)
+    sums.append(wire(path(so, ni, 30 + 6 * j), 1.6, "lemo"))
+dpart(d, "l16a", "LEMO 00, 16 ns (3.2 m, drawn short): copy 1 of each output to the digitizer (10)", "cab", ["lemo16"], c1, src="spec",
+      note="All 40 cables of the two walls the same length.")
+dpart(d, "l16b", "LEMO 00, 16 ns (3.2 m, drawn short): copy 2 of each output to the 428F (10)", "cab", ["lemo16"], c2, src="spec",
+      note="The top and bottom ends of a segment go into one 428F section.")
+dpart(d, "mcx", "LEMO → MCX adapter cables at the digitizer inputs", "cab", ["mcx"], mcx, src="spec", note="Only if the digitizer has MCX inputs.")
+dpart(d, "lemo2", "LEMO 00, 2 ns (40 cm): the 5 segment sums to the N1081B wall OR", "cab", ["lemo2"], sums, src="spec")
+dlabel(d, "10 outputs, a T on each", (B_R + 80, 200, B_Z + 140)); dlabel(d, "bias in", (B_R + 60, -240, -B_Z - 60))
+dlabel(d, "copy 1 → digitizer", (80, y0 - 260, zd)); dlabel(d, "copy 2 → 428F: segment sums", (80, y0 + 330, zf))
+dlabel(d, "N1081B wall OR", (80, y0 + 300, zn + 40))
 
 # --- a Micromegas chamber: 2 SHV, 16 FEU cables to 2 FEUs, TCM and network links, LV, gas
 d = detail("mm", "Micromegas chamber", None,

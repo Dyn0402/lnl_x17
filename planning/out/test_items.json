@@ -1076,7 +1076,7 @@
    "id": "walls",
    "sec": "walls",
    "name": "SiPM walls",
-   "spec": "20 EJ-212 bars 3 × 26 × 500 mm each, SiPM arrays at both ends; 16 bars read",
+   "spec": "20 EJ-212 bars 3 × 26 × 500 mm each, SiPM arrays at both ends; all 20 bars read (16 at n_TOF)",
    "unit": "walls",
    "calc": "1 wall per arm × 2, of the 4 that exist",
    "how": "borrow",
@@ -1091,8 +1091,8 @@
    "fb_basis": "",
    "need": "2027-04-01",
    "hw": "walls",
-   "note": "The trigger and the time of flight between the arms. Pierfrancesco confirmed on 18 Nov that they can be used.",
-   "ask": "Where are the walls now?",
+   "note": "The trigger and the time of flight between the arms. Pierfrancesco confirmed on 18 Nov that they can be used. All 20 bars are read (Dylan, 8 Dec), with 2 boards at each end of the bars: with the wall-only PAIR trigger this gives about 7 times the X17 pairs of the old trigger, against 5 times with 16 bars (toy estimate, fresh_look/FRESH_LOOK.md §5.1).",
+   "ask": "Where are the walls now? Do the 4 bars that were not read at n_TOF have their SiPM arrays and micro-coax connected?",
    "only": "",
    "per": {
     "plast": {
@@ -1126,12 +1126,12 @@
   {
    "id": "wall_boards",
    "sec": "walls",
-   "name": "Wall summing and interface boards",
-   "spec": "gang 16 bars into 8 LEMO outputs per wall (4 segments × top and bottom)",
-   "unit": "sets",
-   "calc": "1 set per wall",
+   "name": "Wall summing boards (INFN Milano \"SiPM gamma-flash recovery\")",
+   "spec": "12 bar-end inputs (2 micro-coax each) summed in 3 groups of 4 bars: LEMO OUT1–OUT3, a 4th output and an ENABLE input (TTL); 2 boards at each end of the bars give the 5 segments × 2 ends = 10 LEMO outputs per wall",
+   "unit": "boards",
+   "calc": "2 boards per end × 2 ends × 2 walls. n_TOF had 12 on its 4 walls, so the 8 exist",
    "how": "borrow",
-   "frm": "INFN, with the walls",
+   "frm": "INFN, with the walls (n_TOF had 12)",
    "org": "INFN, other groups",
    "who": "Pierfrancesco",
    "state": "agreed",
@@ -1142,29 +1142,29 @@
    "fb_basis": "",
    "need": "2027-04-01",
    "hw": "walls",
-   "note": "They make the 8 signals per wall that go to the digitizer and the trigger.",
-   "ask": "Are the boards passive, or do they need ±6 V?",
+   "note": "Read from Dylan's photos of 17 Jul 2026 at n_TOF and the n_TOF data. Each board sums 4 bar ends per output, 3 outputs per board. At n_TOF every wall gave 8 channels (4 segments of 4 bars, top and bottom: detn pairs (1,2)…(7,8), 32 channels for 4 walls, 16 bars per wall). Two walls had 2 boards at each end and two had 1; as Dylan recalls it, the second board of a 2-board wall also took one output of the neighbouring wall. A LEMO T sat on each output, on the board (Dylan, 8 Dec: the splitters go on the detectors). The ENABLE input blanked the SiPMs for 1 µs at the γ flash (an inverted TTL from N1081B M6.C); at LNL there is no flash.",
+   "ask": "What does the ENABLE input need to keep the SiPMs on with no γ flash (left open, or a constant TTL level)? What is the 4th output (a sum)? Do the boards need ±6 V as well as the bias?",
    "only": "",
    "per": {
     "plast": {
-     "qty": 2,
-     "n": 2,
+     "qty": 8,
+     "n": 8,
      "eur": 0,
      "lo": 0,
      "hi": 0,
      "fallback": 0
     },
     "liq2": {
-     "qty": 2,
-     "n": 2,
+     "qty": 8,
+     "n": 8,
      "eur": 0,
      "lo": 0,
      "hi": 0,
      "fallback": 0
     },
     "liq3": {
-     "qty": 2,
-     "n": 2,
+     "qty": 8,
+     "n": 8,
      "eur": 0,
      "lo": 0,
      "hi": 0,
@@ -1244,8 +1244,8 @@
    "fb_basis": "",
    "need": "2027-03-01",
    "hw": "walls",
-   "note": "",
-   "ask": "Connector type and length?",
+   "note": "On the photos each board has its own power lead (red and black, on a 2-pin connector at its corner).",
+   "ask": "Connector type and length? One cable per wall, chained from board to board, or one per board (4 per wall)?",
    "only": "",
    "per": {
     "plast": {
@@ -1321,57 +1321,6 @@
      "eur": 250,
      "lo": 100,
      "hi": 400,
-     "fallback": 0
-    }
-   },
-   "links": [],
-   "img": null
-  },
-  {
-   "id": "wall_dark",
-   "sec": "walls",
-   "name": "Read all 20 bars per wall",
-   "spec": "light the 4 unread bars of each wall",
-   "unit": "bars",
-   "calc": "2 walls × 4 bars",
-   "how": "make",
-   "frm": "INFN (C. Cisbani's boards)",
-   "org": "INFN, other groups",
-   "who": "Pierfrancesco",
-   "state": "to decide",
-   "conf": "",
-   "prio": "upgrade",
-   "pconf": "guess",
-   "basis": "budget/items.py sipmcomp: €0–2.5k",
-   "fb_basis": "",
-   "need": "2027-03-01",
-   "hw": "",
-   "note": "With the wall-only PAIR trigger, 20 bars give about 7 times the X17 pairs of the old trigger, against 5 times with 16 bars (toy estimate).",
-   "ask": "",
-   "only": "",
-   "per": {
-    "plast": {
-     "qty": 8,
-     "n": 8,
-     "eur": 1000,
-     "lo": 0,
-     "hi": 2500,
-     "fallback": 0
-    },
-    "liq2": {
-     "qty": 8,
-     "n": 8,
-     "eur": 1000,
-     "lo": 0,
-     "hi": 2500,
-     "fallback": 0
-    },
-    "liq3": {
-     "qty": 8,
-     "n": 8,
-     "eur": 1000,
-     "lo": 0,
-     "hi": 2500,
      "fallback": 0
     }
    },
@@ -2872,7 +2821,7 @@
    "id": "gas_valves",
    "sec": "gas",
    "name": "Chamber valves and inline filters",
-   "spec": "an on/off valve and a filter on each inlet and each outlet",
+   "spec": "a plastic inline filter and a plastic on/off valve on each inlet and each outlet, on a short tube",
    "unit": "parts",
    "calc": "2 chambers × (2 valves + 2 filters)",
    "how": "have",
@@ -2887,7 +2836,7 @@
    "fb_basis": "",
    "need": "2027-04-01",
    "hw": "gas",
-   "note": "",
+   "note": "Dylan, 8 Dec: the inlet is just a tube with a plastic filter and a plastic on/off valve; the outlet is the same, with the gas sensor next to the chamber. The white plastic fittings show on the photo along the n_TOF beam (2 Jul 2026). The lines to them are the new aluminium-barrier tube (gas_tube).",
    "ask": "Do they stay with the chambers, or were they n_TOF line parts? Which fitting is on the chamber (6 mm or ¼″)?",
    "only": "",
    "per": {
@@ -5270,7 +5219,7 @@
    "name": "Linear fan-in/fan-outs",
    "spec": "LeCroy 428F (4 sections) or CAEN N625",
    "unit": "units",
-   "calc": "1 per wall (sums the top and bottom end of each of the 4 segments) × 2, + 1 per 4 PMTs (a copy to the digitizer and one to the trigger): 2 or 3",
+   "calc": "one section per wall segment (sums its top and bottom ends): 5 per wall × 2 = 10, + one section per PMT (a copy to the digitizer and one to the trigger): 8 or 12. 18 or 22 sections / 4 → 5 or 6 units",
    "how": "rent",
    "frm": "CERN electronics pool, CEP-4546 (16 in stock)",
    "org": "CERN electronics pool (rental)",
@@ -5288,28 +5237,28 @@
    "only": "",
    "per": {
     "plast": {
-     "qty": 4,
-     "n": 4,
-     "eur": 128,
-     "lo": 128,
-     "hi": 252,
-     "fallback": 9160
-    },
-    "liq2": {
-     "qty": 4,
-     "n": 4,
-     "eur": 128,
-     "lo": 128,
-     "hi": 252,
-     "fallback": 9160
-    },
-    "liq3": {
      "qty": 5,
      "n": 5,
      "eur": 160,
      "lo": 160,
      "hi": 315,
      "fallback": 11450
+    },
+    "liq2": {
+     "qty": 5,
+     "n": 5,
+     "eur": 160,
+     "lo": 160,
+     "hi": 315,
+     "fallback": 11450
+    },
+    "liq3": {
+     "qty": 6,
+     "n": 6,
+     "eur": 192,
+     "lo": 192,
+     "hi": 378,
+     "fallback": 13740
     }
    },
    "links": [
@@ -5482,9 +5431,9 @@
    "id": "dig",
    "sec": "daq",
    "name": "Digitizer channels for the scintillators",
-   "spec": "≥ 500 MS/s; one CAEN V1742 (32 channels, 5 GS/s) or four 8-channel desktop units",
+   "spec": "≥ 500 MS/s, 40 channels: five 8-channel desktop units, or a CAEN V1742 (32 channels, 5 GS/s) and one desktop unit",
    "unit": "channels",
-   "calc": "16 wall ends + 8, 8 or 12 PMTs + 1 γ monitor + 4 trigger-word bits (3 bits with 12 PMTs, to stay within 32)",
+   "calc": "20 wall outputs (10 per wall) + 8, 8 or 12 PMTs + 1 γ monitor + 4 trigger-word bits: 33 to 37, more than the 32 of a V1742",
    "how": "borrow",
    "frm": "LNL pool and INFN groups",
    "org": "INFN LNL (Pierfrancesco)",
@@ -5494,7 +5443,7 @@
    "prio": "need",
    "pconf": "none",
    "basis": "",
-   "fb_basis": "4 × CAEN DT5730SB (8 channels, 500 MS/s) rented from the CERN pool: 124.38 CHF/month each × 2 months. To buy: V1742 €9,500 (CAEN offer)",
+   "fb_basis": "5 × CAEN DT5730SB (8 channels, 500 MS/s) rented from the CERN pool: 124.38 CHF/month each × 2 months. To buy: V1742 €9,500 (CAEN offer)",
    "need": "2027-04-01",
    "hw": "dig",
    "note": "Pierfrancesco (budget page, 21 Oct): he has one 8-channel 500 MS/s desktop unit, some tens of channels are in the n_TOF group, one more is in Torino and maybe one in Rome.",
@@ -5502,28 +5451,28 @@
    "only": "",
    "per": {
     "plast": {
-     "qty": 29,
-     "n": 29,
+     "qty": 33,
+     "n": 33,
      "eur": 0,
      "lo": 0,
      "hi": 0,
-     "fallback": 1065
+     "fallback": 1331
     },
     "liq2": {
-     "qty": 29,
-     "n": 29,
+     "qty": 33,
+     "n": 33,
      "eur": 0,
      "lo": 0,
      "hi": 0,
-     "fallback": 1065
+     "fallback": 1331
     },
     "liq3": {
-     "qty": 32,
-     "n": 32,
+     "qty": 37,
+     "n": 37,
      "eur": 0,
      "lo": 0,
      "hi": 0,
-     "fallback": 1065
+     "fallback": 1331
     }
    },
    "links": [
@@ -5971,7 +5920,7 @@
    "name": "LEMO 00 cables, 16 ns",
    "spec": "~3.2 m; detector to rack",
    "unit": "cables",
-   "calc": "16 wall ends + 8, 8 or 12 PMTs + γ monitor + trigger to the TCM + busy from the TCM, + 20 % spares. n_TOF has about 60",
+   "calc": "2 per wall output (the Ts are on the boards) × 20 + 8, 8 or 12 PMTs + γ monitor + trigger to the TCM + busy from the TCM, + 20 % spares. n_TOF has about 60: a few may have to be bought (€49 each)",
    "how": "borrow",
    "frm": "n_TOF: the cables of the 2026 set-up, returned after the run",
    "org": "CERN n_TOF",
@@ -5989,28 +5938,28 @@
    "only": "",
    "per": {
     "plast": {
-     "qty": 33,
-     "n": 33,
+     "qty": 62,
+     "n": 62,
      "eur": 0,
      "lo": 0,
      "hi": 0,
-     "fallback": 1617
+     "fallback": 3038
     },
     "liq2": {
-     "qty": 33,
-     "n": 33,
+     "qty": 62,
+     "n": 62,
      "eur": 0,
      "lo": 0,
      "hi": 0,
-     "fallback": 1617
+     "fallback": 3038
     },
     "liq3": {
-     "qty": 38,
-     "n": 38,
+     "qty": 66,
+     "n": 66,
      "eur": 0,
      "lo": 0,
      "hi": 0,
-     "fallback": 1862
+     "fallback": 3234
     }
    },
    "links": [
@@ -6027,7 +5976,7 @@
    "name": "LEMO 00 cables, 5 ns",
    "spec": "~1 m; NIM bin to digitizer",
    "unit": "cables",
-   "calc": "one per digitizer input in use + 4 trigger and busy lines, + 20 % spares. n_TOF has about 60",
+   "calc": "one per digitizer input in use except the walls (their 16 ns cables go straight in) + 4 trigger and busy lines, + 20 % spares. n_TOF has about 60",
    "how": "borrow",
    "frm": "n_TOF: the cables of the 2026 set-up, returned after the run",
    "org": "CERN n_TOF",
@@ -6045,28 +5994,28 @@
    "only": "",
    "per": {
     "plast": {
-     "qty": 40,
-     "n": 40,
+     "qty": 21,
+     "n": 21,
      "eur": 0,
      "lo": 0,
      "hi": 0,
-     "fallback": 1960
+     "fallback": 1029
     },
     "liq2": {
-     "qty": 40,
-     "n": 40,
+     "qty": 21,
+     "n": 21,
      "eur": 0,
      "lo": 0,
      "hi": 0,
-     "fallback": 1960
+     "fallback": 1029
     },
     "liq3": {
-     "qty": 44,
-     "n": 44,
+     "qty": 26,
+     "n": 26,
      "eur": 0,
      "lo": 0,
      "hi": 0,
-     "fallback": 2156
+     "fallback": 1274
     }
    },
    "links": [
@@ -6083,7 +6032,7 @@
    "name": "LEMO 00 cables, 2 ns",
    "spec": "~40 cm; between modules in a bin",
    "unit": "cables",
-   "calc": "16 wall copies into the 428Fs, 8 segment sums, the PMT copies and ~22 logic links, + 20 % spares",
+   "calc": "10 segment sums, the PMT copies and ~22 logic links, + 20 % spares",
    "how": "borrow",
    "frm": "n_TOF: the cables of the 2026 set-up, returned after the run",
    "org": "CERN n_TOF",
@@ -6101,28 +6050,28 @@
    "only": "",
    "per": {
     "plast": {
-     "qty": 66,
-     "n": 66,
+     "qty": 50,
+     "n": 50,
      "eur": 0,
      "lo": 0,
      "hi": 0,
-     "fallback": 3234
+     "fallback": 2450
     },
     "liq2": {
-     "qty": 66,
-     "n": 66,
+     "qty": 50,
+     "n": 50,
      "eur": 0,
      "lo": 0,
      "hi": 0,
-     "fallback": 3234
+     "fallback": 2450
     },
     "liq3": {
-     "qty": 71,
-     "n": 71,
+     "qty": 54,
+     "n": 54,
      "eur": 0,
      "lo": 0,
      "hi": 0,
-     "fallback": 3479
+     "fallback": 2646
     }
    },
    "links": [
@@ -6195,7 +6144,7 @@
    "name": "LEMO T connectors",
    "spec": "one input, two outputs",
    "unit": "Ts",
-   "calc": "16 wall ends + 1 γ monitor = 17, + 20 % spares",
+   "calc": "20 wall outputs + 1 γ monitor = 21, + 20 % spares",
    "how": "borrow",
    "frm": "n_TOF (about 30)",
    "org": "CERN n_TOF",
@@ -6208,33 +6157,33 @@
    "fb_basis": "€12–30 each",
    "need": "2027-04-01",
    "hw": "lemo",
-   "note": "Each wall signal goes to the digitizer and to the trigger, as at n_TOF.",
+   "note": "Each wall signal goes to the digitizer and to the trigger. The wall's Ts sit on the boards' outputs, on the detector, as at n_TOF (Dylan, 8 Dec); the γ monitor's T is at the rack.",
    "ask": "",
    "only": "",
    "per": {
     "plast": {
-     "qty": 21,
-     "n": 21,
+     "qty": 26,
+     "n": 26,
      "eur": 0,
      "lo": 0,
      "hi": 0,
-     "fallback": 420
+     "fallback": 520
     },
     "liq2": {
-     "qty": 21,
-     "n": 21,
+     "qty": 26,
+     "n": 26,
      "eur": 0,
      "lo": 0,
      "hi": 0,
-     "fallback": 420
+     "fallback": 520
     },
     "liq3": {
-     "qty": 21,
-     "n": 21,
+     "qty": 26,
+     "n": 26,
      "eur": 0,
      "lo": 0,
      "hi": 0,
-     "fallback": 420
+     "fallback": 520
     }
    },
    "links": [],
@@ -6366,27 +6315,27 @@
    "only": "",
    "per": {
     "plast": {
-     "qty": 35,
-     "n": 35,
-     "eur": 875,
-     "lo": 525,
-     "hi": 1400,
+     "qty": 40,
+     "n": 40,
+     "eur": 1000,
+     "lo": 600,
+     "hi": 1600,
      "fallback": 0
     },
     "liq2": {
-     "qty": 35,
-     "n": 35,
-     "eur": 875,
-     "lo": 525,
-     "hi": 1400,
+     "qty": 40,
+     "n": 40,
+     "eur": 1000,
+     "lo": 600,
+     "hi": 1600,
      "fallback": 0
     },
     "liq3": {
-     "qty": 39,
-     "n": 39,
-     "eur": 975,
-     "lo": 585,
-     "hi": 1560,
+     "qty": 45,
+     "n": 45,
+     "eur": 1125,
+     "lo": 675,
+     "hi": 1800,
      "fallback": 0
     }
    },
@@ -6399,7 +6348,7 @@
    "name": "50 Ω resistive splitters for the wall signals",
    "spec": "matched splitters instead of the Ts",
    "unit": "splitters",
-   "calc": "16 wall ends + spares",
+   "calc": "20 wall outputs",
    "how": "buy",
    "frm": "to order",
    "org": "To buy",
@@ -6448,62 +6397,46 @@
  "cables": [
   {
    "grp": "SiPM walls to the digitizer and the trigger",
-   "sig": "wall end (8 per wall)",
-   "frm": "wall, ganged LEMO outputs",
-   "to": "T split at the rack",
-   "conn": "LEMO (series to check) → LEMO 00",
+   "sig": "wall output, copy 1 (10 per wall)",
+   "frm": "LEMO T on the board's output, on the wall",
+   "to": "digitizer inputs 0–19",
+   "conn": "LEMO 00 → digitizer input (MCX on CAEN units: to check)",
    "n": {
-    "plast": 16,
-    "liq2": 16,
-    "liq3": 16
+    "plast": 20,
+    "liq2": 20,
+    "liq3": 20
    },
    "kind": "det",
-   "note": "All 16 the same length: the top and bottom ends of a segment are summed.",
+   "note": "The Ts sit on the boards, as at n_TOF (Dylan, 8 Dec), so each output sends two 16 ns cables to the rack. All 40 the same length.",
    "matched": true,
    "len": "16 ns (3.2 m)"
   },
   {
    "grp": "SiPM walls to the digitizer and the trigger",
-   "sig": "wall end, copy 1",
-   "frm": "T split",
-   "to": "digitizer inputs 0–15",
-   "conn": "LEMO 00 → digitizer input (MCX on CAEN units: to check)",
-   "n": {
-    "plast": 16,
-    "liq2": 16,
-    "liq3": 16
-   },
-   "kind": "5ns",
-   "note": "",
-   "matched": true,
-   "len": "5 ns (1 m)"
-  },
-  {
-   "grp": "SiPM walls to the digitizer and the trigger",
-   "sig": "wall end, copy 2",
-   "frm": "T split",
+   "sig": "wall output, copy 2",
+   "frm": "LEMO T on the board's output",
    "to": "428F inputs (top and bottom of a segment into one section)",
    "conn": "LEMO 00 ↔ LEMO 00",
    "n": {
-    "plast": 16,
-    "liq2": 16,
-    "liq3": 16
+    "plast": 20,
+    "liq2": 20,
+    "liq3": 20
    },
-   "kind": "2ns",
+   "kind": "det",
    "note": "",
    "matched": true,
-   "len": "2 ns (40 cm)"
+   "len": "16 ns (3.2 m)"
   },
   {
    "grp": "SiPM walls to the digitizer and the trigger",
-   "sig": "segment sum (4 per wall)",
+   "sig": "segment sum (5 per wall)",
    "frm": "428F outputs",
    "to": "N1081B wall OR, arm 1 and arm 2",
    "conn": "LEMO 00 ↔ LEMO 00",
    "n": {
-    "plast": 8,
-    "liq2": 8,
-    "liq3": 8
+    "plast": 10,
+    "liq2": 10,
+    "liq3": 10
    },
    "kind": "2ns",
    "note": "Equal within an arm.",
@@ -6554,7 +6487,7 @@
     "liq3": 12
    },
    "kind": "2ns",
-   "note": "With 12 PMTs each arm has 6 signals for 4 inputs: two OR sections per arm, chained inside the module.",
+   "note": "With 12 PMTs each arm has 6 signals: the 6 inputs of one section. The OR takes all 6 inputs (n_TOF ORed input 5 alone on 13 Jul 2026); the scalers count only inputs 1–4. To check on the bench (test T1).",
    "matched": false,
    "len": "2 ns (40 cm)"
   },
@@ -6839,7 +6772,7 @@
    "n": {
     "plast": 4,
     "liq2": 4,
-    "liq3": 3
+    "liq3": 4
    },
    "kind": "5ns",
    "note": "An attenuator may be needed if the digitizer range is below the NIM level.",
@@ -7091,25 +7024,25 @@
   "plast": [
    {
     "name": "LEMO 00 cable, 16 ns (3.2 m): detector to rack",
-    "used": 27,
-    "spare": 6,
-    "total": 33,
+    "used": 51,
+    "spare": 11,
+    "total": 62,
     "item": "lemo16",
     "src": "n_TOF has about 60 (estimate)"
    },
    {
     "name": "LEMO 00 cable, 5 ns (1 m): NIM bin to digitizer",
-    "used": 33,
-    "spare": 7,
-    "total": 40,
+    "used": 17,
+    "spare": 4,
+    "total": 21,
     "item": "lemo5",
     "src": "n_TOF has about 60 (estimate)"
    },
    {
     "name": "LEMO 00 cable, 2 ns (40 cm): between modules in a bin",
-    "used": 55,
-    "spare": 11,
-    "total": 66,
+    "used": 41,
+    "spare": 9,
+    "total": 50,
     "item": "lemo2",
     "src": "n_TOF has about 20 (estimate)"
    },
@@ -7123,18 +7056,18 @@
    },
    {
     "name": "All LEMO 00 cables",
-    "used": 124,
+    "used": 118,
     "spare": 26,
-    "total": 150,
+    "total": 144,
     "item": "",
     "src": "n_TOF has about 160 in all",
     "note": "The plan of 25 Nov estimated ~110 for two arms."
    },
    {
     "name": "LEMO T connectors",
-    "used": 17,
-    "spare": 4,
-    "total": 21,
+    "used": 21,
+    "spare": 5,
+    "total": 26,
     "item": "lemo_t",
     "src": "n_TOF has about 30"
    },
@@ -7156,9 +7089,9 @@
    },
    {
     "name": "LEMO → MCX adapter cables",
-    "used": 29,
-    "spare": 6,
-    "total": 35,
+    "used": 33,
+    "spare": 7,
+    "total": 40,
     "item": "mcx",
     "src": "to buy, or with the digitizers"
    },
@@ -7190,25 +7123,25 @@
   "liq2": [
    {
     "name": "LEMO 00 cable, 16 ns (3.2 m): detector to rack",
-    "used": 27,
-    "spare": 6,
-    "total": 33,
+    "used": 51,
+    "spare": 11,
+    "total": 62,
     "item": "lemo16",
     "src": "n_TOF has about 60 (estimate)"
    },
    {
     "name": "LEMO 00 cable, 5 ns (1 m): NIM bin to digitizer",
-    "used": 33,
-    "spare": 7,
-    "total": 40,
+    "used": 17,
+    "spare": 4,
+    "total": 21,
     "item": "lemo5",
     "src": "n_TOF has about 60 (estimate)"
    },
    {
     "name": "LEMO 00 cable, 2 ns (40 cm): between modules in a bin",
-    "used": 55,
-    "spare": 11,
-    "total": 66,
+    "used": 41,
+    "spare": 9,
+    "total": 50,
     "item": "lemo2",
     "src": "n_TOF has about 20 (estimate)"
    },
@@ -7222,18 +7155,18 @@
    },
    {
     "name": "All LEMO 00 cables",
-    "used": 124,
+    "used": 118,
     "spare": 26,
-    "total": 150,
+    "total": 144,
     "item": "",
     "src": "n_TOF has about 160 in all",
     "note": "The plan of 25 Nov estimated ~110 for two arms."
    },
    {
     "name": "LEMO T connectors",
-    "used": 17,
-    "spare": 4,
-    "total": 21,
+    "used": 21,
+    "spare": 5,
+    "total": 26,
     "item": "lemo_t",
     "src": "n_TOF has about 30"
    },
@@ -7255,9 +7188,9 @@
    },
    {
     "name": "LEMO → MCX adapter cables",
-    "used": 29,
-    "spare": 6,
-    "total": 35,
+    "used": 33,
+    "spare": 7,
+    "total": 40,
     "item": "mcx",
     "src": "to buy, or with the digitizers"
    },
@@ -7289,25 +7222,25 @@
   "liq3": [
    {
     "name": "LEMO 00 cable, 16 ns (3.2 m): detector to rack",
-    "used": 31,
-    "spare": 7,
-    "total": 38,
+    "used": 55,
+    "spare": 11,
+    "total": 66,
     "item": "lemo16",
     "src": "n_TOF has about 60 (estimate)"
    },
    {
     "name": "LEMO 00 cable, 5 ns (1 m): NIM bin to digitizer",
-    "used": 36,
-    "spare": 8,
-    "total": 44,
+    "used": 21,
+    "spare": 5,
+    "total": 26,
     "item": "lemo5",
     "src": "n_TOF has about 60 (estimate)"
    },
    {
     "name": "LEMO 00 cable, 2 ns (40 cm): between modules in a bin",
-    "used": 59,
-    "spare": 12,
-    "total": 71,
+    "used": 45,
+    "spare": 9,
+    "total": 54,
     "item": "lemo2",
     "src": "n_TOF has about 20 (estimate)"
    },
@@ -7321,18 +7254,18 @@
    },
    {
     "name": "All LEMO 00 cables",
-    "used": 135,
-    "spare": 29,
-    "total": 164,
+    "used": 130,
+    "spare": 27,
+    "total": 157,
     "item": "",
     "src": "n_TOF has about 160 in all",
     "note": "The plan of 25 Nov estimated ~110 for two arms."
    },
    {
     "name": "LEMO T connectors",
-    "used": 17,
-    "spare": 4,
-    "total": 21,
+    "used": 21,
+    "spare": 5,
+    "total": 26,
     "item": "lemo_t",
     "src": "n_TOF has about 30"
    },
@@ -7354,9 +7287,9 @@
    },
    {
     "name": "LEMO → MCX adapter cables",
-    "used": 32,
-    "spare": 7,
-    "total": 39,
+    "used": 37,
+    "spare": 8,
+    "total": 45,
     "item": "mcx",
     "src": "to buy, or with the digitizers"
    },
@@ -7390,7 +7323,7 @@
   [
    "1.A / 1.B",
    "OR",
-   "Wall OR of arm 1 / arm 2: the 4 segment sums of a wall, discriminated at 0.35–0.40 MeV"
+   "Wall OR of arm 1 / arm 2: the 5 segment sums of a wall on 5 of the section's 6 inputs, discriminated at 0.35–0.40 MeV"
   ],
   [
    "1.C / 1.D",
@@ -7450,51 +7383,45 @@
   [
    "5.B / 5.C / 5.D",
    "spare",
-   "Spare sections (two of them hold the extra liquid ORs with 12 PMTs)"
+   "Spare sections"
   ]
  ],
  "digmap": [
   [
-   "0–7",
-   "wall of arm 1: segments 1–4, top and bottom",
+   "0–9",
+   "wall of arm 1: segments 1–5, top and bottom",
    "same",
    "same"
   ],
   [
-   "8–15",
+   "10–19",
    "wall of arm 2",
    "same",
    "same"
   ],
   [
-   "16–19",
-   "4 plastics",
-   "liquid arm 1: 2 bars × 2 ends",
-   "liquid arm 1: bars 1–2"
-  ],
-  [
-   "20–23",
-   "γ monitor; 3 spare",
-   "liquid arm 2: 2 bars × 2 ends",
-   "liquid arm 1: bar 3; arm 2: bar 1"
-  ],
-  [
-   "24–27",
-   "trigger word (4 bits)",
-   "γ monitor; 3 word bits",
-   "liquid arm 2: bars 2–3"
+   "20–27",
+   "8 plastics",
+   "liquid: 2 bars × 2 ends × 2 arms",
+   "liquid arm 1: 3 bars × 2 ends; arm 2: bar 1"
   ],
   [
    "28–31",
-   "4 spare",
-   "1 word bit; 3 spare",
-   "γ monitor; trigger word (3 bits)"
+   "γ monitor; trigger word bits 1–3",
+   "γ monitor; word bits 1–3",
+   "liquid arm 2: bars 2–3"
+  ],
+  [
+   "32–39",
+   "word bit 4; 7 spare",
+   "word bit 4; 7 spare",
+   "γ monitor; trigger word (4 bits); 3 spare"
   ],
   [
    "in use",
-   "25 of 32",
-   "29 of 32",
-   "32 of 32"
+   "33 of 40",
+   "33 of 40",
+   "37 of 40"
   ]
  ],
  "chains": [
@@ -7619,7 +7546,7 @@
    "steps": [
     {
      "stage": "Wall",
-     "what": "SiPM wall: 20 bars, 16 read",
+     "what": "SiPM wall: 20 bars, all read",
      "items": [
       "walls"
      ],
@@ -7633,43 +7560,34 @@
       "wall_bias_cab"
      ],
      "per": 1,
-     "note": "Connector not written down."
+     "note": "Connector not written down; one per board is possible."
     },
     {
      "stage": "Signal",
-     "what": "Summing boards: 8 LEMO outputs (4 segments × top and bottom ends)",
+     "what": "Summing boards, 2 at each end of the bars: 10 LEMO outputs (5 segments of 4 bars × the two ends)",
      "items": [
       "wall_boards"
      ],
-     "per": 1,
-     "note": ""
-    },
-    {
-     "stage": "Signal",
-     "what": "LEMO 00 cables, 16 ns (3.2 m), wall to the rack",
-     "items": [
-      "lemo16"
-     ],
-     "per": 8,
-     "note": "All 16 the same length."
+     "per": 4,
+     "note": "3 outputs per board, so one of the 12 is spare."
     },
     {
      "stage": "Split",
-     "what": "LEMO T connectors at the rack",
+     "what": "LEMO T on each board output, on the wall",
      "items": [
       "lemo_t"
      ],
-     "per": 8,
+     "per": 10,
      "note": "n_TOF's Ts, as at n_TOF. Matched splitters are an upgrade."
     },
     {
      "stage": "To the digitizer",
-     "what": "LEMO 00 cables, 5 ns (1 m), T to the digitizer",
+     "what": "LEMO 00 cables, 16 ns (3.2 m), T to the digitizer",
      "items": [
-      "lemo5"
+      "lemo16"
      ],
-     "per": 8,
-     "note": ""
+     "per": 10,
+     "note": "All 40 of the two walls the same length."
     },
     {
      "stage": "To the digitizer",
@@ -7677,7 +7595,7 @@
      "items": [
       "mcx"
      ],
-     "per": 8,
+     "per": 10,
      "note": "Only if the digitizer has MCX inputs."
     },
     {
@@ -7686,26 +7604,26 @@
      "items": [
       "dig"
      ],
-     "per": 8,
+     "per": 10,
      "note": ""
     },
     {
      "stage": "To the trigger",
-     "what": "LEMO 00 cables, 2 ns (40 cm), T to the 428F",
+     "what": "LEMO 00 cables, 16 ns (3.2 m), T to the 428F",
      "items": [
-      "lemo2"
+      "lemo16"
      ],
-     "per": 8,
+     "per": 10,
      "note": "Top and bottom of a segment into one section."
     },
     {
      "stage": "To the trigger",
-     "what": "428F fan-in: sums the two ends of each segment",
+     "what": "428F fan-in sections: sum the two ends of each segment",
      "items": [
       "fifo"
      ],
-     "per": 1,
-     "note": "One unit (4 sections) per wall."
+     "per": 1.25,
+     "note": "5 sections per wall (a 428F has 4)."
     },
     {
      "stage": "To the trigger",
@@ -7713,8 +7631,8 @@
      "items": [
       "lemo2"
      ],
-     "per": 4,
-     "note": ""
+     "per": 5,
+     "note": "5 of the OR section's 6 inputs."
     }
    ]
   },
@@ -8267,64 +8185,56 @@
     "items": [
      "wall_boards"
     ],
-    "need": 2,
-    "qty": 2,
-    "ok": true
-   },
-   {
-    "items": [
-     "lemo16"
-    ],
-    "need": 25,
-    "qty": 33,
+    "need": 8,
+    "qty": 8,
     "ok": true
    },
    {
     "items": [
      "lemo_t"
     ],
-    "need": 17,
-    "qty": 21,
+    "need": 21,
+    "qty": 26,
     "ok": true
    },
    {
     "items": [
-     "lemo5"
+     "lemo16"
     ],
-    "need": 25,
-    "qty": 40,
+    "need": 49,
+    "qty": 62,
     "ok": true
    },
    {
     "items": [
      "mcx"
     ],
-    "need": 25,
-    "qty": 35,
+    "need": 29,
+    "qty": 40,
     "ok": true
    },
    {
     "items": [
      "dig"
     ],
-    "need": 25,
-    "qty": 29,
-    "ok": true
-   },
-   {
-    "items": [
-     "lemo2"
-    ],
-    "need": 33,
-    "qty": 66,
+    "need": 29,
+    "qty": 33,
     "ok": true
    },
    {
     "items": [
      "fifo"
     ],
-    "need": 4,
-    "qty": 4,
+    "need": 5,
+    "qty": 5,
+    "ok": true
+   },
+   {
+    "items": [
+     "lemo2"
+    ],
+    "need": 19,
+    "qty": 50,
     "ok": true
    },
    {
@@ -8365,6 +8275,14 @@
     ],
     "need": 9,
     "qty": 11,
+    "ok": true
+   },
+   {
+    "items": [
+     "lemo5"
+    ],
+    "need": 9,
+    "qty": 21,
     "ok": true
    },
    {
@@ -8471,64 +8389,56 @@
     "items": [
      "wall_boards"
     ],
-    "need": 2,
-    "qty": 2,
-    "ok": true
-   },
-   {
-    "items": [
-     "lemo16"
-    ],
-    "need": 25,
-    "qty": 33,
+    "need": 8,
+    "qty": 8,
     "ok": true
    },
    {
     "items": [
      "lemo_t"
     ],
-    "need": 17,
-    "qty": 21,
+    "need": 21,
+    "qty": 26,
     "ok": true
    },
    {
     "items": [
-     "lemo5"
+     "lemo16"
     ],
-    "need": 25,
-    "qty": 40,
+    "need": 49,
+    "qty": 62,
     "ok": true
    },
    {
     "items": [
      "mcx"
     ],
-    "need": 25,
-    "qty": 35,
+    "need": 29,
+    "qty": 40,
     "ok": true
    },
    {
     "items": [
      "dig"
     ],
-    "need": 25,
-    "qty": 29,
-    "ok": true
-   },
-   {
-    "items": [
-     "lemo2"
-    ],
-    "need": 33,
-    "qty": 66,
+    "need": 29,
+    "qty": 33,
     "ok": true
    },
    {
     "items": [
      "fifo"
     ],
-    "need": 4,
-    "qty": 4,
+    "need": 5,
+    "qty": 5,
+    "ok": true
+   },
+   {
+    "items": [
+     "lemo2"
+    ],
+    "need": 19,
+    "qty": 50,
     "ok": true
    },
    {
@@ -8569,6 +8479,14 @@
     ],
     "need": 9,
     "qty": 11,
+    "ok": true
+   },
+   {
+    "items": [
+     "lemo5"
+    ],
+    "need": 9,
+    "qty": 21,
     "ok": true
    },
    {
@@ -8675,64 +8593,56 @@
     "items": [
      "wall_boards"
     ],
-    "need": 2,
-    "qty": 2,
-    "ok": true
-   },
-   {
-    "items": [
-     "lemo16"
-    ],
-    "need": 29,
-    "qty": 38,
+    "need": 8,
+    "qty": 8,
     "ok": true
    },
    {
     "items": [
      "lemo_t"
     ],
-    "need": 17,
-    "qty": 21,
+    "need": 21,
+    "qty": 26,
     "ok": true
    },
    {
     "items": [
-     "lemo5"
+     "lemo16"
     ],
-    "need": 29,
-    "qty": 44,
+    "need": 53,
+    "qty": 66,
     "ok": true
    },
    {
     "items": [
      "mcx"
     ],
-    "need": 29,
-    "qty": 39,
+    "need": 33,
+    "qty": 45,
     "ok": true
    },
    {
     "items": [
      "dig"
     ],
-    "need": 29,
-    "qty": 32,
-    "ok": true
-   },
-   {
-    "items": [
-     "lemo2"
-    ],
-    "need": 37,
-    "qty": 71,
+    "need": 33,
+    "qty": 37,
     "ok": true
    },
    {
     "items": [
      "fifo"
     ],
-    "need": 5,
-    "qty": 5,
+    "need": 6,
+    "qty": 6,
+    "ok": true
+   },
+   {
+    "items": [
+     "lemo2"
+    ],
+    "need": 23,
+    "qty": 54,
     "ok": true
    },
    {
@@ -8777,6 +8687,14 @@
    },
    {
     "items": [
+     "lemo5"
+    ],
+    "need": 13,
+    "qty": 26,
+    "ok": true
+   },
+   {
+    "items": [
      "gmon"
     ],
     "need": 1,
@@ -8816,7 +8734,7 @@
   },
   {
    "who": "Pierfrancesco",
-   "q": "Which digitizers can be found (the test needs 25 to 32 channels), and who builds the stand and the acrylic bars."
+   "q": "Which digitizers can be found (the test needs 33 to 37 channels, with all 20 bars of each wall read), and who builds the stand and the acrylic bars."
   },
   {
    "who": "Stephan (CEA)",
