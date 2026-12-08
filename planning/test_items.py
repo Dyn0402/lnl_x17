@@ -314,7 +314,7 @@ item("gas_run", "gas", "Premix bottles for the LNL run", spec="Ar/CO₂/iC₄H�
           "× ~770 h of gas at LNL (14 June to mid-July) = 3–8 m³, + one day of flushing at 30 L/h (0.7 m³). "
           "Central 6 L/h: 5.3 m³ = 1 bottle in use + 1 to change to. High (10 L/h): 3 bottles",
      note="Gas fixed to Ar/CO₂/iC₄H₁₀ 93/5/2 for the budget (Dylan, 7 Dec 2026). The methane premix Ar/CH₄/CO₂ 93/5/2 holds 10 m³ for CHF 582 "
-          "(half the price per m³) and stays the fallback if the bench test goes badly. The lead time is 35 working days: order by mid-April.",
+          "(half the price per m³). Cheaper backup (Dylan, 8 Dec; gas/COST_STUDY.md): Ar/CO₂ 93/7, CHF 169 for 7.5 m³ (€24/m³), or 92/8 at €6/m³; it drifts like 93/5/2 and lacks only the isobutane's quenching, so the bench test M5 tests it. The lead time is 35 working days: order by mid-April.",
      ask="May CERN-store bottles leave CERN, and is there a rental for the cylinder (the store page lists none)? Does LNL stock an argon premix?")
 item("gas_reg", "gas", "Pressure regulators on the bottles", spec="two-stage, outlet ~1–2 bar to 6 mm tube; inlet W21.8 × 1/14″ left-hand (DIN 477 No. 1), as on the CERN-store premix bottle",
      qty=2, unit="regulators", how="borrow", org=LNL, frm="LNL", who="Pierfrancesco", state="to ask", need="2027-06-01", hw="gas",

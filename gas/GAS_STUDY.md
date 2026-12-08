@@ -239,7 +239,8 @@ What this shows:
 
 **Cost study (added 2026-12-08):** `COST_STUDY.md` compares the cost per m³ of every option (store prices checked on
 8 Dec, other suppliers, an own mixer) with the performance of this study. Ar/CO₂ 93/7 drifts like 93/5/2 at a quarter
-of the price; the bench test M5 should include it.
+of the price. Decided (Dylan, 8 Dec): 93/5/2 stays the baseline and Ar/CO₂ 93/7 (or 92/8) is the cheaper backup,
+tested in M5.
 
 **Price check and budget choice (added 2026-12-07).** For the budget we assume Ar/CO₂/iC₄H₁₀ 93/5/2 (Dylan, 7 Dec).
 We searched for a supplier price outside CERN. No supplier publishes a price for this ternary mixture, so it is a quote

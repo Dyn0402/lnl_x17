@@ -658,6 +658,9 @@ function renderOverview() {
 // layers are to scale (MX17_Full_Geant SimConfig.hh; the liquid as in liquid/LIQUID_PLAN.md: 55 x 55 x 8 cm right behind
 // the wall, PMTs at both ends). The PMTs, the stand, the gas and the racks are schematic.
 let dvSec = null, dvItem = null;
+// a write-up linked from a section header (8 Dec 2026: the gas cost study)
+const SECLINK = { gas: ["../notes/lnl-gas-cost.html", "Which gas, and what it costs: the cost study →"] };
+const secLink = id => SECLINK[id] ? ` <a href="${SECLINK[id][0]}" onclick="event.stopPropagation()">${SECLINK[id][1]}</a>` : "";
 const SECCOL = { mm: "--s1", dream: "--s1", walls: "--s3", calo: "--s2", target: "--s8", gas: "--s4", slow: "--s5", mech: "--muted",
   trig: "--s7", daq: "--s7", power: "--s6", cab: "--muted", bench: "--s4", log: "--muted" };
 const cssv = v => getComputedStyle(document.documentElement).getPropertyValue(v).trim();
@@ -821,7 +824,7 @@ function dvPanelHTML() {
   const grp = (title, its) => its.length ? `<div class="dvgh"><span>${title}</span><span>${eur(its.reduce((a, it) => a + per(it).eur, 0))}</span></div>${its.map(dvItemHTML).join("")}` : "";
   return `<button class="btn tiny" data-dvback style="margin-bottom:10px">← All parts</button>
     <h2><span class="sw" style="background:var(${SECCOL[dvSec] || "--muted"})"></span>${esc(sec.name)}</h2>
-    <p class="blurb">${esc(sec.blurb || "")}</p>
+    <p class="blurb">${esc(sec.blurb || "")}${secLink(sec.id)}</p>
     <div class="dvstats"><div><div class="k">Needed</div><div class="v">${eur(x.need)}</div></div><div><div class="k">Optional upgrades</div><div class="v" style="color:var(--ink-2)">${x.up ? eur(x.up) : "—"}</div></div>
       <div><div class="k">Secured</div><div class="v">${x.ok}<span class="small muted" style="font-weight:400">/${x.n}</span></div></div></div>
     ${grp("Needed for the test", l.filter(it => it.prio === "need"))}
@@ -910,7 +913,7 @@ function renderItems() {
     const s = sums(all), open = (q || fHow.size || fOpen) ? true : !collapsed.has(sec.id);
     out.push(`<div class="sec${open ? " open" : ""}" data-sec="${sec.id}" id="sec-${sec.id}">
       <div class="sechead" data-sechead="${sec.id}"><span class="caret">▶</span>
-        <span class="ttl">${esc(sec.name)} <span class="small muted" style="font-weight:400">· ${l.length === all.length ? all.length : l.length + " of " + all.length} items</span><span class="blurb">${esc(sec.blurb || "")}</span></span>
+        <span class="ttl">${esc(sec.name)} <span class="small muted" style="font-weight:400">· ${l.length === all.length ? all.length : l.length + " of " + all.length} items</span><span class="blurb">${esc(sec.blurb || "")}${secLink(sec.id)}</span></span>
         <span class="prog" title="${s.ok} secured, ${s.wait} asked, ${s.n - s.ok - s.wait} to do"><i class="p-ok" style="width:${100 * s.ok / s.n}%"></i><i class="p-wait" style="width:${100 * s.wait / s.n}%"></i></span>
         <span class="sum"><b>${eur(s.need)}</b>${s.up ? ` <span class="muted">+ ${eur(s.up)} upgrades</span>` : ""}<br>${s.ok}/${s.n} secured</span></div>
       <div class="secbody"><div class="ihead"><div>Item</div><div>Quantity</div><div>How and from whom</div><div>Status</div><div style="text-align:right">Cash</div><div></div></div>

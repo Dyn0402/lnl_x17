@@ -49,8 +49,9 @@ and the page; it does not duplicate those studies.
 
 - **Gas cost (8 Dec, `gas/COST_STUDY.md`):** the planned premix Ar/CO₂/iC₄H₁₀ 93/5/2 is ~€106/m³ (CERN store, checked
   8 Dec); Ar/CH₄/CO₂ 93/5/2 €62, Ar/CO₂ 93/7 €24, Ar/CO₂ 92/8 €6, own mixer ~€8 + €5–9k hardware. Slot 1 uses ~11 m³
-  (€1.8k planned), slots 1+2 ~52 m³ (€6.4k). Ar/CO₂ 93/7 drifts like 93/5/2 (lacks only the isobutane's quenching):
-  add it to bench test M5. No mixer for slot 1; a 3-gas mixer pays only beyond ~75 m³.
+  (€1.8k planned), slots 1+2 ~52 m³ (€6.4k). Ar/CO₂ 93/7 drifts like 93/5/2 (lacks only the isobutane's quenching).
+  **Decided (Dylan, 8 Dec): 93/5/2 stays the baseline, Ar/CO₂ 93/7 (or 92/8) is the cheaper backup, tested in M5.**
+  No mixer for slot 1; a 3-gas mixer pays only beyond ~75 m³. Note: <https://dylan-neff.web.cern.ch/notes/lnl-gas-cost.html>.
 - **Gas (26 Nov, `gas/GAS_STUDY.md`):** the drift is limited to ≤ 700 V (A sparked at 800 V at n_TOF), so ≤ 224 V/cm on B.
   Water moves the drift-velocity peak up; only low-quencher non-flammable premixes (Ar/iC₄H₁₀ 98.2/1.8, Ar/CH₄ 96/4) peak in
   that window with 0.1–0.5 % water (v within 7–8 % at ~175 V/cm, D_T ~520–570 µm/√cm). NSW 93/5/2 spreads 39 % (peak above

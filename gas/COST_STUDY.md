@@ -1,8 +1,11 @@
 # What the Micromegas gas costs, against what it does
 
 Started 2026-12-08 (dylan-MS-7C84). It follows `GAS_STUDY.md`, which chose the gas on physics alone. Script:
-`cost_study.py` (system python3). Status: **analysis done, no decision taken**. The budget still assumes
-Ar/CO₂/iC₄H₁₀ 93/5/2 (Dylan, 7 Dec). §9 gives the recommendation and the decisions for Dylan.
+`cost_study.py` (system python3). Note on the site: <https://dylan-neff.web.cern.ch/notes/lnl-gas-cost.html>.
+
+**Decision (Dylan, 8 Dec 2026): the NSW gas Ar/CO₂/iC₄H₁₀ 93/5/2 stays the baseline, and an Ar/CO₂ mixture
+(93/7, or the store's 92/8) is the cheaper backup.** The bench test M5 tests the backup next to the baseline. The
+budget is unchanged (3 bottles of 93/5/2). §9 gives the recommendation this decision follows.
 
 ## 0. Summary
 
@@ -193,15 +196,15 @@ What this shows:
    longer to read out. They also attach more electrons to O₂ (§3). At €5.6/m³, Ar/CO₂ 82/18 is the cheapest gas in
    the store.
 4. **Quenching is the one property Magboltz does not give, and it decides between the cheap and the planned gas.**
-   - ATLAS runs its NSW Micromegas with Ar/CO₂/iC₄H₁₀ 93/5/2, and keeps Ar/CO₂ 93/7 as the backup gas
-     ([arXiv:2305.16623](https://arxiv.org/abs/2305.16623)). The 2 % isobutane lowered the voltage on the resistive strips by
-     about 55–70 V for the same efficiency (500 against 570 V). In the GIF++ irradiation test it also removed the
-     discharge spikes seen in Ar/CO₂.
-   - In our own chambers at n_TOF, the drift discharged only in the least quenched gas, Ar/iC₄H₁₀ 95/5. It did not
-     discharge in Ar/CO₂ 80/20 (`GAS_STUDY.md` §11).
-   - At LNL there is no gamma flash, and the rate is about 2 Hz/cm². The discharge risk is therefore much lower
-     than at n_TOF or in the NSW.
-   - We have no measurement of the mesh gain or the discharge rate of our chambers in Ar/CO₂ 93/7 or 92/8.
+    - ATLAS runs its NSW Micromegas with Ar/CO₂/iC₄H₁₀ 93/5/2, and keeps Ar/CO₂ 93/7 as the backup gas
+      ([arXiv:2305.16623](https://arxiv.org/abs/2305.16623)). The 2 % isobutane lowered the voltage on the resistive strips by
+      about 55–70 V for the same efficiency (500 against 570 V). In the GIF++ irradiation test it also removed the
+      discharge spikes seen in Ar/CO₂.
+    - In our own chambers at n_TOF, the drift discharged only in the least quenched gas, Ar/iC₄H₁₀ 95/5. It did not
+      discharge in Ar/CO₂ 80/20 (`GAS_STUDY.md` §11).
+    - At LNL there is no gamma flash, and the rate is about 2 Hz/cm². The discharge risk is therefore much lower
+      than at n_TOF or in the NSW.
+    - We have no measurement of the mesh gain or the discharge rate of our chambers in Ar/CO₂ 93/7 or 92/8.
 
 ## 6. Our own gas mixer
 
@@ -317,29 +320,32 @@ What this shows:
 
 ## 9. Recommendation and decisions for Dylan
 
+**Decided on 8 Dec (Dylan):** the NSW gas 93/5/2 is the baseline, and Ar/CO₂ is the cheaper backup. The points below
+are the recommendation as written before that decision. Point 2 is how the backup gets tested.
+
 1. **Slot 1: no mixer.** The gas is ~€1.8k of a ~€23k test, and no mixer pays back at 11 m³.
 2. **Add Ar/CO₂ 93/7 (class 1, CHF 169) to the bench test M5**, next to 93/5/2 and the methane premix. It costs about
    €180 more. The bench test then measures the one thing that separates the cheap gas from the planned one: the mesh gain and the
    discharge rate without isobutane, with the drift at 1000–1200 V.
-   - If 93/7 is stable, we use it at LNL. It drifts like 93/5/2 at a quarter of the price, it is inert under every rule, and it
-     saves ~€1.4k in slot 1 and ~€5k over slots 1 and 2.
-   - If 93/7 is not stable, the methane premix is the cheaper choice with a hydrocarbon. It saves €0.5k / €2.7k and is the
-     steadiest gas in stock, but it is weakly quenched and may be labelled flammable.
-   - The planned 93/5/2 stays the choice if the chambers need isobutane.
+    - If 93/7 is stable, we use it at LNL. It drifts like 93/5/2 at a quarter of the price, it is inert under every rule, and it
+      saves ~€1.4k in slot 1 and ~€5k over slots 1 and 2.
+    - If 93/7 is not stable, the methane premix is the cheaper choice with a hydrocarbon. It saves €0.5k / €2.7k and is the
+      steadiest gas in stock, but it is weakly quenched and may be labelled flammable.
+    - The planned 93/5/2 stays the choice if the chambers need isobutane.
 3. **Turn the flow up if the water is above ~0.1 %.** With an Ar/CO₂ premix, doubling the flow costs ~€26 a month.
 4. **Slot 2: decide on a mixer after slot 1.**
-   - A two-gas Ar + CO₂ mixer (~€5k) is worth building if the bench shows that an Ar/CO₂ ratio the store does not sell
-     (97/3 or 95/5) works better, or if we want the flow control and logging anyway.
-   - A three-gas mixer with isobutane pays only beyond ~75 m³ against the 93/5/2 premix, and ~135 m³ against the methane
-     premix. It also needs LNL to accept a pure isobutane bottle in the hall. It is worth it only for a long programme
-     that needs isobutane.
+    - A two-gas Ar + CO₂ mixer (~€5k) is worth building if the bench shows that an Ar/CO₂ ratio the store does not sell
+      (97/3 or 95/5) works better, or if we want the flow control and logging anyway.
+    - A three-gas mixer with isobutane pays only beyond ~75 m³ against the 93/5/2 premix, and ~135 m³ against the methane
+      premix. It also needs LNL to accept a pure isobutane bottle in the hall. It is worth it only for a long programme
+      that needs isobutane.
 5. **Questions to ask.**
-   - CERN store: the grade and impurities of the 92/8; why class 1 93/7 is cheaper than class 3; whether store
-     bottles may leave CERN (already on `gas_run`).
-   - LNL (Pierfrancesco): LNL's gas supplier and its price for Ar/CO₂ 93/7, Ar/CO₂/iC₄H₁₀ 93/5/2 and Ar/CH₄/CO₂ 93/5/2;
-     the supplier's safety data sheet for the two 93/5/2 premixes (flammable or not); whether a small isobutane bottle
-     is allowed in the hall (only if we consider option F).
-   - CEA (Stephan): can the bench run a third gas (Ar/CO₂ 93/7)?
+    - CERN store: the grade and impurities of the 92/8; why class 1 93/7 is cheaper than class 3; whether store
+      bottles may leave CERN (already on `gas_run`).
+    - LNL (Pierfrancesco): LNL's gas supplier and its price for Ar/CO₂ 93/7, Ar/CO₂/iC₄H₁₀ 93/5/2 and Ar/CH₄/CO₂ 93/5/2;
+      the supplier's safety data sheet for the two 93/5/2 premixes (flammable or not); whether a small isobutane bottle
+      is allowed in the hall (only if we consider option F).
+    - CEA (Stephan): can the bench run a third gas (Ar/CO₂ 93/7)?
 
 Not changed in this study: `planning/plan.py` and `planning/test_items.py` still budget 3 bottles of 93/5/2 (Dylan, 7 Dec).
 
