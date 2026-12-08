@@ -126,10 +126,12 @@ full programme, with the two-arm points kept to show the improvements.
 **Next steps:** S14 Geant4 for the liquid; ask whether 16 more 2″ PMTs can be lent (it moves L from €51k to €16k); a
 price for 30 L of liquid; a new scenario goes into `SCENARIOS` (and `RC_LAB` in the template if its label collides).
 
-## E-mails of 8 Dec recorded — updated 2026-12-08 (dylan-MS-7C84)
+## E-mails of 8 Dec recorded; Gustavino's points checked — updated 2026-12-08 (dylan-MS-7C84)
 
-**Resume:** Pierfrancesco's answers and the Italian co-proponents' thread are summarised in `correspondence/`; open questions in
-`planning/plan.py` updated, page redeployed. **Dylan runs the 9 Dec meeting** in place of PF (ill).
+**Resume:** PF's answers + Italian co-proponent thread in `correspondence/`; Gustavino wording ON HOLD (`proposal/GUSTAVINO_POINTS.md`).
+
+**Goal:** record Pierfrancesco's 8 Dec answers and the co-proponents' "Draft proposal" thread; judge Gustavino's two
+suggested emphases for the proposal.
 
 **Done**
 - `correspondence/2026-12-08_mastinu_budget_answers.md`: JUNO liquid has the fluors (so the n_TOF light loss was the cans);
@@ -137,14 +139,24 @@ price for 30 L of liquid; a new scenario goes into `SCENARIOS` (and `RC_LAB` in 
   (which fitting do we need?); n_TOF mechanics will be resent.
 - `correspondence/2026-12-08_coproponents_draft_proposal.md` (translated): Massimi and Gervino approve as is, with
   affiliations; Massimi thinks ATOMKI subtracted a no-sample background (arXiv:2611.21719 recommended); Gustavino wants the
-  3D tracking to the target and the θ acceptance vs ATOMKI (90°) / MEG II (±45°) stressed.
-- plan.py QUESTIONS: stand, liquid, LNL gas, CEA van, author list updated; new question for Ciro.
+  3D tracking to the target and the θ acceptance vs ATOMKI (90°) / MEG II stressed. PF ill: Dylan runs the 9 Dec meeting.
+- plan.py QUESTIONS updated (stand, liquid, LNL gas, CEA van, author list; new question for Ciro); page redeployed.
+- `proposal/GUSTAVINO_POINTS.md` (toy `proposal/figsrc/x17_direction.py`):
+  - Tracking: "eliminates" is too strong. The pointing cut is already in the proposal and ~300 cosmic pairs still survive
+    at 1.10 MeV next to ~320 beam pairs. New, true point: ATOMKI measures one point per lepton, so it cannot test pointing.
+  - Angle (θ = X17 direction to the beam): MEG II generated X17 isotropically (its §3.1); ATOMKI sees only θ_X ≈ 90°.
+    Toy: ATOMKI-like plane rate ×1.45 (sin²θ) / ×0.78 (1+cos²θ) vs isotropic, a factor ~1.9 ≈ MEG II's 2.07 margin;
+    MX17 two arms ±3 % (θ_X 49–131°). So his point is right in principle; this run cannot measure it (~12 X17 pairs).
+  - Proposed wording: 1 sentence (ATOMKI one point), 2 sentences (MEG isotropic assumption), 1 sentence (our broad θ_X).
 
 **Next steps**
-1. Proposal text (Overleaf vs `proposal/latex/` — check which is master): add Massimi's and Gervino's affiliations;
-   Gustavino's two emphasis points.
-2. Reply to PF on the reducer (bottle-side fitting + 6 mm outlet for the CEA flow controller); write to Ciro.
-3. Prepare the 9 Dec meeting (costs page: dylan-neff.web.cern.ch/facilities/lnl-test-items.html).
+1. Dylan decides on the Gustavino wording (on hold, 8 Dec). If used: check page space in Overleaf (local `body.pdf` is stale).
+2. Proposal: Massimi's and Gervino's affiliations (Overleaf vs `proposal/latex/` — check which is master).
+3. Reply to PF on the reducer (bottle-side fitting + 6 mm outlet for the CEA flow controller); write to Ciro.
+
+**Gotchas**
+- The toy is geometry only (no scattering, no trigger); confirm the θ_X range on the Geant4 X17 sample (L19/L20) before
+  quoting it. `x17_direction.py` stubs out `lnl_rates` because system python has no pandas.
 
 ## Budget notes of 8 Dec (second batch): MM window, Rohacell, gas fittings, SiPM boards, PMT split, FEU cables — updated 2026-12-08 (dylan-MS-7C84)
 

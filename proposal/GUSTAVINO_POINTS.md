@@ -1,6 +1,7 @@
 # Gustavino's two points on the draft (7 Dec 2026): what holds, and proposed wording
 
-Updated 2026-12-08. Source: `correspondence/2026-12-08_coproponents_draft_proposal.md`. Nothing applied to the proposal yet.
+Updated 2026-12-08. Source: `correspondence/2026-12-08_coproponents_draft_proposal.md`. **Status: on hold (Dylan, 8 Dec).** Nothing applied to the proposal; Dylan is not yet convinced by
+Gustavino's comments and wants to decide later whether to use any of this wording.
 
 ## 1. "3D tracking eliminates the cosmic background of the arXiv paper"
 
