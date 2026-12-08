@@ -1,5 +1,25 @@
 # Handoff
 
+## Transport: CEA shuttle to CERN, then two van trips LNL ↔ CERN — updated 2026-12-08 (dylan-MS-7C84)
+
+**Resume:** baseline switched and deployed; next: the three questions below.
+
+**Goal:** Dylan's new idea: CEA's shuttle (~€100 a shipment, twice a month) takes the DREAM rack and the rest to CERN in
+two shipments; Dylan hires a van near LNL, drives to CERN, sleeps, loads and drives back; the reverse after the run.
+No car is needed at LNL (Dylan, 8 Dec).
+
+**Done:** `planning/test_items.py` line `ship` rewritten (≈ €2.2k, 1.6–3.0k: shuttle €400, two trips ≈ €880 each =
+hire €320 + diesel €195 + tolls €210 + night and meals €180); `plan.py` HARDWARE `ship` and the CEA question updated.
+Pages rebuilt; site `dylan-cern-site` 8951500 on master; only the two LNL pages rsynced to EOS.
+- No public source on LNL vans or on INFN rules for driving alone. EU tachograph rule for 2.5–3.5 t vans (1 Jul 2026)
+  exempts own-account transport, so a B licence is enough.
+- Load at Prévessin if possible: the CEA items then never enter Switzerland.
+
+**Next steps:**
+1. Pierfrancesco / LNL: an LNL or INFN van for two 2-day trips? Else hire on the INFN mission; who insures the load?
+2. CEA: shuttle to and from Prévessin, which dates (out by early June, back after 17 Jul)?
+3. CERN logistics: exit papers for the pool modules and LV; where the shipments wait.
+
 ## Gas sensors: are they worth the cost? — updated 2026-12-08 (dylan-MS-7C84)
 
 **Resume:** analysis written (`gas/SENSOR_VALUE.md`); next: Dylan decides whether the sensor modules stay in the plan.

@@ -2064,12 +2064,12 @@
   },
   {
    "id": "ship",
-   "part": "Shipping CEA / CERN → LNL and back: a van driven by Dylan (7 Dec)",
-   "qty": "1 van, ~5 weeks",
+   "part": "Shipping CEA / CERN → LNL and back: CEA shuttle to CERN, then two van trips driven by Dylan (8 Dec)",
+   "qty": "4 shipments + 2 trips",
    "grp": "Logistics",
    "status": "buy",
    "org": "purchase",
-   "src": "automatic 8–9 m³ van hired in France, or a CEA vehicle (ask)",
+   "src": "CEA Saclay → CERN shuttle; automatic van hired near LNL, or an LNL / INFN van (ask)",
    "who": "Dylan",
    "state": "to decide",
    "need": "2027-06-01",
@@ -2078,15 +2078,15 @@
    "tasks": [
     "I2"
    ],
-   "note": "The DREAM rack, the chambers, the n_TOF frame, LV, NIM modules, LEMO cables and small items; not the gas bottles. Out Saclay → CERN → LNL, back the same way; the van stays at LNL for the run.",
-   "detail": "Estimate: hire, fuel and tolls (item list, line 'ship').",
-   "cash": 2400,
+   "note": "The DREAM rack, the chambers, the n_TOF frame, LV, NIM modules, LEMO cables and small items; not the gas bottles. Saclay → CERN by the CEA shuttle (2 shipments, ~€100 each); Dylan drives a van LNL → CERN → LNL (one night near CERN), and the same trip back after the run.",
+   "detail": "Estimate: shuttle, hire, fuel, tolls and two nights (item list, line 'ship').",
+   "cash": 2200,
    "fallback": 0,
    "tier": "need",
    "inv": [],
-   "lo": 1800,
-   "hi": 3500,
-   "basis": "item list (2026-12-08), 1 line: Transport to LNL and back: a van driven by Dylan. Before: guess"
+   "lo": 1600,
+   "hi": 3000,
+   "basis": "item list (2026-12-08), 1 line: Transport to LNL and back: CEA shuttle to CERN, then two van trips driven by Dylan. Before: guess"
   },
   {
    "id": "mission",
@@ -2230,10 +2230,10 @@
   },
   {
    "item": "Shipping CEA/CERN → LNL and back",
-   "c": 2400,
-   "lo": 1800,
-   "hi": 3500,
-   "basis": "item list (2026-12-08), 1 line: Transport to LNL and back: a van driven by Dylan. Before: guess",
+   "c": 2200,
+   "lo": 1600,
+   "hi": 3000,
+   "basis": "item list (2026-12-08), 1 line: Transport to LNL and back: CEA shuttle to CERN, then two van trips driven by Dylan. Before: guess",
    "tier": "need"
   },
   {
@@ -2501,7 +2501,7 @@
   },
   {
    "who": "CEA (Stephan, DREAM)",
-   "q": "Can he come to LNL for the installation (13–18 June 2027) and the beam (4–17 July), flying both trips (Dylan drives the van)? Can CEA lend a vehicle for the van trip? (8 Dec, PF: with an INFN contract Dylan can in principle rent a van and drive it.)"
+   "q": "Can he come to LNL for the installation (13–18 June 2027) and the beam (4–17 July), flying both trips? Can the CEA shuttle take the DREAM rack and the chambers to CERN (Prévessin if possible) and back, and on which dates? (8 Dec, PF: with an INFN contract Dylan can in principle rent a van and drive it.)"
   },
   {
    "who": "Pierfrancesco",
@@ -3609,7 +3609,7 @@
     "cost": 143,
     "cost_lo": 0,
     "cost_hi": 443,
-    "total": 15049,
+    "total": 14849,
     "f_geo": 1.0,
     "f_e": 1.0,
     "k": 1.0,
@@ -3640,7 +3640,7 @@
     "cost": 300,
     "cost_lo": 100,
     "cost_hi": 600,
-    "total": 15206,
+    "total": 15006,
     "f_geo": 0.294,
     "f_e": 1.0,
     "k": 1.0,
@@ -3671,7 +3671,7 @@
     "cost": 2300,
     "cost_lo": 1100,
     "cost_hi": 4600,
-    "total": 17206,
+    "total": 17006,
     "f_geo": 0.294,
     "f_e": 1.0,
     "k": 1.0,
@@ -3702,7 +3702,7 @@
     "cost": 7410,
     "cost_lo": 3040,
     "cost_hi": 14440,
-    "total": 22316,
+    "total": 22116,
     "f_geo": 0.143,
     "f_e": 0.216,
     "k": 1.78,
@@ -3733,7 +3733,7 @@
     "cost": 9410,
     "cost_lo": 4040,
     "cost_hi": 18440,
-    "total": 24316,
+    "total": 24116,
     "f_geo": 0.143,
     "f_e": 0.216,
     "k": 1.0,
@@ -3764,7 +3764,7 @@
     "cost": 46570,
     "cost_lo": 30405,
     "cost_hi": 65410,
-    "total": 61476,
+    "total": 61276,
     "f_geo": 0.144,
     "f_e": 0.152,
     "k": 1.78,
@@ -3795,7 +3795,7 @@
     "cost": 48570,
     "cost_lo": 31405,
     "cost_hi": 69410,
-    "total": 63476,
+    "total": 63276,
     "f_geo": 0.144,
     "f_e": 0.152,
     "k": 1.0,
@@ -4085,11 +4085,11 @@
    {
     "arms": 2,
     "name": "Two arms: the feasibility test (slot 1)",
-    "common": 14906,
+    "common": 14706,
     "common_secs": [
      {
       "name": "Shipping, safety and consumables",
-      "eur": 6450
+      "eur": 6250
      },
      {
       "name": "Gas supply, table and lines",

@@ -508,27 +508,30 @@ item("scope", "bench", "Oscilloscope", spec="≥ 500 MHz, 4 channels", qty=1, un
 
 # ==============================================================================================
 # 14. Shipping, safety and consumables
-item("ship", "log", "Transport to LNL and back: a van driven by Dylan", spec="an automatic 8–9 m³ van (Trafic / Vito / Transit Custom class, under 2 m tall) hired in France for ~5 weeks; "
-     "out Saclay → CERN → LNL, back the same way",
-     qty=1, unit="van, 5 weeks", how="buy", org=BUY, frm="van hire in France (or a CEA vehicle: ask)", who="Dylan", state="to decide", need="2027-06-01", hw="ship",
-     lump=(2400, 1800, 3500), pconf="estimate",
+item("ship", "log", "Transport to LNL and back: CEA shuttle to CERN, then two van trips driven by Dylan",
+     spec="CEA's Saclay → CERN shuttle (2 shipments out, 2 back); an automatic van (under 2 m tall) hired near LNL for two 2–3-day round trips LNL ↔ CERN",
+     qty=1, unit="4 shipments + 2 trips", how="buy", org=BUY, frm="CEA shuttle + van hire in Padova (or an LNL / INFN van: ask)", who="Dylan", state="to decide", need="2027-06-01", hw="ship",
+     lump=(2200, 1600, 3000), pconf="estimate",
      calc="Load (Dylan, 7 Dec): the DREAM rack (~60 × 80 × 103 cm on castors, scaled from the n_TOF photos), Micromegas A and B, the n_TOF frame and "
           "trestles from CERN, the LV supply, the N1081Bs and the other NIM modules, the LEMO cables and many small items. "
-          "Roughly 3 m³ packed (estimate, no packing list yet), so an 8–9 m³ van (load floor ~2.5–2.9 × 1.6 m, ~1.4 m high) holds it with margin; "
-          "the rack stands upright. "
-          "Van hire 12 Jun – 19 Jul (38 days) at a monthly rate, automatic: ~€1,600 (1,200–2,400), + a cross-border fee ~€50. "
-          "Distance: Saclay → CERN ~560 km, CERN → Legnaro ~620 km (Mont Blanc tunnel), ~2,350 km out and back + ~500 km of daily use at LNL "
-          "= ~2,900 km at ~8.5 L/100 km and €1.80/L ≈ €440. Tolls for a vehicle under 2 m (class 1), each way: French motorways ~€50, "
-          "Mont Blanc tunnel ~€70, Italian motorways ~€45 ≈ €160, so ~€320. Total ≈ €2,400. "
-          "High €3,500: a dearer hire and a start near CERN (an extra CERN → Saclay → CERN leg, +1,100 km).",
-     basis="estimate, no quote: daily rates for vans in France (~€80–110 a day with 100 km), Enterprise's €55 cross-border fee. budget/items.py transport: a pallet France → Italy €134 (the carrier alternative)",
-     note="Dylan's plan (7 Dec): Dylan drives the van out with the chambers, DREAM and the PC, picks up the CERN items on the way (one night near Geneva), "
-          "keeps it at LNL for the month of the run (it is also his car there) and drives everything back. The gas bottles do not ride in the van. "
-          "Pierfrancesco (21 Oct): LNL has a carrier, but its prices are high; Dylan has asked him about the logistics (7 Dec). "
-          "Options compared (7 Dec, estimates, no quotes): one van kept ~5 weeks ≈ €2.4k; two short hires (out and back empty at the start, "
-          "empty out and back loaded at the end, flights in between) ≈ €3k plus 4 more days of driving and two flights, since the empty legs "
-          "double the fuel and tolls; a carrier for pallets ≈ €1–1.5k both ways, the cheapest, but DREAM and the chambers travel without us.",
-     ask="Can CEA lend a vehicle instead of a hire? May a van hired in France go to Italy for 5 weeks? How do we load the DREAM rack (ramp, or two people)?")
+          "Roughly 3 m³ packed (estimate, no packing list yet), so an 8–9 m³ van holds it with margin; the rack stands upright. "
+          "Shuttle Saclay ↔ CERN (Dylan, 8 Dec): ~€100 a shipment, two shipments each way (the DREAM rack; the PC, chambers and the rest) ≈ €400. "
+          "Each van round trip LNL → CERN → LNL (one night near CERN): hire 2–3 days, automatic, with the cross-border fee ~€320 (220–500; "
+          "Padova vans ~€95–137 a day on aggregators, Dec 2026); diesel 1,240 km at ~8.5 L/100 km and €1.85/L ≈ €195; tolls for class 1 (under 2 m): "
+          "Italian motorways ~€47 each way, Mont Blanc return ticket ~€90, French A40 ~€12 each way ≈ €210; night and meals ≈ €180. "
+          "≈ €880 a trip, two trips (out in mid-June, back after the beam in July) ≈ €1,760. Total ≈ €2,200. "
+          "Low €1,600: an LNL or INFN van (fuel, tolls and nights only). High €3,000: a dearer hire with a km limit, or a van over 2 m (Mont Blanc class 2).",
+     basis="estimate, no quote: Kayak/Momondo van rates in Padova (Dec 2026); the shuttle price from Dylan (8 Dec). budget/items.py transport: a pallet France → Italy €134 (the carrier alternative)",
+     note="Dylan's plan (8 Dec): CEA's shuttle takes everything to CERN in two shipments; Dylan hires a van near LNL, drives to CERN, sleeps there, loads "
+          "the CEA and CERN items and drives back; after the run the same trip the other way, and the shuttle returns the CEA items to Saclay. "
+          "No car is needed at LNL during the run (Dylan, 8 Dec). The gas bottles do not ride in the van. "
+          "Load at Prévessin (France) if possible: the CEA items then never enter Switzerland, and the route Mont Blanc → Prévessin stays in France. "
+          "Own-account transport by a non-professional driver is exempt from the EU tachograph rule for 2.5–3.5 t vans (1 Jul 2026), so a B licence is enough. "
+          "The hire insurance does not cover the load. "
+          "Replaces the 7 Dec plan (one van hired in France for ~5 weeks, Saclay → CERN → LNL and back, ≈ €2.4k). "
+          "Pierfrancesco (21 Oct): LNL has a carrier, but its prices are high; (8 Dec) with an INFN contract Dylan can in principle rent a van and drive it.",
+     ask="Can LNL / INFN lend a van for two 2-day trips to CERN? If not, may Dylan hire one on his INFN mission, and who insures the load? "
+         "Can the CEA shuttle deliver to and collect from Prévessin, and on which dates? Where do the shipments wait at CERN? Who helps load the DREAM rack at each end?")
 item("mission_cea", "log", "Stephan's mission to LNL, paid by INFN", spec="two trips by plane: installation (13–18 Jun 2027) and the beam with the teardown (4–17 Jul 2027)",
      qty=1, unit="mission, 20 days", how="buy", org=LNL, frm="INFN mission funds (which fund: ask)", who="Pierfrancesco / Stephan", state="to ask", need="2027-05-01", hw="mission",
      lump=(3600, 2600, 5600), pconf="estimate",
@@ -538,7 +541,7 @@ item("mission_cea", "log", "Stephan's mission to LNL, paid by INFN", spec="two t
           "lodging 18 nights × ~€90 ≈ €1,600; four one-way flights Venice ↔ Paris with the train and bus to the airports, 4 × ~€200 = €800. Total ≈ €3,600. "
           "Low €2,600: 18 days, the LNL guest house or a B&B at ~€60 and flights at ~€150. High €5,600: he stays the whole time (13 Jun – 17 Jul, 35 days, 34 nights, two flights).",
      basis="estimate. Meal cap €30.55 per meal, €61.10 for two (INAF and university mission rules; INFN's own rule not checked). Legnaro rooms €50–150 a night (booking sites, 7 Dec 2026)",
-     note="Dylan (7 Dec): assume Stephan comes to run the Micromegas and DREAM, and INFN pays his mission. Dylan drives the van, so Stephan flies. "
+     note="Dylan (7 Dec): assume Stephan comes to run the Micromegas and DREAM, and INFN pays his mission. Dylan drives the van between CERN and LNL, so Stephan flies. "
           "He is not counted for the two weeks of cosmic commissioning (21 Jun – 2 Jul); staying through them is the high end.",
      ask="Which INFN fund pays, and does INFN reimburse documented costs (hotel, two meals a day) or a flat daily allowance? Has the LNL guest house rooms in June–July?")
 item("customs", "log", "Export papers for the CERN items", spec="CERN to Italy crosses the Swiss border", qty=1, unit="file", how="make", org=MAKE, frm="our own paperwork, with CERN logistics",
