@@ -5219,7 +5219,7 @@
    "name": "Linear fan-in/fan-outs",
    "spec": "LeCroy 428F (4 sections) or CAEN N625",
    "unit": "units",
-   "calc": "one section per wall segment (sums its top and bottom ends): 5 per wall × 2 = 10, + one section per PMT (a copy to the digitizer and one to the trigger): 8 or 12. 18 or 22 sections / 4 → 5 or 6 units",
+   "calc": "one section per wall segment (sums its top and bottom ends): 5 per wall × 2 = 10 sections / 4 → 3 units (2 sections spare)",
    "how": "rent",
    "frm": "CERN electronics pool, CEP-4546 (16 in stock)",
    "org": "CERN electronics pool (rental)",
@@ -5232,33 +5232,33 @@
    "fb_basis": "CAEN N625, €2,290 each (offer 26OFC.01101)",
    "need": "2027-04-01",
    "hw": "fifo",
-   "note": "The PMTs go through a FIFO because a T split halved the plastic amplitude at n_TOF.",
+   "note": "Only the walls use them. The PMTs are split by a BNC T on the base, at the detector (Dylan, 8 Dec). If the T's halving of the amplitude is a problem, the spare sections (and a fourth unit) can take the PMTs instead, as the n_TOF DAQ notes describe from 17 Jul 2026.",
    "ask": "",
    "only": "",
    "per": {
     "plast": {
-     "qty": 5,
-     "n": 5,
-     "eur": 160,
-     "lo": 160,
-     "hi": 315,
-     "fallback": 11450
+     "qty": 3,
+     "n": 3,
+     "eur": 96,
+     "lo": 96,
+     "hi": 189,
+     "fallback": 6870
     },
     "liq2": {
-     "qty": 5,
-     "n": 5,
-     "eur": 160,
-     "lo": 160,
-     "hi": 315,
-     "fallback": 11450
+     "qty": 3,
+     "n": 3,
+     "eur": 96,
+     "lo": 96,
+     "hi": 189,
+     "fallback": 6870
     },
     "liq3": {
-     "qty": 6,
-     "n": 6,
-     "eur": 192,
-     "lo": 192,
-     "hi": 378,
-     "fallback": 13740
+     "qty": 3,
+     "n": 3,
+     "eur": 96,
+     "lo": 96,
+     "hi": 189,
+     "fallback": 6870
     }
    },
    "links": [
@@ -5326,7 +5326,7 @@
    "name": "NIM bin with supply and fan tray, for the main rack",
    "spec": "12 slots, 300 W",
    "unit": "bin",
-   "calc": "5 N1081B × 2 slots + 1 timer + 4–5 FIFOs = 15–16 slots: the N1081Bs go in the DREAM rack's bin (previous line), the timer and the FIFOs (and the HV, if it comes as N1470 modules) in this one",
+   "calc": "5 N1081B × 2 slots + 1 timer + 3 FIFOs = 14 slots: the N1081Bs go in the DREAM rack's bin (previous line), the timer and the FIFOs (and the HV, if it comes as N1470 modules) in this one",
    "how": "rent",
    "frm": "CERN electronics pool: UEN01 + UEP22M + UEL02M",
    "org": "CERN electronics pool (rental)",
@@ -5920,7 +5920,7 @@
    "name": "LEMO 00 cables, 16 ns",
    "spec": "~3.2 m; detector to rack",
    "unit": "cables",
-   "calc": "2 per wall output (the Ts are on the boards) × 20 + 8, 8 or 12 PMTs + γ monitor + trigger to the TCM + busy from the TCM, + 20 % spares. n_TOF has about 60: a few may have to be bought (€49 each)",
+   "calc": "2 per wall output × 20 + 2 per PMT × 8 or 12 (both split at the detector, Dylan 8 Dec) + γ monitor + trigger to the TCM + busy from the TCM, + 20 % spares: 71 or 81. n_TOF has about 60 (estimate), so ~10–20 may have to be bought (€49 each, ~€0.5–1k)",
    "how": "borrow",
    "frm": "n_TOF: the cables of the 2026 set-up, returned after the run",
    "org": "CERN n_TOF",
@@ -5938,28 +5938,28 @@
    "only": "",
    "per": {
     "plast": {
-     "qty": 62,
-     "n": 62,
+     "qty": 71,
+     "n": 71,
      "eur": 0,
      "lo": 0,
      "hi": 0,
-     "fallback": 3038
+     "fallback": 3479
     },
     "liq2": {
-     "qty": 62,
-     "n": 62,
+     "qty": 71,
+     "n": 71,
      "eur": 0,
      "lo": 0,
      "hi": 0,
-     "fallback": 3038
+     "fallback": 3479
     },
     "liq3": {
-     "qty": 66,
-     "n": 66,
+     "qty": 81,
+     "n": 81,
      "eur": 0,
      "lo": 0,
      "hi": 0,
-     "fallback": 3234
+     "fallback": 3969
     }
    },
    "links": [
@@ -5994,28 +5994,28 @@
    "only": "",
    "per": {
     "plast": {
-     "qty": 21,
-     "n": 21,
+     "qty": 11,
+     "n": 11,
      "eur": 0,
      "lo": 0,
      "hi": 0,
-     "fallback": 1029
+     "fallback": 539
     },
     "liq2": {
-     "qty": 21,
-     "n": 21,
+     "qty": 11,
+     "n": 11,
      "eur": 0,
      "lo": 0,
      "hi": 0,
-     "fallback": 1029
+     "fallback": 539
     },
     "liq3": {
-     "qty": 26,
-     "n": 26,
+     "qty": 11,
+     "n": 11,
      "eur": 0,
      "lo": 0,
      "hi": 0,
-     "fallback": 1274
+     "fallback": 539
     }
    },
    "links": [
@@ -6032,7 +6032,7 @@
    "name": "LEMO 00 cables, 2 ns",
    "spec": "~40 cm; between modules in a bin",
    "unit": "cables",
-   "calc": "10 segment sums, the PMT copies and ~22 logic links, + 20 % spares",
+   "calc": "10 segment sums and ~22 logic links, + 20 % spares",
    "how": "borrow",
    "frm": "n_TOF: the cables of the 2026 set-up, returned after the run",
    "org": "CERN n_TOF",
@@ -6050,28 +6050,28 @@
    "only": "",
    "per": {
     "plast": {
-     "qty": 50,
-     "n": 50,
+     "qty": 40,
+     "n": 40,
      "eur": 0,
      "lo": 0,
      "hi": 0,
-     "fallback": 2450
+     "fallback": 1960
     },
     "liq2": {
-     "qty": 50,
-     "n": 50,
+     "qty": 40,
+     "n": 40,
      "eur": 0,
      "lo": 0,
      "hi": 0,
-     "fallback": 2450
+     "fallback": 1960
     },
     "liq3": {
-     "qty": 54,
-     "n": 54,
+     "qty": 40,
+     "n": 40,
      "eur": 0,
      "lo": 0,
      "hi": 0,
-     "fallback": 2646
+     "fallback": 1960
     }
    },
    "links": [
@@ -6246,7 +6246,7 @@
    "name": "BNC → LEMO adapters",
    "spec": "for PMT bases with a BNC output",
    "unit": "adapters",
-   "calc": "1 per PMT + 1 for the γ monitor, + spares",
+   "calc": "2 per PMT (the two outputs of its BNC T) + 1 for the γ monitor, + spares",
    "how": "borrow",
    "frm": "n_TOF's small parts",
    "org": "CERN n_TOF",
@@ -6264,28 +6264,79 @@
    "only": "",
    "per": {
     "plast": {
-     "qty": 11,
-     "n": 11,
+     "qty": 21,
+     "n": 21,
      "eur": 0,
      "lo": 0,
      "hi": 0,
-     "fallback": 264
+     "fallback": 504
     },
     "liq2": {
-     "qty": 11,
-     "n": 11,
+     "qty": 21,
+     "n": 21,
      "eur": 0,
      "lo": 0,
      "hi": 0,
-     "fallback": 264
+     "fallback": 504
     },
     "liq3": {
-     "qty": 16,
-     "n": 16,
+     "qty": 30,
+     "n": 30,
      "eur": 0,
      "lo": 0,
      "hi": 0,
-     "fallback": 384
+     "fallback": 720
+    }
+   },
+   "links": [],
+   "img": null
+  },
+  {
+   "id": "bnc_t",
+   "sec": "cab",
+   "name": "BNC T connectors on the PMT bases",
+   "spec": "BNC T, one plug and two sockets",
+   "unit": "Ts",
+   "calc": "1 per PMT, + spares",
+   "how": "borrow",
+   "frm": "n_TOF's small parts",
+   "org": "CERN n_TOF",
+   "who": "n_TOF (Dylan)",
+   "state": "to ask",
+   "conf": "very likely",
+   "prio": "need",
+   "pconf": "none",
+   "basis": "",
+   "fb_basis": "€5–10 each (catalogue class, no quote)",
+   "need": "2027-04-01",
+   "hw": "lemo",
+   "note": "Each PMT is split at the detector, as at n_TOF (Dylan, 8 Dec): one copy to the digitizer, one to the trigger.",
+   "ask": "",
+   "only": "",
+   "per": {
+    "plast": {
+     "qty": 10,
+     "n": 10,
+     "eur": 0,
+     "lo": 0,
+     "hi": 0,
+     "fallback": 80
+    },
+    "liq2": {
+     "qty": 10,
+     "n": 10,
+     "eur": 0,
+     "lo": 0,
+     "hi": 0,
+     "fallback": 80
+    },
+    "liq3": {
+     "qty": 15,
+     "n": 15,
+     "eur": 0,
+     "lo": 0,
+     "hi": 0,
+     "fallback": 120
     }
    },
    "links": [],
@@ -6445,51 +6496,35 @@
   },
   {
    "grp": "PMTs to the digitizer and the trigger",
-   "sig": "PMT anode",
-   "frm": "PMT base",
-   "to": "PMT fan-in/fan-out input",
-   "conn": "BNC on the base → BNC–LEMO adapter → LEMO 00",
+   "sig": "PMT, copy 1",
+   "frm": "BNC T on the PMT base",
+   "to": "digitizer inputs 20–",
+   "conn": "BNC T → BNC–LEMO adapter → LEMO 00 → LEMO 00 → digitizer input (MCX on CAEN units: to check)",
    "n": {
     "plast": 8,
     "liq2": 8,
     "liq3": 12
    },
    "kind": "det",
-   "note": "Equal within an arm.",
+   "note": "The PMTs are split at the detector by a BNC T on the base (Dylan, 8 Dec), so each PMT sends two 16 ns cables to the rack. Equal within an arm.",
    "matched": true,
    "len": "16 ns (3.2 m)"
   },
   {
    "grp": "PMTs to the digitizer and the trigger",
-   "sig": "PMT, copy 1",
-   "frm": "fan-in/fan-out output",
-   "to": "digitizer inputs 16–",
-   "conn": "LEMO 00 → digitizer input (MCX on CAEN units: to check)",
-   "n": {
-    "plast": 8,
-    "liq2": 8,
-    "liq3": 12
-   },
-   "kind": "5ns",
-   "note": "",
-   "matched": true,
-   "len": "5 ns (1 m)"
-  },
-  {
-   "grp": "PMTs to the digitizer and the trigger",
    "sig": "PMT, copy 2",
-   "frm": "fan-in/fan-out output",
+   "frm": "BNC T on the PMT base",
    "to": "N1081B plastic or liquid OR, arm 1 and arm 2",
-   "conn": "LEMO 00 ↔ LEMO 00",
+   "conn": "BNC T → BNC–LEMO adapter → LEMO 00",
    "n": {
     "plast": 8,
     "liq2": 8,
     "liq3": 12
    },
-   "kind": "2ns",
+   "kind": "det",
    "note": "With 12 PMTs each arm has 6 signals: the 6 inputs of one section. The OR takes all 6 inputs (n_TOF ORed input 5 alone on 13 Jul 2026); the scalers count only inputs 1–4. To check on the bench (test T1).",
-   "matched": false,
-   "len": "2 ns (40 cm)"
+   "matched": true,
+   "len": "16 ns (3.2 m)"
   },
   {
    "grp": "γ monitor",
@@ -7024,25 +7059,25 @@
   "plast": [
    {
     "name": "LEMO 00 cable, 16 ns (3.2 m): detector to rack",
-    "used": 51,
-    "spare": 11,
-    "total": 62,
+    "used": 59,
+    "spare": 12,
+    "total": 71,
     "item": "lemo16",
     "src": "n_TOF has about 60 (estimate)"
    },
    {
     "name": "LEMO 00 cable, 5 ns (1 m): NIM bin to digitizer",
-    "used": 17,
-    "spare": 4,
-    "total": 21,
+    "used": 9,
+    "spare": 2,
+    "total": 11,
     "item": "lemo5",
     "src": "n_TOF has about 60 (estimate)"
    },
    {
     "name": "LEMO 00 cable, 2 ns (40 cm): between modules in a bin",
-    "used": 41,
-    "spare": 9,
-    "total": 50,
+    "used": 33,
+    "spare": 7,
+    "total": 40,
     "item": "lemo2",
     "src": "n_TOF has about 20 (estimate)"
    },
@@ -7056,9 +7091,9 @@
    },
    {
     "name": "All LEMO 00 cables",
-    "used": 118,
-    "spare": 26,
-    "total": 144,
+    "used": 110,
+    "spare": 23,
+    "total": 133,
     "item": "",
     "src": "n_TOF has about 160 in all",
     "note": "The plan of 25 Nov estimated ~110 for two arms."
@@ -7080,10 +7115,18 @@
     "src": "n_TOF, count not known"
    },
    {
-    "name": "BNC → LEMO adapters",
-    "used": 9,
+    "name": "BNC T connectors",
+    "used": 8,
     "spare": 2,
-    "total": 11,
+    "total": 10,
+    "item": "bnc_t",
+    "src": "n_TOF, count not known"
+   },
+   {
+    "name": "BNC → LEMO adapters",
+    "used": 17,
+    "spare": 4,
+    "total": 21,
     "item": "bnc_lemo",
     "src": "n_TOF, count not known"
    },
@@ -7123,25 +7166,25 @@
   "liq2": [
    {
     "name": "LEMO 00 cable, 16 ns (3.2 m): detector to rack",
-    "used": 51,
-    "spare": 11,
-    "total": 62,
+    "used": 59,
+    "spare": 12,
+    "total": 71,
     "item": "lemo16",
     "src": "n_TOF has about 60 (estimate)"
    },
    {
     "name": "LEMO 00 cable, 5 ns (1 m): NIM bin to digitizer",
-    "used": 17,
-    "spare": 4,
-    "total": 21,
+    "used": 9,
+    "spare": 2,
+    "total": 11,
     "item": "lemo5",
     "src": "n_TOF has about 60 (estimate)"
    },
    {
     "name": "LEMO 00 cable, 2 ns (40 cm): between modules in a bin",
-    "used": 41,
-    "spare": 9,
-    "total": 50,
+    "used": 33,
+    "spare": 7,
+    "total": 40,
     "item": "lemo2",
     "src": "n_TOF has about 20 (estimate)"
    },
@@ -7155,9 +7198,9 @@
    },
    {
     "name": "All LEMO 00 cables",
-    "used": 118,
-    "spare": 26,
-    "total": 144,
+    "used": 110,
+    "spare": 23,
+    "total": 133,
     "item": "",
     "src": "n_TOF has about 160 in all",
     "note": "The plan of 25 Nov estimated ~110 for two arms."
@@ -7179,10 +7222,18 @@
     "src": "n_TOF, count not known"
    },
    {
-    "name": "BNC → LEMO adapters",
-    "used": 9,
+    "name": "BNC T connectors",
+    "used": 8,
     "spare": 2,
-    "total": 11,
+    "total": 10,
+    "item": "bnc_t",
+    "src": "n_TOF, count not known"
+   },
+   {
+    "name": "BNC → LEMO adapters",
+    "used": 17,
+    "spare": 4,
+    "total": 21,
     "item": "bnc_lemo",
     "src": "n_TOF, count not known"
    },
@@ -7222,25 +7273,25 @@
   "liq3": [
    {
     "name": "LEMO 00 cable, 16 ns (3.2 m): detector to rack",
-    "used": 55,
-    "spare": 11,
-    "total": 66,
+    "used": 67,
+    "spare": 14,
+    "total": 81,
     "item": "lemo16",
     "src": "n_TOF has about 60 (estimate)"
    },
    {
     "name": "LEMO 00 cable, 5 ns (1 m): NIM bin to digitizer",
-    "used": 21,
-    "spare": 5,
-    "total": 26,
+    "used": 9,
+    "spare": 2,
+    "total": 11,
     "item": "lemo5",
     "src": "n_TOF has about 60 (estimate)"
    },
    {
     "name": "LEMO 00 cable, 2 ns (40 cm): between modules in a bin",
-    "used": 45,
-    "spare": 9,
-    "total": 54,
+    "used": 33,
+    "spare": 7,
+    "total": 40,
     "item": "lemo2",
     "src": "n_TOF has about 20 (estimate)"
    },
@@ -7254,9 +7305,9 @@
    },
    {
     "name": "All LEMO 00 cables",
-    "used": 130,
-    "spare": 27,
-    "total": 157,
+    "used": 118,
+    "spare": 25,
+    "total": 143,
     "item": "",
     "src": "n_TOF has about 160 in all",
     "note": "The plan of 25 Nov estimated ~110 for two arms."
@@ -7278,10 +7329,18 @@
     "src": "n_TOF, count not known"
    },
    {
-    "name": "BNC → LEMO adapters",
-    "used": 13,
+    "name": "BNC T connectors",
+    "used": 12,
     "spare": 3,
-    "total": 16,
+    "total": 15,
+    "item": "bnc_t",
+    "src": "n_TOF, count not known"
+   },
+   {
+    "name": "BNC → LEMO adapters",
+    "used": 25,
+    "spare": 5,
+    "total": 30,
     "item": "bnc_lemo",
     "src": "n_TOF, count not known"
    },
@@ -7682,44 +7741,28 @@
      "note": ""
     },
     {
+     "stage": "Split",
+     "what": "BNC T on the base's BNC output",
+     "items": [
+      "bnc_t"
+     ],
+     "per": 1,
+     "note": "Split at the detector (Dylan, 8 Dec). Each copy has half the amplitude."
+    },
+    {
      "stage": "Signal",
-     "what": "BNC → LEMO adapter on the base's BNC output",
+     "what": "BNC → LEMO adapters on the T's two outputs",
      "items": [
       "bnc_lemo"
      ],
-     "per": 1,
+     "per": 2,
      "note": "Borrowed from n_TOF, as there."
     },
     {
-     "stage": "Signal",
-     "what": "LEMO 00 cable, 16 ns (3.2 m), base to the rack",
+     "stage": "To the digitizer",
+     "what": "LEMO 00 cable, 16 ns (3.2 m), T to the digitizer",
      "items": [
       "lemo16"
-     ],
-     "per": 1,
-     "note": ""
-    },
-    {
-     "stage": "Split",
-     "what": "Linear fan-in/fan-out section (428F): one input, two copies out",
-     "items": [
-      "fifo"
-     ],
-     "per": 0.25,
-     "note": "A 428F has 4 sections, one per PMT. It replaces the T split, which halved the plastic amplitude at n_TOF."
-    },
-    {
-     "stage": "Split",
-     "what": "No LEMO T: the fan-out makes the two copies",
-     "items": [],
-     "per": 0,
-     "note": "As at n_TOF from 17 Jul 2026."
-    },
-    {
-     "stage": "To the digitizer",
-     "what": "LEMO 00 cable, 5 ns (1 m), fan-out to the digitizer",
-     "items": [
-      "lemo5"
      ],
      "per": 1,
      "note": ""
@@ -7744,9 +7787,9 @@
     },
     {
      "stage": "To the trigger",
-     "what": "LEMO 00 cable, 2 ns (40 cm), fan-out to the N1081B OR",
+     "what": "LEMO 00 cable, 16 ns (3.2 m), T to the N1081B OR",
      "items": [
-      "lemo2"
+      "lemo16"
      ],
      "per": 1,
      "note": "The OR of the arm's plastics or liquid ends."
@@ -7799,44 +7842,28 @@
      "note": ""
     },
     {
+     "stage": "Split",
+     "what": "BNC T on the base's BNC output (× 2)",
+     "items": [
+      "bnc_t"
+     ],
+     "per": 2,
+     "note": "Split at the detector (Dylan, 8 Dec). Each copy has half the amplitude."
+    },
+    {
      "stage": "Signal",
-     "what": "BNC → LEMO adapter on the base's BNC output (× 2)",
+     "what": "BNC → LEMO adapters on the T's two outputs (× 2)",
      "items": [
       "bnc_lemo"
      ],
-     "per": 2,
+     "per": 4,
      "note": "Borrowed from n_TOF, as there."
     },
     {
-     "stage": "Signal",
-     "what": "LEMO 00 cable, 16 ns (3.2 m), base to the rack (× 2)",
+     "stage": "To the digitizer",
+     "what": "LEMO 00 cable, 16 ns (3.2 m), T to the digitizer (× 2)",
      "items": [
       "lemo16"
-     ],
-     "per": 2,
-     "note": ""
-    },
-    {
-     "stage": "Split",
-     "what": "Linear fan-in/fan-out section (428F): one input, two copies out (× 2)",
-     "items": [
-      "fifo"
-     ],
-     "per": 0.5,
-     "note": "A 428F has 4 sections, one per PMT. It replaces the T split, which halved the plastic amplitude at n_TOF."
-    },
-    {
-     "stage": "Split",
-     "what": "No LEMO T: the fan-out makes the two copies",
-     "items": [],
-     "per": 0,
-     "note": "As at n_TOF from 17 Jul 2026."
-    },
-    {
-     "stage": "To the digitizer",
-     "what": "LEMO 00 cable, 5 ns (1 m), fan-out to the digitizer (× 2)",
-     "items": [
-      "lemo5"
      ],
      "per": 2,
      "note": ""
@@ -7861,9 +7888,9 @@
     },
     {
      "stage": "To the trigger",
-     "what": "LEMO 00 cable, 2 ns (40 cm), fan-out to the N1081B OR (× 2)",
+     "what": "LEMO 00 cable, 16 ns (3.2 m), T to the N1081B OR (× 2)",
      "items": [
-      "lemo2"
+      "lemo16"
      ],
      "per": 2,
      "note": "The OR of the arm's plastics or liquid ends."
@@ -7916,44 +7943,28 @@
      "note": ""
     },
     {
+     "stage": "Split",
+     "what": "BNC T on the base's BNC output (× 2)",
+     "items": [
+      "bnc_t"
+     ],
+     "per": 2,
+     "note": "Split at the detector (Dylan, 8 Dec). Each copy has half the amplitude."
+    },
+    {
      "stage": "Signal",
-     "what": "BNC → LEMO adapter on the base's BNC output (× 2)",
+     "what": "BNC → LEMO adapters on the T's two outputs (× 2)",
      "items": [
       "bnc_lemo"
      ],
-     "per": 2,
+     "per": 4,
      "note": "Borrowed from n_TOF, as there."
     },
     {
-     "stage": "Signal",
-     "what": "LEMO 00 cable, 16 ns (3.2 m), base to the rack (× 2)",
+     "stage": "To the digitizer",
+     "what": "LEMO 00 cable, 16 ns (3.2 m), T to the digitizer (× 2)",
      "items": [
       "lemo16"
-     ],
-     "per": 2,
-     "note": ""
-    },
-    {
-     "stage": "Split",
-     "what": "Linear fan-in/fan-out section (428F): one input, two copies out (× 2)",
-     "items": [
-      "fifo"
-     ],
-     "per": 0.5,
-     "note": "A 428F has 4 sections, one per PMT. It replaces the T split, which halved the plastic amplitude at n_TOF."
-    },
-    {
-     "stage": "Split",
-     "what": "No LEMO T: the fan-out makes the two copies",
-     "items": [],
-     "per": 0,
-     "note": "As at n_TOF from 17 Jul 2026."
-    },
-    {
-     "stage": "To the digitizer",
-     "what": "LEMO 00 cable, 5 ns (1 m), fan-out to the digitizer (× 2)",
-     "items": [
-      "lemo5"
      ],
      "per": 2,
      "note": ""
@@ -7978,9 +7989,9 @@
     },
     {
      "stage": "To the trigger",
-     "what": "LEMO 00 cable, 2 ns (40 cm), fan-out to the N1081B OR (× 2)",
+     "what": "LEMO 00 cable, 16 ns (3.2 m), T to the N1081B OR (× 2)",
      "items": [
-      "lemo2"
+      "lemo16"
      ],
      "per": 2,
      "note": "The OR of the arm's plastics or liquid ends."
@@ -8201,8 +8212,8 @@
     "items": [
      "lemo16"
     ],
-    "need": 49,
-    "qty": 62,
+    "need": 57,
+    "qty": 71,
     "ok": true
    },
    {
@@ -8225,16 +8236,16 @@
     "items": [
      "fifo"
     ],
-    "need": 5,
-    "qty": 5,
+    "need": 3,
+    "qty": 3,
     "ok": true
    },
    {
     "items": [
      "lemo2"
     ],
-    "need": 19,
-    "qty": 50,
+    "need": 11,
+    "qty": 40,
     "ok": true
    },
    {
@@ -8271,17 +8282,17 @@
    },
    {
     "items": [
-     "bnc_lemo"
+     "bnc_t"
     ],
-    "need": 9,
-    "qty": 11,
+    "need": 8,
+    "qty": 10,
     "ok": true
    },
    {
     "items": [
-     "lemo5"
+     "bnc_lemo"
     ],
-    "need": 9,
+    "need": 17,
     "qty": 21,
     "ok": true
    },
@@ -8291,6 +8302,14 @@
     ],
     "need": 1,
     "qty": 1,
+    "ok": true
+   },
+   {
+    "items": [
+     "lemo5"
+    ],
+    "need": 1,
+    "qty": 11,
     "ok": true
    }
   ],
@@ -8405,8 +8424,8 @@
     "items": [
      "lemo16"
     ],
-    "need": 49,
-    "qty": 62,
+    "need": 57,
+    "qty": 71,
     "ok": true
    },
    {
@@ -8429,16 +8448,16 @@
     "items": [
      "fifo"
     ],
-    "need": 5,
-    "qty": 5,
+    "need": 3,
+    "qty": 3,
     "ok": true
    },
    {
     "items": [
      "lemo2"
     ],
-    "need": 19,
-    "qty": 50,
+    "need": 11,
+    "qty": 40,
     "ok": true
    },
    {
@@ -8475,17 +8494,17 @@
    },
    {
     "items": [
-     "bnc_lemo"
+     "bnc_t"
     ],
-    "need": 9,
-    "qty": 11,
+    "need": 8,
+    "qty": 10,
     "ok": true
    },
    {
     "items": [
-     "lemo5"
+     "bnc_lemo"
     ],
-    "need": 9,
+    "need": 17,
     "qty": 21,
     "ok": true
    },
@@ -8495,6 +8514,14 @@
     ],
     "need": 1,
     "qty": 1,
+    "ok": true
+   },
+   {
+    "items": [
+     "lemo5"
+    ],
+    "need": 1,
+    "qty": 11,
     "ok": true
    }
   ],
@@ -8609,8 +8636,8 @@
     "items": [
      "lemo16"
     ],
-    "need": 53,
-    "qty": 66,
+    "need": 65,
+    "qty": 81,
     "ok": true
    },
    {
@@ -8633,16 +8660,16 @@
     "items": [
      "fifo"
     ],
-    "need": 6,
-    "qty": 6,
+    "need": 3,
+    "qty": 3,
     "ok": true
    },
    {
     "items": [
      "lemo2"
     ],
-    "need": 23,
-    "qty": 54,
+    "need": 11,
+    "qty": 40,
     "ok": true
    },
    {
@@ -8679,18 +8706,18 @@
    },
    {
     "items": [
-     "bnc_lemo"
+     "bnc_t"
     ],
-    "need": 13,
-    "qty": 16,
+    "need": 12,
+    "qty": 15,
     "ok": true
    },
    {
     "items": [
-     "lemo5"
+     "bnc_lemo"
     ],
-    "need": 13,
-    "qty": 26,
+    "need": 25,
+    "qty": 30,
     "ok": true
    },
    {
@@ -8699,6 +8726,14 @@
     ],
     "need": 1,
     "qty": 1,
+    "ok": true
+   },
+   {
+    "items": [
+     "lemo5"
+    ],
+    "need": 1,
+    "qty": 11,
     "ok": true
    }
   ]
@@ -8758,7 +8793,7 @@
   },
   {
    "who": "CERN electronics pool",
-   "q": "May 5 N1081B, the N93B, 3–5 linear fan-in/fan-outs, 2 NIM bins and the Delta supply go to LNL for about two months?"
+   "q": "May 5 N1081B, the N93B, 3 linear fan-in/fan-outs, 2 NIM bins and the Delta supply go to LNL for about two months?"
   },
   {
    "who": "n_TOF",

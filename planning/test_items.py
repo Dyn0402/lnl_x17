@@ -585,12 +585,12 @@ item("n1081_spare", "trig", "Spare N1081B", qty=1, unit="unit", how="borrow", or
 item("timer", "trig", "Dual timer", spec="CAEN N93B", qty=1, unit="unit", how="rent", org=POOL, frm="CERN electronics pool, CEP-4869", who="Dylan", state="to ask", conf="hopefully",
      need="2027-04-01", hw="timer", cash_hw="cernrent", each=rent(14.96), pconf="rental", basis="14.96 CHF/month", fb=2720, fb_basis="CAEN offer, €2,720",
      note="The hold gate after each trigger, ORed with DREAM's busy. It is also the fixed 330–350 µs busy if the TCM busy line cannot be used.")
-item("fifo", "trig", "Linear fan-in/fan-outs", spec="LeCroy 428F (4 sections) or CAEN N625", qty={P: -(-(10 + NPL) // 4), L2: 5, L3: 6}, unit="units", how="rent", org=POOL,
+item("fifo", "trig", "Linear fan-in/fan-outs", spec="LeCroy 428F (4 sections) or CAEN N625", qty={c: 3 for c in K.CONFIG_IDS}, unit="units", how="rent", org=POOL,
      frm="CERN electronics pool, CEP-4546 (16 in stock)", who="Dylan", state="to ask", conf="hopefully", need="2027-04-01", hw="fifo", cash_hw="cernrent",
      each=rent(14.76), pconf="rental", basis="14.76 CHF/month each", fb_each=2290, fb_basis="CAEN N625, €2,290 each (offer 26OFC.01101)",
-     calc="one section per wall segment (sums its top and bottom ends): 5 per wall × 2 = 10, + one section per PMT (a copy to the digitizer and one to "
-          "the trigger): 8 or 12. 18 or 22 sections / 4 → 5 or 6 units",
-     note="The PMTs go through a FIFO because a T split halved the plastic amplitude at n_TOF.")
+     calc="one section per wall segment (sums its top and bottom ends): 5 per wall × 2 = 10 sections / 4 → 3 units (2 sections spare)",
+     note="Only the walls use them. The PMTs are split by a BNC T on the base, at the detector (Dylan, 8 Dec). If the T's halving of the amplitude "
+          "is a problem, the spare sections (and a fourth unit) can take the PMTs instead, as the n_TOF DAQ notes describe from 17 Jul 2026.")
 item("nimbin_dream", "trig", "NIM bin of the DREAM rack", spec="12 slots, with its red supply and fan tray; in the DREAM rack under the FEU crate",
      qty=1, unit="bin", how="borrow", org=CEA, frm="CEA Saclay, in the DREAM rack kept for MX17", who="Stephan", state="agreed", conf="kept for us",
      need="2027-04-01", hw="nimbin", calc="the 5 N1081Bs × 2 slots = 10 of its 12 slots (as at n_TOF, where it held the N1081Bs)",
@@ -598,7 +598,7 @@ item("nimbin_dream", "trig", "NIM bin of the DREAM rack", spec="12 slots, with i
 item("nimbin", "trig", "NIM bin with supply and fan tray, for the main rack", spec="12 slots, 300 W", qty=1, unit="bin", how="rent", org=POOL, frm="CERN electronics pool: UEN01 + UEP22M + UEL02M",
      who="Dylan", state="to ask", conf="hopefully", need="2027-04-01", hw="nimbin", cash_hw="cernrent", each=rent(12.18 + 27.40 + 6.09), pconf="rental",
      basis="12.18 + 27.40 + 6.09 CHF/month each", fb_each=5110, fb_basis="CAEN NIM8303, €5,110 (offer 26OFC.01101)",
-     calc="5 N1081B × 2 slots + 1 timer + 4–5 FIFOs = 15–16 slots: the N1081Bs go in the DREAM rack's bin (previous line), the timer and the FIFOs "
+     calc="5 N1081B × 2 slots + 1 timer + 3 FIFOs = 14 slots: the N1081Bs go in the DREAM rack's bin (previous line), the timer and the FIFOs "
           "(and the HV, if it comes as N1470 modules) in this one",
      note="Was 2 rented bins until the DREAM rack's own bin was counted (Dylan, 8 Dec).",
      ask="Does the DREAM rack's supply give 7.5 A at 12 V for 5 N1081Bs?")
@@ -667,9 +667,9 @@ cable(G1, "wall output, copy 1 (10 per wall)", "LEMO T on the board's output, on
       note="The Ts sit on the boards, as at n_TOF (Dylan, 8 Dec), so each output sends two 16 ns cables to the rack. All 40 the same length.")
 cable(G1, "wall output, copy 2", "LEMO T on the board's output", "428F inputs (top and bottom of a segment into one section)", 20, "det", matched=True)
 cable(G1, "segment sum (5 per wall)", "428F outputs", "N1081B wall OR, arm 1 and arm 2", 10, "2ns", note="Equal within an arm.")
-cable(G2, "PMT anode", "PMT base", "PMT fan-in/fan-out input", PM, "det", conn="BNC on the base → BNC–LEMO adapter → LEMO 00", matched=True, note="Equal within an arm.")
-cable(G2, "PMT, copy 1", "fan-in/fan-out output", "digitizer inputs 16–", PM, "5ns", conn=DIG, matched=True)
-cable(G2, "PMT, copy 2", "fan-in/fan-out output", "N1081B plastic or liquid OR, arm 1 and arm 2", PM, "2ns",
+cable(G2, "PMT, copy 1", "BNC T on the PMT base", "digitizer inputs 20–", PM, "det", conn="BNC T → BNC–LEMO adapter → LEMO 00 → " + DIG, matched=True,
+      note="The PMTs are split at the detector by a BNC T on the base (Dylan, 8 Dec), so each PMT sends two 16 ns cables to the rack. Equal within an arm.")
+cable(G2, "PMT, copy 2", "BNC T on the PMT base", "N1081B plastic or liquid OR, arm 1 and arm 2", PM, "det", conn="BNC T → BNC–LEMO adapter → LEMO 00", matched=True,
       note="With 12 PMTs each arm has 6 signals: the 6 inputs of one section. The OR takes all 6 inputs (n_TOF ORed input 5 alone on 13 Jul 2026); "
            "the scalers count only inputs 1–4. To check on the bench (test T1).")
 cable(G3, "γ monitor", "PMT base", "T split at the rack", 1, "det", conn="to check → LEMO 00")
@@ -718,7 +718,8 @@ NTOF_STOCK = {"det": 60, "5ns": 60, "2ns": 20, "1ns": 20}     # Dylan's estimate
 SPLITS = {c: 21 for c in K.CONFIG_IDS}                         # 20 wall outputs (Ts on the boards) + the γ monitor
 TERMS = {P: 12, L2: 14, L3: 16}                                # estimate: unused fan-out outputs
 MCX = {c: 20 + PM[c] + 1 + WORD[c] for c in K.CONFIG_IDS}      # digitizer inputs in use
-BNC = {c: PM[c] + 1 for c in K.CONFIG_IDS}                     # PMT bases + γ monitor
+BNC = {c: 2 * PM[c] + 1 for c in K.CONFIG_IDS}                 # 2 per PMT (on the two outputs of its BNC T) + γ monitor
+BNCT = {c: PM[c] for c in K.CONFIG_IDS}                         # a BNC T on each PMT base
 
 # The N1081B sections (Cabling tab). Board.section, function, job.
 LOGIC = [
@@ -758,14 +759,14 @@ def _sp(d):
 LEMO = dict(how="borrow", org=NTOF, frm="n_TOF: the cables of the 2026 set-up, returned after the run", who="n_TOF (Dylan)", state="to ask", conf="very likely",
             need="2027-04-01", hw="lemo", fb_each=49, fb_basis="LEMO 00 cable made up, €49 (koax24, budget/quotes/catalog_2026-10-30.md)")
 item("lemo16", "cab", "LEMO 00 cables, 16 ns", spec="~3.2 m; detector to rack", qty=_need("det"), unit="cables", **LEMO,
-     calc=f"2 per wall output (the Ts are on the boards) × 20 + {NPL}, 8 or 12 PMTs + γ monitor + trigger to the TCM + busy from the TCM, + 20 % spares. "
-          "n_TOF has about 60: a few may have to be bought (€49 each)",
+     calc="2 per wall output × 20 + 2 per PMT × 8 or 12 (both split at the detector, Dylan 8 Dec) + γ monitor + trigger to the TCM + busy from the TCM, "
+          "+ 20 % spares: 71 or 81. n_TOF has about 60 (estimate), so ~10–20 may have to be bought (€49 each, ~€0.5–1k)",
      note="They reach only if the rack is within ~3 m of the stand. Otherwise the detector runs are longer BNC cables with adapters at both ends.",
      ask="Rack position at LNL? No file gives the n_TOF detector-to-rack lengths.")
 item("lemo5", "cab", "LEMO 00 cables, 5 ns", spec="~1 m; NIM bin to digitizer", qty=_need("5ns"), unit="cables", **LEMO,
      calc="one per digitizer input in use except the walls (their 16 ns cables go straight in) + 4 trigger and busy lines, + 20 % spares. n_TOF has about 60")
 item("lemo2", "cab", "LEMO 00 cables, 2 ns", spec="~40 cm; between modules in a bin", qty=_need("2ns"), unit="cables", **LEMO,
-     calc="10 segment sums, the PMT copies and ~22 logic links, + 20 % spares",
+     calc="10 segment sums and ~22 logic links, + 20 % spares",
      note="n_TOF has only about 20 of this length. The links that are not timing-critical can use 5 ns cables; the matched groups must each be one length.",
      ask="A count of n_TOF's cables by length (the 60 / 60 / 20 / 20 are Dylan's estimate).")
 item("lemo1", "cab", "LEMO 00 cables, 1 ns", spec="~20 cm; between sections of one module", qty=_need("1ns"), unit="cables", **LEMO, calc="9 links inside the N1081Bs, + spares. n_TOF has about 20")
@@ -776,8 +777,11 @@ item("lemo_t", "cab", "LEMO T connectors", spec="one input, two outputs", qty=_s
 item("term", "cab", "LEMO 50 Ω terminators", qty=_sp(TERMS), unit="terminators", how="borrow", org=NTOF, frm="n_TOF's small parts (count not known)", who="n_TOF (Dylan)",
      state="to ask", need="2027-04-01", hw="lemo", fb_each=20, fb_basis="guess, €15–30 each", calc="unused fan-in/fan-out outputs (estimate), + spares. The N1081B inputs are terminated inside")
 item("bnc_lemo", "cab", "BNC → LEMO adapters", spec="for PMT bases with a BNC output", qty=_sp(BNC), unit="adapters", how="borrow", org=NTOF, frm="n_TOF's small parts", who="n_TOF (Dylan)",
-     state="to ask", need="2027-04-01", hw="lemo", fb_each=24, fb_basis="€24 (Farnell, catalogue)", calc="1 per PMT + 1 for the γ monitor, + spares",
+     state="to ask", need="2027-04-01", hw="lemo", fb_each=24, fb_basis="€24 (Farnell, catalogue)", calc="2 per PMT (the two outputs of its BNC T) + 1 for the γ monitor, + spares",
      note="The PMT bases have a BNC output (Dylan, 8 Dec). The γ monitor's base connector is still to check.")
+item("bnc_t", "cab", "BNC T connectors on the PMT bases", spec="BNC T, one plug and two sockets", qty=_sp(BNCT), unit="Ts", how="borrow", org=NTOF,
+     frm="n_TOF's small parts", who="n_TOF (Dylan)", state="to ask", conf="very likely", need="2027-04-01", hw="lemo", fb_each=8, fb_basis="€5–10 each (catalogue class, no quote)",
+     calc="1 per PMT, + spares", note="Each PMT is split at the detector, as at n_TOF (Dylan, 8 Dec): one copy to the digitizer, one to the trigger.")
 item("mcx", "cab", "LEMO → MCX adapter cables", spec="for CAEN digitizer inputs, if they are MCX", qty=_sp(MCX), unit="cables", how="buy", org=BUY, frm="to order, or with the digitizers",
      who="Dylan / Pierfrancesco", state="to decide", need="2027-04-01", hw="adapt", each=(25, 15, 40), pconf="guess", basis="no catalogue price found",
      calc="one per digitizer input in use, + 20 % spares", note="n_TOF's set probably has none: its digitizers had other inputs.",
@@ -803,7 +807,7 @@ OPEN = [
     ("Pierfrancesco", "INFN pays Stephan's mission: which fund, documented costs or a daily allowance, and are there rooms in the LNL guest house?"),
     ("Stephan (CEA)", "The gas loan for June–July: the analog flow controller (which flowmeter, its range and gas) and the oil bubbler for the exhaust."),
     ("Pierfrancesco", "The gas at the line: two pressure regulators for the premix bottles (W21.8 LH valve), a table next to the bottles, and the exhaust point."),
-    ("CERN electronics pool", "May 5 N1081B, the N93B, 3–5 linear fan-in/fan-outs, 2 NIM bins and the Delta supply go to LNL for about two months?"),
+    ("CERN electronics pool", "May 5 N1081B, the N93B, 3 linear fan-in/fan-outs, 2 NIM bins and the Delta supply go to LNL for about two months?"),
     ("n_TOF", "A count of the LEMO cables by length, the Ts, terminators and adapters that can be lent; and whether n_TOF's own N1081B units can be lent."),
     ("CERN gas store", "Valve outlet and fill pressure of the two premix bottles; can they be shipped to Italy and to Saclay?"),
 ]
@@ -813,10 +817,12 @@ OPEN = [
 # chain_check() adds them up over the set-up and checks that the item list collects at least that many (Dylan, 8 Dec:
 # "show all these and make sure we're accounting"). A step is (stage, what, item ids, count per detector, note); a step
 # with no item is a fact to show (nothing to collect). The PMT signal: the base has an SHV input and a BNC output (Dylan, 8 Dec);
-# a BNC -> LEMO adapter (n_TOF's) takes it onto a 16 ns LEMO 00 cable to the rack, where a linear fan-in/fan-out (428F)
-# makes the two copies, one for the digitizer and one for the trigger logic. At n_TOF the plastics were first split with a
-# BNC-T, which halved their amplitude; on 17 Jul 2026 a linear FIFO replaced the T (x17_facility_search daq_trigger/PLAN.md,
-# lesson 5). So the PMTs need no LEMO T; the Ts are for the 20 wall outputs (on the boards) and the γ monitor.
+# a BNC T on the base splits it at the detector (Dylan, 8 Dec: "I know we split them directly at the detector"), and a
+# BNC -> LEMO adapter (n_TOF's) on each of the T's outputs takes the two copies onto two 16 ns LEMO 00 cables to the rack:
+# one to the digitizer, one to the trigger logic. The n_TOF DAQ notes (nTof_x17_DAQ n1081b/RUN_MODES_2026-07.md) say that
+# from 17 Jul 2026 the plastics reached the trigger through a linear fan-in/fan-out instead, at ~2x the amplitude
+# (x17_facility_search daq_trigger/PLAN.md, lesson 5); the 428F's spare sections can do that if needed. The LEMO Ts are for
+# the 20 wall outputs (on the boards) and the γ monitor.
 def ITEM_QTY(i, c):
     p = next(x for x in K.ITEMS if x["id"] == i)["per"][c]
     return p["n"] if p else 0
@@ -829,15 +835,12 @@ def _pmt_steps(k, what):
         ("PMT", f"{what}{x}", ["pmt2"] if what.startswith("2") else ["pmt3"], k, ""),
         ("High voltage", f"SHV cable, HV supply to the base{x}", ["shv_pmt"], k, "~10 m; SHV on the base."),
         ("High voltage", f"HV channel, negative, up to 2 kV{x}", ["hv_pmt"], k, ""),
-        ("Signal", f"BNC → LEMO adapter on the base's BNC output{x}", ["bnc_lemo"], k, "Borrowed from n_TOF, as there."),
-        ("Signal", f"LEMO 00 cable, 16 ns (3.2 m), base to the rack{x}", ["lemo16"], k, ""),
-        ("Split", f"Linear fan-in/fan-out section (428F): one input, two copies out{x}", ["fifo"], k / 4,
-         "A 428F has 4 sections, one per PMT. It replaces the T split, which halved the plastic amplitude at n_TOF."),
-        ("Split", "No LEMO T: the fan-out makes the two copies", [], 0, "As at n_TOF from 17 Jul 2026."),
-        ("To the digitizer", f"LEMO 00 cable, 5 ns (1 m), fan-out to the digitizer{x}", ["lemo5"], k, ""),
+        ("Split", f"BNC T on the base's BNC output{x}", ["bnc_t"], k, "Split at the detector (Dylan, 8 Dec). Each copy has half the amplitude."),
+        ("Signal", f"BNC → LEMO adapters on the T's two outputs{x}", ["bnc_lemo"], 2 * k, "Borrowed from n_TOF, as there."),
+        ("To the digitizer", f"LEMO 00 cable, 16 ns (3.2 m), T to the digitizer{x}", ["lemo16"], k, ""),
         ("To the digitizer", f"LEMO → MCX adapter cable at the digitizer input{x}", ["mcx"], k, "Only if the digitizer has MCX inputs (CAEN)."),
         ("To the digitizer", f"Digitizer channel{x}", ["dig"], k, ""),
-        ("To the trigger", f"LEMO 00 cable, 2 ns (40 cm), fan-out to the N1081B OR{x}", ["lemo2"], k, "The OR of the arm's plastics or liquid ends."),
+        ("To the trigger", f"LEMO 00 cable, 16 ns (3.2 m), T to the N1081B OR{x}", ["lemo16"], k, "The OR of the arm's plastics or liquid ends."),
     ]
 
 
@@ -929,7 +932,7 @@ def cable_totals() -> dict:
         rows.append(dict(name="All LEMO 00 cables", used=n, spare=sum(r["spare"] for r in rows), total=sum(r["total"] for r in rows), item="",
                          src=f"n_TOF has about {sum(NTOF_STOCK.values())} in all", note="The plan of 25 Nov estimated ~110 for two arms."))
         for name, d, it, src in [("LEMO T connectors", SPLITS, "lemo_t", "n_TOF has about 30"), ("LEMO 50 Ω terminators", TERMS, "term", "n_TOF, count not known"),
-                                 ("BNC → LEMO adapters", BNC, "bnc_lemo", "n_TOF, count not known"), ("LEMO → MCX adapter cables", MCX, "mcx", "to buy, or with the digitizers")]:
+                                 ("BNC T connectors", BNCT, "bnc_t", "n_TOF, count not known"), ("BNC → LEMO adapters", BNC, "bnc_lemo", "n_TOF, count not known"), ("LEMO → MCX adapter cables", MCX, "mcx", "to buy, or with the digitizers")]:
             rows.append(dict(name=name, used=d[c], spare=with_spares(d[c]) - d[c], total=with_spares(d[c]), item=it, src=src))
         for k in HV_KINDS:      # the HV items keep their own spares: the total is the item's count
             n, q = cable_count(k["id"])[c], ITEM_QTY(k["item"], c)

@@ -206,6 +206,17 @@ if MM_FLIP:
                 so["c"][1], so["c"][2] = -so["c"][1], -so["c"][2]
             g["anchors"] = {k: (v[0], -v[1], -v[2]) for k, v in g["anchors"].items()}
 
+# The 16 MEC8 outputs of the M1 cards (8 X on the cards along one edge, 8 Y along the other), in the turned chamber's frame,
+# each with a point 5 cm out of it, and the corner where the FEU cables of a chamber break out of their bundle (Dylan, budget
+# notes of 8 Dec: "bundle them as they go to the detector then break out into the 16 separate plugs per detector").
+XB = R0 + 34.0
+MEC8 = [((XB, tc + o, 266.0), (XB + 10, tc + o, 316.0)) for tc in (90.0, -93.1) for o in (-67.5, -22.5, 22.5, 67.5)] \
+    + [((XB, 266.0, zc + o), (XB + 10, 316.0, zc + o)) for zc in (-90.0, 93.2) for o in (-67.5, -22.5, 22.5, 67.5)]
+_m1 = next(g for g in GROUPS if g["id"] == "m1")
+for i, (q, v) in enumerate(MEC8):
+    _m1["anchors"][f"mec{i}"], _m1["anchors"][f"mecv{i}"] = q, v
+_m1["anchors"]["brk"] = (R0 + 60, 420.0, 420.0)
+
 # ------------------------------------------------------------------------------------------------- the SiPM walls
 # Measured at n_TOF (MX17_Full_Geant include/SimConfig.hh and GEOMETRY_COORDINATE_CONVENTION.md §5, survey of 17 Jul
 # 2026, all four walls): the front of the SiPM enclosure is 11.0 cm behind the mylar and the enclosure is 3.5 cm deep,
@@ -607,9 +618,16 @@ du("feu_crate", "DREAM: FEU crate with 4 FEUs and the TCM", "dream",
    ["feu", "feu_spare", "tcm", "tcm_links", "feu_crate", "busy"], FEU_U0, 7, src="photo",
    dims="~7 U crate (photo; at n_TOF it held 8 FEUs); the 4 FEUs from the left, the TCM (a bare board) next to them, "
         "the other slots empty", cards=feu_cards, depth=300,
-   note="The FEU front panels carry the M1 cable connectors, so the FEU cables leave from the front of the rack, towards the "
-        "arms, as in the photo. The orange card in the n_TOF photo is an FEU without its cover; the spare FEU is kept "
-        "out of the crate.", anchors=dict(cab=165))
+   note="The FEU front panels carry the M1 cable connectors, 16 each in two columns of 8 (photo of 29 Jun 2026: 8 FEUs and the "
+        "orange TCM at n_TOF), so the FEU cables leave from the front of the rack, towards the arms. A chamber plane uses 8 of an "
+        "FEU's 16 connectors. The spare FEU is kept out of the crate.", anchors=dict(cab=165))
+FEU_CARDS = [so for so in GROUPS[-1]["solids"] if so.get("m") == "feu"]          # FEU 1-4, from the left
+
+
+def feu_socket(card, row, col):
+    """Lab point just in front of socket (row 0-7, column 0-1) of an FEU card (face on -x, rows from the top, as the page's FEU face)."""
+    (cx, cy, cz_), (_, hc, _) = card["c"], card["s"]
+    return (cx - card["s"][0] / 2 - 2, cy + hc / 2 - (51 + 28 * row), cz_ + (6 if col else -6))
 
 # The main rack beside it: digitizers, network, HV and the rest of the NIM modules. Size and contents a guess. The DAQ PC is
 # not in it: it sits on its own desk a few metres away (DAQ desk below), as at n_TOF (Dylan, 7 Dec).
@@ -859,10 +877,23 @@ for arm in ("A", "B"):
           note="Every cable length assumes the rack within ~3 m of the stand. The arms move between the side and the top/bottom slots, so the bundle needs slack.")
     route(f"shv_{arm}", f"SHV cables to arm {arm}", "power", ["shv_mm", "shv_pmt", "wall_bias_cab"],
           ("lab", "rack", "front"), ("arm", arm, "mm", "hv"), [(1100, TRAY_Y - 100, -100), (0, TRAY_Y + 100, 480)], 6)
-    route(f"feu_{arm}", f"FEU ↔ M1 cables, arm {arm}", "dream", ["feu_cab"],
-          ("lab", "feu_crate", "cab"), ("arm", arm, "m1", "out_t"),
-          [(900, -400, 300)] if arm == "B" else [(900, -750, 300), (0, -820, 150)], 8,
-          note="From the FEU front panels in the DREAM rack to the M1 cards, as at n_TOF (blue flat cables in the photo).")
+    cards = FEU_CARDS[0:2] if arm == "A" else FEU_CARDS[2:4]          # FEU X and FEU Y of the arm's chamber
+    tz = sum(c["c"][2] for c in cards) / 2
+    trunk_a = (cards[0]["c"][0] - 160, cards[0]["c"][1] - 60, tz)       # where the 16 cables of the arm join, in front of the crate
+    fan = []
+    for j, card in enumerate(cards):                                    # at the rack: one plug per used socket
+        for k in range(8):
+            s0 = feu_socket(card, k, 0)
+            fan.append([("lab", None, s0), ("lab", None, (s0[0] - 45, s0[1], s0[2])), ("lab", None, trunk_a)])
+    for i in range(16):                                                 # at the chamber: one cable to each MEC8 output
+        fan.append([("arm", arm, "m1", "brk"), ("arm", arm, "m1", f"mecv{i}"), ("arm", arm, "m1", f"mec{i}")])
+    route(f"feu_{arm}", f"FEU ↔ M1 cables, arm {arm} (16)", "dream", ["feu_cab"],
+          ("lab", None, trunk_a), ("arm", arm, "m1", "brk"),
+          [(900, -400, 300)] if arm == "B" else [(900, -750, 300), (0, -820, 150)], 8, m="feu",
+          note="From the FEU front panels in the DREAM rack to the M1 cards, as at n_TOF (blue flat cables in the photo): the 16 cables "
+               "of a chamber leave 8 sockets of each of its two FEUs, run as one bundle, and break out at the chamber's corner into "
+               "one cable per MEC8 output.")
+    ROUTES[-1]["fan"], ROUTES[-1]["fan_rad"] = fan, 2.2
 # The gas in series (7 Dec): bottle 1's regulator -> flow controller; sensor 1 -> A; A's outlet sensor -> B; B's outlet
 # sensor -> bubbler; bubbler -> exhaust. Fresh gas blue (also A -> B, which still feeds B), exhaust yellow.
 bx, by, bz = BOT[0]
@@ -974,6 +1005,18 @@ def rack_end(d, z0, nin, *, split="fifo", hv="n1470", hv_items=("hv_pmt",), y0=0
           dims="CAEN DT5730-class, 8 inputs (MCX); or a V1742 in the VME crate")
     dpart(d, "n1081", "N1081B logic unit: the OR of the arm (one section)", "trig", ["n1081"], [mod((-122, y0 + 120, zn), 2, "n1081b")], src="data")
     sig, cp1, cp2 = [], [], []
+    if split == "det":                          # split at the detector (BNC T on the base): two cables arrive per PMT
+        pairs, mcx = [], []
+        for i in range(nin):
+            di = (2.0, y0 - 160 + 12 - 8 * (i % 4), zd - 60 + 16 * i)
+            ni = (xf, y0 + 120 + 60 - 16 * i, zn - 6)
+            pairs.append((di, ni))
+            mcx.append(wire([(di[0] + 25, di[1], di[2]), (di[0] + 10, di[1], di[2]), di], 1.4, "adapter"))
+        dpart(d, "mcx", "LEMO → MCX adapter cables at the digitizer inputs", "cab", ["mcx"], mcx, src="spec", note="Only if the digitizer has MCX inputs.")
+        dlabel(d, "copy 1 → digitizer", (80, y0 - 110, zd)); dlabel(d, "copy 2 → N1081B OR", (80, y0 + 250, zn + 60))
+        if hv:
+            dlabel(d, "HV channel", (40, y0 + 250, zh - 20))
+        return hvp, pairs
     if split == "fifo":
         dpart(d, "fifo", "Linear fan-in/fan-out 428F: one section per PMT", "trig", ["fifo"], [mod((-122, y0 + 120, zf), 1, "428f")], src="data",
               dims="NIM, 4 sections; a section takes one PMT and gives copies on its outputs",
@@ -1021,13 +1064,23 @@ def pmt_end(d, k, top, sg, *, inch=2, gmon=False):
     shv_c, bnc_c = (x + 10, y + sg * 12, z - 13), (x - 10, y + sg * 12, z + 13)
     con = [cyl(shv_c, 6.5, 24, 1, m="steel"), cyl((x + 10, y + sg * 25, z - 13), 4.2, 3, 1, m="print"),
            cyl(bnc_c, 5.5, 24, 1, m="steel")]
-    ad = [cyl((x - 10, y + sg * 36, z + 13), 4.8, 24, 1, m="adapter"), cyl((x - 10, y + sg * 54, z + 13), 3.2, 14, 1, m="dark")]
+    tee = [cyl((x - 10, y + sg * 31, z + 13), 5.5, 14, 1, m="steel"), cyl((x - 10, y + sg * 40, z + 13), 5.5, 34, 2, m="steel")]
+    ad = []
+    for e in (-1, 1):       # an adapter on each output of the T, pointing along the beam
+        ad += [cyl((x - 10, y + sg * 40, z + 13 + e * 31), 4.8, 24, 2, m="adapter"), cyl((x - 10, y + sg * 40, z + 13 + e * 49), 3.2, 14, 2, m="dark")]
     nm = "γ monitor" if gmon else f"PMT {k + 1}"
     dpart(d, f"base{k}", f"{nm}: base connectors (SHV in, BNC out)", "calo", ["gmon" if gmon else ("pmt2" if inch == 2 else "pmt3")], con, src="guess",
           dims="SHV socket Ø 13 mm and BNC socket Ø 11 mm on the end of the base (Dylan, 8 Dec; their places on the base a guess)")
-    dpart(d, f"adapt{k}", f"{nm}: BNC → LEMO adapter", "cab", ["bnc_lemo"], ad, src="data", dims="BNC plug to LEMO 00 socket, ~35 mm",
-          note="Borrowed from n_TOF's small parts, as used there on the PMT bases.")
-    return (x + 10, y + sg * 26, z - 13), (x - 10, y + sg * 62, z + 13)
+    if gmon:
+        ad = [cyl((x - 10, y + sg * 36, z + 13), 4.8, 24, 1, m="adapter"), cyl((x - 10, y + sg * 54, z + 13), 3.2, 14, 1, m="dark")]
+    else:
+        dpart(d, f"bnct{k}", f"{nm}: BNC T on the base (the split, at the detector)", "cab", ["bnc_t"], tee, src="data",
+              dims="BNC T, one plug and two sockets", note="Dylan, 8 Dec: the PMTs are split at the detector, as at n_TOF.")
+    dpart(d, f"adapt{k}", f"{nm}: BNC → LEMO adapter" + ("" if gmon else "s on the T's two outputs"), "cab", ["bnc_lemo"], ad, src="data",
+          dims="BNC plug to LEMO 00 socket, ~35 mm", note="Borrowed from n_TOF's small parts, as used there on the PMT bases.")
+    if gmon:
+        return (x + 10, y + sg * 26, z - 13), (x - 10, y + sg * 62, z + 13)
+    return (x + 10, y + sg * 26, z - 13), ((x - 10, y + sg * 40, z + 13 - 57), (x - 10, y + sg * 40, z + 13 + 57))
 
 
 def pmt_cables(d, k, shv_end, sig_end, hv_in, sig_in, sg, zmid, *, gmon=False):
@@ -1035,25 +1088,32 @@ def pmt_cables(d, k, shv_end, sig_end, hv_in, sig_in, sg, zmid, *, gmon=False):
     lift = sg * (90 + 12 * k)
     hvw = [shv_end, (shv_end[0], shv_end[1] + lift, shv_end[2]), (shv_end[0] + 90 + 8 * k, shv_end[1] + lift, zmid - 60),
            (hv_in[0] + 60 + 8 * k, hv_in[1], hv_in[2]), hv_in]
-    sgw = [sig_end, (sig_end[0], sig_end[1] + lift, sig_end[2]), (sig_end[0] + 110 + 8 * k, sig_end[1] + lift, zmid),
-           (sig_in[0] + 70 + 8 * k, sig_in[1], sig_in[2]), sig_in]
     dpart(d, f"shv{k}", f"{nm}: SHV cable to the HV channel (~10 m, drawn short)", "power", ["shv_pmt"], [wire(hvw, 2.8, "hvcable")], src="spec")
-    dpart(d, f"l16_{k}", f"{nm}: LEMO 00, 16 ns (3.2 m, drawn short) to the rack", "cab", ["lemo16"], [wire(sgw, 1.7, "lemo")], src="spec")
+    if gmon:
+        sgw = [sig_end, (sig_end[0], sig_end[1] + lift, sig_end[2]), (sig_end[0] + 110 + 8 * k, sig_end[1] + lift, zmid),
+               (sig_in[0] + 70 + 8 * k, sig_in[1], sig_in[2]), sig_in]
+        dpart(d, f"l16_{k}", f"{nm}: LEMO 00, 16 ns (3.2 m, drawn short) to the rack", "cab", ["lemo16"], [wire(sgw, 1.7, "lemo")], src="spec")
+        return
+    ws = []
+    for j, (a, b) in enumerate(zip(sig_end, sig_in)):     # copy 1 to the digitizer, copy 2 to the N1081B OR
+        out = (a[0], a[1], a[2] + (-30 if j == 0 else 30))
+        ws.append(wire([a, out, (a[0] + 60 + 8 * k + 20 * j, a[1] + lift, zmid + 40 * j), (b[0] + 70 + 8 * k + 10 * j, b[1], b[2]), b], 1.7, "lemo"))
+    dpart(d, f"l16_{k}", f"{nm}: two LEMO 00 cables, 16 ns (3.2 m, drawn short): to the digitizer and to the N1081B OR", "cab", ["lemo16"], ws, src="spec")
 
 
 # --- one small plastic with its PMT (as on arm B in the beam position: the guide and PMT leave along t, here up)
 d = detail("plast", "Small plastic with its PMT", ["plast"],
            "One of the small plastics behind a wall, with its PMT and every connection to the rack: the HV comes in on an SHV "
-           "cable, the anode leaves through a BNC → LEMO adapter on a 16 ns LEMO cable to a 428F fan-out, which gives one copy "
-           "to the digitizer and one to the trigger logic. No LEMO T is needed for the PMTs.")
+           "cable, and the anode is split at the detector by a BNC T on the base (as at n_TOF): a BNC → LEMO adapter on each "
+           "of its outputs takes one copy on a 16 ns LEMO cable to the digitizer and the other to the N1081B OR of the arm.")
 dpart(d, "bar", "Plastic scintillator 20 × 30 × 2 cm with its fish-tail light guide", "calo", ["plast"],
       [box((0, 0, 0), (20, 300, 200), m="scint"), wedge((0, 150, 0), (0, 260, 0), 200, 52, 20, m="acrylic")], src="spec",
       dims="20 × 30 × 2 cm PVT; light guide ~11 cm (guess) to the 2″ PMT on the 20 cm edge")
 dpart(d, "pmt", "2″ PMT with its base", "calo", ["pmt2"], pmt_solids(260, 0, 0, 2, 1), src="data", dims="Ø 58 mm, 205 mm with the base (typical 2″ class)")
-hvp, sigp = rack_end(d, 650, 1, y0=300)
+hvp, sigp = rack_end(d, 650, 1, split="det", y0=300)
 e_hv, e_sig = pmt_end(d, 0, (0, 465, 0), 1)
 pmt_cables(d, 0, e_hv, e_sig, hvp[0], sigp[0], 1, 450)
-dlabel(d, "SHV (HV in)", (40, 470, -90)); dlabel(d, "BNC → LEMO adapter", (-40, 520, 110))
+dlabel(d, "SHV (HV in)", (40, 470, -90)); dlabel(d, "BNC T + 2 BNC → LEMO adapters", (-40, 540, 110))
 dlabel(d, "LEMO 16 ns, 3.2 m", (140, 650, 420)); dlabel(d, "SHV, ~10 m", (120, 520, 300))
 
 # --- a liquid bar with its two PMTs, for each liquid set-up
@@ -1063,8 +1123,8 @@ for cfg, inch in (("liq2", 2), ("liq3", 3)):
     LW, zo = G["LW"], G["span"] / (2 if cfg == "liq2" else 3)
     d = detail(cfg, f"Liquid bar with its two {inch}″ PMTs", [cfg],
                f"One acrylic bar of the liquid calorimeter ({'2' if cfg == 'liq2' else '3'} per arm) with a PMT at each end and every "
-               "connection to the rack. Each PMT has its own SHV cable and its own signal chain: BNC → LEMO adapter, 16 ns LEMO "
-               "cable, a 428F section that makes the two copies (digitizer and trigger).")
+               "connection to the rack. Each PMT has its own SHV cable and its own signal chain: a BNC T on the base splits it at "
+               "the detector, and two BNC → LEMO adapters and two 16 ns LEMO cables take the copies to the digitizer and the N1081B OR.")
     dpart(d, "bar", "Acrylic bar filled with liquid scintillator", "calo", ["bars", "liquid"],
           [box((0, 0, 0), (LD + 2 * AC, LW + 2 * AC, zo), m="acrylic"), box((0, 0, 0), (LD, LW, zo - 2 * AC - 2), m="liquid")], src="spec",
           dims=f"inside 8 × {LW / 10:.0f} × {(zo - 2 * AC) / 10:.1f} cm, 10 mm acrylic walls")
@@ -1072,7 +1132,7 @@ for cfg, inch in (("liq2", 2), ("liq3", 3)):
           pmt_solids(LW / 2 + AC, 0, 0, inch, 1) + pmt_solids(-(LW / 2 + AC), 0, 0, inch, -1), src="data",
           dims=f"Ø {2 * pm['rb']:.0f} mm, {pm['Lg'] + pm['Lb']:.0f} mm with the base")
     yend = LW / 2 + AC + pm["Lg"] + pm["Lb"]
-    hvp, sigp = rack_end(d, 700, 2, y0=0)
+    hvp, sigp = rack_end(d, 700, 2, split="det", y0=0)
     for k, sg in ((0, 1), (1, -1)):
         e_hv, e_sig = pmt_end(d, k, (0, sg * yend, 0), sg, inch=inch)
         pmt_cables(d, k, e_hv, e_sig, hvp[k], sigp[k], sg, 480)
@@ -1147,7 +1207,6 @@ dpart(d, "ch", "Micromegas chamber (CEA CAD v1.3)", "mm", ["mmA", "mmB"], copy_s
       dims="window 44 × 44 cm, support plate 47 × 47 cm, 5 cm deep")
 dpart(d, "m1", "M1 multiplexing cards (4)", "mm", ["m1_cern", "m1_ital"], copy_solids("m1"), src="cad", cad="m1")
 dpart(d, "gas", "Gas inlet and outlet fittings", "gas", ["gas_valves", "sc_cells"], copy_solids("gas_chin") + copy_solids("gas_chout"), src="guess")
-XB = R0 + 34.0
 hv_mod = box((-122 + 260, 120, 760), (245, 222, 2 * SLOT - 2), m="nimhv", f=dict(t="n1470", side="+x"))
 dpart(d, "hvmod", "HV channels: drift (negative) and resistive strips (positive)", "power", ["hv_mm"], [hv_mod], src="data",
       dims="as drawn an N1470; the plan is a 4-channel CAEN unit with both polarities (DT1471ET class) or LNL's mainframe")
@@ -1157,12 +1216,13 @@ dpart(d, "shv", "SHV cables: drift and resistive strips (~10 m, drawn short)", "
        for j, ty in enumerate((234.0, 217.0))], src="spec")
 FX0 = 300.0
 feus = [box((FX0, 0, 960 + 40 * j), (240, 280, 30), m="feu", f=dict(t="feu", side="+x", n=n)) for j, n in enumerate(("X", "Y"))]
-dpart(d, "feu", "FEUs: one per plane (X and Y)", "dream", ["feu"], feus, src="photo", dims="512 channels each, 8 MEC8 inputs")
+dpart(d, "feu", "FEUs: one per plane (X and Y)", "dream", ["feu"], feus, src="photo",
+      dims="512 channels each; 16 connectors in two columns of 8, of which one plane of a chamber uses 8")
 fc = []
 for plane, (j, starts) in enumerate(((0, [(XB, tc + o, 266.0) for tc in (90.0, -93.1) for o in (-67.5, -22.5, 22.5, 67.5)]),
                                      (1, [(XB, 266.0, zc + o) for zc in (-90.0, 93.2) for o in (-67.5, -22.5, 22.5, 67.5)]))):
     for i, a in enumerate(starts):
-        b = (FX0 + 122, 140 - 51 - 28 * i, 960 + 40 * j)
+        b = (FX0 + 122, 140 - 51 - 28 * i, 960 + 40 * j - 6)
         fc.append(wire([a, (a[0] + 40, a[1], a[2] + 20 if j == 0 else a[2]), (a[0] + 120 + 4 * i, a[1] * 0.5 + 60 * j, 650 + 10 * i),
                         (b[0] + 60, b[1], b[2]), b], 2.2, "feucable"))
 dpart(d, "feucab", "FEU ↔ M1 cables, MEC8, 1.5 m (16 per chamber)", "dream", ["feu_cab"], fc, src="spec",

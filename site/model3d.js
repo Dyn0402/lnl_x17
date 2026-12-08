@@ -65,7 +65,7 @@ const LOOK = {
   feucable: { c: "#3b6fd8", rough: 0.6 }, ethcable: { c: "#8a63d2", rough: 0.6 }, lvcable: { c: "#e8590c", rough: 0.6 },
 };
 // Gas: everything carrying fresh gas is blue, everything carrying exhaust is yellow (lines, panel tubes, pigtails).
-const LINE = { cable: "#2b2d31", gas: "#1f6fe0", gasret: "#f2c200", copper: "#c07a43", net: "#8a63d2", hose: "#9ea4ab", fibre: "#f08c00" };
+const LINE = { feu: "#3b6fd8", cable: "#2b2d31", gas: "#1f6fe0", gasret: "#f2c200", copper: "#c07a43", net: "#8a63d2", hose: "#9ea4ab", fibre: "#f08c00" };
 const matCache = new Map();
 function material(key, colOverride, sel, glow) {
   const L = LOOK[key] || { c: "#999" }, gl = glow ? Math.round(glow * 10) / 10 : 0, k = key + "|" + (colOverride || "") + "|" + (sel ? 1 : 0) + "|" + gl;
@@ -107,7 +107,7 @@ const FACE = (() => {
       for (let i = 0; i < 2; i++) R(c, 340 + i * 22, H / 2 - 5, 18, 10, "#9aa0a8", "#555"); },
     feu(c, W, H, f) { R(c, 0, 0, W, H, "#e9e2c6", "#9b947c"); T(c, "FEU", W / 2, 12, 7, "#333", "center"); T(c, f.n || "", W / 2, 21, 6, "#555", "center", "normal");
       for (let i = 0; i < 4; i++) led(c, W / 2 - 6 + i * 4, 30, i ? "#3c3" : "#fc3");
-      for (let i = 0; i < 8; i++) { R(c, W / 2 - 7, 40 + i * 28, 14, 22, "#1d1f22", "#000"); R(c, W / 2 - 4, 42 + i * 28, 8, 18, "#3a3d42"); }
+      for (let i = 0; i < 16; i++) { const x = W / 2 - 11.5 + (i % 2) * 12; R(c, x, 40 + (i >> 1) * 28, 11, 22, "#1d1f22", "#000"); R(c, x + 2, 42 + (i >> 1) * 28, 7, 18, "#3a3d42"); }   // 16 connectors, 2 columns of 8
       R(c, W / 2 - 6, H - 22, 12, 8, "#9aa0a8", "#555"); R(c, 2, H - 10, W - 4, 8, "#b23a2e"); },
     ups(c, W, H, f) { R(c, 0, 0, W, H, "#202226"); screws(c, W, H); T(c, f.n || "UPS", 22, H / 2, 12, "#eee");
       R(c, 200, H / 2 - 14, 70, 28, "#3a7bd5", "#000"); T(c, "230 V  41 %", 235, H / 2, 8, "#fff", "center"); for (let i = 0; i < 3; i++) C(c, 300 + i * 18, H / 2, 5, "#3b3e44", "#888"); },
@@ -368,6 +368,11 @@ function buildRoutes() {
       : material("cable", colorFor(r, null), isSel, glowFor(r, null));
     const mesh = new THREE.Mesh(new THREE.TubeGeometry(curve, 80, r.rad * MM, 8), m);
     mesh.userData = { gid: r.id, route: true, ghost }; mesh.castShadow = !ghost; routeG.add(mesh);
+    for (const f of r.fan || []) {        // single cables that leave the bundle at its ends (the FEU cables: plugs at the FEUs, M1 outputs at the chamber)
+      const fp = f.map(anchorPos); if (fp.some(q => !q)) continue;
+      const fm = new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(fp, false, "centripetal", 0.5), 24, (r.fan_rad || 2) * MM, 6), m);
+      fm.userData = { gid: r.id, route: true, ghost }; routeG.add(fm);
+    }
   }
 }
 const explodeOff = layer => explode * (layer || 0) * 260;

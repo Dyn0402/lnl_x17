@@ -1433,7 +1433,7 @@
   {
    "id": "fifo",
    "part": "Linear fan-in/fan-outs (428F)",
-   "qty": "5 (small plastics, 8 liquid PMTs), 6 (12 PMTs)",
+   "qty": "3",
    "grp": "Trigger & DAQ",
    "status": "borrow",
    "org": "CERN (n_TOF / pool)",
@@ -1442,7 +1442,7 @@
    "who": "Dylan / Pierfrancesco",
    "state": "to ask",
    "need": "2027-04-01",
-   "b": "If no FIFO rental: 4 × CAEN N625",
+   "b": "If no FIFO rental: 3 × CAEN N625",
    "inv": [
     {
      "id": "fifo_cern",
@@ -1461,13 +1461,13 @@
    "tasks": [
     "S3"
    ],
-   "note": "As at n_TOF: a section per wall segment sums its top and bottom ends for the trigger (5 per wall since all 20 bars are read); a section per PMT gives a copy to the digitizer and one to the trigger.",
+   "note": "As at n_TOF: a section per wall segment sums its top and bottom ends for the trigger (5 per wall since all 20 bars are read). The PMTs are split at the detector by a BNC T on the base (Dylan, 8 Dec), so they need no section; the 2 spare sections can take PMTs if the halved amplitude is a problem (the n_TOF DAQ notes put the plastics through a FIFO from 17 Jul 2026).",
    "detail": "x17_facility_search budget item 'fifo': 6 at n_TOF for 4 arms, so 3 for two (4 with the liquid cells). The N625 is €2,290 (CAEN offer 26OFC.01101). CERN pool: LeCroy 428F CEP-4546, 14.76 CHF/month, 16 in stock (epool, 25 Nov 2026).",
    "cash": 0,
-   "fallback": 11450,
+   "fallback": 6870,
    "tier": "loan",
-   "lo": 11450,
-   "hi": 11450,
+   "lo": 6870,
+   "hi": 6870,
    "basis": "item list (2026-12-08), 1 line: Linear fan-in/fan-outs. Before: CAEN offer, €2,290 each"
   },
   {
@@ -1543,11 +1543,11 @@
    "note": "n_TOF has about 60 × 16 ns, 60 × 5 ns, 20 × 2 ns and 20 × 1 ns LEMO cables and ~30 LEMO Ts, plus the small connectors and adapters (Dylan's estimate, 25 Nov). We can very likely borrow them if we return them. The Ts also do the split of the wall channels, as at n_TOF.",
    "detail": "The count agrees with the n_TOF set-up: ~120 N1081B inputs and outputs in use (n1081b_module_map.py) plus the wall, plastic and FIFO links, ~150 cables for 4 arms. Two arms need about 120: 20 wall outputs, each split by a T on its board into two 16 ns cables to the digitizer and the FIFOs (40), the FIFO sums and plastics to the trigger and digitizer (~20), ~30 between the 2 N1081Bs, the timer and DREAM, the trigger word and the clock (~10). 16 ns ≈ 3.2 m, 5 ns ≈ 1 m at ~5 ns/m.",
    "cash": 0,
-   "fallback": 8180,
+   "fallback": 7961,
    "tier": "loan",
-   "lo": 8180,
-   "hi": 8180,
-   "basis": "item list (2026-12-08), 7 lines: LEMO 00 cables, 16 ns; LEMO 00 cables, 5 ns; LEMO 00 cables, 2 ns; LEMO 00 cables, 1 ns; LEMO T connectors; LEMO 50 Ω terminators; BNC → LEMO adapters. Before: items.py splitters: LEMO 00 cable €25–49 made up; T €12–30; LEMO↔BNC adapter €15–40"
+   "lo": 7961,
+   "hi": 7961,
+   "basis": "item list (2026-12-08), 8 lines: LEMO 00 cables, 16 ns; LEMO 00 cables, 5 ns; LEMO 00 cables, 2 ns; LEMO 00 cables, 1 ns; LEMO T connectors; LEMO 50 Ω terminators; BNC → LEMO adapters; BNC T connectors on the PMT bases. Before: items.py splitters: LEMO 00 cable €25–49 made up; T €12–30; LEMO↔BNC adapter €15–40"
   },
   {
    "id": "split",
@@ -1731,12 +1731,12 @@
    ],
    "note": "The rental itself: about 285 CHF/month for the set in the CERN epool catalogue (25 Nov 2026), so ~€0.6k for the ~2 months of the LNL run (Dylan, 25 Nov 2026; moved to the June–July run on 25 Nov: shipping in mid-June to the return after the beam in July). Whether rented modules may leave CERN for LNL is still to ask the pool. This covers the feasibility study only. The physics measurement (hoped for winter 2027) will need its own plan for the hardware. The N1081B is a SPECIAL support-category item (5 in stock).",
    "detail": "About mid-June to mid-August 2027. If the pool modules are also used in the full-chain cosmic test (17 May–11 Jun), the rental grows to ~3 months; with the bench tests from February, ~6 months (the high end of the budget line).",
-   "cash": 1209,
+   "cash": 1145,
    "fallback": 0,
    "tier": "need",
    "inv": [],
-   "lo": 1209,
-   "hi": 2417,
+   "lo": 1145,
+   "hi": 2291,
    "basis": "item list (2026-12-08), 6 lines: Low-voltage supply for DREAM; CAEN N1081B programmable logic units; Dual timer; Linear fan-in/fan-outs; NIM bin with supply and fan tray, for the main rack; Self-triggered channel for the γ monitor. Before: CERN epool catalogue monthly fees (read 25 Nov 2026): 2 × N1081B 70.30 + N93B 14.96 + 4 × 428F 14.76 + NIM bin UEN01 12.18 + 300 W PS UEP22M 27.40 + fan tray 6.09 + Delta SM3545-D LV 24.88 = 285 CHF/month; × 2 months (the LNL run, Dylan 25 Nov) × 1.07 €/CHF. Low: 3 FIFOs; high: 2 bins and 4 months (also the June–July cosmic test). Whether the modules may go to LNL is still to ask"
   },
   {
@@ -2214,9 +2214,9 @@
   },
   {
    "item": "CERN pool rental fee: 5 N1081B, N93B, FIFOs, a NIM bin, LV, γ-monitor digitizer",
-   "c": 1209,
-   "lo": 1209,
-   "hi": 2417,
+   "c": 1145,
+   "lo": 1145,
+   "hi": 2291,
    "basis": "item list (2026-12-08), 6 lines: Low-voltage supply for DREAM; CAEN N1081B programmable logic units; Dual timer; Linear fan-in/fan-outs; NIM bin with supply and fan tray, for the main rack; Self-triggered channel for the γ monitor. Before: CERN epool catalogue monthly fees (read 25 Nov 2026): 2 × N1081B 70.30 + N93B 14.96 + 4 × 428F 14.76 + NIM bin UEN01 12.18 + 300 W PS UEP22M 27.40 + fan tray 6.09 + Delta SM3545-D LV 24.88 = 285 CHF/month; × 2 months (the LNL run, Dylan 25 Nov) × 1.07 €/CHF. Low: 3 FIFOs; high: 2 bins and 4 months (also the June–July cosmic test). Whether the modules may go to LNL is still to ask",
    "tier": "need"
   },
@@ -2334,10 +2334,10 @@
    "conf": "hopefully"
   },
   {
-   "item": "If no FIFO rental: 4 × CAEN N625",
-   "c": 11450,
-   "lo": 11450,
-   "hi": 11450,
+   "item": "If no FIFO rental: 3 × CAEN N625",
+   "c": 6870,
+   "lo": 6870,
+   "hi": 6870,
    "basis": "item list (2026-12-08), 1 line: Linear fan-in/fan-outs. Before: CAEN offer, €2,290 each",
    "tier": "loan",
    "conf": "hopefully"
@@ -2362,10 +2362,10 @@
   },
   {
    "item": "If no n_TOF LEMO loan: ~150 LEMO cables, 21 Ts, terminators, adapters",
-   "c": 8180,
-   "lo": 8180,
-   "hi": 8180,
-   "basis": "item list (2026-12-08), 7 lines: LEMO 00 cables, 16 ns; LEMO 00 cables, 5 ns; LEMO 00 cables, 2 ns; LEMO 00 cables, 1 ns; LEMO T connectors; LEMO 50 Ω terminators; BNC → LEMO adapters. Before: items.py splitters: LEMO 00 cable €25–49 made up; T €12–30; LEMO↔BNC adapter €15–40",
+   "c": 7961,
+   "lo": 7961,
+   "hi": 7961,
+   "basis": "item list (2026-12-08), 8 lines: LEMO 00 cables, 16 ns; LEMO 00 cables, 5 ns; LEMO 00 cables, 2 ns; LEMO 00 cables, 1 ns; LEMO T connectors; LEMO 50 Ω terminators; BNC → LEMO adapters; BNC T connectors on the PMT bases. Before: items.py splitters: LEMO 00 cable €25–49 made up; T €12–30; LEMO↔BNC adapter €15–40",
    "tier": "loan",
    "conf": "very likely"
   },
