@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-07",
+ "updated": "2026-12-08",
  "feedback_endpoint": "https://script.google.com/macros/s/AKfycby6urhEQy27p2JtRg2o4W60exJZgpk1ALF-YGcUrHJQE2rBKHbfvmI3SJwzo_kET3Gt/exec",
  "configs": [
   {
@@ -668,8 +668,8 @@
    "id": "tcm_links",
    "sec": "dream",
    "name": "TCM ↔ FEU links",
-   "spec": "type and length not written down",
-   "unit": "links",
+   "spec": "Ethernet (RJ45) patch cables, short: the FEUs and the TCM sit in one crate",
+   "unit": "cables",
    "calc": "1 per FEU × 4",
    "how": "borrow",
    "frm": "CEA Saclay, with the FEUs",
@@ -680,11 +680,11 @@
    "prio": "need",
    "pconf": "none",
    "basis": "",
-   "fb_basis": "",
+   "fb_basis": "a Cat6 patch cable, ~€5",
    "need": "2027-04-01",
    "hw": "dream",
-   "note": "Trigger and clock to each FEU.",
-   "ask": "Which cable is it, and does it come with the loan?",
+   "note": "Trigger and clock to each FEU. They are plain Ethernet cables and come with the FEUs (Dylan, 8 Dec), so they are asked for with the FEU loan.",
+   "ask": "",
    "only": "",
    "per": {
     "plast": {
@@ -693,7 +693,7 @@
      "eur": 0,
      "lo": 0,
      "hi": 0,
-     "fallback": 0
+     "fallback": 20
     },
     "liq2": {
      "qty": 4,
@@ -701,7 +701,7 @@
      "eur": 0,
      "lo": 0,
      "hi": 0,
-     "fallback": 0
+     "fallback": 20
     },
     "liq3": {
      "qty": 4,
@@ -709,7 +709,7 @@
      "eur": 0,
      "lo": 0,
      "hi": 0,
-     "fallback": 0
+     "fallback": 20
     }
    },
    "links": [],
@@ -734,8 +734,8 @@
    "fb_basis": "",
    "need": "2027-04-01",
    "hw": "dream",
-   "note": "Kept at CEA with the TCM and the network card.",
-   "ask": "Is the 'large NIM module' the FEU housing, or a NIM bin with free slots for our trigger modules?",
+   "note": "Kept at CEA with the TCM, in the DREAM rack. The rack also has its own NIM bin (item 'NIM bin of the DREAM rack').",
+   "ask": "",
    "only": "",
    "per": {
     "plast": {
@@ -821,7 +821,7 @@
    "id": "pc",
    "sec": "dream",
    "name": "DAQ PC (DREAM and run control)",
-   "spec": "CEA's MX17 PC, with the 10 GbE card (TP-Link TX401) fitted in July 2026",
+   "spec": "CEA's MX17 PC (Dell OptiPlex 7060 MT); Dylan's 10 GbE card goes in it (next line)",
    "unit": "PC",
    "calc": "",
    "how": "borrow",
@@ -837,7 +837,7 @@
    "need": "2027-04-01",
    "hw": "pc",
    "note": "Runs DREAM and the run control, as at n_TOF.",
-   "ask": "Is the TX401 card still in the PC? How is a PC registered on the LNL network?",
+   "ask": "How is a PC registered on the LNL network?",
    "only": "",
    "per": {
     "plast": {
@@ -863,6 +863,159 @@
      "lo": 0,
      "hi": 0,
      "fallback": 4000
+    }
+   },
+   "links": [],
+   "img": null
+  },
+  {
+   "id": "dream_netcard",
+   "sec": "dream",
+   "name": "DREAM network card (rack unit)",
+   "spec": "the network unit just under the FEU crate in the DREAM rack",
+   "unit": "unit",
+   "calc": "",
+   "how": "borrow",
+   "frm": "CEA Saclay, in the DREAM rack kept for MX17",
+   "org": "CEA Saclay (Stephan)",
+   "who": "Stephan",
+   "state": "agreed",
+   "conf": "kept for us",
+   "prio": "need",
+   "pconf": "none",
+   "basis": "",
+   "fb_basis": "",
+   "need": "2027-04-01",
+   "hw": "dream",
+   "note": "The FEUs and the TCM plug into it; it comes with the DREAM rack (Dylan, 8 Dec).",
+   "ask": "",
+   "only": "",
+   "per": {
+    "plast": {
+     "qty": 1,
+     "n": 1,
+     "eur": 0,
+     "lo": 0,
+     "hi": 0,
+     "fallback": 0
+    },
+    "liq2": {
+     "qty": 1,
+     "n": 1,
+     "eur": 0,
+     "lo": 0,
+     "hi": 0,
+     "fallback": 0
+    },
+    "liq3": {
+     "qty": 1,
+     "n": 1,
+     "eur": 0,
+     "lo": 0,
+     "hi": 0,
+     "fallback": 0
+    }
+   },
+   "links": [],
+   "img": null
+  },
+  {
+   "id": "dream_netcab",
+   "sec": "dream",
+   "name": "DREAM rack network cables",
+   "spec": "Ethernet patch cables inside the rack: FEU → network card, TCM → network card",
+   "unit": "cables",
+   "calc": "4 FEUs + 1 TCM, each to the network card. The 4 TCM ↔ FEU links are the item above",
+   "how": "borrow",
+   "frm": "CEA Saclay, with the DREAM rack",
+   "org": "CEA Saclay (Stephan)",
+   "who": "Stephan",
+   "state": "to ask",
+   "conf": "",
+   "prio": "need",
+   "pconf": "none",
+   "basis": "",
+   "fb_basis": "a Cat6 patch cable, ~€5",
+   "need": "2027-04-01",
+   "hw": "dream",
+   "note": "Dylan, 8 Dec: 4 cables from the FEUs to the TCM, 4 from the FEUs to the network card and 1 from the TCM to the network card, all with the DREAM rack and the FEUs.",
+   "ask": "",
+   "only": "",
+   "per": {
+    "plast": {
+     "qty": 5,
+     "n": 5,
+     "eur": 0,
+     "lo": 0,
+     "hi": 0,
+     "fallback": 25
+    },
+    "liq2": {
+     "qty": 5,
+     "n": 5,
+     "eur": 0,
+     "lo": 0,
+     "hi": 0,
+     "fallback": 25
+    },
+    "liq3": {
+     "qty": 5,
+     "n": 5,
+     "eur": 0,
+     "lo": 0,
+     "hi": 0,
+     "fallback": 25
+    }
+   },
+   "links": [],
+   "img": null
+  },
+  {
+   "id": "nic",
+   "sec": "dream",
+   "name": "10 GbE network card for the DAQ PC",
+   "spec": "TP-Link TX401, PCIe ×4, 10GBASE-T (RJ45), Aquantia AQC113",
+   "unit": "card",
+   "calc": "",
+   "how": "have",
+   "frm": "Dylan's own",
+   "org": "MX17 collaboration (in hand)",
+   "who": "Dylan",
+   "state": "in hand",
+   "conf": "",
+   "prio": "need",
+   "pconf": "none",
+   "basis": "",
+   "fb_basis": "",
+   "need": "2027-04-01",
+   "hw": "switch",
+   "note": "Dylan's own card (Dylan, 8 Dec), fitted in the DAQ PC at n_TOF on 22 July 2026 for the raw DREAM data (nTof_x17_DAQ docs/network_upgrade_10g/). Dylan brings it to LNL with his switch; a Cat6a cable joins it to the switch.",
+   "ask": "",
+   "only": "",
+   "per": {
+    "plast": {
+     "qty": 1,
+     "n": 1,
+     "eur": 0,
+     "lo": 0,
+     "hi": 0,
+     "fallback": 0
+    },
+    "liq2": {
+     "qty": 1,
+     "n": 1,
+     "eur": 0,
+     "lo": 0,
+     "hi": 0,
+     "fallback": 0
+    },
+    "liq3": {
+     "qty": 1,
+     "n": 1,
+     "eur": 0,
+     "lo": 0,
+     "hi": 0,
+     "fallback": 0
     }
    },
    "links": [],
@@ -1865,9 +2018,9 @@
    "id": "shv_mm",
    "sec": "power",
    "name": "SHV cables for the Micromegas",
-   "spec": "SHV–SHV, ~10 m (the length depends on the rack position)",
+   "spec": "SHV–SHV, ~10 m (the length depends on the rack position); the chamber end is the printed SHV box with 2 SHV sockets (CEA CAD v1.3)",
    "unit": "cables",
-   "calc": "4 channels + 2 spares",
+   "calc": "2 per chamber (drift, resistive strips; the mesh is at ground) × 2 chambers = 4, + 2 spares. Counted in the Cabling tab (high voltage)",
    "how": "borrow",
    "frm": "Pierfrancesco's own cables",
    "org": "INFN LNL (Pierfrancesco)",
@@ -1881,7 +2034,7 @@
    "need": "2027-04-01",
    "hw": "hv",
    "note": "Pierfrancesco (budget page, 21 Oct): the SHV cables used with DREAM are his.",
-   "ask": "Is the HV connector on the chambers' HV box SHV, and is its filter still fitted?",
+   "ask": "Is the HV filter in the chambers' SHV box still fitted?",
    "only": "",
    "per": {
     "plast": {
@@ -1918,7 +2071,7 @@
    "name": "SHV cables for the PMTs",
    "spec": "SHV–SHV, ~10 m",
    "unit": "cables",
-   "calc": "1 per PMT + 1 for the γ monitor + 1 spare",
+   "calc": "1 per PMT (8, 8 or 12) + 1 for the γ monitor + 1 spare. Counted in the Cabling tab (high voltage)",
    "how": "borrow",
    "frm": "LNL",
    "org": "INFN LNL (Pierfrancesco)",
@@ -1932,7 +2085,7 @@
    "need": "2027-04-01",
    "hw": "hv",
    "note": "Pierfrancesco (21 Oct): 'the other [cables] can be found'.",
-   "ask": "",
+   "ask": "Which HV connector do the PMT bases have (SHV assumed; MHV would need SHV–MHV cables)?",
    "only": "",
    "per": {
     "plast": {
@@ -2026,48 +2179,48 @@
   {
    "id": "lv_cab",
    "sec": "power",
-   "name": "DREAM power cables and fuses",
-   "spec": "supply to each FEU and to the TCM; connector and gauge not written down",
+   "name": "DREAM low-voltage cables, supply to the FEUs and the TCM",
+   "spec": "the LV leads on the DREAM rack, from the Delta supply to each FEU and to the TCM",
    "unit": "cables",
-   "calc": "4 FEUs + 1 TCM, + 1 spare",
+   "calc": "4 FEUs + 1 TCM",
    "how": "borrow",
-   "frm": "CEA, with the FEUs (or n_TOF's)",
+   "frm": "CEA, on the DREAM rack (borrowed with the FEUs)",
    "org": "CEA Saclay (Stephan)",
-   "who": "Stephan / Dylan",
-   "state": "to find",
+   "who": "Stephan",
+   "state": "to ask",
    "conf": "",
    "prio": "need",
-   "pconf": "guess",
-   "basis": "fuses and wire if they must be made",
+   "pconf": "none",
+   "basis": "",
    "fb_basis": "",
    "need": "2027-04-01",
    "hw": "lv",
-   "note": "",
-   "ask": "Who owns the n_TOF 5 V cables? Do the FEUs have their own protection?",
+   "note": "These are the LV cables of the DREAM FEUs. They are on the DREAM rack and come with the FEU loan (Dylan, 8 Dec), so nothing is made or bought.",
+   "ask": "",
    "only": "",
    "per": {
     "plast": {
-     "qty": 6,
-     "n": 6,
-     "eur": 100,
+     "qty": 5,
+     "n": 5,
+     "eur": 0,
      "lo": 0,
-     "hi": 200,
+     "hi": 0,
      "fallback": 0
     },
     "liq2": {
-     "qty": 6,
-     "n": 6,
-     "eur": 100,
+     "qty": 5,
+     "n": 5,
+     "eur": 0,
      "lo": 0,
-     "hi": 200,
+     "hi": 0,
      "fallback": 0
     },
     "liq3": {
-     "qty": 6,
-     "n": 6,
-     "eur": 100,
+     "qty": 5,
+     "n": 5,
+     "eur": 0,
      "lo": 0,
-     "hi": 200,
+     "hi": 0,
      "fallback": 0
     }
    },
@@ -5168,12 +5321,63 @@
    "img": null
   },
   {
+   "id": "nimbin_dream",
+   "sec": "trig",
+   "name": "NIM bin of the DREAM rack",
+   "spec": "12 slots, with its red supply and fan tray; in the DREAM rack under the FEU crate",
+   "unit": "bin",
+   "calc": "the 5 N1081Bs × 2 slots = 10 of its 12 slots (as at n_TOF, where it held the N1081Bs)",
+   "how": "borrow",
+   "frm": "CEA Saclay, in the DREAM rack kept for MX17",
+   "org": "CEA Saclay (Stephan)",
+   "who": "Stephan",
+   "state": "agreed",
+   "conf": "kept for us",
+   "prio": "need",
+   "pconf": "none",
+   "basis": "",
+   "fb_basis": "",
+   "need": "2027-04-01",
+   "hw": "nimbin",
+   "note": "The DREAM rack already has a NIM bin (Dylan, 8 Dec), so only one bin is rented. It travels in the van with the rack.",
+   "ask": "",
+   "only": "",
+   "per": {
+    "plast": {
+     "qty": 1,
+     "n": 1,
+     "eur": 0,
+     "lo": 0,
+     "hi": 0,
+     "fallback": 0
+    },
+    "liq2": {
+     "qty": 1,
+     "n": 1,
+     "eur": 0,
+     "lo": 0,
+     "hi": 0,
+     "fallback": 0
+    },
+    "liq3": {
+     "qty": 1,
+     "n": 1,
+     "eur": 0,
+     "lo": 0,
+     "hi": 0,
+     "fallback": 0
+    }
+   },
+   "links": [],
+   "img": null
+  },
+  {
    "id": "nimbin",
    "sec": "trig",
-   "name": "NIM bins with supply and fan tray",
+   "name": "NIM bin with supply and fan tray, for the main rack",
    "spec": "12 slots, 300 W",
-   "unit": "bins",
-   "calc": "5 N1081B × 2 slots + 1 timer + 4–5 FIFOs = 15–16 slots, more than the 12 of one bin",
+   "unit": "bin",
+   "calc": "5 N1081B × 2 slots + 1 timer + 4–5 FIFOs = 15–16 slots: the N1081Bs go in the DREAM rack's bin (previous line), the timer and the FIFOs (and the HV, if it comes as N1470 modules) in this one",
    "how": "rent",
    "frm": "CERN electronics pool: UEN01 + UEP22M + UEL02M",
    "org": "CERN electronics pool (rental)",
@@ -5186,33 +5390,33 @@
    "fb_basis": "CAEN NIM8303, €5,110 (offer 26OFC.01101)",
    "need": "2027-04-01",
    "hw": "nimbin",
-   "note": "",
-   "ask": "Is the large NIM module kept with DREAM at CEA a bin we could use as the second one? Does the 300 W supply give 7.5 A at 12 V for 5 N1081Bs?",
+   "note": "Was 2 rented bins until the DREAM rack's own bin was counted (Dylan, 8 Dec).",
+   "ask": "Does the DREAM rack's supply give 7.5 A at 12 V for 5 N1081Bs?",
    "only": "",
    "per": {
     "plast": {
-     "qty": 2,
-     "n": 2,
-     "eur": 196,
-     "lo": 196,
-     "hi": 390,
-     "fallback": 10220
+     "qty": 1,
+     "n": 1,
+     "eur": 98,
+     "lo": 98,
+     "hi": 195,
+     "fallback": 5110
     },
     "liq2": {
-     "qty": 2,
-     "n": 2,
-     "eur": 196,
-     "lo": 196,
-     "hi": 390,
-     "fallback": 10220
+     "qty": 1,
+     "n": 1,
+     "eur": 98,
+     "lo": 98,
+     "hi": 195,
+     "fallback": 5110
     },
     "liq3": {
-     "qty": 2,
-     "n": 2,
-     "eur": 196,
-     "lo": 196,
-     "hi": 390,
-     "fallback": 10220
+     "qty": 1,
+     "n": 1,
+     "eur": 98,
+     "lo": 98,
+     "hi": 195,
+     "fallback": 5110
     }
    },
    "links": [
@@ -5505,9 +5709,9 @@
    "id": "switch",
    "sec": "daq",
    "name": "Network switch",
-   "spec": "≥ 16 ports, jumbo frames; a 10 GbE uplink for raw DREAM data",
+   "spec": "the high-speed switch of n_TOF (from 22 July 2026): ≥ 16 ports, jumbo frames, a 10 GbE port for the PC",
    "unit": "switch",
-   "calc": "4 FEUs + TCM + PC + 5 N1081B + HV + logger + 2 PDUs + uplink = 16 ports",
+   "calc": "the DREAM network card + PC + 5 N1081B + HV + logger + 2 PDUs + LNL uplink = 12 ports (the FEUs and the TCM plug into the DREAM network card)",
    "how": "have",
    "frm": "Dylan's own",
    "org": "MX17 collaboration (in hand)",
@@ -5520,8 +5724,8 @@
    "fb_basis": "",
    "need": "2027-04-01",
    "hw": "switch",
-   "note": "",
-   "ask": "Is it the 10 GbE switch used at n_TOF from 22 July? Its model was never written down.",
+   "note": "Dylan's own switch, used at n_TOF; Dylan brings it to LNL (Dylan, 8 Dec).",
+   "ask": "Its model, port count and jumbo-frame setting were never written down (nTof_x17_DAQ network_upgrade_10g asks for them): note them before packing.",
    "only": "",
    "per": {
     "plast": {
@@ -5555,10 +5759,10 @@
   {
    "id": "eth",
    "sec": "daq",
-   "name": "Network cables",
-   "spec": "1 Cat6a uplink to the PC + Cat5e/6 patch cables",
+   "name": "Network cables from the DAQ PC, and spares",
+   "spec": "Cat6a: switch → DAQ PC (~10 m, 10 GbE) and DAQ PC → LNL network socket; + Cat6 patch-cable spares",
    "unit": "cables",
-   "calc": "16 ports + 4 spares; the uplink length depends on the control-room distance",
+   "calc": "2 long runs from the PC + 4 spare patch cables",
    "how": "buy",
    "frm": "to order",
    "org": "To buy",
@@ -5567,36 +5771,36 @@
    "conf": "",
    "prio": "need",
    "pconf": "guess",
-   "basis": "no quote",
+   "basis": "Cat6a 10 m ~€15–25, patch cables ~€5 (no quote)",
    "fb_basis": "",
    "need": "2027-04-01",
    "hw": "",
-   "note": "",
-   "ask": "",
+   "note": "Only the long runs from the PC and a few spares are bought (Dylan, 8 Dec). The cables inside the DREAM rack come with it (DREAM rack network cables).",
+   "ask": "Do the patch cables of the N1081Bs, the HV and the logger to the switch exist (n_TOF's), or are they to buy too?",
    "only": "",
    "per": {
     "plast": {
-     "qty": 20,
-     "n": 20,
-     "eur": 100,
-     "lo": 50,
-     "hi": 150,
+     "qty": 6,
+     "n": 6,
+     "eur": 60,
+     "lo": 40,
+     "hi": 100,
      "fallback": 0
     },
     "liq2": {
-     "qty": 20,
-     "n": 20,
-     "eur": 100,
-     "lo": 50,
-     "hi": 150,
+     "qty": 6,
+     "n": 6,
+     "eur": 60,
+     "lo": 40,
+     "hi": 100,
      "fallback": 0
     },
     "liq3": {
-     "qty": 20,
-     "n": 20,
-     "eur": 100,
-     "lo": 50,
-     "hi": 150,
+     "qty": 6,
+     "n": 6,
+     "eur": 60,
+     "lo": 40,
+     "hi": 100,
      "fallback": 0
     }
    },
@@ -6801,6 +7005,86 @@
    "note": "",
    "matched": false,
    "len": "1 ns (20 cm)"
+  },
+  {
+   "grp": "High voltage and bias",
+   "sig": "Micromegas drift",
+   "frm": "HV channel (negative)",
+   "to": "SHV box of each chamber",
+   "conn": "SHV ↔ SHV",
+   "n": {
+    "plast": 2,
+    "liq2": 2,
+    "liq3": 2
+   },
+   "kind": "shvmm",
+   "note": "The mesh is at ground: no cable.",
+   "matched": false,
+   "len": "~10 m"
+  },
+  {
+   "grp": "High voltage and bias",
+   "sig": "Micromegas resistive strips",
+   "frm": "HV channel (positive)",
+   "to": "SHV box of each chamber",
+   "conn": "SHV ↔ SHV",
+   "n": {
+    "plast": 2,
+    "liq2": 2,
+    "liq3": 2
+   },
+   "kind": "shvmm",
+   "note": "",
+   "matched": false,
+   "len": "~10 m"
+  },
+  {
+   "grp": "High voltage and bias",
+   "sig": "PMT high voltage",
+   "frm": "HV channel (negative)",
+   "to": "PMT base",
+   "conn": "SHV ↔ SHV (base connector to check)",
+   "n": {
+    "plast": 8,
+    "liq2": 8,
+    "liq3": 12
+   },
+   "kind": "shvpmt",
+   "note": "",
+   "matched": false,
+   "len": "~10 m"
+  },
+  {
+   "grp": "High voltage and bias",
+   "sig": "γ monitor high voltage",
+   "frm": "HV channel (negative)",
+   "to": "γ monitor PMT base",
+   "conn": "SHV ↔ SHV (to check)",
+   "n": {
+    "plast": 1,
+    "liq2": 1,
+    "liq3": 1
+   },
+   "kind": "shvpmt",
+   "note": "",
+   "matched": false,
+   "len": "~10 m"
+  },
+  {
+   "grp": "High voltage and bias",
+   "sig": "SiPM bias",
+   "frm": "bias supply",
+   "to": "wall summing boards",
+   "conn": "not written down",
+   "n": {
+    "plast": 2,
+    "liq2": 2,
+    "liq3": 2
+   },
+   "kind": "bias",
+   "note": "",
+   "matched": false,
+   "len": "?"
   }
  ],
  "cable_totals": {
@@ -6877,6 +7161,30 @@
     "total": 35,
     "item": "mcx",
     "src": "to buy, or with the digitizers"
+   },
+   {
+    "name": "SHV cable, ~10 m: Micromegas HV",
+    "used": 4,
+    "spare": 2,
+    "total": 6,
+    "item": "shv_mm",
+    "src": "Pierfrancesco's own cables"
+   },
+   {
+    "name": "SHV cable, ~10 m: PMT HV",
+    "used": 9,
+    "spare": 1,
+    "total": 10,
+    "item": "shv_pmt",
+    "src": "LNL"
+   },
+   {
+    "name": "SiPM bias cable",
+    "used": 2,
+    "spare": 1,
+    "total": 3,
+    "item": "wall_bias_cab",
+    "src": "INFN, with the walls"
    }
   ],
   "liq2": [
@@ -6952,6 +7260,30 @@
     "total": 35,
     "item": "mcx",
     "src": "to buy, or with the digitizers"
+   },
+   {
+    "name": "SHV cable, ~10 m: Micromegas HV",
+    "used": 4,
+    "spare": 2,
+    "total": 6,
+    "item": "shv_mm",
+    "src": "Pierfrancesco's own cables"
+   },
+   {
+    "name": "SHV cable, ~10 m: PMT HV",
+    "used": 9,
+    "spare": 1,
+    "total": 10,
+    "item": "shv_pmt",
+    "src": "LNL"
+   },
+   {
+    "name": "SiPM bias cable",
+    "used": 2,
+    "spare": 1,
+    "total": 3,
+    "item": "wall_bias_cab",
+    "src": "INFN, with the walls"
    }
   ],
   "liq3": [
@@ -7027,6 +7359,30 @@
     "total": 39,
     "item": "mcx",
     "src": "to buy, or with the digitizers"
+   },
+   {
+    "name": "SHV cable, ~10 m: Micromegas HV",
+    "used": 4,
+    "spare": 2,
+    "total": 6,
+    "item": "shv_mm",
+    "src": "Pierfrancesco's own cables"
+   },
+   {
+    "name": "SHV cable, ~10 m: PMT HV",
+    "used": 13,
+    "spare": 1,
+    "total": 14,
+    "item": "shv_pmt",
+    "src": "LNL"
+   },
+   {
+    "name": "SiPM bias cable",
+    "used": 2,
+    "spare": 1,
+    "total": 3,
+    "item": "wall_bias_cab",
+    "src": "INFN, with the walls"
    }
   ]
  },
@@ -7141,6 +7497,1294 @@
    "32 of 32"
   ]
  ],
+ "chains": [
+  {
+   "id": "mm",
+   "name": "Micromegas chamber",
+   "n": {
+    "plast": 2,
+    "liq2": 2,
+    "liq3": 2
+   },
+   "steps": [
+    {
+     "stage": "Chamber",
+     "what": "Micromegas, with its printed SHV box (2 SHV sockets)",
+     "items": [
+      "mmA",
+      "mmB"
+     ],
+     "per": 1,
+     "note": "A and B."
+    },
+    {
+     "stage": "High voltage",
+     "what": "SHV cable, drift (negative, 1.0–1.2 kV)",
+     "items": [
+      "shv_mm"
+     ],
+     "per": 1,
+     "note": "~10 m."
+    },
+    {
+     "stage": "High voltage",
+     "what": "SHV cable, resistive strips (positive, ≤ 0.8 kV)",
+     "items": [
+      "shv_mm"
+     ],
+     "per": 1,
+     "note": "~10 m."
+    },
+    {
+     "stage": "High voltage",
+     "what": "HV channels: drift and resistive strips",
+     "items": [
+      "hv_mm"
+     ],
+     "per": 2,
+     "note": ""
+    },
+    {
+     "stage": "High voltage",
+     "what": "Mesh at ground: no cable",
+     "items": [],
+     "per": 0,
+     "note": "n_TOF run config."
+    },
+    {
+     "stage": "Readout",
+     "what": "M1 multiplexing cards (A: CERN design, B: Italian)",
+     "items": [
+      "m1_cern",
+      "m1_ital"
+     ],
+     "per": 4,
+     "note": ""
+    },
+    {
+     "stage": "Readout",
+     "what": "FEU ↔ M1 cables, MEC8, 1.5 m (8 X + 8 Y)",
+     "items": [
+      "feu_cab"
+     ],
+     "per": 16,
+     "note": "The FEUs must sit within 1.5 m of the chamber."
+    },
+    {
+     "stage": "Readout",
+     "what": "FEUs (one per plane, X and Y)",
+     "items": [
+      "feu"
+     ],
+     "per": 2,
+     "note": ""
+    },
+    {
+     "stage": "Readout",
+     "what": "TCM ↔ FEU links (Ethernet)",
+     "items": [
+      "tcm_links"
+     ],
+     "per": 2,
+     "note": "Come with the FEUs."
+    },
+    {
+     "stage": "Readout",
+     "what": "Network cables, FEU to the DREAM network card",
+     "items": [
+      "dream_netcab"
+     ],
+     "per": 2,
+     "note": "Inside the DREAM rack; they come with it."
+    },
+    {
+     "stage": "Power",
+     "what": "Low-voltage cables, supply to FEU",
+     "items": [
+      "lv_cab"
+     ],
+     "per": 2,
+     "note": "On the DREAM rack, borrowed with the FEUs."
+    }
+   ]
+  },
+  {
+   "id": "wall",
+   "name": "SiPM wall",
+   "n": {
+    "plast": 2,
+    "liq2": 2,
+    "liq3": 2
+   },
+   "steps": [
+    {
+     "stage": "Wall",
+     "what": "SiPM wall: 20 bars, 16 read",
+     "items": [
+      "walls"
+     ],
+     "per": 1,
+     "note": ""
+    },
+    {
+     "stage": "Bias",
+     "what": "Bias cable, supply to the wall's boards",
+     "items": [
+      "wall_bias_cab"
+     ],
+     "per": 1,
+     "note": "Connector not written down."
+    },
+    {
+     "stage": "Signal",
+     "what": "Summing boards: 8 LEMO outputs (4 segments × top and bottom ends)",
+     "items": [
+      "wall_boards"
+     ],
+     "per": 1,
+     "note": ""
+    },
+    {
+     "stage": "Signal",
+     "what": "LEMO 00 cables, 16 ns (3.2 m), wall to the rack",
+     "items": [
+      "lemo16"
+     ],
+     "per": 8,
+     "note": "All 16 the same length."
+    },
+    {
+     "stage": "Split",
+     "what": "LEMO T connectors at the rack",
+     "items": [
+      "lemo_t"
+     ],
+     "per": 8,
+     "note": "n_TOF's Ts, as at n_TOF. Matched splitters are an upgrade."
+    },
+    {
+     "stage": "To the digitizer",
+     "what": "LEMO 00 cables, 5 ns (1 m), T to the digitizer",
+     "items": [
+      "lemo5"
+     ],
+     "per": 8,
+     "note": ""
+    },
+    {
+     "stage": "To the digitizer",
+     "what": "LEMO → MCX adapter cables",
+     "items": [
+      "mcx"
+     ],
+     "per": 8,
+     "note": "Only if the digitizer has MCX inputs."
+    },
+    {
+     "stage": "To the digitizer",
+     "what": "Digitizer channels",
+     "items": [
+      "dig"
+     ],
+     "per": 8,
+     "note": ""
+    },
+    {
+     "stage": "To the trigger",
+     "what": "LEMO 00 cables, 2 ns (40 cm), T to the 428F",
+     "items": [
+      "lemo2"
+     ],
+     "per": 8,
+     "note": "Top and bottom of a segment into one section."
+    },
+    {
+     "stage": "To the trigger",
+     "what": "428F fan-in: sums the two ends of each segment",
+     "items": [
+      "fifo"
+     ],
+     "per": 1,
+     "note": "One unit (4 sections) per wall."
+    },
+    {
+     "stage": "To the trigger",
+     "what": "LEMO 00 cables, 2 ns, segment sums to the N1081B wall OR",
+     "items": [
+      "lemo2"
+     ],
+     "per": 4,
+     "note": ""
+    }
+   ]
+  },
+  {
+   "id": "plast",
+   "name": "Small plastic with its PMT",
+   "n": {
+    "plast": 8,
+    "liq2": 0,
+    "liq3": 0
+   },
+   "steps": [
+    {
+     "stage": "Plastic",
+     "what": "Plastic, 20 × 30 × 2 cm, with its light guide",
+     "items": [
+      "plast"
+     ],
+     "per": 1,
+     "note": ""
+    },
+    {
+     "stage": "PMT",
+     "what": "2″ PMT with its base",
+     "items": [
+      "pmt2"
+     ],
+     "per": 1,
+     "note": ""
+    },
+    {
+     "stage": "High voltage",
+     "what": "SHV cable, HV supply to the base",
+     "items": [
+      "shv_pmt"
+     ],
+     "per": 1,
+     "note": "~10 m; the base's HV connector is to check (SHV assumed)."
+    },
+    {
+     "stage": "High voltage",
+     "what": "HV channel, negative, up to 2 kV",
+     "items": [
+      "hv_pmt"
+     ],
+     "per": 1,
+     "note": ""
+    },
+    {
+     "stage": "Signal",
+     "what": "BNC → LEMO adapter on the base's BNC output",
+     "items": [
+      "bnc_lemo"
+     ],
+     "per": 1,
+     "note": "Borrowed from n_TOF, as there."
+    },
+    {
+     "stage": "Signal",
+     "what": "LEMO 00 cable, 16 ns (3.2 m), base to the rack",
+     "items": [
+      "lemo16"
+     ],
+     "per": 1,
+     "note": ""
+    },
+    {
+     "stage": "Split",
+     "what": "Linear fan-in/fan-out section (428F): one input, two copies out",
+     "items": [
+      "fifo"
+     ],
+     "per": 0.25,
+     "note": "A 428F has 4 sections, one per PMT. It replaces the T split, which halved the plastic amplitude at n_TOF."
+    },
+    {
+     "stage": "Split",
+     "what": "No LEMO T: the fan-out makes the two copies",
+     "items": [],
+     "per": 0,
+     "note": "As at n_TOF from 17 Jul 2026."
+    },
+    {
+     "stage": "To the digitizer",
+     "what": "LEMO 00 cable, 5 ns (1 m), fan-out to the digitizer",
+     "items": [
+      "lemo5"
+     ],
+     "per": 1,
+     "note": ""
+    },
+    {
+     "stage": "To the digitizer",
+     "what": "LEMO → MCX adapter cable at the digitizer input",
+     "items": [
+      "mcx"
+     ],
+     "per": 1,
+     "note": "Only if the digitizer has MCX inputs (CAEN)."
+    },
+    {
+     "stage": "To the digitizer",
+     "what": "Digitizer channel",
+     "items": [
+      "dig"
+     ],
+     "per": 1,
+     "note": ""
+    },
+    {
+     "stage": "To the trigger",
+     "what": "LEMO 00 cable, 2 ns (40 cm), fan-out to the N1081B OR",
+     "items": [
+      "lemo2"
+     ],
+     "per": 1,
+     "note": "The OR of the arm's plastics or liquid ends."
+    }
+   ]
+  },
+  {
+   "id": "liq2",
+   "name": "Liquid bar with its 2 PMTs (2 bars per arm)",
+   "n": {
+    "plast": 0,
+    "liq2": 4,
+    "liq3": 0
+   },
+   "steps": [
+    {
+     "stage": "Bar",
+     "what": "Acrylic bar filled with liquid",
+     "items": [
+      "bars"
+     ],
+     "per": 1,
+     "note": ""
+    },
+    {
+     "stage": "PMT",
+     "what": "2″ PMT with its base (× 2)",
+     "items": [
+      "pmt2"
+     ],
+     "per": 2,
+     "note": ""
+    },
+    {
+     "stage": "High voltage",
+     "what": "SHV cable, HV supply to the base (× 2)",
+     "items": [
+      "shv_pmt"
+     ],
+     "per": 2,
+     "note": "~10 m; the base's HV connector is to check (SHV assumed)."
+    },
+    {
+     "stage": "High voltage",
+     "what": "HV channel, negative, up to 2 kV (× 2)",
+     "items": [
+      "hv_pmt"
+     ],
+     "per": 2,
+     "note": ""
+    },
+    {
+     "stage": "Signal",
+     "what": "BNC → LEMO adapter on the base's BNC output (× 2)",
+     "items": [
+      "bnc_lemo"
+     ],
+     "per": 2,
+     "note": "Borrowed from n_TOF, as there."
+    },
+    {
+     "stage": "Signal",
+     "what": "LEMO 00 cable, 16 ns (3.2 m), base to the rack (× 2)",
+     "items": [
+      "lemo16"
+     ],
+     "per": 2,
+     "note": ""
+    },
+    {
+     "stage": "Split",
+     "what": "Linear fan-in/fan-out section (428F): one input, two copies out (× 2)",
+     "items": [
+      "fifo"
+     ],
+     "per": 0.5,
+     "note": "A 428F has 4 sections, one per PMT. It replaces the T split, which halved the plastic amplitude at n_TOF."
+    },
+    {
+     "stage": "Split",
+     "what": "No LEMO T: the fan-out makes the two copies",
+     "items": [],
+     "per": 0,
+     "note": "As at n_TOF from 17 Jul 2026."
+    },
+    {
+     "stage": "To the digitizer",
+     "what": "LEMO 00 cable, 5 ns (1 m), fan-out to the digitizer (× 2)",
+     "items": [
+      "lemo5"
+     ],
+     "per": 2,
+     "note": ""
+    },
+    {
+     "stage": "To the digitizer",
+     "what": "LEMO → MCX adapter cable at the digitizer input (× 2)",
+     "items": [
+      "mcx"
+     ],
+     "per": 2,
+     "note": "Only if the digitizer has MCX inputs (CAEN)."
+    },
+    {
+     "stage": "To the digitizer",
+     "what": "Digitizer channel (× 2)",
+     "items": [
+      "dig"
+     ],
+     "per": 2,
+     "note": ""
+    },
+    {
+     "stage": "To the trigger",
+     "what": "LEMO 00 cable, 2 ns (40 cm), fan-out to the N1081B OR (× 2)",
+     "items": [
+      "lemo2"
+     ],
+     "per": 2,
+     "note": "The OR of the arm's plastics or liquid ends."
+    }
+   ]
+  },
+  {
+   "id": "liq3",
+   "name": "Liquid bar with its 2 PMTs (3 bars per arm)",
+   "n": {
+    "plast": 0,
+    "liq2": 0,
+    "liq3": 6
+   },
+   "steps": [
+    {
+     "stage": "Bar",
+     "what": "Acrylic bar filled with liquid",
+     "items": [
+      "bars"
+     ],
+     "per": 1,
+     "note": ""
+    },
+    {
+     "stage": "PMT",
+     "what": "3″ PMT with its base (× 2)",
+     "items": [
+      "pmt3"
+     ],
+     "per": 2,
+     "note": ""
+    },
+    {
+     "stage": "High voltage",
+     "what": "SHV cable, HV supply to the base (× 2)",
+     "items": [
+      "shv_pmt"
+     ],
+     "per": 2,
+     "note": "~10 m; the base's HV connector is to check (SHV assumed)."
+    },
+    {
+     "stage": "High voltage",
+     "what": "HV channel, negative, up to 2 kV (× 2)",
+     "items": [
+      "hv_pmt"
+     ],
+     "per": 2,
+     "note": ""
+    },
+    {
+     "stage": "Signal",
+     "what": "BNC → LEMO adapter on the base's BNC output (× 2)",
+     "items": [
+      "bnc_lemo"
+     ],
+     "per": 2,
+     "note": "Borrowed from n_TOF, as there."
+    },
+    {
+     "stage": "Signal",
+     "what": "LEMO 00 cable, 16 ns (3.2 m), base to the rack (× 2)",
+     "items": [
+      "lemo16"
+     ],
+     "per": 2,
+     "note": ""
+    },
+    {
+     "stage": "Split",
+     "what": "Linear fan-in/fan-out section (428F): one input, two copies out (× 2)",
+     "items": [
+      "fifo"
+     ],
+     "per": 0.5,
+     "note": "A 428F has 4 sections, one per PMT. It replaces the T split, which halved the plastic amplitude at n_TOF."
+    },
+    {
+     "stage": "Split",
+     "what": "No LEMO T: the fan-out makes the two copies",
+     "items": [],
+     "per": 0,
+     "note": "As at n_TOF from 17 Jul 2026."
+    },
+    {
+     "stage": "To the digitizer",
+     "what": "LEMO 00 cable, 5 ns (1 m), fan-out to the digitizer (× 2)",
+     "items": [
+      "lemo5"
+     ],
+     "per": 2,
+     "note": ""
+    },
+    {
+     "stage": "To the digitizer",
+     "what": "LEMO → MCX adapter cable at the digitizer input (× 2)",
+     "items": [
+      "mcx"
+     ],
+     "per": 2,
+     "note": "Only if the digitizer has MCX inputs (CAEN)."
+    },
+    {
+     "stage": "To the digitizer",
+     "what": "Digitizer channel (× 2)",
+     "items": [
+      "dig"
+     ],
+     "per": 2,
+     "note": ""
+    },
+    {
+     "stage": "To the trigger",
+     "what": "LEMO 00 cable, 2 ns (40 cm), fan-out to the N1081B OR (× 2)",
+     "items": [
+      "lemo2"
+     ],
+     "per": 2,
+     "note": "The OR of the arm's plastics or liquid ends."
+    }
+   ]
+  },
+  {
+   "id": "gmon",
+   "name": "γ monitor",
+   "n": {
+    "plast": 1,
+    "liq2": 1,
+    "liq3": 1
+   },
+   "steps": [
+    {
+     "stage": "Detector",
+     "what": "γ monitor: crystal on a PMT",
+     "items": [
+      "gmon"
+     ],
+     "per": 1,
+     "note": ""
+    },
+    {
+     "stage": "High voltage",
+     "what": "SHV cable to the base",
+     "items": [
+      "shv_pmt"
+     ],
+     "per": 1,
+     "note": ""
+    },
+    {
+     "stage": "High voltage",
+     "what": "HV channel",
+     "items": [
+      "hv_pmt"
+     ],
+     "per": 1,
+     "note": ""
+    },
+    {
+     "stage": "Signal",
+     "what": "BNC → LEMO adapter (base connector to check)",
+     "items": [
+      "bnc_lemo"
+     ],
+     "per": 1,
+     "note": ""
+    },
+    {
+     "stage": "Signal",
+     "what": "LEMO 00 cable, 16 ns, to the rack",
+     "items": [
+      "lemo16"
+     ],
+     "per": 1,
+     "note": ""
+    },
+    {
+     "stage": "Split",
+     "what": "LEMO T at the rack",
+     "items": [
+      "lemo_t"
+     ],
+     "per": 1,
+     "note": "Its pulse is large, so the halving of a T does no harm."
+    },
+    {
+     "stage": "To the digitizer",
+     "what": "LEMO 00 cable, 5 ns, T to the digitizer",
+     "items": [
+      "lemo5"
+     ],
+     "per": 1,
+     "note": ""
+    },
+    {
+     "stage": "To the digitizer",
+     "what": "LEMO → MCX adapter cable",
+     "items": [
+      "mcx"
+     ],
+     "per": 1,
+     "note": ""
+    },
+    {
+     "stage": "To the digitizer",
+     "what": "Digitizer channel",
+     "items": [
+      "dig"
+     ],
+     "per": 1,
+     "note": ""
+    },
+    {
+     "stage": "To the trigger",
+     "what": "LEMO 00 cable, 2 ns, T to an N1081B scaler input",
+     "items": [
+      "lemo2"
+     ],
+     "per": 1,
+     "note": "Its own threshold."
+    }
+   ]
+  }
+ ],
+ "chain_check": {
+  "plast": [
+   {
+    "items": [
+     "mmA",
+     "mmB"
+    ],
+    "need": 2,
+    "qty": 2,
+    "ok": true
+   },
+   {
+    "items": [
+     "shv_mm"
+    ],
+    "need": 4,
+    "qty": 6,
+    "ok": true
+   },
+   {
+    "items": [
+     "hv_mm"
+    ],
+    "need": 4,
+    "qty": 4,
+    "ok": true
+   },
+   {
+    "items": [
+     "m1_cern",
+     "m1_ital"
+    ],
+    "need": 8,
+    "qty": 10,
+    "ok": true
+   },
+   {
+    "items": [
+     "feu_cab"
+    ],
+    "need": 32,
+    "qty": 36,
+    "ok": true
+   },
+   {
+    "items": [
+     "feu"
+    ],
+    "need": 4,
+    "qty": 4,
+    "ok": true
+   },
+   {
+    "items": [
+     "tcm_links"
+    ],
+    "need": 4,
+    "qty": 4,
+    "ok": true
+   },
+   {
+    "items": [
+     "dream_netcab"
+    ],
+    "need": 4,
+    "qty": 5,
+    "ok": true
+   },
+   {
+    "items": [
+     "lv_cab"
+    ],
+    "need": 4,
+    "qty": 5,
+    "ok": true
+   },
+   {
+    "items": [
+     "walls"
+    ],
+    "need": 2,
+    "qty": 2,
+    "ok": true
+   },
+   {
+    "items": [
+     "wall_bias_cab"
+    ],
+    "need": 2,
+    "qty": 3,
+    "ok": true
+   },
+   {
+    "items": [
+     "wall_boards"
+    ],
+    "need": 2,
+    "qty": 2,
+    "ok": true
+   },
+   {
+    "items": [
+     "lemo16"
+    ],
+    "need": 25,
+    "qty": 33,
+    "ok": true
+   },
+   {
+    "items": [
+     "lemo_t"
+    ],
+    "need": 17,
+    "qty": 21,
+    "ok": true
+   },
+   {
+    "items": [
+     "lemo5"
+    ],
+    "need": 25,
+    "qty": 40,
+    "ok": true
+   },
+   {
+    "items": [
+     "mcx"
+    ],
+    "need": 25,
+    "qty": 35,
+    "ok": true
+   },
+   {
+    "items": [
+     "dig"
+    ],
+    "need": 25,
+    "qty": 29,
+    "ok": true
+   },
+   {
+    "items": [
+     "lemo2"
+    ],
+    "need": 33,
+    "qty": 66,
+    "ok": true
+   },
+   {
+    "items": [
+     "fifo"
+    ],
+    "need": 4,
+    "qty": 4,
+    "ok": true
+   },
+   {
+    "items": [
+     "plast"
+    ],
+    "need": 8,
+    "qty": 8,
+    "ok": true
+   },
+   {
+    "items": [
+     "pmt2"
+    ],
+    "need": 8,
+    "qty": 8,
+    "ok": true
+   },
+   {
+    "items": [
+     "shv_pmt"
+    ],
+    "need": 9,
+    "qty": 10,
+    "ok": true
+   },
+   {
+    "items": [
+     "hv_pmt"
+    ],
+    "need": 9,
+    "qty": 9,
+    "ok": true
+   },
+   {
+    "items": [
+     "bnc_lemo"
+    ],
+    "need": 9,
+    "qty": 11,
+    "ok": true
+   },
+   {
+    "items": [
+     "gmon"
+    ],
+    "need": 1,
+    "qty": 1,
+    "ok": true
+   }
+  ],
+  "liq2": [
+   {
+    "items": [
+     "mmA",
+     "mmB"
+    ],
+    "need": 2,
+    "qty": 2,
+    "ok": true
+   },
+   {
+    "items": [
+     "shv_mm"
+    ],
+    "need": 4,
+    "qty": 6,
+    "ok": true
+   },
+   {
+    "items": [
+     "hv_mm"
+    ],
+    "need": 4,
+    "qty": 4,
+    "ok": true
+   },
+   {
+    "items": [
+     "m1_cern",
+     "m1_ital"
+    ],
+    "need": 8,
+    "qty": 10,
+    "ok": true
+   },
+   {
+    "items": [
+     "feu_cab"
+    ],
+    "need": 32,
+    "qty": 36,
+    "ok": true
+   },
+   {
+    "items": [
+     "feu"
+    ],
+    "need": 4,
+    "qty": 4,
+    "ok": true
+   },
+   {
+    "items": [
+     "tcm_links"
+    ],
+    "need": 4,
+    "qty": 4,
+    "ok": true
+   },
+   {
+    "items": [
+     "dream_netcab"
+    ],
+    "need": 4,
+    "qty": 5,
+    "ok": true
+   },
+   {
+    "items": [
+     "lv_cab"
+    ],
+    "need": 4,
+    "qty": 5,
+    "ok": true
+   },
+   {
+    "items": [
+     "walls"
+    ],
+    "need": 2,
+    "qty": 2,
+    "ok": true
+   },
+   {
+    "items": [
+     "wall_bias_cab"
+    ],
+    "need": 2,
+    "qty": 3,
+    "ok": true
+   },
+   {
+    "items": [
+     "wall_boards"
+    ],
+    "need": 2,
+    "qty": 2,
+    "ok": true
+   },
+   {
+    "items": [
+     "lemo16"
+    ],
+    "need": 25,
+    "qty": 33,
+    "ok": true
+   },
+   {
+    "items": [
+     "lemo_t"
+    ],
+    "need": 17,
+    "qty": 21,
+    "ok": true
+   },
+   {
+    "items": [
+     "lemo5"
+    ],
+    "need": 25,
+    "qty": 40,
+    "ok": true
+   },
+   {
+    "items": [
+     "mcx"
+    ],
+    "need": 25,
+    "qty": 35,
+    "ok": true
+   },
+   {
+    "items": [
+     "dig"
+    ],
+    "need": 25,
+    "qty": 29,
+    "ok": true
+   },
+   {
+    "items": [
+     "lemo2"
+    ],
+    "need": 33,
+    "qty": 66,
+    "ok": true
+   },
+   {
+    "items": [
+     "fifo"
+    ],
+    "need": 4,
+    "qty": 4,
+    "ok": true
+   },
+   {
+    "items": [
+     "bars"
+    ],
+    "need": 4,
+    "qty": 4,
+    "ok": true
+   },
+   {
+    "items": [
+     "pmt2"
+    ],
+    "need": 8,
+    "qty": 8,
+    "ok": true
+   },
+   {
+    "items": [
+     "shv_pmt"
+    ],
+    "need": 9,
+    "qty": 10,
+    "ok": true
+   },
+   {
+    "items": [
+     "hv_pmt"
+    ],
+    "need": 9,
+    "qty": 9,
+    "ok": true
+   },
+   {
+    "items": [
+     "bnc_lemo"
+    ],
+    "need": 9,
+    "qty": 11,
+    "ok": true
+   },
+   {
+    "items": [
+     "gmon"
+    ],
+    "need": 1,
+    "qty": 1,
+    "ok": true
+   }
+  ],
+  "liq3": [
+   {
+    "items": [
+     "mmA",
+     "mmB"
+    ],
+    "need": 2,
+    "qty": 2,
+    "ok": true
+   },
+   {
+    "items": [
+     "shv_mm"
+    ],
+    "need": 4,
+    "qty": 6,
+    "ok": true
+   },
+   {
+    "items": [
+     "hv_mm"
+    ],
+    "need": 4,
+    "qty": 4,
+    "ok": true
+   },
+   {
+    "items": [
+     "m1_cern",
+     "m1_ital"
+    ],
+    "need": 8,
+    "qty": 10,
+    "ok": true
+   },
+   {
+    "items": [
+     "feu_cab"
+    ],
+    "need": 32,
+    "qty": 36,
+    "ok": true
+   },
+   {
+    "items": [
+     "feu"
+    ],
+    "need": 4,
+    "qty": 4,
+    "ok": true
+   },
+   {
+    "items": [
+     "tcm_links"
+    ],
+    "need": 4,
+    "qty": 4,
+    "ok": true
+   },
+   {
+    "items": [
+     "dream_netcab"
+    ],
+    "need": 4,
+    "qty": 5,
+    "ok": true
+   },
+   {
+    "items": [
+     "lv_cab"
+    ],
+    "need": 4,
+    "qty": 5,
+    "ok": true
+   },
+   {
+    "items": [
+     "walls"
+    ],
+    "need": 2,
+    "qty": 2,
+    "ok": true
+   },
+   {
+    "items": [
+     "wall_bias_cab"
+    ],
+    "need": 2,
+    "qty": 3,
+    "ok": true
+   },
+   {
+    "items": [
+     "wall_boards"
+    ],
+    "need": 2,
+    "qty": 2,
+    "ok": true
+   },
+   {
+    "items": [
+     "lemo16"
+    ],
+    "need": 29,
+    "qty": 38,
+    "ok": true
+   },
+   {
+    "items": [
+     "lemo_t"
+    ],
+    "need": 17,
+    "qty": 21,
+    "ok": true
+   },
+   {
+    "items": [
+     "lemo5"
+    ],
+    "need": 29,
+    "qty": 44,
+    "ok": true
+   },
+   {
+    "items": [
+     "mcx"
+    ],
+    "need": 29,
+    "qty": 39,
+    "ok": true
+   },
+   {
+    "items": [
+     "dig"
+    ],
+    "need": 29,
+    "qty": 32,
+    "ok": true
+   },
+   {
+    "items": [
+     "lemo2"
+    ],
+    "need": 37,
+    "qty": 71,
+    "ok": true
+   },
+   {
+    "items": [
+     "fifo"
+    ],
+    "need": 5,
+    "qty": 5,
+    "ok": true
+   },
+   {
+    "items": [
+     "bars"
+    ],
+    "need": 6,
+    "qty": 6,
+    "ok": true
+   },
+   {
+    "items": [
+     "pmt3"
+    ],
+    "need": 12,
+    "qty": 12,
+    "ok": true
+   },
+   {
+    "items": [
+     "shv_pmt"
+    ],
+    "need": 13,
+    "qty": 14,
+    "ok": true
+   },
+   {
+    "items": [
+     "hv_pmt"
+    ],
+    "need": 13,
+    "qty": 13,
+    "ok": true
+   },
+   {
+    "items": [
+     "bnc_lemo"
+    ],
+    "need": 13,
+    "qty": 16,
+    "ok": true
+   },
+   {
+    "items": [
+     "gmon"
+    ],
+    "need": 1,
+    "qty": 1,
+    "ok": true
+   }
+  ]
+ },
  "open": [
   {
    "who": "Dylan",

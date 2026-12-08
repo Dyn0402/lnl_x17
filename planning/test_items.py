@@ -43,7 +43,7 @@ LIQ_TOT = {2: round(LIQ_L[2] + 5 + LIQ_PROTO), 3: round(LIQ_L[3] + 5)}
 PLAST_ARM = 4
 NPL = 2 * PLAST_ARM                # small plastics = their PMTs
 FRAME_NOTE = "" if NF.MEASURED else " (n_TOF frame size estimated from photos)"
-UPDATED = "2026-12-07"
+UPDATED = "2026-12-08"
 CHF = 1.07
 
 # The comment backend of the general budget page (x17_facility_search/budget/feedback_apps_script.gs). This page writes
@@ -134,21 +134,33 @@ item("feu_cab", "dream", "FEU ↔ M1 signal cables", spec="MEC8 at the M1 end; 1
      ask="Cable part number, and how many spares can come?")
 item("tcm", "dream", "DREAM trigger and clock module (TCM)", qty=1, unit="module", how="borrow", org=CEA, frm="CEA Saclay, kept for MX17", who="Stephan",
      state="agreed", conf="kept for us", need="2027-04-01", hw="dream", note="Takes the trigger, gives the busy. One input port per FEU.")
-item("tcm_links", "dream", "TCM ↔ FEU links", spec="type and length not written down", qty=4, unit="links", how="borrow", org=CEA, frm="CEA Saclay, with the FEUs",
-     who="Stephan", state="to ask", need="2027-04-01", hw="dream", calc="1 per FEU × 4",
-     note="Trigger and clock to each FEU.", ask="Which cable is it, and does it come with the loan?")
+item("tcm_links", "dream", "TCM ↔ FEU links", spec="Ethernet (RJ45) patch cables, short: the FEUs and the TCM sit in one crate", qty=4, unit="cables", how="borrow", org=CEA,
+     frm="CEA Saclay, with the FEUs", who="Stephan", state="to ask", need="2027-04-01", hw="dream", calc="1 per FEU × 4", fb_each=5,
+     fb_basis="a Cat6 patch cable, ~€5",
+     note="Trigger and clock to each FEU. They are plain Ethernet cables and come with the FEUs (Dylan, 8 Dec), so they are asked for with the FEU loan.")
 item("feu_crate", "dream", "FEU housing / the large NIM module kept with DREAM", qty=1, unit="crate", how="borrow", org=CEA, frm="CEA Saclay, kept for MX17",
      who="Stephan", state="agreed", conf="kept for us", need="2027-04-01", hw="dream",
-     note="Kept at CEA with the TCM and the network card.",
-     ask="Is the 'large NIM module' the FEU housing, or a NIM bin with free slots for our trigger modules?")
+     note="Kept at CEA with the TCM, in the DREAM rack. The rack also has its own NIM bin (item 'NIM bin of the DREAM rack').")
 item("busy", "dream", "LEMO connector on the TCM busy output", spec="LEMO 00 panel socket, soldered on", qty=1, unit="connector", how="make", org=MAKE,
      frm="our own work", who="Dylan", state="to make", need="2027-04-30", hw="busy", lump=(15, 5, 40), pconf="guess", basis="one connector",
      note="The TCM has a busy signal but no connector. The busy vetoes the trigger so that DREAM and the digitizer record the same events.",
      ask="Level, polarity and delay of the busy: to measure on the bench (test T2).")
-item("pc", "dream", "DAQ PC (DREAM and run control)", spec="CEA's MX17 PC, with the 10 GbE card (TP-Link TX401) fitted in July 2026",
+item("pc", "dream", "DAQ PC (DREAM and run control)", spec="CEA's MX17 PC (Dell OptiPlex 7060 MT); Dylan's 10 GbE card goes in it (next line)",
      qty=1, unit="PC", how="borrow", org=CEA, frm="CEA Saclay, kept for MX17", who="Stephan", state="agreed", conf="agreed", need="2027-04-01", hw="pc",
      fb=4000, fb_basis="budget/items.py daqpc: €2–6k", note="Runs DREAM and the run control, as at n_TOF.",
-     ask="Is the TX401 card still in the PC? How is a PC registered on the LNL network?")
+     ask="How is a PC registered on the LNL network?")
+item("dream_netcard", "dream", "DREAM network card (rack unit)", spec="the network unit just under the FEU crate in the DREAM rack",
+     qty=1, unit="unit", how="borrow", org=CEA, frm="CEA Saclay, in the DREAM rack kept for MX17", who="Stephan", state="agreed", conf="kept for us",
+     need="2027-04-01", hw="dream", note="The FEUs and the TCM plug into it; it comes with the DREAM rack (Dylan, 8 Dec).")
+item("dream_netcab", "dream", "DREAM rack network cables", spec="Ethernet patch cables inside the rack: FEU → network card, TCM → network card",
+     qty=5, unit="cables", how="borrow", org=CEA, frm="CEA Saclay, with the DREAM rack", who="Stephan", state="to ask", need="2027-04-01", hw="dream",
+     calc="4 FEUs + 1 TCM, each to the network card. The 4 TCM ↔ FEU links are the item above", fb_each=5, fb_basis="a Cat6 patch cable, ~€5",
+     note="Dylan, 8 Dec: 4 cables from the FEUs to the TCM, 4 from the FEUs to the network card and 1 from the TCM to the network card, all with the "
+          "DREAM rack and the FEUs.")
+item("nic", "dream", "10 GbE network card for the DAQ PC", spec="TP-Link TX401, PCIe ×4, 10GBASE-T (RJ45), Aquantia AQC113",
+     qty=1, unit="card", how="have", org=MX17, frm="Dylan's own", who="Dylan", state="in hand", need="2027-04-01", hw="switch",
+     note="Dylan's own card (Dylan, 8 Dec), fitted in the DAQ PC at n_TOF on 22 July 2026 for the raw DREAM data "
+          "(nTof_x17_DAQ docs/network_upgrade_10g/). Dylan brings it to LNL with his switch; a Cat6a cable joins it to the switch.")
 item("daq_desk", "dream", "Desk, monitors, keyboard and chair for the DAQ PC", spec="a table ~1.6 × 0.8 m, two monitors, keyboard and mouse, a chair; a few metres from the racks",
      qty=1, unit="desk", how="borrow", org=LNL, frm="LNL", who="Pierfrancesco", state="to ask", need="2027-06-01", hw="", fb=500,
      fb_basis="two 24″ monitors ~€150 each + keyboard and mouse ~€50 + a folding table ~€150 (guess)",
@@ -251,21 +263,24 @@ item("hv_pmt", "power", "HV channels for the PMTs", spec="negative, up to 2 kV, 
      who="Pierfrancesco", state="to ask", need="2027-04-01", hw="hv", calc=f"1 per PMT ({NPL}, 8 or 12) + 1 for the γ monitor",
      fb={P: 4780 * -(-(NPL + 1) // 4), L2: 14340, L3: 19120}, fb_basis=f"CAEN N1470 (4 channels) €4,780 each, offer 26OFC.01101: {-(-(NPL + 1) // 4)}, 3 or 4 units. Renting them from the CERN pool costs 43 CHF/month each",
      note="Two channels are needed by mid-February for the prototype bar.", ask="Does the PMT lender also lend the HV? How many free negative channels does LNL have?")
-item("shv_mm", "power", "SHV cables for the Micromegas", spec="SHV–SHV, ~10 m (the length depends on the rack position)", qty=6, unit="cables", how="borrow", org=LNL,
-     frm="Pierfrancesco's own cables", who="Pierfrancesco", state="to ask", conf="likely", need="2027-04-01", hw="hv", calc="4 channels + 2 spares",
+item("shv_mm", "power", "SHV cables for the Micromegas", spec="SHV–SHV, ~10 m (the length depends on the rack position); the chamber end is the printed SHV box with 2 SHV sockets (CEA CAD v1.3)",
+     qty=6, unit="cables", how="borrow", org=LNL, frm="Pierfrancesco's own cables", who="Pierfrancesco", state="to ask", conf="likely", need="2027-04-01", hw="hv",
+     calc="2 per chamber (drift, resistive strips; the mesh is at ground) × 2 chambers = 4, + 2 spares. Counted in the Cabling tab (high voltage)",
      fb_each=64, fb_basis="SHV–SHV RG58 10 m, €64 (DigiKey, budget/quotes/catalog_2026-10-30.md)",
-     note="Pierfrancesco (budget page, 21 Oct): the SHV cables used with DREAM are his.", ask="Is the HV connector on the chambers' HV box SHV, and is its filter still fitted?")
+     note="Pierfrancesco (budget page, 21 Oct): the SHV cables used with DREAM are his.", ask="Is the HV filter in the chambers' SHV box still fitted?")
 item("shv_pmt", "power", "SHV cables for the PMTs", spec="SHV–SHV, ~10 m", qty={P: NPL + 2, L2: 10, L3: 14}, unit="cables", how="borrow", org=LNL, frm="LNL", who="Pierfrancesco",
-     state="to ask", conf="likely", need="2027-04-01", hw="hv", calc="1 per PMT + 1 for the γ monitor + 1 spare", fb_each=64,
-     fb_basis="SHV–SHV RG58 10 m, €64 (catalogue)", note="Pierfrancesco (21 Oct): 'the other [cables] can be found'.")
+     state="to ask", conf="likely", need="2027-04-01", hw="hv", calc=f"1 per PMT ({NPL}, 8 or 12) + 1 for the γ monitor + 1 spare. Counted in the Cabling tab (high voltage)", fb_each=64,
+     fb_basis="SHV–SHV RG58 10 m, €64 (catalogue)", note="Pierfrancesco (21 Oct): 'the other [cables] can be found'.",
+     ask="Which HV connector do the PMT bases have (SHV assumed; MHV would need SHV–MHV cables)?")
 item("lv", "power", "Low-voltage supply for DREAM", spec="Delta Elektronika SM3545-D, 0–35 V / 45 A, run at 5.4 V", qty=1, unit="supply", how="rent", org=POOL,
      frm="CERN electronics pool, CEP-0127", who="Dylan", state="to ask", conf="hopefully", need="2027-04-01", hw="lv", cash_hw="cernrent",
      lump=(53, 53, 107), pconf="rental", basis="24.88 CHF/month × 2 months (4 months at the high end)", calc="4 FEUs × ~5 A + TCM ~5 A ≈ 25 A",
      fb=1850, fb_basis="TDK-Lambda GEN6-100/LN, €1,850 (Datatec, 30 Oct 2026)", note="The same supply as at n_TOF, to keep the noise conditions we know.",
      ask="May a rented supply leave CERN for LNL?")
-item("lv_cab", "power", "DREAM power cables and fuses", spec="supply to each FEU and to the TCM; connector and gauge not written down", qty=6, unit="cables", how="borrow", org=CEA,
-     frm="CEA, with the FEUs (or n_TOF's)", who="Stephan / Dylan", state="to find", need="2027-04-01", hw="lv", calc="4 FEUs + 1 TCM, + 1 spare",
-     lump=(100, 0, 200), pconf="guess", basis="fuses and wire if they must be made", ask="Who owns the n_TOF 5 V cables? Do the FEUs have their own protection?")
+item("lv_cab", "power", "DREAM low-voltage cables, supply to the FEUs and the TCM", spec="the LV leads on the DREAM rack, from the Delta supply to each FEU and to the TCM",
+     qty=5, unit="cables", how="borrow", org=CEA, frm="CEA, on the DREAM rack (borrowed with the FEUs)", who="Stephan", state="to ask", need="2027-04-01", hw="lv",
+     calc="4 FEUs + 1 TCM",
+     note="These are the LV cables of the DREAM FEUs. They are on the DREAM rack and come with the FEU loan (Dylan, 8 Dec), so nothing is made or bought.")
 item("mains", "power", "Mains distribution", spec="power strips and plug adapters for Italian sockets", qty=1, unit="set", how="buy", org=BUY, frm="to order", who="Dylan",
      state="to order", need="2027-06-01", hw="", lump=(100, 50, 200), pconf="guess", basis="no quote",
      calc="NIM bin, LV supply, HV, digitizers, PC, switch, logger: about 10 outlets", ask="Which sockets and how many circuits are there at the line end?")
@@ -561,11 +576,17 @@ item("fifo", "trig", "Linear fan-in/fan-outs", spec="LeCroy 428F (4 sections) or
      each=rent(14.76), pconf="rental", basis="14.76 CHF/month each", fb_each=2290, fb_basis="CAEN N625, €2,290 each (offer 26OFC.01101)",
      calc="1 per wall (sums the top and bottom end of each of the 4 segments) × 2, + 1 per 4 PMTs (a copy to the digitizer and one to the trigger): 2 or 3",
      note="The PMTs go through a FIFO because a T split halved the plastic amplitude at n_TOF.")
-item("nimbin", "trig", "NIM bins with supply and fan tray", spec="12 slots, 300 W", qty=2, unit="bins", how="rent", org=POOL, frm="CERN electronics pool: UEN01 + UEP22M + UEL02M",
+item("nimbin_dream", "trig", "NIM bin of the DREAM rack", spec="12 slots, with its red supply and fan tray; in the DREAM rack under the FEU crate",
+     qty=1, unit="bin", how="borrow", org=CEA, frm="CEA Saclay, in the DREAM rack kept for MX17", who="Stephan", state="agreed", conf="kept for us",
+     need="2027-04-01", hw="nimbin", calc="the 5 N1081Bs × 2 slots = 10 of its 12 slots (as at n_TOF, where it held the N1081Bs)",
+     note="The DREAM rack already has a NIM bin (Dylan, 8 Dec), so only one bin is rented. It travels in the van with the rack.")
+item("nimbin", "trig", "NIM bin with supply and fan tray, for the main rack", spec="12 slots, 300 W", qty=1, unit="bin", how="rent", org=POOL, frm="CERN electronics pool: UEN01 + UEP22M + UEL02M",
      who="Dylan", state="to ask", conf="hopefully", need="2027-04-01", hw="nimbin", cash_hw="cernrent", each=rent(12.18 + 27.40 + 6.09), pconf="rental",
      basis="12.18 + 27.40 + 6.09 CHF/month each", fb_each=5110, fb_basis="CAEN NIM8303, €5,110 (offer 26OFC.01101)",
-     calc="5 N1081B × 2 slots + 1 timer + 4–5 FIFOs = 15–16 slots, more than the 12 of one bin",
-     ask="Is the large NIM module kept with DREAM at CEA a bin we could use as the second one? Does the 300 W supply give 7.5 A at 12 V for 5 N1081Bs?")
+     calc="5 N1081B × 2 slots + 1 timer + 4–5 FIFOs = 15–16 slots: the N1081Bs go in the DREAM rack's bin (previous line), the timer and the FIFOs "
+          "(and the HV, if it comes as N1470 modules) in this one",
+     note="Was 2 rented bins until the DREAM rack's own bin was counted (Dylan, 8 Dec).",
+     ask="Does the DREAM rack's supply give 7.5 A at 12 V for 5 N1081Bs?")
 item("rack", "trig", "Rack or table next to the stand", spec="for 2 NIM bins, the digitizers, HV and LV; within ~3 m of the detectors", qty=1, unit="rack", how="borrow", org=LNL,
      frm="LNL", who="Pierfrancesco", state="to ask", need="2027-06-14", hw="",
      note="With the rack within ~3 m, n_TOF's 16 ns cables reach the detectors and only network cables go to the control room.",
@@ -591,11 +612,16 @@ item("gmon_daq", "daq", "Self-triggered channel for the γ monitor", spec="CAEN 
      note="The monitor counts ~7 γ per second at 1.10 MeV. A channel of the digitizer that is read only on a pair trigger records almost none of them, "
           "so the monitor needs its own trigger. One N1081B scaler input is already reserved for it.",
      ask="Is the γ count from a scaler enough, or do we want the spectrum (478 keV line, 17.6 against 18.15 MeV)?")
-item("switch", "daq", "Network switch", spec="≥ 16 ports, jumbo frames; a 10 GbE uplink for raw DREAM data", qty=1, unit="switch", how="have", org=MX17, frm="Dylan's own", who="Dylan",
-     state="in hand", need="2027-04-01", hw="switch", calc="4 FEUs + TCM + PC + 5 N1081B + HV + logger + 2 PDUs + uplink = 16 ports",
-     ask="Is it the 10 GbE switch used at n_TOF from 22 July? Its model was never written down.")
-item("eth", "daq", "Network cables", spec="1 Cat6a uplink to the PC + Cat5e/6 patch cables", qty=20, unit="cables", how="buy", org=BUY, frm="to order", who="Dylan", state="to order",
-     need="2027-04-01", hw="", lump=(100, 50, 150), pconf="guess", basis="no quote", calc="16 ports + 4 spares; the uplink length depends on the control-room distance")
+item("switch", "daq", "Network switch", spec="the high-speed switch of n_TOF (from 22 July 2026): ≥ 16 ports, jumbo frames, a 10 GbE port for the PC", qty=1, unit="switch",
+     how="have", org=MX17, frm="Dylan's own", who="Dylan", state="in hand", need="2027-04-01", hw="switch",
+     calc="the DREAM network card + PC + 5 N1081B + HV + logger + 2 PDUs + LNL uplink = 12 ports (the FEUs and the TCM plug into the DREAM network card)",
+     note="Dylan's own switch, used at n_TOF; Dylan brings it to LNL (Dylan, 8 Dec).",
+     ask="Its model, port count and jumbo-frame setting were never written down (nTof_x17_DAQ network_upgrade_10g asks for them): note them before packing.")
+item("eth", "daq", "Network cables from the DAQ PC, and spares", spec="Cat6a: switch → DAQ PC (~10 m, 10 GbE) and DAQ PC → LNL network socket; + Cat6 patch-cable spares",
+     qty=6, unit="cables", how="buy", org=BUY, frm="to order", who="Dylan", state="to order", need="2027-04-01", hw="", lump=(60, 40, 100), pconf="guess",
+     basis="Cat6a 10 m ~€15–25, patch cables ~€5 (no quote)", calc="2 long runs from the PC + 4 spare patch cables",
+     note="Only the long runs from the PC and a few spares are bought (Dylan, 8 Dec). The cables inside the DREAM rack come with it (DREAM rack network cables).",
+     ask="Do the patch cables of the N1081Bs, the HV and the logger to the switch exist (n_TOF's), or are they to buy too?")
 item("pdu", "daq", "Switched power distribution units", spec="NETIO PowerPDU 4KS class, switched over the network", qty=2, unit="units", how="buy", org=BUY, frm="to order", who="Dylan",
      state="to order", prio="upgrade", need="2027-04-30", hw="pdu", each=(290, 290, 400), pconf="catalogue", basis="x17_facility_search daq_trigger/PLAN.md §7.2",
      calc="1 per NIM bin, also switching the DREAM supply", note="The N1081B servers hang after a bad disconnect. At n_TOF somebody had to go and power-cycle them.")
@@ -655,7 +681,19 @@ cable(G5, "DREAM busy", "TCM busy output (LEMO to fit)", "busy OR", 1, "det")
 cable(G5, "hold gate", "N93B output", "busy OR", 1, "2ns")
 cable(G5, "digitizer busy", "digitizer busy output", "busy OR", 1, "5ns", note="Optional: DREAM's busy is the longer one.")
 cable(G5, "busy → veto", "busy OR", "master OR, veto input", 1, "1ns")
+# High voltage (Dylan, 8 Dec: 2 HV cables per Micromegas and 1 per PMT). Not LEMO: they are counted apart from the LEMO totals.
+G6 = "High voltage and bias"
+cable(G6, "Micromegas drift", "HV channel (negative)", "SHV box of each chamber", 2, "shvmm", conn="SHV ↔ SHV", note="The mesh is at ground: no cable.")
+cable(G6, "Micromegas resistive strips", "HV channel (positive)", "SHV box of each chamber", 2, "shvmm", conn="SHV ↔ SHV")
+cable(G6, "PMT high voltage", "HV channel (negative)", "PMT base", PM, "shvpmt", conn="SHV ↔ SHV (base connector to check)")
+cable(G6, "γ monitor high voltage", "HV channel (negative)", "γ monitor PMT base", 1, "shvpmt", conn="SHV ↔ SHV (to check)")
+cable(G6, "SiPM bias", "bias supply", "wall summing boards", 2, "bias", conn="not written down")
 
+HV_KINDS = [
+    dict(id="shvmm", name="SHV cable, ~10 m: Micromegas HV", item="shv_mm"),
+    dict(id="shvpmt", name="SHV cable, ~10 m: PMT HV", item="shv_pmt"),
+    dict(id="bias", name="SiPM bias cable", item="wall_bias_cab"),
+]
 NTOF_STOCK = {"det": 60, "5ns": 60, "2ns": 20, "1ns": 20}     # Dylan's estimate of 25 Nov (inventory lemo_ntof), not a count
 SPLITS = {c: 17 for c in K.CONFIG_IDS}                         # 16 wall ends + the γ monitor
 TERMS = {P: 12, L2: 14, L3: 16}                                # estimate: unused fan-out outputs
@@ -750,7 +788,111 @@ OPEN = [
 ]
 
 # ==============================================================================================
-LEN = {"det": "16 ns (3.2 m)", "5ns": "5 ns (1 m)", "2ns": "2 ns (40 cm)", "1ns": "1 ns (20 cm)"}
+# What one detector needs, from the detector to the rack: the "Detector detail" views of the 3D tab draw these, and
+# chain_check() adds them up over the set-up and checks that the item list collects at least that many (Dylan, 8 Dec:
+# "show all these and make sure we're accounting"). A step is (stage, what, item ids, count per detector, note); a step
+# with no item is a fact to show (nothing to collect). The PMT signal: the base has a BNC output (as at n_TOF, to check);
+# a BNC -> LEMO adapter (n_TOF's) takes it onto a 16 ns LEMO 00 cable to the rack, where a linear fan-in/fan-out (428F)
+# makes the two copies, one for the digitizer and one for the trigger logic. At n_TOF the plastics were first split with a
+# BNC-T, which halved their amplitude; on 17 Jul 2026 a linear FIFO replaced the T (x17_facility_search daq_trigger/PLAN.md,
+# lesson 5). So the PMTs need no LEMO T; the Ts are for the 16 wall ends and the γ monitor.
+def ITEM_QTY(i, c):
+    p = next(x for x in K.ITEMS if x["id"] == i)["per"][c]
+    return p["n"] if p else 0
+
+
+def _pmt_steps(k, what):
+    """The steps of k PMTs (one per plastic, two per liquid bar)."""
+    x = f" (× {k})" if k > 1 else ""
+    return [
+        ("PMT", f"{what}{x}", ["pmt2"] if what.startswith("2") else ["pmt3"], k, ""),
+        ("High voltage", f"SHV cable, HV supply to the base{x}", ["shv_pmt"], k, "~10 m; the base's HV connector is to check (SHV assumed)."),
+        ("High voltage", f"HV channel, negative, up to 2 kV{x}", ["hv_pmt"], k, ""),
+        ("Signal", f"BNC → LEMO adapter on the base's BNC output{x}", ["bnc_lemo"], k, "Borrowed from n_TOF, as there."),
+        ("Signal", f"LEMO 00 cable, 16 ns (3.2 m), base to the rack{x}", ["lemo16"], k, ""),
+        ("Split", f"Linear fan-in/fan-out section (428F): one input, two copies out{x}", ["fifo"], k / 4,
+         "A 428F has 4 sections, one per PMT. It replaces the T split, which halved the plastic amplitude at n_TOF."),
+        ("Split", "No LEMO T: the fan-out makes the two copies", [], 0, "As at n_TOF from 17 Jul 2026."),
+        ("To the digitizer", f"LEMO 00 cable, 5 ns (1 m), fan-out to the digitizer{x}", ["lemo5"], k, ""),
+        ("To the digitizer", f"LEMO → MCX adapter cable at the digitizer input{x}", ["mcx"], k, "Only if the digitizer has MCX inputs (CAEN)."),
+        ("To the digitizer", f"Digitizer channel{x}", ["dig"], k, ""),
+        ("To the trigger", f"LEMO 00 cable, 2 ns (40 cm), fan-out to the N1081B OR{x}", ["lemo2"], k, "The OR of the arm's plastics or liquid ends."),
+    ]
+
+
+CHAINS = [
+    dict(id="mm", name="Micromegas chamber", n={c: 2 for c in K.CONFIG_IDS}, steps=[
+        ("Chamber", "Micromegas, with its printed SHV box (2 SHV sockets)", ["mmA", "mmB"], 1, "A and B."),
+        ("High voltage", "SHV cable, drift (negative, 1.0–1.2 kV)", ["shv_mm"], 1, "~10 m."),
+        ("High voltage", "SHV cable, resistive strips (positive, ≤ 0.8 kV)", ["shv_mm"], 1, "~10 m."),
+        ("High voltage", "HV channels: drift and resistive strips", ["hv_mm"], 2, ""),
+        ("High voltage", "Mesh at ground: no cable", [], 0, "n_TOF run config."),
+        ("Readout", "M1 multiplexing cards (A: CERN design, B: Italian)", ["m1_cern", "m1_ital"], 4, ""),
+        ("Readout", "FEU ↔ M1 cables, MEC8, 1.5 m (8 X + 8 Y)", ["feu_cab"], 16, "The FEUs must sit within 1.5 m of the chamber."),
+        ("Readout", "FEUs (one per plane, X and Y)", ["feu"], 2, ""),
+        ("Readout", "TCM ↔ FEU links (Ethernet)", ["tcm_links"], 2, "Come with the FEUs."),
+        ("Readout", "Network cables, FEU to the DREAM network card", ["dream_netcab"], 2, "Inside the DREAM rack; they come with it."),
+        ("Power", "Low-voltage cables, supply to FEU", ["lv_cab"], 2, "On the DREAM rack, borrowed with the FEUs."),
+    ]),
+    dict(id="wall", name="SiPM wall", n={c: 2 for c in K.CONFIG_IDS}, steps=[
+        ("Wall", "SiPM wall: 20 bars, 16 read", ["walls"], 1, ""),
+        ("Bias", "Bias cable, supply to the wall's boards", ["wall_bias_cab"], 1, "Connector not written down."),
+        ("Signal", "Summing boards: 8 LEMO outputs (4 segments × top and bottom ends)", ["wall_boards"], 1, ""),
+        ("Signal", "LEMO 00 cables, 16 ns (3.2 m), wall to the rack", ["lemo16"], 8, "All 16 the same length."),
+        ("Split", "LEMO T connectors at the rack", ["lemo_t"], 8, "n_TOF's Ts, as at n_TOF. Matched splitters are an upgrade."),
+        ("To the digitizer", "LEMO 00 cables, 5 ns (1 m), T to the digitizer", ["lemo5"], 8, ""),
+        ("To the digitizer", "LEMO → MCX adapter cables", ["mcx"], 8, "Only if the digitizer has MCX inputs."),
+        ("To the digitizer", "Digitizer channels", ["dig"], 8, ""),
+        ("To the trigger", "LEMO 00 cables, 2 ns (40 cm), T to the 428F", ["lemo2"], 8, "Top and bottom of a segment into one section."),
+        ("To the trigger", "428F fan-in: sums the two ends of each segment", ["fifo"], 1, "One unit (4 sections) per wall."),
+        ("To the trigger", "LEMO 00 cables, 2 ns, segment sums to the N1081B wall OR", ["lemo2"], 4, ""),
+    ]),
+    dict(id="plast", name="Small plastic with its PMT", n={P: NPL}, steps=[("Plastic", "Plastic, 20 × 30 × 2 cm, with its light guide", ["plast"], 1, "")]
+         + _pmt_steps(1, "2″ PMT with its base")),
+    dict(id="liq2", name="Liquid bar with its 2 PMTs (2 bars per arm)", n={L2: 4}, steps=[("Bar", "Acrylic bar filled with liquid", ["bars"], 1, "")]
+         + _pmt_steps(2, "2″ PMT with its base")),
+    dict(id="liq3", name="Liquid bar with its 2 PMTs (3 bars per arm)", n={L3: 6}, steps=[("Bar", "Acrylic bar filled with liquid", ["bars"], 1, "")]
+         + _pmt_steps(2, "3″ PMT with its base")),
+    dict(id="gmon", name="γ monitor", n={c: 1 for c in K.CONFIG_IDS}, steps=[
+        ("Detector", "γ monitor: crystal on a PMT", ["gmon"], 1, ""),
+        ("High voltage", "SHV cable to the base", ["shv_pmt"], 1, ""),
+        ("High voltage", "HV channel", ["hv_pmt"], 1, ""),
+        ("Signal", "BNC → LEMO adapter (base connector to check)", ["bnc_lemo"], 1, ""),
+        ("Signal", "LEMO 00 cable, 16 ns, to the rack", ["lemo16"], 1, ""),
+        ("Split", "LEMO T at the rack", ["lemo_t"], 1, "Its pulse is large, so the halving of a T does no harm."),
+        ("To the digitizer", "LEMO 00 cable, 5 ns, T to the digitizer", ["lemo5"], 1, ""),
+        ("To the digitizer", "LEMO → MCX adapter cable", ["mcx"], 1, ""),
+        ("To the digitizer", "Digitizer channel", ["dig"], 1, ""),
+        ("To the trigger", "LEMO 00 cable, 2 ns, T to an N1081B scaler input", ["lemo2"], 1, "Its own threshold."),
+    ]),
+]
+for ch in CHAINS:
+    ch["n"] = {c: ch["n"].get(c, 0) for c in K.CONFIG_IDS}
+
+
+def chain_check() -> dict:
+    """For each set-up and item: what the detector chains need (count per detector × detectors) against the list's count."""
+    import math
+    out = {}
+    for c in K.CONFIG_IDS:
+        need = {}
+        for ch in CHAINS:
+            for st, what, its, k, _ in ch["steps"]:
+                if its and ch["n"][c]:
+                    key = "+".join(its)
+                    need[key] = need.get(key, 0) + k * ch["n"][c]
+        rows = []
+        for key, n in need.items():
+            q = sum(ITEM_QTY(i, c) for i in key.split("+"))
+            n = math.ceil(n - 1e-9)
+            rows.append(dict(items=key.split("+"), need=n, qty=q, ok=q >= n))
+        bad = [r for r in rows if not r["ok"]]
+        assert not bad, (c, bad)
+        out[c] = rows
+    return out
+
+
+LEN = {"det": "16 ns (3.2 m)", "5ns": "5 ns (1 m)", "2ns": "2 ns (40 cm)", "1ns": "1 ns (20 cm)", "shvmm": "~10 m", "shvpmt": "~10 m", "bias": "?"}
 
 
 def cable_totals() -> dict:
@@ -768,6 +910,10 @@ def cable_totals() -> dict:
         for name, d, it, src in [("LEMO T connectors", SPLITS, "lemo_t", "n_TOF has about 30"), ("LEMO 50 Ω terminators", TERMS, "term", "n_TOF, count not known"),
                                  ("BNC → LEMO adapters", BNC, "bnc_lemo", "n_TOF, count not known"), ("LEMO → MCX adapter cables", MCX, "mcx", "to buy, or with the digitizers")]:
             rows.append(dict(name=name, used=d[c], spare=with_spares(d[c]) - d[c], total=with_spares(d[c]), item=it, src=src))
+        for k in HV_KINDS:      # the HV items keep their own spares: the total is the item's count
+            n, q = cable_count(k["id"])[c], ITEM_QTY(k["item"], c)
+            assert q >= n, (k["id"], c, n, q)
+            rows.append(dict(name=k["name"], used=n, spare=q - n, total=q, item=k["item"], src=next(i["frm"] for i in K.ITEMS if i["id"] == k["item"])))
         out[c] = rows
     return out
 
@@ -854,15 +1000,17 @@ def data() -> dict:
         assert set(v) <= {"links", "img"}, k
         assert all(u.startswith("https://") for _, u in v.get("links", [])), k
         assert "img" not in v or (HERE.parent / "site" / "img" / "items" / v["img"][0]).exists(), k
-    kinds = {k["id"] for k in CABLE_KINDS}
+    kinds = {k["id"] for k in CABLE_KINDS + HV_KINDS}
     assert all(c["kind"] in kinds for c in K.CABLES)
-    assert all(k["item"] in ids for k in CABLE_KINDS)
+    assert all(k["item"] in ids for k in CABLE_KINDS + HV_KINDS)
     return dict(
         updated=UPDATED, feedback_endpoint=FEEDBACK_ENDPOINT, configs=CONFIGS, default_config=PAGE_CONFIG, sections=SECTIONS, orgs=ORGS,
         items=[dict({k: v for k, v in it.items() if k != "cash_hw"}, links=[dict(t=t, u=u) for t, u in SHOP.get(it["id"], {}).get("links", [])],
                     img=(dict(f=SHOP[it["id"]]["img"][0], t=SHOP[it["id"]]["img"][1], u=SHOP[it["id"]]["img"][2]) if "img" in SHOP.get(it["id"], {}) else None))
                for it in K.ITEMS],
         cables=[dict(c, len=LEN[c["kind"]]) for c in K.CABLES], cable_totals=cable_totals(), logic=LOGIC, digmap=DIGMAP,
+        chains=[dict(id=ch["id"], name=ch["name"], n=ch["n"], steps=[dict(stage=a, what=b, items=i, per=k, note=nt) for a, b, i, k, nt in ch["steps"]])
+                for ch in CHAINS], chain_check=chain_check(),
         open=[dict(who=w, q=q) for w, q in OPEN],
         # The DREAM loan from CEA: no cash if all goes well, but the value we answer for if it breaks or is lost. Assumed the same
         # as at n_TOF (x17_facility_search budget/items.py `dream`: liability €72k for the full 8-FEU system; Dylan, 7 Dec).

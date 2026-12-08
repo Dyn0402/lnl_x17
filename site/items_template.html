@@ -291,6 +291,11 @@ mark { background: var(--warn-wash); color: inherit; border-radius: 3px; }
 .m3labels { position: absolute; inset: 0; pointer-events: none; z-index: 1; }
 .lbl3 { font-size: 12px; font-weight: 600; color: var(--ink); background: color-mix(in srgb, var(--surface) 80%, transparent); border: 1px solid var(--grid); border-radius: 6px; padding: 0 6px; white-space: nowrap; }
 .lbl3.arm { font-size: 13px; color: var(--accent); }
+.lbl3.det { font-size: 11px; font-weight: 500; color: var(--ink-2, var(--ink)); }
+.m3chain { width: 100%; font-size: 12.5px; border-collapse: collapse; }
+.m3chain td, .m3chain th { padding: 4px 4px; border-bottom: 1px solid var(--grid); vertical-align: top; }
+.m3chain th { font-size: 11px; color: var(--muted); font-weight: 600; text-align: left; }
+.m3chain .num { text-align: right; white-space: nowrap; }
 #m3load { position: absolute; inset: 0; display: grid; place-items: center; color: var(--muted); font-size: 14px; }
 #m3top { display: flex; flex-wrap: wrap; gap: 8px 10px; align-items: center; margin: 0 0 10px; }
 #m3top label { display: inline-flex; align-items: center; gap: 5px; }
@@ -454,7 +459,7 @@ const PCONF = { quote: "quoted", catalogue: "catalogue price", rental: "rental f
 const qs = new URLSearchParams(location.search);
 let cfg = DATA.configs.some(c => c.id === qs.get("cfg")) ? qs.get("cfg") : store.get("cfg2", DATA.default_config);
 if (!DATA.configs.some(c => c.id === cfg)) cfg = DATA.default_config;
-let fHow = new Set(), fOpen = false, fUp = true, q = "", openItem = null;
+let fHow = new Set(), fOpen = false, fUp = false, q = "", openItem = null;   // fUp: show the optional upgrades and spares (hidden by default, Dylan 8 Dec)
 let collapsed = new Set(store.get("collapsed", []));
 let tab = "overview";
 let secView = store.get("secview2", "cards"), secSort = store.get("secsort", "order");
@@ -1038,7 +1043,7 @@ function renderAll() {
 function jump(id) {
   const it = ITEM[id]; if (!it) return;
   if (!per(it)) { cfg = Object.keys(it.per).find(k => it.per[k]) || cfg; }
-  fHow.clear(); fOpen = false; fUp = true; q = ""; collapsed.delete(it.sec); openItem = id;
+  fHow.clear(); fOpen = false; fUp = it.prio !== "need"; q = ""; collapsed.delete(it.sec); openItem = id;
   setTab("items", false); renderAll(); history.replaceState(null, "", "#it-" + id);
   pinned = "it-" + id; repin();
 }
@@ -1079,7 +1084,7 @@ document.addEventListener("click", e => {
   if (t.closest("#f-up")) { fUp = !fUp; renderItems(); return; }
   if (t.closest("#expall")) { collapsed.clear(); store.set("collapsed", []); renderItems(); return; }
   if (t.closest("#colall")) { collapsed = new Set(DATA.sections.map(s => s.id)); store.set("collapsed", [...collapsed]); renderItems(); return; }
-  if (t.closest("#clearf")) { fHow.clear(); fOpen = false; fUp = true; q = ""; renderItems(); return; }
+  if (t.closest("#clearf")) { fHow.clear(); fOpen = false; fUp = true; q = ""; renderItems(); return; }   // clearing shows everything, upgrades too
   if ((b = t.closest("[data-jump]"))) { e.preventDefault(); jump(b.dataset.jump); return; }
   if ((b = t.closest("[data-sechead]"))) { const id = b.dataset.sechead; collapsed.has(id) ? collapsed.delete(id) : collapsed.add(id); store.set("collapsed", [...collapsed]); renderItems(); return; }
   if ((b = t.closest("tr[data-sec]"))) { collapsed.delete(b.dataset.sec); setTab("items"); renderItems(); scrollToSec(b.dataset.sec); return; }

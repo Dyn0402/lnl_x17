@@ -13,6 +13,8 @@ const M = MODEL;
 const MM = 1 / 1000;
 const V = (p) => new THREE.Vector3(p[0] * MM, p[1] * MM, -p[2] * MM);
 const GROUP = Object.fromEntries(M.groups.map(g => [g.id, g]));
+const DETAILS = M.details || [];          // model3d.py DETAILS: each detector on its own, with its connectors and cables
+for (const d of DETAILS) for (const p of d.parts) GROUP[p.id] = p;
 const ROUTE = Object.fromEntries(M.routes.map(r => [r.id, r]));
 const SRC = { cad: ["CEA CAD of the module", "#174f8a"], geant: ["Geant4 as built", "#2a78d6"], spec: ["item list / liquid plan", "#1baf7a"], data: ["standard size / datasheet", "#7d62d6"], photo: ["scaled from a photo (n_TOF, or the LNL line)", "#0e9fa3"], guess: ["guess: no number yet", "#eb6834"] };
 const STCOL = { ok: "#1baf7a", wait: "#eda100", todo: "#9a9890", open: "#e34948", none: "#c9c8c0" };
@@ -20,6 +22,7 @@ const STNAME = { ok: "secured", wait: "asked or ordered", todo: "to ask, order o
 
 let inited = false, visible = false;
 let renderer, lrend, scene, camera, controls, box, root, lab, rollG, arms = {}, routeG, labels = [];
+let det = null, detG = null, beamMarks = [];   // the detector shown on its own (a DETAILS id), its group, the beam axis drawn in the hall
 let roll = 0, rollTarget = 0, explode = 0, colorBy = "look", showLabels = true, showRoutes = true;
 let costUp = (() => { try { return localStorage.getItem("m3costup") === "1"; } catch (e) { return false; } })();   // "€ and loans": add the optional upgrades
 let showPerson = (() => { try { return localStorage.getItem("m3person") !== "0"; } catch (e) { return true; } })();   // the person for scale
@@ -27,7 +30,7 @@ const hiddenSec = new Set();
 const only = new Set();                  // the systems shown on their own (empty: all); model3d.py SYSTEMS
 let faintRest = false;                   // draw the other parts as faint ghosts instead of hiding them
 const SYS = Object.fromEntries(M.systems);
-const shownG = g => !only.size || (g.sys || []).some(x => only.has(x));
+const shownG = g => g.frame === "detail" || !only.size || (g.sys || []).some(x => only.has(x));
 const shownR = r => !only.size || (r.sys || []).every(x => only.has(x));
 const secOn = g => !hiddenSec.has(g.sec);
 let sel = null, hover = null;           // {g: group id or route id, arm: "A" | "B" | null, route: bool}
@@ -58,6 +61,8 @@ const LOOK = {
   ghostred: { c: "#e34948", o: 0.28 }, hallwall: { c: "#e6dfcc", o: 0.16, rough: 0.95 }, conduit: { c: "#4b5058", o: 0.28 },
   trench: { c: "#7d8288", o: 0.55, metal: 0.4 }, cabinet: { c: "#b9bdc2", o: 0.25, metal: 0.4 }, kapton: { c: "#d08a2a", o: 0.5 }, print: { c: "#ecebe6", rough: 0.85 },
   gasin: { c: "#1f6fe0", metal: 0.3, rough: 0.4 }, gasex: { c: "#f2c200", metal: 0.3, rough: 0.4 },
+  hvcable: { c: "#c8322b", rough: 0.55 }, lemo: { c: "#26282c", rough: 0.5 }, adapter: { c: "#d9b44a", metal: 0.75, rough: 0.3 },
+  feucable: { c: "#3b6fd8", rough: 0.6 }, ethcable: { c: "#8a63d2", rough: 0.6 }, lvcable: { c: "#e8590c", rough: 0.6 },
 };
 // Gas: everything carrying fresh gas is blue, everything carrying exhaust is yellow (lines, panel tubes, pigtails).
 const LINE = { cable: "#2b2d31", gas: "#1f6fe0", gasret: "#f2c200", copper: "#c07a43", net: "#8a63d2", hose: "#9ea4ab", fibre: "#f08c00" };
@@ -200,6 +205,9 @@ function geomOf(s) {
     g = new THREE.ExtrudeGeometry(sh, { depth: s.th * MM, bevelEnabled: false }); g.translate(0, 0, -s.th * MM / 2); g.applyMatrix4(SWAP);
   } else if (s.k === "hemi") {
     g = new THREE.SphereGeometry(s.r * MM, 32, 12, 0, Math.PI * 2, 0, Math.PI / 2); g.rotateX(-Math.PI / 2);
+  } else if (s.k === "wire") {   // a cable through points (detail views), drawn as a tube
+    const curve = new THREE.CatmullRomCurve3(s.pts.map(V), false, "centripetal", 0.5);
+    g = new THREE.TubeGeometry(curve, Math.max(24, s.pts.length * 16), s.r * MM, 8); g.userData.abs = true;
   } else if (s.k === "wedge") {
     g = new THREE.BoxGeometry(1, 1, 1); const P = g.attributes.position;
     const c0 = s.c0, c1 = s.c1;
@@ -276,6 +284,15 @@ function attachCad() {
     }
     h.userData.cadOn = true;
   }
+  if (detG) for (const h of detG.children) {
+    const g = h.userData && GROUP[h.userData.gid]; if (!g || !g.cadOf || h.userData.cadOn) continue;
+    for (const o of h.children) if (o.isMesh && o.userData.mkey !== "gas") o.visible = false;
+    for (const c of cadGeo) if (c.g === g.cadOf) {
+      const mesh = new THREE.Mesh(c.geo, material(c.m)); mesh.userData = { gid: g.id, arm: null, mkey: c.m, cad: true };
+      mesh.castShadow = true; mesh.receiveShadow = true; h.add(mesh); meshes.push(mesh);
+    }
+    h.userData.cadOn = true;
+  }
 }
 function label(text, cls) { const d = document.createElement("div"); d.className = "lbl3" + (cls ? " " + cls : ""); d.textContent = text; const o = new CSS2DObject(d); labels.push(o); return o; }
 
@@ -294,8 +311,28 @@ function build() {
   }
   for (const a of ["A", "B"]) { const L = label("Arm " + a, "arm"); L.position.set(0.62, 0, 0); arms[a].add(L); }
   routeG = new THREE.Group(); root.add(routeG);
+  buildDetails();
   attachCad(); countShares(); applyRoll(); buildRoutes(); recolor(); computeClear(); renderPanel(); setLabelVis();
 }
+// The detail views: every DETAILS entry of this set-up is built once, hidden; applyDet shows the one chosen and hides the hall.
+function buildDetails() {
+  if (detG) { scene.remove(detG); dropLabels(detG); }
+  detG = new THREE.Group(); scene.add(detG);
+  for (const d of DETAILS) {
+    if (!inCfg(d)) continue;
+    for (const p of d.parts) { const h = addSolids(p, detG, null); h.userData.det = d.id; }
+    for (const l of d.labels) { const L = label(l.t, "det"); L.userData.det = d.id; L.position.copy(V(l.p)); detG.add(L); }
+  }
+  if (det && !DETAILS.some(d => d.id === det && inCfg(d))) det = null;
+  applyDet();
+}
+function applyDet() {
+  if (root) root.visible = !det;
+  beamMarks.forEach(o => { o.visible = !det; });
+  if (detG) for (const h of detG.children) if (!h.isCSS2DObject) h.visible = h.userData.det === det;
+}
+const detOf = id => DETAILS.find(d => d.id === id);
+const pool = () => det ? detG.children.filter(h => !h.isCSS2DObject && h.userData.det === det) : [...lab.children, ...rollG.children, ...arms.A.children, ...arms.B.children];
 function labelPos(h) { const b = new THREE.Box3().setFromObject(h), c = b.getCenter(new THREE.Vector3()); c.y = b.max.y + 0.08; return c; }
 function dropLabels(o) { o.traverse(x => { if (x.isCSS2DObject && x.element.parentNode) x.element.parentNode.removeChild(x.element); }); }
 
@@ -406,7 +443,7 @@ function recolor() {
   for (const h of [...lab.children, ...rollG.children, ...arms.A.children, ...arms.B.children]) {
     const g = h.userData && GROUP[h.userData.gid]; if (g) h.visible = secOn(g) && (faintRest || shownG(g)) && (g.id !== "person" || showPerson);
   }
-  buildRoutes(); setLabelVis();
+  applyDet(); buildRoutes(); setLabelVis();
 }
 
 // ------------------------------------------------------------------------------------------------ clearance check
@@ -481,8 +518,7 @@ const cm = mm => (mm / 10).toFixed(mm < 100 ? 1 : 0) + " cm";
 const nameOf = (g, arm) => g.name + (arm ? `, arm ${arm}` : "");
 function sizeOf(sel) {
   const hs = [];
-  const pool = sel.route ? routeG.children : [...lab.children, ...rollG.children, ...arms.A.children, ...arms.B.children];
-  for (const h of pool) if (h.userData.gid === sel.g && (!sel.arm || h.userData.arm === sel.arm)) hs.push(h);
+  for (const h of (sel.route ? routeG.children : pool())) if (h.userData.gid === sel.g && (!sel.arm || h.userData.arm === sel.arm)) hs.push(h);
   if (!hs.length) return "";
   const b = new THREE.Box3(); hs.forEach(h => b.expandByObject(h));
   const s = b.getSize(new THREE.Vector3());
@@ -522,6 +558,7 @@ function renderPanel() {
         : `<p class="small muted">No item of the list for this set-up.</p>`}`;
     return;
   }
+  if (det) { P.innerHTML = detPanel(detOf(det)); return; }
   const s = sums(active()), cov = M.coverage[cfg];
   const secs = [...new Set(M.groups.filter(inCfg).map(g => g.sec).concat(M.routes.map(r => r.sec)))].filter(id => SEC[id]);
   const srcN = {}; M.groups.filter(inCfg).forEach(g => { srcN[g.src] = (srcN[g.src] || 0) + 1; });
@@ -544,6 +581,35 @@ function renderPanel() {
       γ monitor and mounts, pipe support, rack, gas, trays), on the boxes of the drawn solids. It is only as good as the guessed sizes and places.</p>
     <div class="dvgh"><span>Not drawn</span><span>${cov.missing.length} items</span></div>
     <p class="small" style="margin:4px 0 0">${cov.missing.map(i => `<a href="#it-${i}" data-jump="${i}">${esc(ITEM[i].name)}</a>`).join(" · ") || "Nothing."}</p>`;
+}
+
+// The chain of one detector (test_items.py CHAINS): each step with its count per detector, times the detectors of the set-up,
+// and what the item list collects for the whole set-up against what all the detectors need together (chain_check).
+const frac = v => v === 0.25 ? "¼" : v === 0.5 ? "½" : String(v);
+function detPanel(d) {
+  const ch = (DATA.chains || []).find(c => c.id === d.id), n = ch ? ch.n[cfg] : 0;
+  const chk = Object.fromEntries(((DATA.chain_check || {})[cfg] || []).map(r => [r.items.join("+"), r]));
+  const rows = ch ? ch.steps.map(st => {
+    const key = st.items.join("+"), r = chk[key];
+    const its = st.items.map(i => ITEM[i]).filter(Boolean);
+    const link = its.map(it => `<a href="#it-${it.id}" data-jump="${it.id}">${esc(it.name)}</a>`).join(" + ");
+    if (!st.items.length) return `<tr class="m3nost"><td class="small muted">${esc(st.stage)}</td><td colspan="4"><i>${esc(st.what)}</i>${st.note ? `<br><span class="small muted">${esc(st.note)}</span>` : ""}</td></tr>`;
+    return `<tr><td class="small muted">${esc(st.stage)}</td><td>${esc(st.what)}${st.note ? `<br><span class="small muted">${esc(st.note)}</span>` : ""}<br><span class="small">${link}</span></td>
+      <td class="num">${frac(st.per)}</td><td class="num">${r ? r.need : "–"}</td><td class="num">${r ? `<b style="color:${r.ok ? "var(--good, #1baf7a)" : "var(--bad, #e34948)"}">${r.qty} ${r.ok ? "✓" : "✗"}</b>` : "–"}</td></tr>`;
+  }).join("") : "";
+  return `<button class="btn tiny" data-m3det="" style="margin-bottom:10px">← Whole set-up</button>
+    <h2>${esc(d.name)}</h2>
+    <p class="blurb">${esc(d.note)}</p>
+    <div class="dvstats"><div><div class="k">In this set-up</div><div class="v">${n} ×</div></div>
+      <div><div class="k">Parts drawn</div><div class="v">${d.parts.length}</div></div></div>
+    <p class="small muted" style="margin:6px 0">Click a part for its items. Cables to the rack are drawn short: the LEMO runs are 3.2 m (16 ns), the SHV runs ~10 m.
+      Connector types on the PMT bases are as at n_TOF and still to check.</p>
+    <div class="dvgh"><span>What one detector needs, to the rack</span><span></span></div>
+    <div class="tscroll"><table class="m3chain"><thead><tr><th></th><th>Part</th><th class="num" title="Per detector">Each</th>
+      <th class="num" title="Needed by all the detectors of the set-up that use this item">All need</th><th class="num" title="What the item list collects, spares included">List</th></tr></thead>
+      <tbody>${rows}</tbody></table></div>
+    <p class="small muted" style="margin:6px 0 0">"All need" adds this item over every detector of the set-up (walls, chambers, PMTs, γ monitor);
+      "List" is the count in the item list, spares included. ✓: the list collects enough. Counts in test_items.py CHAINS.</p>`;
 }
 
 function costLegend() {
@@ -573,7 +639,11 @@ function costTop() {
 function renderTop() {
   const T = document.getElementById("m3top"); if (!T) return;
   const seg = (name, cur, opts) => `<span class="seg" role="group" aria-label="${name}">${opts.map(([v, l, t]) => `<button data-m3${name}="${v}" aria-pressed="${String(v) === String(cur)}"${t ? ` title="${esc(t)}"` : ""}>${l}</button>`).join("")}</span>`;
+  const dets = DETAILS.filter(inCfg);
   T.innerHTML = `<span class="lab small muted">Set-up</span>${cfgSeg()}
+    <span class="lab small muted">Detector on its own</span><span class="seg" role="group" aria-label="Detector on its own">
+      <button data-m3det="" aria-pressed="${!det}" title="The whole set-up in the hall">Whole set-up</button>${dets.map(d => `<button data-m3det="${d.id}" aria-pressed="${det === d.id}" title="${esc(d.name)} alone, with every connector and cable to the rack, and what it needs from the item list">${esc(d.name.replace(/ with its.*| \(.*\)/, ""))}</button>`).join("")}</span>
+    <span class="m3br"></span>
     <span class="lab small muted">Stand</span>${seg("roll", rollTarget ? 1 : 0, [[0, "Beam position", "Arms left and right of the target (the beam days)"], [1, "Cosmic position", "Arms remounted in the frame's top and bottom slots (the cosmic nights)"]])}
     <span class="lab small muted">Colour</span>${seg("col", colorBy, [["look", "Materials"], ["sec", "Section"], ["status", "Status"], ["src", "Size from"], ["cost", "€ and loans", "Bright parts still cost money (orange) or wait for a loan (violet)"]])}
     <span class="m3br"></span>
@@ -609,6 +679,12 @@ function view(v) {
 const LOOKDIR = { racks: [-1, 0.35, 0.25], gas: [1, 0.3, 0.35], daq: [-0.45, 0.6, -1], hall: [1, 0.55, -0.6] };
 function frameShown() {   // fit the camera to the parts shown; one system on its own is seen from its working side
   const b = new THREE.Box3();
+  if (det) {   // a detector on its own: from its outside (+x, arm B), a little above and from the rack side
+    pool().forEach(h => b.expandByObject(h)); if (b.isEmpty()) return;
+    const c = b.getCenter(new THREE.Vector3()), r = Math.max(0.3, b.getSize(new THREE.Vector3()).length());
+    const fit = r / 2 / Math.tan(camera.fov * Math.PI / 360);   // the whole diagonal in the height, and in the width
+    go(c, c.clone().add(V(detOf(det).look).normalize().multiplyScalar(0.95 * Math.max(fit, fit / camera.aspect)))); return;
+  }
   for (const h of [...lab.children, ...rollG.children, ...arms.A.children, ...arms.B.children]) {
     const g = h.userData && GROUP[h.userData.gid]; if (!g || !secOn(g) || !shownG(g) || g.sys.includes("scale") || (g.sys.includes("hall") && !only.has("hall")) || g.id === "line_up") continue;
     b.expandByObject(h);
@@ -620,7 +696,7 @@ function frameShown() {   // fit the camera to the parts shown; one system on it
   go(c, c.clone().add(dir.multiplyScalar(r * 1.55)));
 }
 function zoomTo(s) {
-  const hs = (s.route ? routeG.children : [...lab.children, ...rollG.children, ...arms.A.children, ...arms.B.children]).filter(h => h.userData.gid === s.g && (!s.arm || !h.userData.arm || h.userData.arm === s.arm));
+  const hs = (s.route ? routeG.children : pool()).filter(h => h.userData.gid === s.g && (!s.arm || !h.userData.arm || h.userData.arm === s.arm));
   if (!hs.length) return;
   const b = new THREE.Box3(); hs.forEach(h => b.expandByObject(h));
   const c = b.getCenter(new THREE.Vector3()), r = Math.max(0.25, b.getSize(new THREE.Vector3()).length());
@@ -814,7 +890,7 @@ function pick(ev) {
   const r = renderer.domElement.getBoundingClientRect();
   ptr.set(((ev.clientX - r.left) / r.width) * 2 - 1, -((ev.clientY - r.top) / r.height) * 2 + 1);
   ray.setFromCamera(ptr, camera);
-  const objs = [...meshes.filter(m => { if (m.userData.ghost) return false; let o = m; while (o) { if (!o.visible) return false; o = o.parent; } return true; }), ...routeG.children.filter(m => !m.userData.ghost)];
+  const objs = [...meshes.filter(m => { if (m.userData.ghost) return false; let o = m; while (o) { if (!o.visible) return false; o = o.parent; } return true; }), ...(det ? [] : routeG.children.filter(m => !m.userData.ghost))];
   const hit = ray.intersectObjects(objs, false).find(h => {
     const ud = h.object.userData, k = ud.mkey; // let the eye pass through the faint volumes
     return ud.route || !["gas", "ghost", "floorzone", "ghostmetal", "person", "hallwall"].includes(k);   // the person: clicks pass through
@@ -855,9 +931,9 @@ function init() {
   floor.rotation.x = -Math.PI / 2; floor.position.y = floorY - 0.001; floor.receiveShadow = true; floor.userData.floor = true; scene.add(floor);
   const grid = new THREE.GridHelper(10, 20, 0x000000, 0x000000); grid.position.y = floorY; grid.material.transparent = true; grid.material.opacity = 0.12; scene.add(grid);
   const axisM = new THREE.LineDashedMaterial({ color: 0xc2412d, dashSize: 0.05, gapSize: 0.04 });
-  const ax = new THREE.Line(new THREE.BufferGeometry().setFromPoints([V([0, 0, -2600]), V([0, 0, 0])]), axisM); ax.computeLineDistances(); scene.add(ax);
+  const ax = new THREE.Line(new THREE.BufferGeometry().setFromPoints([V([0, 0, -2600]), V([0, 0, 0])]), axisM); ax.computeLineDistances(); scene.add(ax); beamMarks.push(ax);
   const head = new THREE.Mesh(new THREE.ConeGeometry(0.018, 0.06, 16), new THREE.MeshBasicMaterial({ color: 0xc2412d }));
-  head.rotation.x = -Math.PI / 2; head.position.copy(V([0, 0, -700])); scene.add(head); // beam direction (downstream)
+  head.rotation.x = -Math.PI / 2; head.position.copy(V([0, 0, -700])); scene.add(head); beamMarks.push(head); // beam direction (downstream)
   themeColors(floor, grid);
   const q = new URLSearchParams(location.search);
   if (q.get("m3roll") === "1") roll = rollTarget = Math.PI / 2;
@@ -867,7 +943,8 @@ function init() {
   if (q.get("m3costup")) costUp = q.get("m3costup") === "1";
   if (q.get("m3person")) showPerson = q.get("m3person") !== "0";
   if (q.get("m3explode")) explode = Math.max(0, Math.min(1, +q.get("m3explode") || 0));
-  build(); loadCad(); view(q.get("m3view") || "iso"); if (only.size && !q.get("m3view")) frameShown(); renderTop();
+  if (q.get("m3det") && detOf(q.get("m3det"))) det = q.get("m3det");
+  build(); loadCad(); view(q.get("m3view") || "iso"); if ((only.size || det) && !q.get("m3view")) frameShown(); renderTop();
   addHud(); animCam = true; if (q.get("m3full") === "1") setFull(true);
   const qs0 = q.get("m3sel"); if (qs0 && (GROUP[qs0] || ROUTE[qs0])) { sel = { g: qs0, arm: GROUP[qs0] && GROUP[qs0].frame === "arm" ? "B" : null, route: !!ROUTE[qs0] }; recolor(); renderPanel(); zoomTo(sel); }
 
@@ -915,7 +992,7 @@ function resize() {
 function setLabelVis() {
   labels.forEach(l => {
     const g = l.userData.gid && GROUP[l.userData.gid];
-    const on = showLabels && (g ? secOn(g) && shownG(g) : !only.size || only.has("det") || only.has("stand"));
+    const on = showLabels && (l.userData.det ? l.userData.det === det : !det && (g ? secOn(g) && shownG(g) : !only.size || only.has("det") || only.has("stand")));
     l.visible = on; l.element.style.display = on ? "" : "none";
   });
 }
@@ -942,6 +1019,7 @@ document.addEventListener("click", e => {
   if ((b = t.closest("[data-m3roll]"))) { rollTarget = b.dataset.m3roll === "1" ? Math.PI / 2 : 0; renderTop(); return; }
   if ((b = t.closest("[data-m3col]"))) { colorBy = b.dataset.m3col; recolor(); renderTop(); renderPanel(); return; }
   if ((b = t.closest("[data-m3view]"))) { view(b.dataset.m3view); return; }
+  if ((b = t.closest("[data-m3det]"))) { det = b.dataset.m3det || null; sel = null; recolor(); renderTop(); renderPanel(); if (det) frameShown(); else view("iso"); return; }
   if ((b = t.closest("[data-m3only]"))) {
     const k = b.dataset.m3only;
     if (!k) only.clear(); else if (e.shiftKey || e.ctrlKey || e.metaKey) { only.has(k) ? only.delete(k) : only.add(k); } else { only.clear(); only.add(k); }

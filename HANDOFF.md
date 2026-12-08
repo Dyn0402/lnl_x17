@@ -1,5 +1,37 @@
 # Handoff
 
+## Budget notes of 8 Dec: detector detail views, NIM bin, Dylan's network gear, DREAM cables — updated 2026-12-08 (dylan-MS-7C84)
+
+**Resume:** all 8 items of the hub note `~/.claude-hub/notes/dylan/archive/Budget Notes.md` are done, deployed and ticked.
+Dylan adds new `- [ ]` items there; do them and tick only those (match the full text: a loop over every open item ticks
+items added while you work).
+
+**Done (deployed to dylan-neff.web.cern.ch/facilities/lnl-test-items.html):**
+1. **Detector on its own (3D tab).** New toolbar row: the small plastic, a liquid bar (per set-up), the γ monitor, a SiPM
+   wall and a Micromegas, each alone with every connector and cable to the module it plugs into (cables drawn short).
+   PMTs: SHV in, BNC out, BNC → LEMO adapter (n_TOF's), 16 ns LEMO to a 428F section that makes the two copies (5 ns +
+   MCX adapter to the digitizer, 2 ns to the N1081B OR). **No LEMO T for the PMTs:** the T split halved the plastic
+   amplitude at n_TOF and a FIFO replaced it on 17 Jul 2026 (daq_trigger/PLAN.md lesson 5); the Ts are for the 16 wall
+   ends and the γ monitor (17 + spares = 21). Wall: 8 LEMO outputs → Ts → digitizer and 428F (segment sums) → N1081B;
+   bias cable. Micromegas: 2 SHV, 16 MEC8 cables to FEU X and Y, TCM links, network and LV cables. The side panel lists
+   what one detector needs, × the detectors of the set-up, against the item list (✓). Geometry: `planning/model3d.py`
+   DETAILS (`detail`, `rack_end`, `pmt_end`, `pmt_cables`; solid kind `wire`); counts: `planning/test_items.py` CHAINS and
+   `chain_check()` (asserts the list collects enough); page: `site/model3d.js` (`buildDetails`, `applyDet`, `detPanel`,
+   `pool`), URL `?m3det=plast|liq2|liq3|gmon|wall|mm`.
+2. **HV cables:** 2 per chamber (the CAD's SHV box has 2 SHV sockets; mesh at ground) and 1 per PMT + γ monitor are
+   rows of the Cabling tab ("High voltage and bias", `HV_KINDS`), checked against `shv_mm` (6), `shv_pmt`, `wall_bias_cab`.
+3. **NIM bin:** the DREAM rack has its own (`nimbin_dream`, CEA, holds the 5 N1081Bs); only one bin is rented (`nimbin` qty 1).
+4. **Dylan's own** switch (`switch`) and 10 GbE PCIe card TP-Link TX401 (`nic`); central inventory `dylan_nic`. The
+   switch's model is still not written down (ask).
+5. **DREAM rack cables:** TCM ↔ FEU links are Ethernet and come with the FEUs; `dream_netcard` + `dream_netcab` (4 FEU
+   + 1 TCM to the rack's network card) come with the rack; `lv_cab` = the FEU LV leads on the rack, borrowed with the
+   FEUs (no cost). `eth` now buys only the 2 long runs from the PC + 4 spares (€60).
+6. **Items tab hides the optional upgrades (and spares) by default** (`fUp = false`; jumping to one shows it).
+- Needed cash: small plastics €15,311 → €15,073; liquid 2 bars €22,183.
+
+**Next steps:** check the PMT bases' connectors (SHV/BNC assumed, as at n_TOF); write down the switch model; ask whether
+the patch cables of the N1081Bs, HV and logger to the switch exist (`eth` ask).
+
 ## Site links to the items page; the beam-line page compared — updated 2026-12-07 (dylan-MS-7C84)
 
 - The items and budget page (`facilities/lnl-test-items.html`) was reachable only from a button inside the feasibility page.
