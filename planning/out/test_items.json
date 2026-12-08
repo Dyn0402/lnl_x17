@@ -2084,8 +2084,8 @@
    "fb_basis": "SHV–SHV RG58 10 m, €64 (catalogue)",
    "need": "2027-04-01",
    "hw": "hv",
-   "note": "Pierfrancesco (21 Oct): 'the other [cables] can be found'.",
-   "ask": "Which HV connector do the PMT bases have (SHV assumed; MHV would need SHV–MHV cables)?",
+   "note": "Pierfrancesco (21 Oct): 'the other [cables] can be found'. The PMT bases take SHV (Dylan, 8 Dec).",
+   "ask": "",
    "only": "",
    "per": {
     "plast": {
@@ -5709,9 +5709,9 @@
    "id": "switch",
    "sec": "daq",
    "name": "Network switch",
-   "spec": "the high-speed switch of n_TOF (from 22 July 2026): ≥ 16 ports, jumbo frames, a 10 GbE port for the PC",
+   "spec": "GiGaPlus S25-0802T: 10 RJ45 ports, 8 × 2.5 GbE + 2 × 10 GbE, unmanaged, metal desktop case",
    "unit": "switch",
-   "calc": "the DREAM network card + PC + 5 N1081B + HV + logger + 2 PDUs + LNL uplink = 12 ports (the FEUs and the TCM plug into the DREAM network card)",
+   "calc": "PC (10 GbE) + DREAM network card (10 GbE) + 5 N1081B + 2 HV units = 9 of its 10 ports (the FEUs and the TCM plug into the DREAM network card; the PC, not the switch, takes the LNL network). With the 2 optional switched PDUs it needs 11: one port short",
    "how": "have",
    "frm": "Dylan's own",
    "org": "MX17 collaboration (in hand)",
@@ -5724,8 +5724,8 @@
    "fb_basis": "",
    "need": "2027-04-01",
    "hw": "switch",
-   "note": "Dylan's own switch, used at n_TOF; Dylan brings it to LNL (Dylan, 8 Dec).",
-   "ask": "Its model, port count and jumbo-frame setting were never written down (nTof_x17_DAQ network_upgrade_10g asks for them): note them before packing.",
+   "note": "Dylan's own switch, used at n_TOF from 22 July 2026 (Dylan, 8 Dec: amazon.fr B0FS5XS5M9, ~€105–130). Jumbo frames went through it there (36,920 jumbo frames, 0 errors; nTof_x17_DAQ docs/network_upgrade_10g/results_2026-07-22_switch_swap.md). Its two 10 GbE ports take the DAQ PC and the DREAM network card. Dylan brings it to LNL.",
+   "ask": "If the PDUs are bought: a small second switch, or the PDUs on the LNL network?",
    "only": "",
    "per": {
     "plast": {
@@ -5759,10 +5759,10 @@
   {
    "id": "eth",
    "sec": "daq",
-   "name": "Network cables from the DAQ PC, and spares",
-   "spec": "Cat6a: switch → DAQ PC (~10 m, 10 GbE) and DAQ PC → LNL network socket; + Cat6 patch-cable spares",
+   "name": "Network cables: from the DAQ PC, to the N1081Bs and the HV, and spares",
+   "spec": "Cat6a: switch → DAQ PC (~10 m, 10 GbE) and DAQ PC → LNL network socket; Cat6 patch cables ~2 m from the switch to each N1081B and HV unit",
    "unit": "cables",
-   "calc": "2 long runs from the PC + 4 spare patch cables",
+   "calc": "2 long runs from the PC + 5 N1081B + 2 HV units (1 each) + 4 spares",
    "how": "buy",
    "frm": "to order",
    "org": "To buy",
@@ -5771,36 +5771,36 @@
    "conf": "",
    "prio": "need",
    "pconf": "guess",
-   "basis": "Cat6a 10 m ~€15–25, patch cables ~€5 (no quote)",
+   "basis": "Cat6a 10 m ~€15–25, 2 m patch cables ~€5 (no quote)",
    "fb_basis": "",
    "need": "2027-04-01",
    "hw": "",
-   "note": "Only the long runs from the PC and a few spares are bought (Dylan, 8 Dec). The cables inside the DREAM rack come with it (DREAM rack network cables).",
-   "ask": "Do the patch cables of the N1081Bs, the HV and the logger to the switch exist (n_TOF's), or are they to buy too?",
+   "note": "Dylan, 8 Dec: buy the long runs from the PC and a few spares; each N1081B needs one network cable, and so, probably, does each HV unit. The cables inside the DREAM rack come with it (DREAM rack network cables).",
+   "ask": "Does each HV unit LNL lends have a network port (a CAEN mainframe or DT1471ET does; an N1470 has USB)? Does the sensor logger need a cable too?",
    "only": "",
    "per": {
     "plast": {
-     "qty": 6,
-     "n": 6,
-     "eur": 60,
-     "lo": 40,
-     "hi": 100,
+     "qty": 13,
+     "n": 13,
+     "eur": 100,
+     "lo": 70,
+     "hi": 150,
      "fallback": 0
     },
     "liq2": {
-     "qty": 6,
-     "n": 6,
-     "eur": 60,
-     "lo": 40,
-     "hi": 100,
+     "qty": 13,
+     "n": 13,
+     "eur": 100,
+     "lo": 70,
+     "hi": 150,
      "fallback": 0
     },
     "liq3": {
-     "qty": 6,
-     "n": 6,
-     "eur": 60,
-     "lo": 40,
-     "hi": 100,
+     "qty": 13,
+     "n": 13,
+     "eur": 100,
+     "lo": 70,
+     "hi": 150,
      "fallback": 0
     }
    },
@@ -6310,8 +6310,8 @@
    "fb_basis": "€24 (Farnell, catalogue)",
    "need": "2027-04-01",
    "hw": "lemo",
-   "note": "",
-   "ask": "Which signal connector do the PMT bases have?",
+   "note": "The PMT bases have a BNC output (Dylan, 8 Dec). The γ monitor's base connector is still to check.",
+   "ask": "",
    "only": "",
    "per": {
     "plast": {
@@ -6515,7 +6515,7 @@
    "sig": "PMT anode",
    "frm": "PMT base",
    "to": "PMT fan-in/fan-out input",
-   "conn": "BNC on the base (as at n_TOF, to check) → LEMO 00",
+   "conn": "BNC on the base → BNC–LEMO adapter → LEMO 00",
    "n": {
     "plast": 8,
     "liq2": 8,
@@ -7043,7 +7043,7 @@
    "sig": "PMT high voltage",
    "frm": "HV channel (negative)",
    "to": "PMT base",
-   "conn": "SHV ↔ SHV (base connector to check)",
+   "conn": "SHV ↔ SHV",
    "n": {
     "plast": 8,
     "liq2": 8,
@@ -7752,7 +7752,7 @@
       "shv_pmt"
      ],
      "per": 1,
-     "note": "~10 m; the base's HV connector is to check (SHV assumed)."
+     "note": "~10 m; SHV on the base."
     },
     {
      "stage": "High voltage",
@@ -7869,7 +7869,7 @@
       "shv_pmt"
      ],
      "per": 2,
-     "note": "~10 m; the base's HV connector is to check (SHV assumed)."
+     "note": "~10 m; SHV on the base."
     },
     {
      "stage": "High voltage",
@@ -7986,7 +7986,7 @@
       "shv_pmt"
      ],
      "per": 2,
-     "note": "~10 m; the base's HV connector is to check (SHV assumed)."
+     "note": "~10 m; SHV on the base."
     },
     {
      "stage": "High voltage",
@@ -8107,7 +8107,7 @@
     },
     {
      "stage": "Signal",
-     "what": "BNC → LEMO adapter (base connector to check)",
+     "what": "BNC → LEMO adapter (the monitor's base connector is to check)",
      "items": [
       "bnc_lemo"
      ],

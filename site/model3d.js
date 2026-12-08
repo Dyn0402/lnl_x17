@@ -603,7 +603,7 @@ function detPanel(d) {
     <div class="dvstats"><div><div class="k">In this set-up</div><div class="v">${n} ×</div></div>
       <div><div class="k">Parts drawn</div><div class="v">${d.parts.length}</div></div></div>
     <p class="small muted" style="margin:6px 0">Click a part for its items. Cables to the rack are drawn short: the LEMO runs are 3.2 m (16 ns), the SHV runs ~10 m.
-      Connector types on the PMT bases are as at n_TOF and still to check.</p>
+      The PMT bases have an SHV input and a BNC output; where they sit on the base is a guess.</p>
     <div class="dvgh"><span>What one detector needs, to the rack</span><span></span></div>
     <div class="tscroll"><table class="m3chain"><thead><tr><th></th><th>Part</th><th class="num" title="Per detector">Each</th>
       <th class="num" title="Needed by all the detectors of the set-up that use this item">All need</th><th class="num" title="What the item list collects, spares included">List</th></tr></thead>

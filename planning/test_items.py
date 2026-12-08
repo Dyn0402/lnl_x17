@@ -270,8 +270,8 @@ item("shv_mm", "power", "SHV cables for the Micromegas", spec="SHV–SHV, ~10 m 
      note="Pierfrancesco (budget page, 21 Oct): the SHV cables used with DREAM are his.", ask="Is the HV filter in the chambers' SHV box still fitted?")
 item("shv_pmt", "power", "SHV cables for the PMTs", spec="SHV–SHV, ~10 m", qty={P: NPL + 2, L2: 10, L3: 14}, unit="cables", how="borrow", org=LNL, frm="LNL", who="Pierfrancesco",
      state="to ask", conf="likely", need="2027-04-01", hw="hv", calc=f"1 per PMT ({NPL}, 8 or 12) + 1 for the γ monitor + 1 spare. Counted in the Cabling tab (high voltage)", fb_each=64,
-     fb_basis="SHV–SHV RG58 10 m, €64 (catalogue)", note="Pierfrancesco (21 Oct): 'the other [cables] can be found'.",
-     ask="Which HV connector do the PMT bases have (SHV assumed; MHV would need SHV–MHV cables)?")
+     fb_basis="SHV–SHV RG58 10 m, €64 (catalogue)",
+     note="Pierfrancesco (21 Oct): 'the other [cables] can be found'. The PMT bases take SHV (Dylan, 8 Dec).")
 item("lv", "power", "Low-voltage supply for DREAM", spec="Delta Elektronika SM3545-D, 0–35 V / 45 A, run at 5.4 V", qty=1, unit="supply", how="rent", org=POOL,
      frm="CERN electronics pool, CEP-0127", who="Dylan", state="to ask", conf="hopefully", need="2027-04-01", hw="lv", cash_hw="cernrent",
      lump=(53, 53, 107), pconf="rental", basis="24.88 CHF/month × 2 months (4 months at the high end)", calc="4 FEUs × ~5 A + TCM ~5 A ≈ 25 A",
@@ -612,16 +612,21 @@ item("gmon_daq", "daq", "Self-triggered channel for the γ monitor", spec="CAEN 
      note="The monitor counts ~7 γ per second at 1.10 MeV. A channel of the digitizer that is read only on a pair trigger records almost none of them, "
           "so the monitor needs its own trigger. One N1081B scaler input is already reserved for it.",
      ask="Is the γ count from a scaler enough, or do we want the spectrum (478 keV line, 17.6 against 18.15 MeV)?")
-item("switch", "daq", "Network switch", spec="the high-speed switch of n_TOF (from 22 July 2026): ≥ 16 ports, jumbo frames, a 10 GbE port for the PC", qty=1, unit="switch",
+item("switch", "daq", "Network switch", spec="GiGaPlus S25-0802T: 10 RJ45 ports, 8 × 2.5 GbE + 2 × 10 GbE, unmanaged, metal desktop case", qty=1, unit="switch",
      how="have", org=MX17, frm="Dylan's own", who="Dylan", state="in hand", need="2027-04-01", hw="switch",
-     calc="the DREAM network card + PC + 5 N1081B + HV + logger + 2 PDUs + LNL uplink = 12 ports (the FEUs and the TCM plug into the DREAM network card)",
-     note="Dylan's own switch, used at n_TOF; Dylan brings it to LNL (Dylan, 8 Dec).",
-     ask="Its model, port count and jumbo-frame setting were never written down (nTof_x17_DAQ network_upgrade_10g asks for them): note them before packing.")
-item("eth", "daq", "Network cables from the DAQ PC, and spares", spec="Cat6a: switch → DAQ PC (~10 m, 10 GbE) and DAQ PC → LNL network socket; + Cat6 patch-cable spares",
-     qty=6, unit="cables", how="buy", org=BUY, frm="to order", who="Dylan", state="to order", need="2027-04-01", hw="", lump=(60, 40, 100), pconf="guess",
-     basis="Cat6a 10 m ~€15–25, patch cables ~€5 (no quote)", calc="2 long runs from the PC + 4 spare patch cables",
-     note="Only the long runs from the PC and a few spares are bought (Dylan, 8 Dec). The cables inside the DREAM rack come with it (DREAM rack network cables).",
-     ask="Do the patch cables of the N1081Bs, the HV and the logger to the switch exist (n_TOF's), or are they to buy too?")
+     calc="PC (10 GbE) + DREAM network card (10 GbE) + 5 N1081B + 2 HV units = 9 of its 10 ports (the FEUs and the TCM plug into the DREAM network card; "
+          "the PC, not the switch, takes the LNL network). With the 2 optional switched PDUs it needs 11: one port short",
+     note="Dylan's own switch, used at n_TOF from 22 July 2026 (Dylan, 8 Dec: amazon.fr B0FS5XS5M9, ~€105–130). Jumbo frames went through it there "
+          "(36,920 jumbo frames, 0 errors; nTof_x17_DAQ docs/network_upgrade_10g/results_2026-07-22_switch_swap.md). Its two 10 GbE ports "
+          "take the DAQ PC and the DREAM network card. Dylan brings it to LNL.",
+     ask="If the PDUs are bought: a small second switch, or the PDUs on the LNL network?")
+item("eth", "daq", "Network cables: from the DAQ PC, to the N1081Bs and the HV, and spares",
+     spec="Cat6a: switch → DAQ PC (~10 m, 10 GbE) and DAQ PC → LNL network socket; Cat6 patch cables ~2 m from the switch to each N1081B and HV unit",
+     qty=13, unit="cables", how="buy", org=BUY, frm="to order", who="Dylan", state="to order", need="2027-04-01", hw="", lump=(100, 70, 150), pconf="guess",
+     basis="Cat6a 10 m ~€15–25, 2 m patch cables ~€5 (no quote)", calc="2 long runs from the PC + 5 N1081B + 2 HV units (1 each) + 4 spares",
+     note="Dylan, 8 Dec: buy the long runs from the PC and a few spares; each N1081B needs one network cable, and so, probably, does each HV unit. "
+          "The cables inside the DREAM rack come with it (DREAM rack network cables).",
+     ask="Does each HV unit LNL lends have a network port (a CAEN mainframe or DT1471ET does; an N1470 has USB)? Does the sensor logger need a cable too?")
 item("pdu", "daq", "Switched power distribution units", spec="NETIO PowerPDU 4KS class, switched over the network", qty=2, unit="units", how="buy", org=BUY, frm="to order", who="Dylan",
      state="to order", prio="upgrade", need="2027-04-30", hw="pdu", each=(290, 290, 400), pconf="catalogue", basis="x17_facility_search daq_trigger/PLAN.md §7.2",
      calc="1 per NIM bin, also switching the DREAM supply", note="The N1081B servers hang after a bad disconnect. At n_TOF somebody had to go and power-cycle them.")
@@ -648,7 +653,7 @@ cable(G1, "wall end (8 per wall)", "wall, ganged LEMO outputs", "T split at the 
 cable(G1, "wall end, copy 1", "T split", "digitizer inputs 0–15", 16, "5ns", conn=DIG, matched=True)
 cable(G1, "wall end, copy 2", "T split", "428F inputs (top and bottom of a segment into one section)", 16, "2ns", matched=True)
 cable(G1, "segment sum (4 per wall)", "428F outputs", "N1081B wall OR, arm 1 and arm 2", 8, "2ns", note="Equal within an arm.")
-cable(G2, "PMT anode", "PMT base", "PMT fan-in/fan-out input", PM, "det", conn="BNC on the base (as at n_TOF, to check) → LEMO 00", matched=True, note="Equal within an arm.")
+cable(G2, "PMT anode", "PMT base", "PMT fan-in/fan-out input", PM, "det", conn="BNC on the base → BNC–LEMO adapter → LEMO 00", matched=True, note="Equal within an arm.")
 cable(G2, "PMT, copy 1", "fan-in/fan-out output", "digitizer inputs 16–", PM, "5ns", conn=DIG, matched=True)
 cable(G2, "PMT, copy 2", "fan-in/fan-out output", "N1081B plastic or liquid OR, arm 1 and arm 2", PM, "2ns",
       note="With 12 PMTs each arm has 6 signals for 4 inputs: two OR sections per arm, chained inside the module.")
@@ -685,7 +690,7 @@ cable(G5, "busy → veto", "busy OR", "master OR, veto input", 1, "1ns")
 G6 = "High voltage and bias"
 cable(G6, "Micromegas drift", "HV channel (negative)", "SHV box of each chamber", 2, "shvmm", conn="SHV ↔ SHV", note="The mesh is at ground: no cable.")
 cable(G6, "Micromegas resistive strips", "HV channel (positive)", "SHV box of each chamber", 2, "shvmm", conn="SHV ↔ SHV")
-cable(G6, "PMT high voltage", "HV channel (negative)", "PMT base", PM, "shvpmt", conn="SHV ↔ SHV (base connector to check)")
+cable(G6, "PMT high voltage", "HV channel (negative)", "PMT base", PM, "shvpmt", conn="SHV ↔ SHV")
 cable(G6, "γ monitor high voltage", "HV channel (negative)", "γ monitor PMT base", 1, "shvpmt", conn="SHV ↔ SHV (to check)")
 cable(G6, "SiPM bias", "bias supply", "wall summing boards", 2, "bias", conn="not written down")
 
@@ -756,7 +761,7 @@ item("term", "cab", "LEMO 50 Ω terminators", qty=_sp(TERMS), unit="terminators"
      state="to ask", need="2027-04-01", hw="lemo", fb_each=20, fb_basis="guess, €15–30 each", calc="unused fan-in/fan-out outputs (estimate), + spares. The N1081B inputs are terminated inside")
 item("bnc_lemo", "cab", "BNC → LEMO adapters", spec="for PMT bases with a BNC output", qty=_sp(BNC), unit="adapters", how="borrow", org=NTOF, frm="n_TOF's small parts", who="n_TOF (Dylan)",
      state="to ask", need="2027-04-01", hw="lemo", fb_each=24, fb_basis="€24 (Farnell, catalogue)", calc="1 per PMT + 1 for the γ monitor, + spares",
-     ask="Which signal connector do the PMT bases have?")
+     note="The PMT bases have a BNC output (Dylan, 8 Dec). The γ monitor's base connector is still to check.")
 item("mcx", "cab", "LEMO → MCX adapter cables", spec="for CAEN digitizer inputs, if they are MCX", qty=_sp(MCX), unit="cables", how="buy", org=BUY, frm="to order, or with the digitizers",
      who="Dylan / Pierfrancesco", state="to decide", need="2027-04-01", hw="adapt", each=(25, 15, 40), pconf="guess", basis="no catalogue price found",
      calc="one per digitizer input in use, + 20 % spares", note="n_TOF's set probably has none: its digitizers had other inputs.",
@@ -791,7 +796,7 @@ OPEN = [
 # What one detector needs, from the detector to the rack: the "Detector detail" views of the 3D tab draw these, and
 # chain_check() adds them up over the set-up and checks that the item list collects at least that many (Dylan, 8 Dec:
 # "show all these and make sure we're accounting"). A step is (stage, what, item ids, count per detector, note); a step
-# with no item is a fact to show (nothing to collect). The PMT signal: the base has a BNC output (as at n_TOF, to check);
+# with no item is a fact to show (nothing to collect). The PMT signal: the base has an SHV input and a BNC output (Dylan, 8 Dec);
 # a BNC -> LEMO adapter (n_TOF's) takes it onto a 16 ns LEMO 00 cable to the rack, where a linear fan-in/fan-out (428F)
 # makes the two copies, one for the digitizer and one for the trigger logic. At n_TOF the plastics were first split with a
 # BNC-T, which halved their amplitude; on 17 Jul 2026 a linear FIFO replaced the T (x17_facility_search daq_trigger/PLAN.md,
@@ -806,7 +811,7 @@ def _pmt_steps(k, what):
     x = f" (× {k})" if k > 1 else ""
     return [
         ("PMT", f"{what}{x}", ["pmt2"] if what.startswith("2") else ["pmt3"], k, ""),
-        ("High voltage", f"SHV cable, HV supply to the base{x}", ["shv_pmt"], k, "~10 m; the base's HV connector is to check (SHV assumed)."),
+        ("High voltage", f"SHV cable, HV supply to the base{x}", ["shv_pmt"], k, "~10 m; SHV on the base."),
         ("High voltage", f"HV channel, negative, up to 2 kV{x}", ["hv_pmt"], k, ""),
         ("Signal", f"BNC → LEMO adapter on the base's BNC output{x}", ["bnc_lemo"], k, "Borrowed from n_TOF, as there."),
         ("Signal", f"LEMO 00 cable, 16 ns (3.2 m), base to the rack{x}", ["lemo16"], k, ""),
@@ -857,7 +862,7 @@ CHAINS = [
         ("Detector", "γ monitor: crystal on a PMT", ["gmon"], 1, ""),
         ("High voltage", "SHV cable to the base", ["shv_pmt"], 1, ""),
         ("High voltage", "HV channel", ["hv_pmt"], 1, ""),
-        ("Signal", "BNC → LEMO adapter (base connector to check)", ["bnc_lemo"], 1, ""),
+        ("Signal", "BNC → LEMO adapter (the monitor's base connector is to check)", ["bnc_lemo"], 1, ""),
         ("Signal", "LEMO 00 cable, 16 ns, to the rack", ["lemo16"], 1, ""),
         ("Split", "LEMO T at the rack", ["lemo_t"], 1, "Its pulse is large, so the halving of a T does no harm."),
         ("To the digitizer", "LEMO 00 cable, 5 ns, T to the digitizer", ["lemo5"], 1, ""),

@@ -599,7 +599,7 @@ ru("pdu", "Switched power distribution", "daq", ["pdu"], 2, 2, dims="2 × 1 U, N
 ru("vme", "VME crate with the V1742 digitizer", "daq", ["vme", "dig", "dig_link"], 4, 6,
    dims="CAEN VME8004B (6 U assumed) with a 32-channel V1742", face=dict(t="vme"), note="Only for a VME digitizer; four desktop units otherwise.",
    anchors=dict(fibre=-150))
-ru("switch", "Network switch", "daq", ["switch", "eth"], 14, 1, dims="1 U, ≥ 16 ports", anchors=dict(net=0), face=dict(t="switch"),
+ru("switch", "Network switch", "daq", ["switch", "eth"], 14, 1, dims="GiGaPlus S25-0802T, 10 ports (8 × 2.5 GbE + 2 × 10 GbE), a desktop unit on the shelf", anchors=dict(net=0), face=dict(t="switch"),
    sys=["racks", "daq"], note="Every network device of the set-up plugs in here; one cable goes on to the DAQ PC on its desk.")
 ru("shelf", "Shelf: SiPM bias, current integrator, sensor logger", "walls", ["wall_bias", "current", "sc_logger"], 15, 3,
    src="guess", dims="3 U shelf", m="shelf", face=dict(t="shelf", n="SiPM bias|Current integrator|Sensor logger"))
@@ -888,7 +888,7 @@ route("lnlnet", "PC to the LNL network", "daq", ["eth"], ("lab", "pc", "lnl"), (
 # test_items.py CHAINS. Drawn in the frame of arm B (x = r outwards from the beam, y = t, z along the beam): the camera
 # looks from +x, the outside of the arm, and the rack end (modules facing +x) sits to the right, along +z. Cables to the
 # rack are drawn short: the LEMO runs are 3.2 m and the SHV runs ~10 m. Connector sizes are standard (SHV, BNC, LEMO 00);
-# the positions on the PMT bases are a guess (the bases' connectors are to check).
+# the positions on the PMT bases are a guess; the bases have an SHV input and a BNC output (Dylan, 8 Dec).
 DETAILS: list[dict] = []
 CHAIN_IDS = {c["id"] for c in ITEMS["chains"]}
 
@@ -999,7 +999,7 @@ def pmt_end(d, k, top, sg, *, inch=2, gmon=False):
     ad = [cyl((x - 10, y + sg * 36, z + 13), 4.8, 24, 1, m="adapter"), cyl((x - 10, y + sg * 54, z + 13), 3.2, 14, 1, m="dark")]
     nm = "γ monitor" if gmon else f"PMT {k + 1}"
     dpart(d, f"base{k}", f"{nm}: base connectors (SHV in, BNC out)", "calo", ["gmon" if gmon else ("pmt2" if inch == 2 else "pmt3")], con, src="guess",
-          dims="SHV socket Ø 13 mm and BNC socket Ø 11 mm on the end of the base (connector types as at n_TOF, to check)")
+          dims="SHV socket Ø 13 mm and BNC socket Ø 11 mm on the end of the base (Dylan, 8 Dec; their places on the base a guess)")
     dpart(d, f"adapt{k}", f"{nm}: BNC → LEMO adapter", "cab", ["bnc_lemo"], ad, src="data", dims="BNC plug to LEMO 00 socket, ~35 mm",
           note="Borrowed from n_TOF's small parts, as used there on the PMT bases.")
     return (x + 10, y + sg * 26, z - 13), (x - 10, y + sg * 62, z + 13)

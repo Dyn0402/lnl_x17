@@ -1628,21 +1628,21 @@
    "inv": [
     {
      "id": "switch",
-     "name": "Network switch",
+     "name": "Network switch, GiGaPlus S25-0802T (8 × 2.5 GbE + 2 × 10 GbE, unmanaged)",
      "qty": "1",
      "owner": "Dylan",
      "where": "with Dylan",
      "cond": "good",
      "avail_l": "ours to take",
-     "note": "Dylan's own (19 Nov 2026): the high-speed switch of the n_TOF DAQ (from 22 Jul 2026). Model not written down. Dylan brings it to LNL (8 Dec 2026)."
+     "note": "Dylan's own (19 Nov 2026): the high-speed switch of the n_TOF DAQ (from 22 Jul 2026; jumbo frames passed). Amazon B0FS5XS5M9. Dylan brings it to LNL (8 Dec 2026)."
     }
    ],
    "place": [
     "pc"
    ],
    "tasks": [],
-   "note": "Dylan's own high-speed switch, used at n_TOF; he brings it to LNL with his own 10 GbE PCIe card (TP-Link TX401) for the DAQ PC (Dylan, 8 Dec 2026).",
-   "detail": "The card ran in the DAQ PC at n_TOF from 22 Jul 2026 (nTof_x17_DAQ docs/network_upgrade_10g/). The switch's model was never written down.",
+   "note": "Dylan's own switch, a GiGaPlus S25-0802T (8 × 2.5 GbE + 2 × 10 GbE, unmanaged), used at n_TOF; he brings it to LNL with his own 10 GbE PCIe card (TP-Link TX401) for the DAQ PC (Dylan, 8 Dec 2026).",
+   "detail": "Both ran in the n_TOF DAQ from 22 Jul 2026, jumbo frames included (nTof_x17_DAQ docs/network_upgrade_10g/). 9 of its 10 ports are used at LNL; the optional PDUs would need one more.",
    "cash": 0,
    "fallback": 0,
    "tier": ""
@@ -2128,15 +2128,15 @@
    "b": "Smaller items of the item list, needed",
    "place": [],
    "tasks": [],
-   "note": "Items of the detailed list that have no line of their own here: LEMO connector on the TCM busy output; Support sheet under the bars; Mains distribution; Beam-pipe support moved upstream; Mount for the γ monitor; Grounding kit; Consumables; Network cables from the DAQ PC, and spares; LEMO → MCX adapter cables.",
+   "note": "Items of the detailed list that have no line of their own here: LEMO connector on the TCM busy output; Support sheet under the bars; Mains distribution; Beam-pipe support moved upstream; Mount for the γ monitor; Grounding kit; Consumables; Network cables: from the DAQ PC, to the N1081Bs and the HV, and spares; LEMO → MCX adapter cables.",
    "detail": "planning/test_items.py",
-   "cash": 2250,
+   "cash": 2290,
    "fallback": 0,
    "tier": "need",
    "inv": [],
-   "lo": 1150,
-   "hi": 3740,
-   "basis": "item list (2026-12-08), 9 lines: LEMO connector on the TCM busy output; Support sheet under the bars; Mains distribution; Beam-pipe support moved upstream; Mount for the γ monitor; Grounding kit; Consumables; Network cables from the DAQ PC, and spares; LEMO → MCX adapter cables"
+   "lo": 1180,
+   "hi": 3790,
+   "basis": "item list (2026-12-08), 9 lines: LEMO connector on the TCM busy output; Support sheet under the bars; Mains distribution; Beam-pipe support moved upstream; Mount for the γ monitor; Grounding kit; Consumables; Network cables: from the DAQ PC, to the N1081Bs and the HV, and spares; LEMO → MCX adapter cables"
   },
   {
    "id": "other_low",
@@ -2397,10 +2397,10 @@
   {
    "item": "Smaller items of the item list, needed",
    "tier": "need",
-   "c": 2250,
-   "lo": 1150,
-   "hi": 3740,
-   "basis": "item list (2026-12-08), 9 lines: LEMO connector on the TCM busy output; Support sheet under the bars; Mains distribution; Beam-pipe support moved upstream; Mount for the γ monitor; Grounding kit; Consumables; Network cables from the DAQ PC, and spares; LEMO → MCX adapter cables"
+   "c": 2290,
+   "lo": 1180,
+   "hi": 3790,
+   "basis": "item list (2026-12-08), 9 lines: LEMO connector on the TCM busy output; Support sheet under the bars; Mains distribution; Beam-pipe support moved upstream; Mount for the γ monitor; Grounding kit; Consumables; Network cables: from the DAQ PC, to the N1081Bs and the HV, and spares; LEMO → MCX adapter cables"
   },
   {
    "item": "Smaller items of the item list, optional",

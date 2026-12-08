@@ -29,8 +29,13 @@ items added while you work).
 6. **Items tab hides the optional upgrades (and spares) by default** (`fUp = false`; jumping to one shows it).
 - Needed cash: small plastics €15,311 → €15,073; liquid 2 bars €22,183.
 
-**Next steps:** check the PMT bases' connectors (SHV/BNC assumed, as at n_TOF); write down the switch model; ask whether
-the patch cables of the N1081Bs, HV and logger to the switch exist (`eth` ask).
+- Later on 8 Dec (Dylan): the switch is a **GiGaPlus S25-0802T** (8 × 2.5 GbE + 2 × 10 GbE, unmanaged; jumbo frames passed
+  through it at n_TOF). It uses 9 of its 10 ports at LNL (PC, DREAM network card, 5 N1081B, 2 HV units); the 2 optional PDUs
+  would need one more port. The PMT bases are SHV in, BNC out (confirmed). `eth` now also buys one cable per N1081B and per
+  HV unit: 13 cables, €100. Needed cash: small plastics €15,113.
+
+**Next steps:** the γ monitor's base connectors; whether LNL's HV units have network ports (an N1470 has USB); whether
+the sensor logger needs a network cable; if the PDUs are bought, a second small switch.
 
 ## Site links to the items page; the beam-line page compared — updated 2026-12-07 (dylan-MS-7C84)
 
