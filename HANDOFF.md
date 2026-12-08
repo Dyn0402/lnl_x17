@@ -1,5 +1,36 @@
 # Handoff
 
+## Budget baseline = small plastics; borrow list for Dylan's budget e-mail — updated 2026-12-08 (dylan-MS-7C84)
+
+**Resume:** baseline switched and deployed; Dylan is sending his budget summary e-mail. Next: the open loan questions below.
+
+**Goal:** a budget page that matches what the items page shows, and a ranked list of the loans the budget depends on, for
+Dylan's e-mail to the proponents.
+
+**Done:**
+- `planning/test_items.py:65` `DEFAULT_CONFIG = "plast"` (was `liq2`): the feasibility page's budget now prices the small
+  plastics, as the items page already opens on them (`PAGE_CONFIG`, 7 Dec). Critical €15.2k (was €22.3k), low upgrades
+  €10.1k, high €8.0k, loan fallbacks €128.8k.
+- `plan.py budget_from_items()`: a BUDGET line that the baseline does not use is now set to 0, so the page totals equal the
+  item list. Before, the liquid line kept its hand-written €2.5k. The `ls` hardware note says the liquid is a ~€7.1k upgrade.
+- Site: `dylan-cern-site` 8d15f0f on master; only `facilities/lnl-feasibility.html` was rsynced to EOS; live page checked.
+- Loans ranked by their fallback price (item list, small-plastics set-up): 5 × N1081B €34.9k, 8 × 2″ PMTs €17.6k (no
+  lender yet), FEU↔M1 cables €14.4k, PMT HV €14.3k, beam-line valve €7.5k, FIFOs €6.9k, MM HV €6.3k, NIM bin €5.1k,
+  LEMO set ~€8k. No price: DREAM FEUs/TCM (CEA) and the SiPM walls + summing boards (INFN). Logistics ≈ €6k of the
+  €15.2k (van €2.4k, Stephan €3.6k, INFN pays).
+- Feedback given on Dylan's e-mail draft: the CERN-pool NIM trigger set is missing (~€50k if bought); 13 HV channels, not
+  10; the plan does depend on the LNL pool (HV, digitizers, VME, valve); the "72k € cover" for DREAM is not in the repo.
+
+**Next steps:**
+1. Ask the CERN electronics pool whether rented modules may go to LNL (~€50k rests on it).
+2. Find a lender for the 8 × 2″ PMTs; ask LNL for HV and digitizer channels.
+3. Write to Ciro for the summing-board design files (and whether the boards need ±6 V).
+
+**Gotchas / decisions:**
+- The hand-written fallback of the N1081B line in `plan.py` BUDGET still says €13,960 (2 units); the item list overrides it
+  with €34,900 for 5 when the page is built. Harmless, but the comment is stale.
+- `x17_facility_search/lnl/FACILITY.md` was not touched: the baseline change does not change machine, dates or verdict.
+
 ## Reach against cost for the whole programme: tab "Reach vs cost" — updated 2026-12-08 (dylan-MS-7C84)
 
 **Resume:** done and deployed: <https://dylan-neff.web.cern.ch/facilities/lnl-feasibility.html#cost>. Dylan asked for a plot of
