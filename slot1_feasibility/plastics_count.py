@@ -69,6 +69,12 @@ for _n, _rb in ((2, 29.0), (3, 41.0)):   # 2 bars with 2" PMTs, 3 bars with 3" P
     _f = NF.liquid_face(_r0)
     LAYOUTS[f"liquid face {_f / 10:.0f} x {_f / 10:.0f} cm, {_n} bars per arm"] = (
         _n, [(-_f / 2, _f / 2)], [(-_f / 2, _f / 2)], DEPTH + _r0 - R_PLAST, "liquid")
+# The big plastics of slot 2 (one 78 x 80 x 5 cm plate per arm, where the bars were), to check the toy against the
+# Geant4 big-plastics rows of FEASIBILITY_SIM section 19.3.
+LAYOUTS["big plastic 78 x 80 cm"] = (1, [(-390.0, 390.0)], [(-400.0, 400.0)], DEPTH, "plate")
+# Arm sets: the two opposite arms of the LNL test (toy arms 0 and 1), and all four arms (slot 2), where a pair may also
+# have its legs in two adjacent arms.
+ARMS = {2: (0, 1), 4: (0, 1, 2, 3)}
 
 
 def on_plastic(Lp, us, vs, depth):
@@ -88,36 +94,41 @@ def main() -> None:
     S = {k: PS.Sample(k, N, 20 + i, T_MM) for i, k in enumerate(("X17", "M1", "E1"))}
     rng = np.random.default_rng(7)
     res = []
-    for k, s in S.items():
-        a0, a1 = s.L[0].arm, s.L[1].arm
-        opp = s.mm2 & np.isin(a0, (0, 1)) & np.isin(a1, (0, 1))              # one lepton in each LNL arm
-        wall = opp & PS.leg(s.L[0], E_TH, ("none",), DEPTH, 20) & PS.leg(s.L[1], E_TH, ("none",), DEPTH, 20)
-        th = PS.smear(s.theta, rng)
-        win = (th >= 125) & (th < 155)
-        for name, (n, us, vs, dep, gd) in LAYOUTS.items():
-            p0, p1 = on_plastic(s.L[0], us, vs, dep), on_plastic(s.L[1], us, vs, dep)
-            both, one = wall & p0 & p1, wall & (p0 | p1)
-            res.append(dict(sample=k, layout=name, per_arm=n, guides=gd, depth_mm=dep, recorded=wall.sum() / N, both=both.sum() / N,
-                            one=one.sum() / N, both_win=(both & win).sum() / N, recorded_win=(wall & win).sum() / N))
-    base = {r["sample"]: r for r in res if r["layout"] == BASE}
-    for r in res:
-        b = base[r["sample"]]
-        r["frac_both"] = r["both"] / r["recorded"]
-        r["gain_both"] = r["both"] / b["both"]
-        r["gain_both_win"] = r["both_win"] / b["both_win"]
-    # days to 3 sigma with the energy sum on both legs: B / S^2 in the 125-155 deg window (X17 signal, M1 + E1 IPC)
-    print(f"{'layout':28s} {'X17 both/recorded':>18s} {'X17 gain':>9s} {'X17 gain 125-155':>17s} {'IPC gain':>9s} {'days rel.':>9s}")
-    for name in LAYOUTS:
-        x = next(r for r in res if r["sample"] == "X17" and r["layout"] == name)
-        bm = sum(r["both_win"] for r in res if r["sample"] in ("M1", "E1") and r["layout"] == name)
-        bm0 = sum(r["both_win"] for r in res if r["sample"] in ("M1", "E1") and r["layout"] == BASE)
-        days = (bm / x["both_win"] ** 2) / (bm0 / base["X17"]["both_win"] ** 2)
-        for r in res:
-            if r["layout"] == name:
-                r["days_rel"] = days
-        print(f"{name:28s} {x['frac_both']:18.2f} {x['gain_both']:9.2f} {x['gain_both_win']:17.2f} {bm / bm0:9.2f} {days:9.2f}")
+    th = {k: PS.smear(s.theta, rng) for k, s in S.items()}     # one smearing per sample, drawn in the order of the samples
+    for na, arms in ARMS.items():
+        for k, s in S.items():
+            a0, a1 = s.L[0].arm, s.L[1].arm
+            opp = s.mm2 & np.isin(a0, arms) & np.isin(a1, arms)                  # one lepton in each of two arms of the set
+            wall = opp & PS.leg(s.L[0], E_TH, ("none",), DEPTH, 20) & PS.leg(s.L[1], E_TH, ("none",), DEPTH, 20)
+            win = (th[k] >= 125) & (th[k] < 155)
+            for name, (n, us, vs, dep, gd) in LAYOUTS.items():
+                p0, p1 = on_plastic(s.L[0], us, vs, dep), on_plastic(s.L[1], us, vs, dep)
+                both, one = wall & p0 & p1, wall & (p0 | p1)
+                res.append(dict(sample=k, layout=name, per_arm=n, guides=gd, depth_mm=dep, recorded=wall.sum() / N, both=both.sum() / N,
+                                one=one.sum() / N, both_win=(both & win).sum() / N, recorded_win=(wall & win).sum() / N, arms=na))
+    for na in ARMS:
+        sel = [r for r in res if r["arms"] == na]
+        base = {r["sample"]: r for r in sel if r["layout"] == BASE}
+        for r in sel:
+            b = base[r["sample"]]
+            r["frac_both"] = r["both"] / r["recorded"]
+            r["gain_both"] = r["both"] / b["both"]
+            r["gain_both_win"] = r["both_win"] / b["both_win"]
+        # days to 3 sigma with the energy sum on both legs: B / S^2 in the 125-155 deg window (X17 signal, M1 + E1 IPC)
+        print(f"--- {na} arms ---")
+        print(f"{'layout':40s} {'X17 both/recorded':>18s} {'X17 gain':>9s} {'X17 gain 125-155':>17s} {'IPC gain':>9s} {'days rel.':>9s}")
+        for name in LAYOUTS:
+            x = next(r for r in sel if r["sample"] == "X17" and r["layout"] == name)
+            bm = sum(r["both_win"] for r in sel if r["sample"] in ("M1", "E1") and r["layout"] == name)
+            bm0 = sum(r["both_win"] for r in sel if r["sample"] in ("M1", "E1") and r["layout"] == BASE)
+            days = (bm / x["both_win"] ** 2) / (bm0 / base["X17"]["both_win"] ** 2)
+            for r in sel:
+                if r["layout"] == name:
+                    r["days_rel"] = days
+            print(f"{name:40s} {x['frac_both']:18.2f} {x['gain_both']:9.2f} {x['gain_both_win']:17.2f} {bm / bm0:9.2f} {days:9.2f}")
+    cols = [c for c in res[0] if c != "arms"] + ["arms"]      # the column of 8 Dec (2 or 4 arms) goes last
     with open(OUT / "plastics_count.csv", "w", newline="") as f:
-        w = csv.DictWriter(f, fieldnames=list(res[0]))
+        w = csv.DictWriter(f, fieldnames=cols)
         w.writeheader()
         w.writerows(res)
     print("->", OUT / "plastics_count.csv")

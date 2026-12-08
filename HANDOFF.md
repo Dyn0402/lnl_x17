@@ -1,38 +1,50 @@
 # Handoff
 
-## Reach against cost: a new tab on the feasibility page — updated 2026-12-08 (dylan-MS-7C84)
+## Reach against cost for the whole programme: tab "Reach vs cost" — updated 2026-12-08 (dylan-MS-7C84)
 
 **Resume:** done and deployed: <https://dylan-neff.web.cern.ch/facilities/lnl-feasibility.html#cost>. Dylan asked for a plot of
-reach (y) against cost (x) for about 5 scenarios, with the common costs (transport and such) factored out.
+reach (y) against cost (x) with the common costs factored out, then (same day) to extend it from the two-arm test to the
+full programme, with the two-arm points kept to show the improvements.
 
 **Done**
 - `planning/reach_cost.py` → `plan.json` key `reach_cost` → tab "Reach vs cost" (`site/template.html`, pane `p-cost`,
-  `reachCost()`); links to it from both Budget tabs.
-- **Cost:** needed cash per set-up from the item list. Common cost = for each item the smallest cash over the three
-  set-ups = €14,906. On the x axis: total − common (+ €2,000 for the Al end piece).
-- **Reach:** two Geant4 anchors (two-arm days to 3σ, SiPM wall + 2 small plastics per arm, no liquid, 11 µm, horizontal
-  pair, pointing + TOF): Cu hemisphere 735 beam days, Al ogive + Cu liner 105. Every other point is anchor × f_geo × f_E:
-  f_geo = pairs with an energy on both legs (`slot1_feasibility/plastics_count.py`, now with the liquid's face: 88 % of
-  the recorded pairs, ×0.14 in days; 4 plastics 45 %, ×0.29); f_E = liquid pair toy over its "2 cm, 10 pe/MeV" row
-  (×0.22 for 2 bars with 2″ PMTs, ×0.15 for 3 bars with 3″). Marker = toy at face value; bar = toy gain halved.
-- Numbers (cost on top of the common, beam days to 3σ, limit after 5.9 beam days / R(ATOMKI)):
-  A 2 plastics/arm €0.1k, 735 d, 4.8 × (Geant4) · B 4 plastics/arm (baseline) €0.3k, 216 d, 2.6 × · C B + Al €2.3k, 31 d, 0.98 × ·
-  D liquid 2 bars €7.4k, 23 d, 0.84 × · E D + Al €9.4k, 3.3 d, 0.32 × · F liquid 3 bars 3″ €46.6k, 16 d, 0.71 × · G F + Al €48.6k, 2.3 d, 0.27 ×.
-- The other upgrades (M1 cards for B, windows, gas, slow control, PDU, UPS, splitters: €16.1k) have no reach number
-  and are listed under the plot.
+  `reachCost()` and `rcPanel()`): two panels with one vertical axis, two arms (A–G) and four arms (H–O); toggle between
+  beam days to 3σ and the limit after 5.9 beam days. Both Budget tabs link to it.
+- **Cost** = cash that the energy detectors and the holder add to the stage's common cost. Two arms: common €14,906
+  (item list, smallest cash per needed item over the three set-ups). Four arms: common €58,260 = the Lean preset of
+  `x17_facility_search/budget/items.py` computed live (the README's "Lean €103k" is the 17 Nov figure). Big plastics:
+  budget options `plastics.diy5` + `frames.do`. Four-arm liquid: unit prices of the item list (bars, housings, trays, PMTs);
+  the 16 extra 2″ PMTs are priced as bought (€35.2k of the €50.9k); the 30 L of extra liquid for 8 cm has no price.
+- **Reach** = Geant4 anchor(arms, holder; SiPM wall + 2 small plastics per arm, no liquid, 11 µm, pointing + TOF)
+  × f_geo × f_E × K. f_geo: `slot1_feasibility/plastics_count.py`, now for 2 and 4 arms, with the liquid's face and the big
+  plastics. f_E: `liquid/out/depth_scan.csv` and `liquid_builds.csv` over the row "2 cm, 10 pe/MeV". K: the toy chain
+  for the big plastics on four arms gives ×0.018 in days; Geant4 (FEASIBILITY_SIM §19.3, big plastics calibrated over
+  as built with the liquid off) gives ×0.031 on the Cu ogive and ×0.013 on the Al ogive + Cu liner. So K = 1.8 on the Cu
+  holder (wherever f_E < 1) and 1 on the Al holder, where the Geant4 ratio is the near end of the bar.
+- Beam days to 3σ (cost on top of the common):
+  two arms: A 2 plastics/arm 735 (Geant4) · B 4 plastics/arm, baseline €0.3k, 216 · C B + Al €2.3k, 31 · D liquid 2 bars €7.4k, 40 ·
+  E D + Al €9.4k, 3.3 · F liquid 3 bars 3″ €46.6k, 29 · G F + Al €48.6k, 2.3.
+  four arms: H 2 plastics/arm €0, 531 (Geant4) · I H + Al €2.0k, 59 (Geant4) · J big plastics €27.2k, 17 · K J + Al, 1.0 ·
+  L liquid 5 cm, 24 × 2″ PMTs €50.9k, 24 · M L + Al, 1.5 · N liquid 8 cm, 32 × 3″ PMTs €123.9k, 18 · O N + Al, 1.1.
+- The first version of the tab (two arms only, no K) had D at 23 d (0.84 ×) and F at 16 d; with K they are 40 d (1.1 ×) and 29 d.
 
 **Gotchas**
-- Only A and the Al/Cu ratio are Geant4. B–G are scaling estimates; the liquid points rest on two toys multiplied. S14
-  (Geant4 of the liquid bars, wall-only PAIR) replaces them. Below ~10 beam days to 3σ the background-shape error
-  decides (FEASIBILITY_SIM §8 item 9), which the scaling ignores.
-- The Al holder's external conversions still rest on few MC events (R13).
-- The anchor's trigger was wall AND plastic; with the wall-only PAIR the pairs with an energy on both legs are the same
-  set, so f_geo = 1 for A.
-- `plastics_count.py` needs pandas: run it with `~/PycharmProjects/nTof_x17/.venv/bin/python` (23 s). `reach_cost.py`
-  reads its CSV and the liquid CSVs; system `python3` is enough for it.
-- A's cost is the baseline minus €157 (PLASTICS_COUNT §4), a constant in `reach_cost.py`, not recomputed from the item list.
+- Only A, H, I and the Al/Cu ratios are Geant4. S14 (Geant4 of the liquid bars, wall-only PAIR) replaces the liquid
+  estimates. The liquid and the big plastics differ by less than their bars: the plot does not rank them.
+- K uses the Cu OGIVE's big-plastics row for the built Cu hemisphere (no big-plastics run exists for the hemisphere),
+  and a four-arm ratio for the two-arm points.
+- Below ~10 beam days to 3σ the background-shape error decides (FEASIBILITY_SIM §8 item 9), which the scaling ignores.
+- Four arms with small plastics have 2 per arm (only 8 exist), so H is worse than B. Four arms with the same
+  detectors gain ÷1.4 (Cu) to ÷1.8 (Al) in Geant4.
+- The proposal's road (Fig. 4) quotes ~1.4 beam days for four arms + Al + large plastics (transfer through the
+  "liquid working" row); here it is 1.0 (0.75–2.4). Same inputs, different transfer; inside the bar.
+- The four-arm common cost assumes the Lean preset's loans and nothing reused from slot 1 (gas lines, sensors would be).
+- `plastics_count.py` needs pandas: `~/PycharmProjects/nTof_x17/.venv/bin/python` (45 s). `reach_cost.py` reads CSVs and
+  imports `x17_facility_search/budget/items.py`; system `python3` is enough.
+- A's cost is the baseline minus €157 (PLASTICS_COUNT §4), a constant in `reach_cost.py`.
 
-**Next steps:** S14 Geant4 for D–G; if a scenario is added, add it to `SCENARIOS` and a label offset in `LAB` (template).
+**Next steps:** S14 Geant4 for the liquid; ask whether 16 more 2″ PMTs can be lent (it moves L from €51k to €16k); a
+price for 30 L of liquid; a new scenario goes into `SCENARIOS` (and `RC_LAB` in the template if its label collides).
 
 ## E-mails of 8 Dec recorded — updated 2026-12-08 (dylan-MS-7C84)
 

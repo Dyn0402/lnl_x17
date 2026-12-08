@@ -55,6 +55,12 @@ face per arm, 58 × 58 cm for 2 bars and 60 × 60 cm for 3 bars (`planning/test_
 0.14 of the n_TOF layout, from the coverage alone. The energy response of the liquid is a separate factor
 (`liquid/LIQUID_PLAN.md` §4–5). `planning/reach_cost.py` multiplies the two for the "Reach vs cost" tab of the page.
 
+The script now also runs the four arms of slot 2 (column `arms` of the CSV), where a pair may have its legs in two
+adjacent arms, and the big plastics (one 78 × 80 cm plate per arm). On four arms, 13 % of the recorded pairs have both
+legs on a plastic with 2 small plastics per arm, 87 % with the liquid's face and 99 % with the big plastics. The days
+are ×0.13 and ×0.11 of the 2-per-arm layout. The gain of 7.7 for the big plastics agrees with the "×7 X17 per day" of
+the Geant4 big-plastics runs (`x17_facility_search/lnl/FEASIBILITY_SIM.md` §9).
+
 The background grows about as fast as the signal, so the days fall roughly as one over the gain. A third plastic per arm
 almost doubles the pairs with an energy sum. A fourth, in a 2 × 2, triples them. Four side by side do little better than
 three, because the outer bars lie beyond the shadow of the 50 × 50 cm wall. The 2 × 2 works because it covers both

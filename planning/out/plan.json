@@ -3599,8 +3599,9 @@
   "scenarios": [
    {
     "id": "p2",
+    "arms": 2,
     "name": "2 small plastics per arm",
-    "cfg": "plast",
+    "short": "2 small plastics per arm",
     "holder": "cu",
     "grp": "plast",
     "what": "The set-up of the Geant4 study: the n_TOF arms as they ran, two plastics behind each wall, no liquid.",
@@ -3611,6 +3612,7 @@
     "total": 15049,
     "f_geo": 1.0,
     "f_e": 1.0,
+    "k": 1.0,
     "frac_both": 0.148,
     "pe": null,
     "days": [
@@ -3628,8 +3630,9 @@
    },
    {
     "id": "p4",
+    "arms": 2,
     "name": "4 small plastics per arm (budget baseline)",
-    "cfg": "plast",
+    "short": "4 small plastics per arm, the baseline",
     "holder": "cu",
     "grp": "plast",
     "what": "All 8 n_TOF plastics, as a turned 2 × 2 behind each wall. The plastics and their PMTs are borrowed.",
@@ -3640,6 +3643,7 @@
     "total": 15206,
     "f_geo": 0.294,
     "f_e": 1.0,
+    "k": 1.0,
     "frac_both": 0.445,
     "pe": null,
     "days": [
@@ -3652,13 +3656,14 @@
      2.589,
      3.674
     ],
-    "src": "scaling estimate: Geant4 anchor (Cu hemisphere (built), no liquid) × 0.29 (pairs with an energy on both legs, geometric toy)",
+    "src": "scaling estimate: Geant4 anchor (2 arms, Cu hemisphere (built), no liquid) × 0.29 (pairs with an energy on both legs, geometric toy)",
     "front": true
    },
    {
     "id": "p4al",
+    "arms": 2,
     "name": "4 small plastics + Al end piece",
-    "cfg": "plast",
+    "short": "+ Al",
     "holder": "al",
     "grp": "plast",
     "what": "The baseline with the lighter aluminium end piece in place of the built Cu hemisphere.",
@@ -3669,6 +3674,7 @@
     "total": 17206,
     "f_geo": 0.294,
     "f_e": 1.0,
+    "k": 1.0,
     "frac_both": 0.445,
     "pe": null,
     "days": [
@@ -3681,13 +3687,14 @@
      0.979,
      1.566
     ],
-    "src": "scaling estimate: Geant4 anchor (Al end piece, no liquid) × 0.29 (pairs with an energy on both legs, geometric toy)",
+    "src": "scaling estimate: Geant4 anchor (2 arms, Al end piece, no liquid) × 0.29 (pairs with an energy on both legs, geometric toy)",
     "front": true
    },
    {
     "id": "l2",
+    "arms": 2,
     "name": "Liquid, 2 bars per arm",
-    "cfg": "liq2",
+    "short": "liquid, 2 bars per arm",
     "holder": "cu",
     "grp": "liq2",
     "what": "The JUNO liquid, 8 cm deep in 2 acrylic bars per arm, in place of the plastics, read by the 8 borrowed 2″ PMTs.",
@@ -3698,25 +3705,27 @@
     "total": 22316,
     "f_geo": 0.143,
     "f_e": 0.216,
+    "k": 1.78,
     "frac_both": 0.883,
     "pe": 10.8,
     "days": [
      22.56,
-     22.72,
-     45.77
+     40.38,
+     81.34
     ],
     "lim": [
      0.836,
-     0.839,
-     1.191
+     1.119,
+     1.588
     ],
-    "src": "scaling estimate: Geant4 anchor (Cu hemisphere (built), no liquid) × 0.14 (pairs with an energy on both legs, geometric toy) × 0.22 (energy response, liquid pair toy)",
-    "front": true
+    "src": "scaling estimate: Geant4 anchor (2 arms, Cu hemisphere (built), no liquid) × 0.14 (pairs with an energy on both legs, geometric toy) × 0.22 (energy response, pair toy) × 1.8 (toy checked on the Geant4 big plastics, Cu holder)",
+    "front": false
    },
    {
     "id": "l2al",
+    "arms": 2,
     "name": "Liquid, 2 bars + Al end piece",
-    "cfg": "liq2",
+    "short": "+ Al",
     "holder": "al",
     "grp": "liq2",
     "what": "The liquid with 2 bars per arm and the lighter aluminium end piece.",
@@ -3727,25 +3736,27 @@
     "total": 24316,
     "f_geo": 0.143,
     "f_e": 0.216,
+    "k": 1.0,
     "frac_both": 0.883,
     "pe": 10.8,
     "days": [
-     2.54,
+     1.9,
      3.25,
      8.32
     ],
     "lim": [
-     0.28,
+     0.243,
      0.317,
      0.508
     ],
-    "src": "scaling estimate: Geant4 anchor (Al end piece, no liquid) × 0.14 (pairs with an energy on both legs, geometric toy) × 0.22 (energy response, liquid pair toy)",
+    "src": "scaling estimate: Geant4 anchor (2 arms, Al end piece, no liquid) × 0.14 (pairs with an energy on both legs, geometric toy) × 0.22 (energy response, pair toy)",
     "front": true
    },
    {
     "id": "l3",
+    "arms": 2,
     "name": "Liquid, 3 bars per arm, 3″ PMTs",
-    "cfg": "liq3",
+    "short": "liquid, 3 bars, 3″ PMTs",
     "holder": "cu",
     "grp": "liq3",
     "what": "The liquid in 3 bars per arm with 12 new 3″ PMTs: about twice the light of the 2″ tubes.",
@@ -3756,25 +3767,27 @@
     "total": 61476,
     "f_geo": 0.144,
     "f_e": 0.152,
+    "k": 1.78,
     "frac_both": 0.878,
     "pe": 22.6,
     "days": [
      15.96,
-     16.07,
-     32.38
+     28.57,
+     57.54
     ],
     "lim": [
      0.703,
-     0.706,
-     1.002
+     0.941,
+     1.335
     ],
-    "src": "scaling estimate: Geant4 anchor (Cu hemisphere (built), no liquid) × 0.14 (pairs with an energy on both legs, geometric toy) × 0.15 (energy response, liquid pair toy)",
+    "src": "scaling estimate: Geant4 anchor (2 arms, Cu hemisphere (built), no liquid) × 0.14 (pairs with an energy on both legs, geometric toy) × 0.15 (energy response, pair toy) × 1.8 (toy checked on the Geant4 big plastics, Cu holder)",
     "front": false
    },
    {
     "id": "l3al",
+    "arms": 2,
     "name": "Liquid, 3 bars, 3″ PMTs + Al end piece",
-    "cfg": "liq3",
+    "short": "+ Al",
     "holder": "al",
     "grp": "liq3",
     "what": "The liquid with 3 bars per arm, 3″ PMTs and the lighter aluminium end piece.",
@@ -3785,20 +3798,269 @@
     "total": 63476,
     "f_geo": 0.144,
     "f_e": 0.152,
+    "k": 1.0,
     "frac_both": 0.878,
     "pe": 22.6,
     "days": [
-     1.79,
+     1.34,
      2.3,
      5.88
     ],
     "lim": [
-     0.236,
+     0.204,
      0.267,
      0.427
     ],
-    "src": "scaling estimate: Geant4 anchor (Al end piece, no liquid) × 0.14 (pairs with an energy on both legs, geometric toy) × 0.15 (energy response, liquid pair toy)",
+    "src": "scaling estimate: Geant4 anchor (2 arms, Al end piece, no liquid) × 0.14 (pairs with an energy on both legs, geometric toy) × 0.15 (energy response, pair toy)",
     "front": true
+   },
+   {
+    "id": "q2",
+    "arms": 4,
+    "name": "Four arms, 2 small plastics per arm",
+    "short": "2 small plastics per arm",
+    "holder": "cu",
+    "grp": "plast",
+    "what": "The four arms as they ran at n_TOF, with C and D re-bulked: the 8 plastics that exist, two behind each wall.",
+    "est": false,
+    "cost": 0,
+    "cost_lo": 0,
+    "cost_hi": 0,
+    "total": 58260,
+    "f_geo": 1.0,
+    "f_e": 1.0,
+    "k": 1.0,
+    "frac_both": 0.129,
+    "pe": null,
+    "days": [
+     440.24,
+     531.44,
+     641.52
+    ],
+    "lim": [
+     3.694,
+     4.058,
+     4.459
+    ],
+    "src": "Geant4: Geant4, four arms, same fit (sim2arm)",
+    "front": true
+   },
+   {
+    "id": "q2al",
+    "arms": 4,
+    "name": "Four arms, small plastics + Al end piece",
+    "short": "+ Al",
+    "holder": "al",
+    "grp": "plast",
+    "what": "The same with the lighter aluminium end piece.",
+    "est": false,
+    "cost": 2000,
+    "cost_lo": 1000,
+    "cost_hi": 4000,
+    "total": 60260,
+    "f_geo": 1.0,
+    "f_e": 1.0,
+    "k": 1.0,
+    "frac_both": 0.129,
+    "pe": null,
+    "days": [
+     56.89,
+     58.92,
+     61.04
+    ],
+    "lim": [
+     1.328,
+     1.351,
+     1.375
+    ],
+    "src": "Geant4: Geant4, the Al ogive + Cu liner's own tables (sim2arm/R10_AL_OGIVE.md)",
+    "front": true
+   },
+   {
+    "id": "qb",
+    "arms": 4,
+    "name": "Four arms, big plastics",
+    "short": "big plastics",
+    "holder": "cu",
+    "grp": "big",
+    "what": "One 78 × 80 × 5 cm plate behind each wall, built in-house from raw slabs, read by the 8 borrowed PMTs; reworked arm frames.",
+    "est": true,
+    "cost": 27231,
+    "cost_lo": 16125,
+    "cost_hi": 103087,
+    "total": 85491,
+    "f_geo": 0.11,
+    "f_e": 0.158,
+    "k": 1.78,
+    "frac_both": 0.993,
+    "pe": 21.0,
+    "days": [
+     7.71,
+     16.53,
+     49.9
+    ],
+    "lim": [
+     0.489,
+     0.716,
+     1.244
+    ],
+    "src": "scaling estimate: Geant4 anchor (4 arms, Cu hemisphere (built), no liquid) × 0.11 (pairs with an energy on both legs, geometric toy) × 0.16 (energy response, pair toy) × 1.8 (toy checked on the Geant4 big plastics, Cu holder)",
+    "front": true
+   },
+   {
+    "id": "qbal",
+    "arms": 4,
+    "name": "Four arms, big plastics + Al end piece",
+    "short": "+ Al",
+    "holder": "al",
+    "grp": "big",
+    "what": "The big plastics with the lighter aluminium end piece.",
+    "est": true,
+    "cost": 29231,
+    "cost_lo": 17125,
+    "cost_hi": 107087,
+    "total": 87491,
+    "f_geo": 0.11,
+    "f_e": 0.158,
+    "k": 1.0,
+    "frac_both": 0.993,
+    "pe": 21.0,
+    "days": [
+     0.75,
+     1.03,
+     2.4
+    ],
+    "lim": [
+     0.152,
+     0.179,
+     0.273
+    ],
+    "src": "scaling estimate: Geant4 anchor (4 arms, Al end piece, no liquid) × 0.11 (pairs with an energy on both legs, geometric toy) × 0.16 (energy response, pair toy)",
+    "front": true
+   },
+   {
+    "id": "q5",
+    "arms": 4,
+    "name": "Four arms, liquid 5 cm, 2″ PMTs",
+    "short": "liquid 5 cm (the 70 L), 2″ PMTs",
+    "holder": "cu",
+    "grp": "liq2",
+    "what": "The 70 L spread over four arms: 5 cm deep, 3 bars per arm, 24 PMTs of 2″ (the 8 borrowed ones and 16 more, priced as bought). If the 16 PMTs can be borrowed, the cost is €15,745.",
+    "est": true,
+    "cost": 50945,
+    "cost_lo": 31880,
+    "cost_hi": 79530,
+    "total": 109205,
+    "f_geo": 0.126,
+    "f_e": 0.2,
+    "k": 1.78,
+    "frac_both": 0.867,
+    "pe": 17.3,
+    "days": [
+     11.16,
+     23.94,
+     57.81
+    ],
+    "lim": [
+     0.588,
+     0.861,
+     1.338
+    ],
+    "src": "scaling estimate: Geant4 anchor (4 arms, Cu hemisphere (built), no liquid) × 0.13 (pairs with an energy on both legs, geometric toy) × 0.20 (energy response, pair toy) × 1.8 (toy checked on the Geant4 big plastics, Cu holder)",
+    "front": false
+   },
+   {
+    "id": "q5al",
+    "arms": 4,
+    "name": "Four arms, liquid 5 cm, 2″ PMTs + Al end piece",
+    "short": "+ Al",
+    "holder": "al",
+    "grp": "liq2",
+    "what": "The 5 cm liquid on four arms with the lighter aluminium end piece. If the 16 PMTs can be borrowed, the cost is €17,745.",
+    "est": true,
+    "cost": 52945,
+    "cost_lo": 32880,
+    "cost_hi": 83530,
+    "total": 111205,
+    "f_geo": 0.126,
+    "f_e": 0.2,
+    "k": 1.0,
+    "frac_both": 0.867,
+    "pe": 17.3,
+    "days": [
+     1.08,
+     1.49,
+     3.1
+    ],
+    "lim": [
+     0.183,
+     0.215,
+     0.31
+    ],
+    "src": "scaling estimate: Geant4 anchor (4 arms, Al end piece, no liquid) × 0.13 (pairs with an energy on both legs, geometric toy) × 0.20 (energy response, pair toy)",
+    "front": false
+   },
+   {
+    "id": "q8",
+    "arms": 4,
+    "name": "Four arms, liquid 8 cm, 3″ PMTs",
+    "short": "liquid 8 cm, 3″ PMTs",
+    "holder": "cu",
+    "grp": "liq3",
+    "what": "The full depth on four arms: 8 cm, 4 bars per arm, 32 new 3″ PMTs. It needs about 30 L more liquid, which has no price yet.",
+    "est": true,
+    "cost": 123885,
+    "cost_lo": 80580,
+    "cost_hi": 173930,
+    "total": 182145,
+    "f_geo": 0.127,
+    "f_e": 0.15,
+    "k": 1.78,
+    "frac_both": 0.862,
+    "pe": 25.6,
+    "days": [
+     8.35,
+     17.92,
+     43.25
+    ],
+    "lim": [
+     0.509,
+     0.745,
+     1.158
+    ],
+    "src": "scaling estimate: Geant4 anchor (4 arms, Cu hemisphere (built), no liquid) × 0.13 (pairs with an energy on both legs, geometric toy) × 0.15 (energy response, pair toy) × 1.8 (toy checked on the Geant4 big plastics, Cu holder)",
+    "front": false
+   },
+   {
+    "id": "q8al",
+    "arms": 4,
+    "name": "Four arms, liquid 8 cm, 3″ PMTs + Al end piece",
+    "short": "+ Al",
+    "holder": "al",
+    "grp": "liq3",
+    "what": "The 8 cm liquid on four arms with the lighter aluminium end piece.",
+    "est": true,
+    "cost": 125885,
+    "cost_lo": 81580,
+    "cost_hi": 177930,
+    "total": 184145,
+    "f_geo": 0.127,
+    "f_e": 0.15,
+    "k": 1.0,
+    "frac_both": 0.862,
+    "pe": 25.6,
+    "days": [
+     0.81,
+     1.12,
+     2.32
+    ],
+    "lim": [
+     0.158,
+     0.186,
+     0.268
+    ],
+    "src": "scaling estimate: Geant4 anchor (4 arms, Al end piece, no liquid) × 0.13 (pairs with an energy on both legs, geometric toy) × 0.15 (energy response, pair toy)",
+    "front": false
    }
   ],
   "groups": [
@@ -3808,172 +4070,322 @@
    },
    {
     "id": "liq2",
-    "name": "Liquid, 2 bars per arm (2″ PMTs)"
+    "name": "Liquid, 2″ PMTs"
    },
    {
     "id": "liq3",
-    "name": "Liquid, 3 bars per arm (3″ PMTs)"
+    "name": "Liquid, 3″ PMTs"
+   },
+   {
+    "id": "big",
+    "name": "Big plastics"
    }
   ],
-  "common": 14906,
-  "common_secs": [
+  "stages": [
    {
-    "name": "Shipping, safety and consumables",
-    "eur": 6450
+    "arms": 2,
+    "name": "Two arms: the feasibility test (slot 1)",
+    "common": 14906,
+    "common_secs": [
+     {
+      "name": "Shipping, safety and consumables",
+      "eur": 6450
+     },
+     {
+      "name": "Gas supply, table and lines",
+      "eur": 1761
+     },
+     {
+      "name": "Slow control and sensors",
+      "eur": 1400
+     },
+     {
+      "name": "Stand and mechanics",
+      "eur": 1300
+     },
+     {
+      "name": "Signal cables and connectors",
+      "eur": 1000
+     },
+     {
+      "name": "Trigger logic",
+      "eur": 976
+     },
+     {
+      "name": "Bench tests before the run",
+      "eur": 585
+     },
+     {
+      "name": "Target and beam line",
+      "eur": 500
+     },
+     {
+      "name": "Micromegas chambers",
+      "eur": 300
+     },
+     {
+      "name": "SiPM walls",
+      "eur": 250
+     },
+     {
+      "name": "Digitizers, computing and network",
+      "eur": 216
+     },
+     {
+      "name": "High and low voltage",
+      "eur": 153
+     },
+     {
+      "name": "DREAM readout",
+      "eur": 15
+     }
+    ],
+    "common_src": "the item list: for each needed item, the smallest cash over the three set-ups",
+    "spec": {
+     "plast": [
+      {
+       "name": "Mounts for the small plastics",
+       "eur": 300
+      }
+     ],
+     "liq2": [
+      {
+       "name": "Acrylic bars for the liquid",
+       "eur": 2500
+      },
+      {
+       "name": "Wrap for the bars",
+       "eur": 345
+      },
+      {
+       "name": "Light-tight housing for the bars and PMTs",
+       "eur": 1600
+      },
+      {
+       "name": "Optical grease",
+       "eur": 590
+      },
+      {
+       "name": "Nitrogen bubbling kit",
+       "eur": 350
+      },
+      {
+       "name": "Filling kit and storage containers",
+       "eur": 250
+      },
+      {
+       "name": "Retention trays",
+       "eur": 600
+      },
+      {
+       "name": "Holders for the liquid bars (30 × 30 profile, as the n_TOF liquid-cell holders)",
+       "eur": 400
+      },
+      {
+       "name": "Prototype acrylic bar",
+       "eur": 550
+      },
+      {
+       "name": "Sample cell on a PMT",
+       "eur": 125
+      },
+      {
+       "name": "Spill kit",
+       "eur": 100
+      }
+     ],
+     "liq3": [
+      {
+       "name": "3″ PMTs with bases and mu-metal",
+       "eur": 39600
+      },
+      {
+       "name": "Acrylic bars for the liquid",
+       "eur": 2500
+      },
+      {
+       "name": "Wrap for the bars",
+       "eur": 330
+      },
+      {
+       "name": "Light-tight housing for the bars and PMTs",
+       "eur": 1600
+      },
+      {
+       "name": "Optical grease",
+       "eur": 590
+      },
+      {
+       "name": "Nitrogen bubbling kit",
+       "eur": 350
+      },
+      {
+       "name": "Filling kit and storage containers",
+       "eur": 250
+      },
+      {
+       "name": "Retention trays",
+       "eur": 600
+      },
+      {
+       "name": "Holders for the liquid bars (30 × 30 profile, as the n_TOF liquid-cell holders)",
+       "eur": 400
+      },
+      {
+       "name": "Sample cell on a PMT",
+       "eur": 125
+      },
+      {
+       "name": "Spill kit",
+       "eur": 100
+      },
+      {
+       "name": "LEMO → MCX adapter cables",
+       "eur": 125
+      }
+     ]
+    }
    },
    {
-    "name": "Gas supply, table and lines",
-    "eur": 1761
-   },
-   {
-    "name": "Slow control and sensors",
-    "eur": 1400
-   },
-   {
-    "name": "Stand and mechanics",
-    "eur": 1300
-   },
-   {
-    "name": "Signal cables and connectors",
-    "eur": 1000
-   },
-   {
-    "name": "Trigger logic",
-    "eur": 976
-   },
-   {
-    "name": "Bench tests before the run",
-    "eur": 585
-   },
-   {
-    "name": "Target and beam line",
-    "eur": 500
-   },
-   {
-    "name": "Micromegas chambers",
-    "eur": 300
-   },
-   {
-    "name": "SiPM walls",
-    "eur": 250
-   },
-   {
-    "name": "Digitizers, computing and network",
-    "eur": 216
-   },
-   {
-    "name": "High and low voltage",
-    "eur": 153
-   },
-   {
-    "name": "DREAM readout",
-    "eur": 15
+    "arms": 4,
+    "name": "Four arms: the physics run (slot 2)",
+    "common": 58260,
+    "common_lo": 41870,
+    "common_hi": 79820,
+    "common_secs": [
+     {
+      "name": "Micromegas readout (DREAM)",
+      "eur": 24000
+     },
+     {
+      "name": "Scintillator DAQ",
+      "eur": 14670
+     },
+     {
+      "name": "Micromegas detectors",
+      "eur": 11700
+     },
+     {
+      "name": "Integration & site",
+      "eur": 6000
+     },
+     {
+      "name": "Trigger logic",
+      "eur": 1890
+     }
+    ],
+    "common_src": "the Lean preset of the four-arm budget (2026-11-25): everything borrowed that can be borrowed",
+    "spec": {
+     "plast": [],
+     "big": [
+      {
+       "name": "Big plates, built in-house: 4 × 78 × 80 × 5 cm, bought guides",
+       "eur": 22231
+      },
+      {
+       "name": "Arm frames reworked for the plates",
+       "eur": 5000
+      }
+     ],
+     "liq2": [
+      {
+       "name": "Acrylic bars × 12",
+       "eur": 7500
+      },
+      {
+       "name": "Wrap, four arms × 2",
+       "eur": 690
+      },
+      {
+       "name": "Light-tight housings × 4",
+       "eur": 3200
+      },
+      {
+       "name": "Optical grease, tubes × 2",
+       "eur": 1180
+      },
+      {
+       "name": "Nitrogen bubbling kit",
+       "eur": 350
+      },
+      {
+       "name": "Filling kit and containers",
+       "eur": 250
+      },
+      {
+       "name": "Retention trays × 5",
+       "eur": 1000
+      },
+      {
+       "name": "Holders for the bars × 4",
+       "eur": 800
+      },
+      {
+       "name": "Sample cell",
+       "eur": 125
+      },
+      {
+       "name": "Spill kit",
+       "eur": 100
+      },
+      {
+       "name": "Prototype bar",
+       "eur": 550
+      },
+      {
+       "name": "2″ PMTs to add to the 8 borrowed ones, priced as bought × 16",
+       "eur": 35200
+      }
+     ],
+     "liq3": [
+      {
+       "name": "Acrylic bars × 16",
+       "eur": 10000
+      },
+      {
+       "name": "Wrap, four arms × 2",
+       "eur": 690
+      },
+      {
+       "name": "Light-tight housings × 4",
+       "eur": 3200
+      },
+      {
+       "name": "Optical grease, tubes × 3",
+       "eur": 1770
+      },
+      {
+       "name": "Nitrogen bubbling kit",
+       "eur": 350
+      },
+      {
+       "name": "Filling kit and containers",
+       "eur": 250
+      },
+      {
+       "name": "Retention trays × 5",
+       "eur": 1000
+      },
+      {
+       "name": "Holders for the bars × 4",
+       "eur": 800
+      },
+      {
+       "name": "Sample cell",
+       "eur": 125
+      },
+      {
+       "name": "Spill kit",
+       "eur": 100
+      },
+      {
+       "name": "3″ PMTs with bases and mu-metal × 32",
+       "eur": 105600
+      }
+     ]
+    }
    }
   ],
-  "spec": {
-   "plast": [
-    {
-     "name": "Mounts for the small plastics",
-     "eur": 300
-    }
-   ],
-   "liq2": [
-    {
-     "name": "Acrylic bars for the liquid",
-     "eur": 2500
-    },
-    {
-     "name": "Wrap for the bars",
-     "eur": 345
-    },
-    {
-     "name": "Light-tight housing for the bars and PMTs",
-     "eur": 1600
-    },
-    {
-     "name": "Optical grease",
-     "eur": 590
-    },
-    {
-     "name": "Nitrogen bubbling kit",
-     "eur": 350
-    },
-    {
-     "name": "Filling kit and storage containers",
-     "eur": 250
-    },
-    {
-     "name": "Retention trays",
-     "eur": 600
-    },
-    {
-     "name": "Holders for the liquid bars (30 × 30 profile, as the n_TOF liquid-cell holders)",
-     "eur": 400
-    },
-    {
-     "name": "Prototype acrylic bar",
-     "eur": 550
-    },
-    {
-     "name": "Sample cell on a PMT",
-     "eur": 125
-    },
-    {
-     "name": "Spill kit",
-     "eur": 100
-    }
-   ],
-   "liq3": [
-    {
-     "name": "3″ PMTs with bases and mu-metal",
-     "eur": 39600
-    },
-    {
-     "name": "Acrylic bars for the liquid",
-     "eur": 2500
-    },
-    {
-     "name": "Wrap for the bars",
-     "eur": 330
-    },
-    {
-     "name": "Light-tight housing for the bars and PMTs",
-     "eur": 1600
-    },
-    {
-     "name": "Optical grease",
-     "eur": 590
-    },
-    {
-     "name": "Nitrogen bubbling kit",
-     "eur": 350
-    },
-    {
-     "name": "Filling kit and storage containers",
-     "eur": 250
-    },
-    {
-     "name": "Retention trays",
-     "eur": 600
-    },
-    {
-     "name": "Holders for the liquid bars (30 × 30 profile, as the n_TOF liquid-cell holders)",
-     "eur": 400
-    },
-    {
-     "name": "Sample cell on a PMT",
-     "eur": 125
-    },
-    {
-     "name": "Spill kit",
-     "eur": 100
-    },
-    {
-     "name": "LEMO → MCX adapter cables",
-     "eur": 125
-    }
-   ]
-  },
   "al": {
    "name": "Lighter Al end piece",
    "eur": 2000,
@@ -3986,97 +4398,104 @@
    "days": 260.0,
    "lim": 2.84
   },
+  "anchor2_al": 105.0,
+  "g4_liquid_working": {
+   "cu": {
+    "2": 260.0,
+    "4": 204.4
+   },
+   "al": {
+    "2": 28.2,
+    "4": 15.4
+   }
+  },
   "toy_optimism": 2.0,
-  "e_ref": 4.47,
+  "e_ref": {
+   "2": 4.47,
+   "4": 4.51
+  },
+  "calib": {
+   "toy": 0.0175,
+   "cu": 0.0311,
+   "al": 0.0131,
+   "k_cu": 1.78,
+   "k_al": 0.75,
+   "poor": 2.5
+  },
   "other_upgrades": [
    {
     "name": "New aluminised-mylar drift windows",
     "eur": 1250,
-    "sec": "Micromegas chambers",
     "note": "Less material per crossing and a better water barrier. Not needed for the test."
    },
    {
     "name": "New CERN-design M1 cards for B",
     "eur": 8000,
-    "sec": "Micromegas chambers",
     "note": "Removes the noise of B's Italian cards. A step toward the full experiment."
    },
    {
     "name": "Two-inlet change-over regulator",
     "eur": 1100,
-    "sec": "Gas supply, table and lines",
     "note": "Swaps to the full bottle with the gas flowing, so a bottle change lets no air into the line. Replaces the two borrowed regulators. The check valves stop the full bottle from venting through the empty side."
    },
    {
     "name": "Logged bottle-pressure gauges",
     "eur": 400,
-    "sec": "Gas supply, table and lines",
     "note": "Upgrade: the regulators' own dials are read by eye; these log the consumption and the time to change a bottle."
    },
    {
     "name": "Electronic mass-flow controller",
     "eur": 1200,
-    "sec": "Gas supply, table and lines",
     "note": "A very nice upgrade (Dylan, 7 Dec): it holds and logs the flow, and the flow can be changed from the PC. The n_TOF controllers belonged to the CERN gas group and cannot come."
    },
    {
     "name": "Supply and readout cable of the flow controller",
     "eur": 60,
-    "sec": "Gas supply, table and lines",
     "note": "Only with the electronic flow controller."
    },
    {
     "name": "Flushing bypass",
     "eur": 150,
-    "sec": "Gas supply, table and lines",
     "note": "Only with the electronic flow controller, whose range ends at 12 L/h: it flushes at ~30 L/h after a chamber was open. The analog flowmeter can do the flush itself if its range reaches 30 L/h."
    },
    {
     "name": "Parallel feeds: needle valve and rotameter per chamber",
     "eur": 328,
-    "sec": "Gas supply, table and lines",
     "note": "Upgrade: with parallel feeds each chamber gets fresh gas, so B no longer sees A's water. The test runs in series (Dylan, 7 Dec 2026): B then gets more water than A, which is also a good test of the sensors. The tube for parallel feeds is already in gas_tube."
    },
    {
     "name": "Hall temperature, humidity and pressure",
     "eur": 130,
-    "sec": "Slow control and sensors",
     "note": "The hall humidity drove the water in the gas at n_TOF."
    },
    {
     "name": "Chamber temperature",
     "eur": 130,
-    "sec": "Slow control and sensors",
     "note": "Optional (Dylan, 7 Dec): not needed for the test. The gas sensors already read the temperature of the gas leaving each chamber."
    },
    {
     "name": "Trace-oxygen cell",
     "eur": 1000,
-    "sec": "Slow control and sensors",
     "note": "200 ppm of oxygen attaches 22–46 % of the drifting electrons (GAS_STUDY §6). It also tells a leak from permeation."
    },
    {
     "name": "Water reference",
     "eur": 200,
-    "sec": "Slow control and sensors",
     "note": "Anchors the scale of the SHT85 cells."
    },
    {
     "name": "Switched power distribution units",
     "eur": 580,
-    "sec": "Digitizers, computing and network",
     "note": "The N1081B servers hang after a bad disconnect. At n_TOF somebody had to go and power-cycle them."
    },
    {
     "name": "Uninterruptible supply for the PC",
     "eur": 750,
-    "sec": "Digitizers, computing and network",
     "note": ""
    },
    {
     "name": "50 Ω resistive splitters for the wall signals",
     "eur": 800,
-    "sec": "Signal cables and connectors",
     "note": "A T reflects; a matched splitter does not. n_TOF's Ts do the job for the test."
    }
   ],

@@ -368,44 +368,43 @@ details summary { cursor: pointer; color: var(--ink-2); }
 
   <!-- REACH VS COST -->
   <section class="pane" id="p-cost">
-    <h3 style="margin-top:0">What each euro buys in reach</h3>
-    <p style="margin:0 0 10px;max-width:900px">Each point is one way to build the two-arm test. The horizontal axis is the cash that this set-up needs
-      <b>on top of the common cost</b>, which every set-up pays (<span id="c-common"></span>: transport, the mission, gas, the stand, rentals).
-      The vertical axis is the reach at 1.10 MeV and 1 µA. Lower is better. Two points are Geant4; the open markers are
-      <b>scaling estimates</b> built on them, and a bar shows how far each estimate may be off.</p>
+    <h3 style="margin-top:0">What each euro buys in reach, for the whole programme</h3>
+    <p style="margin:0 0 10px;max-width:920px">The programme has two stages. The left panel is the <b>two-arm test</b> (slot 1) and the right panel is the
+      <b>four-arm physics run</b> (slot 2). Each point is one way to build that stage. The horizontal axis is the cash that its energy detectors and its target holder
+      add to the <b>common cost</b> of the stage, which every scenario of the stage pays and which is not on the axis. The two panels share the vertical axis:
+      the reach at 1.10 MeV and 1 µA. Lower is better. Solid markers are Geant4. Open markers are <b>scaling estimates</b>, and a bar shows how far each may be off.</p>
     <div class="tiles" id="c-tiles"></div>
     <div class="controls">
-      <span class="seg" id="c-metric"><button type="button" data-m="lim" aria-pressed="true">Limit after the run</button><button type="button" data-m="days" aria-pressed="false">Beam days to 3σ</button></span>
+      <span class="seg" id="c-metric"><button type="button" data-m="days" aria-pressed="true">Beam days to 3σ</button><button type="button" data-m="lim" aria-pressed="false">Limit after 5.9 beam days</button></span>
       <span class="legend" id="c-legend" style="margin:0"></span>
     </div>
-    <div class="card" style="padding:10px 8px"><div id="c-chart"></div></div>
+    <div id="c-panels" style="display:grid;gap:12px"></div>
     <div class="tscroll" style="margin-top:12px"><table id="c-table"></table></div>
     <h2>How the numbers are made</h2>
-    <ol class="small" style="max-width:900px;padding-left:20px;margin:0">
-      <li><b>The cost.</b> The cash of a set-up is the sum of its needed items in the <a href="lnl-test-items.html#budget">item list</a>, if every loan and rental comes through.
-        For each item we take the smallest cash over the three set-ups (small plastics, liquid with 2 bars, liquid with 3 bars). The sum of these is the common cost.
-        A scenario's cost on the plot is its total minus the common cost, plus the Al end piece if it has one.</li>
-      <li><b>The two Geant4 anchors.</b> The reference fit of the two-arm study gives the beam days to a 3σ test of R(ATOMKI) for the arms as they ran at n_TOF
-        (SiPM wall and 2 small plastics per arm, no liquid, 11 µm Li, horizontal pair), once for the built Cu hemisphere and once for the Al ogive + Cu liner
+    <ol class="small" style="max-width:920px;padding-left:20px;margin:0">
+      <li><b>Two arms or four.</b> Points A to G are the two opposite arms of the test. Points H to O are the four arms. Going from two to four arms with the same
+        detectors is a Geant4 number: <span id="c-arms"></span>. The gain is small because only 8 small plastics exist, so four arms have 2 per arm where the two-arm baseline has 4.</li>
+      <li><b>The cost.</b> For two arms, the common cost is the sum over the needed items of the <a href="lnl-test-items.html#budget">item list</a> of the smallest cash over its three set-ups, if every loan comes through.
+        For four arms, the common cost is the Lean preset of the <a href="budget.html?preset=lean">four-arm budget</a> (everything borrowed that can be borrowed: re-bulking C and D, 12 M1 cards, a PMT digitizer, gas, transport, the stand).
+        A scenario's cost is what its energy detectors add, plus the Al end piece if it has one. The four-arm liquid is priced with the unit prices of the item list; its lines are at the bottom of this tab.</li>
+      <li><b>The four Geant4 anchors.</b> The reference fit gives the beam days to a 3σ test of R(ATOMKI) for the arms as they ran at n_TOF
+        (SiPM wall and 2 small plastics per arm, no liquid, 11 µm Li), for two arms and for four, on the built Cu hemisphere and on the Al ogive + Cu liner
         (<span class="kbd">sim2arm/TWO_ARM_STUDY.md</span>, <span class="kbd">EPC_L19.md</span>, <span class="kbd">R10_AL_OGIVE.md</span>). The Al end piece is therefore a Geant4 ratio.
         Its external conversions still rest on few simulated events (task R13).</li>
       <li><b>More pairs with an energy.</b> The PAIR trigger is the SiPM walls alone (4 Dec), so what sits behind the walls decides how many recorded pairs have an energy on both legs.
         A geometric toy gives this fraction: <span id="c-frac"></span>. The days to 3σ scale as B/S² in the 125–155° window
-        (<span class="kbd">slot1_feasibility/PLASTICS_COUNT.md</span> §3, with the liquid's face added on 8 Dec).</li>
-      <li><b>A better energy.</b> 2 cm of plastic stops no X17 lepton, so the small plastics give the same energy information as the anchor. 8 cm of liquid stops them.
-        The liquid's pair toy gives the days relative to a 2 cm layer at 10 pe/MeV: <span id="c-fe"></span> (<span class="kbd">liquid/LIQUID_PLAN.md</span> §4–5).</li>
-      <li><b>The bars.</b> The marker is the toy at face value. The far end of the bar has the toy's gain halved (twice the days, never worse than the anchor),
-        since the pair toy has no cosmic rays and no external conversions, and it was about ×2 optimistic in days where Geant4 has checked it. The near end is the low end of the Geant4 anchor.
-        The Geant4 run of task S14 (liquid bars behind the wall, wall-only trigger) replaces these estimates.</li>
-      <li><b>The limit.</b> The expected 90 % CL limit after the run's <span id="c-run"></span> beam days at 1.10 MeV is 1.28 / Z × R(ATOMKI), and Z grows as the square root of the beam time.
-        Below about 10 beam days to 3σ the error on the background shape, which this scaling ignores, starts to decide (<span class="kbd">FEASIBILITY_SIM.md</span> §8, item 9).</li>
+        (<span class="kbd">slot1_feasibility/PLASTICS_COUNT.md</span> §3; the liquid's face, the big plastics and the four arms were added on 8 Dec).</li>
+      <li><b>A better energy.</b> 2 cm of plastic stops no X17 lepton, so the small plastics give the same energy information as the anchor. 5 cm of plastic or 8 cm of liquid stop them.
+        The liquid's pair toy gives the days relative to a 2 cm layer at 10 pe/MeV: <span id="c-fe"></span> (<span class="kbd">liquid/LIQUID_PLAN.md</span> §4–6).</li>
+      <li><b>The toy checked on Geant4.</b> Geant4 has one of these upgrades, the big plastics on four arms (<span class="kbd">FEASIBILITY_SIM.md</span> §19.3). <span id="c-calib"></span>
+        The Cu holder makes external conversions with the full 18.15 MeV, which no energy measurement removes, and the toy does not have them.</li>
+      <li><b>The bars.</b> The near end is the toy at face value (on the Al holder, the Geant4 ratio of the big plastics). The far end has twice the central days, never worse than the anchor,
+        since the pair toy has no cosmic rays and was about ×2 optimistic in days where Geant4 has checked it. For the big plastics the far end is ×2.5, the "poor plates" row of §19.3.
+        The Geant4 run of task S14 (liquid bars behind the wall, wall-only trigger) replaces the liquid estimates.</li>
+      <li><b>What the plot cannot say.</b> The liquid and the big plastics differ by less than their bars, so the plot does not rank them. Below about 10 beam days to 3σ the error on the background shape,
+        which this scaling ignores, starts to decide (<span class="kbd">FEASIBILITY_SIM.md</span> §8, item 9). The limit is 1.28 / Z × R(ATOMKI) after the <span id="c-run"></span> beam days at 1.10 MeV of the two-arm test, for both stages.</li>
     </ol>
-    <div class="grid2" style="margin-top:18px">
-      <div class="card"><h3 style="margin-top:0">The common cost, not on the plot</h3><table id="c-common-t"></table></div>
-      <div class="card"><h3 style="margin-top:0">Upgrades with no reach number</h3>
-        <p class="small muted" style="margin:0 0 6px">These make the run safer or easier to operate. No study gives them a gain in beam days, so they are not on the plot.</p>
-        <table id="c-other-t"></table></div>
-    </div>
+    <div class="grid2" style="margin-top:18px" id="c-cards"></div>
   </section>
 
   <!-- TASKS -->
@@ -1058,121 +1057,161 @@ function reachChart(d3, dsel) {
 
 /* ---------- reach vs cost (planning/reach_cost.py) ---------- */
 const RC = D.reach_cost;
-const RC_COL = { plast: "var(--s1)", liq2: "var(--s2)", liq3: "var(--s3)" };
-const RC_LET = "ABCDEFGHIJ";
-let rcMetric = "lim";
+const RC_COL = { plast: "var(--s1)", liq2: "var(--s2)", liq3: "var(--s3)", big: "var(--s4)" };
+const RC_LET = "ABCDEFGHIJKLMNOPQRST";
+RC.scenarios.forEach((s, i) => { s.let = RC_LET[i]; });
+let rcMetric = "days";
 $$("#c-metric button").forEach(b => b.addEventListener("click", () => {
   rcMetric = b.dataset.m; $$("#c-metric button").forEach(x => x.setAttribute("aria-pressed", x === b)); reachCost();
 }));
 const keur = v => "€" + (v / 1e3).toFixed(1) + "k";
-const rcNum = v => v >= 100 ? v.toFixed(0) : v >= 10 ? v.toFixed(0) : v >= 1 ? v.toFixed(1) : v.toFixed(2);
+const rcE = v => "€" + Math.round(v).toLocaleString("en-GB");
+const rcNum = v => v >= 10 ? v.toFixed(0) : v >= 1 ? v.toFixed(1) : v.toFixed(2);
 function rcMark(s, x, y, r = 6, col = RC_COL[s.grp]) {
   // circle: the built Cu hemisphere; diamond: with the Al end piece. Solid: Geant4; open: scaling estimate.
   const a = { fill: s.est ? "var(--surface)" : col, stroke: col, "stroke-width": 2 };
   return s.holder === "al" ? h("svg:path", { d: `M${x},${y - r - 1.5} L${x + r + 1.5},${y} L${x},${y + r + 1.5} L${x - r - 1.5},${y} Z`, ...a })
     : h("svg:circle", { cx: x, cy: y, r, ...a });
 }
-function reachCost() {
-  const S = RC.scenarios, lim = rcMetric === "lim", val = s => (lim ? s.lim : s.days);
-  const by = Object.fromEntries(S.map(s => [s.id, s]));
-  $("#c-common").textContent = "€" + RC.common.toLocaleString("en-GB");
-  $("#c-run").textContent = RC.run_beam_days;
-  $("#c-frac").textContent = `${Math.round(by.p2.frac_both * 100)} % with 2 small plastics per arm, ${Math.round(by.p4.frac_both * 100)} % with 4, ${Math.round(by.l2.frac_both * 100)} % with the liquid's face, which gives ×${by.p4.f_geo.toFixed(2)} and ×${by.l2.f_geo.toFixed(2)} in days`;
-  $("#c-fe").textContent = `×${by.l2.f_e.toFixed(2)} for 2 bars per arm with the 2″ PMTs (${by.l2.pe} pe/MeV) and ×${by.l3.f_e.toFixed(2)} for 3 bars with 3″ PMTs (${by.l3.pe} pe/MeV)`;
-
-  /* tiles: what each step buys */
-  const tl = $("#c-tiles"); tl.innerHTML = "";
-  const step = (a, b) => [`÷${rcNum(a.days[1] / b.days[1])} days`, `+${keur(b.cost - a.cost)}: ${rcNum(a.lim[1])} → ${rcNum(b.lim[1])} × R(ATOMKI)`];
-  [["Common to every scenario", keur(RC.common), "not on the horizontal axis"],
-   ["4 plastics per arm instead of 2 (toy)", ...step(by.p2, by.p4)],
-   ["Al end piece (Geant4 ratio)", ...step(by.p4, by.p4al)],
-   ["Liquid, 2 bars, instead of plastics (toy)", ...step(by.p4, by.l2)],
-   ["3 bars and 3″ PMTs instead of 2 bars (toy)", ...step(by.l2, by.l3)]].forEach(([k, v, s]) =>
-    tl.append(h("div", { class: "tile" }, h("div", { class: "k" }, k), h("div", { class: "v" }, v), h("div", { class: "s" }, s))));
-
-  /* legend */
-  const lg = $("#c-legend"); lg.innerHTML = "";
-  const sw = (node, txt) => h("span", { class: "chip" }, node, txt);
-  const mini = s => { const g = h("svg:svg", { width: 18, height: 18, viewBox: "0 0 18 18" }); g.append(rcMark(s, 9, 9, 5, "var(--ink-2)")); return g; };
-  RC.groups.forEach(g => lg.append(sw(h("span", { class: "dot", style: `background:${RC_COL[g.id]}` }), g.name)));
-  lg.append(h("span", { class: "chip" }, mini({ holder: "cu", est: true }), "built Cu hemisphere", mini({ holder: "al", est: true }), "with the Al end piece (+ Al)"),
-    h("span", { class: "chip" }, mini({ holder: "cu", est: false }), "Geant4", mini({ holder: "cu", est: true }), "scaling estimate, with its range"));
-
-  /* chart */
-  const box = $("#c-chart"); box.innerHTML = "";
-  const W = Math.max(box.clientWidth || 900, 320), wide = W >= 760, H = wide ? 460 : 400, L = 58, R = 18, T = 18, B = 46;
-  const xmax = Math.ceil(Math.max(...S.map(s => s.cost)) / 1e4) * 1e4 + (wide ? 2000 : 4000);
-  const [y0, y1] = lim ? [0.2, 7] : [1.5, 1500];
-  const X = c => L + (W - L - R) * c / xmax;
+/* label placement per scenario, checked by eye: [dx, dy, anchor] from the marker, or "top": above the bar */
+const RC_LAB = { p4al: ["top", 6, "start"], qb: [-12, 0, "end"], l3: [-12, 0, "end"], l3al: [-12, 0, "end"], q8: [-12, 0, "end"], q8al: [-12, 0, "end"] };
+function rcPanel(st, W, H, yr) {
+  const lim = rcMetric === "lim", val = s => (lim ? s.lim : s.days);
+  const S = RC.scenarios.filter(s => s.arms === st.arms);
+  const L = 50, R = 14, T = 14, B = 44, pw = W - L - R, names = pw >= 330;
+  const top = Math.max(...S.map(s => s.cost)), stepx = top > 8e4 ? 2e4 : 1e4;
+  const xmax = Math.ceil(top * 1.02 / (stepx / 2)) * (stepx / 2);
+  const [y0, y1] = yr;
+  const X = c => L + pw * c / xmax;
   const Y = v => T + (H - T - B) * (Math.log(y1) - Math.log(Math.min(Math.max(v, y0), y1))) / (Math.log(y1) - Math.log(y0));
   const svg = h("svg:svg", { width: W, height: H, viewBox: `0 0 ${W} ${H}`, role: "img",
-    "aria-label": "Reach against the cost on top of the common cost, one point per scenario; the table below holds the same numbers" });
-  (lim ? [0.2, 0.3, 0.5, 1, 2, 3, 5] : [2, 5, 10, 20, 50, 100, 200, 500, 1000]).forEach(v => {
+    "aria-label": `${st.name}: reach against the cash on top of the common cost, one point per scenario; the table below holds the same numbers` });
+  (lim ? [0.1, 0.2, 0.5, 1, 2, 5] : [0.5, 1, 2, 5, 10, 20, 50, 100, 200, 500, 1000]).forEach(v => {
     svg.append(h("svg:line", { class: "gridl", x1: L, x2: W - R, y1: Y(v), y2: Y(v) }), h("svg:text", { x: L - 7, y: Y(v) + 4, "text-anchor": "end", "font-size": 11 }, String(v)));
   });
-  for (let c = 0; c <= xmax; c += (wide ? 5000 : 10000)) {
+  for (let c = 0; c <= xmax; c += (pw < 330 ? 2 : 1) * stepx) {
     svg.append(h("svg:line", { x1: X(c), x2: X(c), y1: H - B, y2: H - B + 4, stroke: "var(--axis)" }), h("svg:text", { x: X(c), y: H - B + 17, "text-anchor": "middle", "font-size": 11 }, c ? c / 1e3 : "0"));
   }
-  svg.append(h("svg:text", { x: (L + W - R) / 2, y: H - 8, "text-anchor": "middle", "font-size": 11.5 }, `cash on top of the common €${(RC.common / 1e3).toFixed(1)}k (k€)`));
+  svg.append(h("svg:text", { x: L + pw / 2, y: H - 8, "text-anchor": "middle", "font-size": 11.5 }, `cash on top of the common ${keur(st.common)} (k€)`));
   const ym = T + (H - T - B) / 2;
-  svg.append(h("svg:text", { x: 13, y: ym, "font-size": 11.5, transform: `rotate(-90 13 ${ym})`, "text-anchor": "middle" },
+  svg.append(h("svg:text", { x: 12, y: ym, "font-size": 11.5, transform: `rotate(-90 12 ${ym})`, "text-anchor": "middle" },
     lim ? `90 % limit after ${RC.run_beam_days} beam days / R(ATOMKI)   (lower is better)` : "beam days to 3σ at R(ATOMKI)   (lower is better)"));
   svg.append(h("svg:line", { x1: L, x2: L, y1: T, y2: H - B, stroke: "var(--axis)" }), h("svg:line", { x1: L, x2: W - R, y1: H - B, y2: H - B, stroke: "var(--axis)" }));
   /* reference lines */
-  (lim ? [[1, "ATOMKI", "6 4"], [RC.megii, "MEG II, 90 % CL", "2 3"], [RC.proposal.lim, "proposal (Geant4, 2 cm liquid cells)", "1 4"]]
-       : [[RC.run_beam_days, `this run: ${RC.run_beam_days} beam days at 1.10 MeV`, "6 4"], [RC.proposal.days, "proposal (Geant4, 2 cm liquid cells)", "1 4"]]).forEach(([v, lab, da]) => {
+  const refs = lim ? [[1, "ATOMKI", "6 4"], [RC.megii, "MEG II, 90 % CL", "2 3"]]
+    : [[RC.run_beam_days, `${RC.run_beam_days} beam days: the two-arm test at 1.10 MeV`, "6 4"]];
+  refs.forEach(([v, lab, da]) => {
     svg.append(h("svg:line", { x1: L, x2: W - R, y1: Y(v), y2: Y(v), stroke: "var(--ink-2)", "stroke-dasharray": da, "stroke-width": 1.2 }));
-    svg.append(h("svg:text", { x: X(xmax * 0.62), y: Y(v) - 5, "text-anchor": "middle", "font-size": 11 }, lab));
+    svg.append(h("svg:text", { x: X(xmax * (lim && st.arms === 2 ? 0.78 : 0.6)), y: Y(v) - 5, "text-anchor": "middle", "font-size": 11, style: "paint-order:stroke;stroke:var(--surface);stroke-width:3px" }, lab));
   });
   /* the Al end piece as a step: a thin line from each set-up to the same set-up with the end piece */
   S.filter(s => s.holder === "al").forEach(s => {
-    const o = S.find(t => t.cfg === s.cfg && t.holder === "cu" && t.id !== "p2");
+    const o = S.find(t => t.id + "al" === s.id);
     if (o) svg.append(h("svg:line", { x1: X(o.cost), y1: Y(val(o)[1]), x2: X(s.cost), y2: Y(val(s)[1]), stroke: RC_COL[s.grp], "stroke-width": 1.2, opacity: 0.45 }));
   });
-  /* label side and offset per scenario (checked by eye at 1100 and 380 px) */
-  const LAB = { p2: [12, 0, "start"], p4: [12, 0, "start"], p4al: [-30, 22, "start"], l2: [12, 0, "start"], l2al: [12, 0, "start"], l3: [-12, 0, "end"], l3al: [-12, 0, "end"] };
-  const SHORT = { p2: "2 small plastics per arm (Geant4)", p4: "4 small plastics per arm, the baseline", l2: "liquid, 2 bars per arm", l3: "liquid, 3 bars per arm, 3″ PMTs", l2al: "+ Al end piece", l3al: "+ Al end piece" };
-  if (!wide) LAB.p4al = [9, 18, "start"];
-  S.forEach((s, i) => {
+  S.forEach(s => {
     const x = X(s.cost), v = val(s), y = Y(v[1]);
     if (s.est) {
       svg.append(h("svg:line", { x1: x, x2: x, y1: Y(v[2]), y2: Y(v[0]), stroke: RC_COL[s.grp], "stroke-width": 2, opacity: 0.55 }));
       svg.append(h("svg:line", { x1: x - 4, x2: x + 4, y1: Y(v[2]), y2: Y(v[2]), stroke: RC_COL[s.grp], "stroke-width": 2, opacity: 0.55 }));
     }
     svg.append(rcMark(s, x, y));
-    const [dx, dy, anc] = LAB[s.id] || [12, 0, "start"];
-    const t = h("svg:text", { x: x + dx, y: y + dy + 4, "text-anchor": anc, "font-size": 12, style: "paint-order:stroke;stroke:var(--surface);stroke-width:4px;stroke-linejoin:round" });
-    t.append(h("svg:tspan", { "font-weight": 700, fill: "var(--ink)" }, RC_LET[i]));
-    if (wide) t.append(h("svg:tspan", {}, "  " + (SHORT[s.id] || "+ Al") + "  "), h("svg:tspan", { fill: "var(--ink)", "font-weight": 600 }, lim ? rcNum(v[1]) + " ×" : rcNum(v[1]) + " d"));
+    let [dx, dy, anc] = RC_LAB[s.id] || [12, 0, "start"], ty = y + 4;
+    if (!names && dx === "top") [dx, dy, anc] = [-8, 20, "start"];
+    if (dx === "top") { ty = Y(v[2]) - 8; dx = dy; } else ty += dy;
+    const t = h("svg:text", { x: x + dx, y: ty, "text-anchor": anc, "font-size": 12, style: "paint-order:stroke;stroke:var(--surface);stroke-width:4px;stroke-linejoin:round" });
+    t.append(h("svg:tspan", { "font-weight": 700, fill: "var(--ink)" }, s.let));
+    if (names) t.append(h("svg:tspan", {}, "  " + s.short + (s.est ? "" : " (Geant4)") + "  "));
+    if (names || pw >= 250) t.append(h("svg:tspan", { fill: "var(--ink)", "font-weight": 600 }, (names ? "" : " ") + (lim ? rcNum(v[1]) + " ×" : rcNum(v[1]) + " d")));
     svg.append(t);
-    const hit = h("svg:circle", { cx: x, cy: y, r: 16, fill: "transparent", tabindex: 0, style: "cursor:default;outline:none" });
-    tipOn(hit, () => `<b>${RC_LET[i]}. ${s.name}</b><br>${s.what}<br>` +
-      `on top of the common cost: <b>€${s.cost.toLocaleString("en-GB")}</b> (${keur(s.cost_lo)}–${keur(s.cost_hi)}); total cash €${s.total.toLocaleString("en-GB")}<br>` +
+    const hit = h("svg:circle", { cx: x, cy: y, r: 16, fill: "transparent", style: "cursor:default" });
+    tipOn(hit, () => `<b>${s.let}. ${s.name}</b><br>${s.what}<br>` +
+      `on top of the common cost: <b>${rcE(s.cost)}</b> (${keur(s.cost_lo)}–${keur(s.cost_hi)}); with the common cost ${rcE(s.total)}<br>` +
       `beam days to 3σ: <b>${rcNum(s.days[1])}</b> (${rcNum(s.days[0])}–${rcNum(s.days[2])})<br>` +
-      `limit after the run: <b>${rcNum(s.lim[1])} × R(ATOMKI)</b> (${rcNum(s.lim[0])}–${rcNum(s.lim[2])})<br><span class="muted">${s.src}</span>`);
+      `limit after ${RC.run_beam_days} beam days: <b>${rcNum(s.lim[1])} × R(ATOMKI)</b> (${rcNum(s.lim[0])}–${rcNum(s.lim[2])})<br><span class="muted">${s.src}</span>`);
     svg.append(hit);
   });
-  box.append(svg);
+  return svg;
+}
+function reachCost() {
+  const S = RC.scenarios, by = Object.fromEntries(S.map(s => [s.id, s])), lim = rcMetric === "lim";
+  const pct = s => Math.round(s.frac_both * 100) + " %";
+  $("#c-run").textContent = RC.run_beam_days;
+  $("#c-arms").textContent = `${rcNum(by.p2.days[1])} beam days to 3σ become ${rcNum(by.q2.days[1])} on the Cu hemisphere (÷${(by.p2.days[1] / by.q2.days[1]).toFixed(1)}) and ` +
+    `${rcNum(RC.anchor2_al)} become ${rcNum(by.q2al.days[1])} with the Al end piece (÷${(RC.anchor2_al / by.q2al.days[1]).toFixed(1)})`;
+  $("#c-frac").textContent = `on two arms ${pct(by.p2)} with 2 small plastics per arm, ${pct(by.p4)} with 4 and ${pct(by.l2)} with the liquid's face; on four arms ${pct(by.q2)} with 2 small plastics per arm, ` +
+    `${pct(by.q5)} with the liquid and ${pct(by.qb)} with the big plastics. In days this is ×${by.p4.f_geo.toFixed(2)} for 4 small plastics, ×${by.l2.f_geo.toFixed(2)} for the liquid on two arms, ×${by.q5.f_geo.toFixed(2)} for the liquid on four arms and ×${by.qb.f_geo.toFixed(2)} for the big plastics`;
+  $("#c-fe").textContent = `on two arms ×${by.l2.f_e.toFixed(2)} for 8 cm in 2 bars with the 2″ PMTs (${by.l2.pe} pe/MeV) and ×${by.l3.f_e.toFixed(2)} for 3 bars with 3″ PMTs (${by.l3.pe} pe/MeV); ` +
+    `on four arms ×${by.q5.f_e.toFixed(2)} for 5 cm with 2″ PMTs, ×${by.q8.f_e.toFixed(2)} for 8 cm with 3″ PMTs and ×${by.qb.f_e.toFixed(2)} for the big plastics (5 cm of plastic, ${by.qb.pe} pe/MeV)`;
+  const c = RC.calib;
+  $("#c-calib").textContent = `There the plates cut the days by ×${c.cu.toFixed(3)} on the Cu ogive and by ×${c.al.toFixed(3)} on the Al ogive + Cu liner. The toy of items 4 and 5 gives ×${c.toy.toFixed(3)} for the same plates. ` +
+    `The toy is therefore ×${c.k_cu.toFixed(1)} too optimistic on the Cu holder, and we multiply every liquid and big-plastics estimate on the Cu holder by ${c.k_cu.toFixed(1)}. On the Al holder Geant4 is better than the toy (×${c.k_al.toFixed(2)}), and we keep the toy.`;
+
+  /* tiles: what each step buys */
+  const tl = $("#c-tiles"); tl.innerHTML = "";
+  const fac = (a, b) => a.days[1] >= b.days[1] ? `÷${rcNum(a.days[1] / b.days[1])} days` : `×${rcNum(b.days[1] / a.days[1])} days`;
+  const dd = (a, b) => `${rcNum(a.days[1])} → ${rcNum(b.days[1])} beam days`;
+  const pm = v => (v < 0 ? "−" : "+") + keur(Math.abs(v));
+  [["Four arms instead of two, same detectors (Geant4)", `÷${(by.p2.days[1] / by.q2.days[1]).toFixed(1)}–${(RC.anchor2_al / by.q2al.days[1]).toFixed(1)} days`, `Cu and Al holders; ${keur(RC.stages[1].common)} of common cost`],
+   ["Al end piece on four arms (Geant4)", fac(by.q2, by.q2al), `${pm(by.q2al.cost - by.q2.cost)}: ${dd(by.q2, by.q2al)}`],
+   ["Big plastics on four arms, Al holder (estimate)", fac(by.q2al, by.qbal), `${pm(by.qbal.cost - by.q2al.cost)}: ${dd(by.q2al, by.qbal)}`],
+   ["Liquid, 5 cm, instead of big plastics (estimate)", fac(by.qbal, by.q5al), `${pm(by.q5al.cost - by.qbal.cost)}: ${dd(by.qbal, by.q5al)}`],
+   ["Two-arm test: liquid and Al end piece (estimate)", fac(by.p4, by.l2al), `${pm(by.l2al.cost - by.p4.cost)}: ${dd(by.p4, by.l2al)}`]].forEach(([k, v, s]) =>
+    tl.append(h("div", { class: "tile" }, h("div", { class: "k" }, k), h("div", { class: "v" }, v), h("div", { class: "s" }, s))));
+
+  /* legend */
+  const lg = $("#c-legend"); lg.innerHTML = "";
+  const mini = s => { const g = h("svg:svg", { width: 18, height: 18, viewBox: "0 0 18 18" }); g.append(rcMark(s, 9, 9, 5, "var(--ink-2)")); return g; };
+  RC.groups.forEach(g => lg.append(h("span", { class: "chip" }, h("span", { class: "dot", style: `background:${RC_COL[g.id]}` }), g.name)));
+  lg.append(h("span", { class: "chip" }, mini({ holder: "cu", est: true }), "built Cu hemisphere", mini({ holder: "al", est: true }), "with the Al end piece (+ Al)"),
+    h("span", { class: "chip" }, mini({ holder: "cu", est: false }), "Geant4", mini({ holder: "cu", est: true }), "scaling estimate, with its range"));
+
+  /* the two panels, one vertical axis */
+  const box = $("#c-panels"); box.innerHTML = "";
+  const BW = Math.max(box.clientWidth || 1000, 300), side = BW >= 900;
+  box.style.gridTemplateColumns = side ? "minmax(0,5fr) minmax(0,7fr)" : "minmax(0,1fr)";
+  const yr = lim ? [0.1, 7] : [0.5, 1500];
+  RC.stages.forEach((st, i) => {
+    const card = h("div", { class: "card", style: "padding:10px 8px" },
+      h("div", { style: "font-weight:600;padding:0 6px" }, st.name),
+      h("div", { class: "small muted", style: "padding:0 6px 4px" }, `common cost ${rcE(st.common)}, not on the axis`));
+    box.append(card);
+    const W = Math.max(card.clientWidth - 16, 280);
+    card.append(rcPanel(st, W, side ? 470 : 400, yr));
+  });
 
   /* table: the same numbers */
   const t = $("#c-table"); t.innerHTML = "";
-  t.append(h("tr", {}, ...["", "scenario", "what it is", "on top of the common cost", "total cash", "beam days to 3 sigma", "limit after the run / ATOMKI", "basis"].map((x, i) => h("th", { class: i > 2 && i < 7 ? "num" : "" }, x))));
-  S.forEach((s, i) => {
-    const m = h("svg:svg", { width: 18, height: 18, viewBox: "0 0 18 18", style: "display:inline-block;vertical-align:-4px" }); m.append(rcMark(s, 9, 9, 5));
-    t.append(h("tr", { title: s.src },
-      h("td", { style: "white-space:nowrap" }, m, " ", h("b", {}, RC_LET[i])), h("td", {}, s.name), h("td", { class: "small" }, s.what + (s.front ? "" : " A cheaper scenario reaches further.")),
-      h("td", { class: "num" }, "€" + s.cost.toLocaleString("en-GB"), h("div", { class: "small muted" }, `${keur(s.cost_lo)}–${keur(s.cost_hi)}`)),
-      h("td", { class: "num" }, "€" + s.total.toLocaleString("en-GB")),
-      h("td", { class: "num" }, rcNum(s.days[1]), h("div", { class: "small muted" }, `${rcNum(s.days[0])}–${rcNum(s.days[2])}`)),
-      h("td", { class: "num" }, rcNum(s.lim[1]) + " ×", h("div", { class: "small muted" }, `${rcNum(s.lim[0])}–${rcNum(s.lim[2])}`)),
-      h("td", { class: "small" }, s.est ? `estimate: anchor × ${s.f_geo.toFixed(2)}${s.f_e !== 1 ? " × " + s.f_e.toFixed(2) : ""}` : "Geant4")));
+  t.append(h("tr", {}, ...["", "scenario", "what it is", "on top of the common cost", "beam days to 3 sigma", `limit after ${RC.run_beam_days} beam days / ATOMKI`, "basis"].map((x, i) => h("th", { class: i > 2 && i < 6 ? "num" : "" }, x))));
+  RC.stages.forEach(st => {
+    t.append(h("tr", { class: "tier" }, h("td", { colspan: 7 }, h("b", {}, st.name), ` · common cost ${rcE(st.common)} (${st.common_src})`)));
+    S.filter(s => s.arms === st.arms).forEach(s => {
+      const m = h("svg:svg", { width: 18, height: 18, viewBox: "0 0 18 18", style: "display:inline-block;vertical-align:-4px" }); m.append(rcMark(s, 9, 9, 5));
+      t.append(h("tr", { title: s.src },
+        h("td", { style: "white-space:nowrap" }, m, " ", h("b", {}, s.let)), h("td", {}, s.name), h("td", { class: "small" }, s.what + (s.front ? "" : " On the central values, a cheaper scenario of this stage does as well.")),
+        h("td", { class: "num" }, rcE(s.cost), h("div", { class: "small muted" }, `${keur(s.cost_lo)}–${keur(s.cost_hi)}`)),
+        h("td", { class: "num" }, rcNum(s.days[1]), h("div", { class: "small muted" }, `${rcNum(s.days[0])}–${rcNum(s.days[2])}`)),
+        h("td", { class: "num" }, rcNum(s.lim[1]) + " ×", h("div", { class: "small muted" }, `${rcNum(s.lim[0])}–${rcNum(s.lim[2])}`)),
+        h("td", { class: "small" }, s.est ? `estimate: anchor × ${s.f_geo.toFixed(2)}${s.f_e !== 1 ? " × " + s.f_e.toFixed(2) : ""}${s.k > 1 ? " × " + s.k.toFixed(1) : ""}` : "Geant4")));
+    });
   });
-  const ct = $("#c-common-t"); ct.innerHTML = "";
-  RC.common_secs.forEach(x => ct.append(h("tr", {}, h("td", {}, x.name), h("td", { class: "num" }, "€" + x.eur.toLocaleString("en-GB")))));
-  ct.append(h("tr", {}, h("td", {}, h("b", {}, "Common cost")), h("td", { class: "num" }, h("b", {}, "€" + RC.common.toLocaleString("en-GB")))));
-  const ot = $("#c-other-t"); ot.innerHTML = "";
-  RC.other_upgrades.slice().sort((a, b) => b.eur - a.eur).forEach(x => ot.append(h("tr", { title: x.note }, h("td", {}, x.name), h("td", { class: "num" }, "€" + x.eur.toLocaleString("en-GB")))));
-  ot.append(h("tr", {}, h("td", {}, h("b", {}, "All of them")), h("td", { class: "num" }, h("b", {}, "€" + RC.other_total.toLocaleString("en-GB")))));
+
+  /* cards: the common costs, the four-arm lines, the upgrades with no reach number */
+  const cards = $("#c-cards"); cards.innerHTML = "";
+  const tab = (rows, total) => { const x = h("table", {}); rows.forEach(([a, b]) => x.append(h("tr", {}, h("td", {}, a), h("td", { class: "num" }, b))));
+    if (total) x.append(h("tr", {}, h("td", {}, h("b", {}, total[0])), h("td", { class: "num" }, h("b", {}, total[1])))); return x; };
+  RC.stages.forEach(st => cards.append(h("div", { class: "card" }, h("h3", { style: "margin-top:0" }, `Common cost, ${st.arms === 2 ? "two arms" : "four arms"}`),
+    h("p", { class: "small muted", style: "margin:0 0 6px" }, st.common_src.charAt(0).toUpperCase() + st.common_src.slice(1) + ". Not on the plot."),
+    tab(st.common_secs.map(x => [x.name, rcE(x.eur)]), ["Common cost", rcE(st.common)]))));
+  const st4 = RC.stages[1], gname = Object.fromEntries(RC.groups.map(g => [g.id, g.name]));
+  const c4 = h("div", { class: "card" }, h("h3", { style: "margin-top:0" }, "The four-arm energy detectors, line by line"),
+    h("p", { class: "small muted", style: "margin:0 0 6px" }, "Central values. The liquid lines use the unit prices of the two-arm item list; the big plastics come from the four-arm budget. The 30 L of extra liquid for 8 cm on four arms has no price yet."));
+  [["big", "qb"], ["liq2", "q5"], ["liq3", "q8"]].forEach(([g, id]) => c4.append(h("div", { style: "font-weight:600;margin:8px 0 2px" }, `${by[id].let}. ${by[id].name}`),
+    tab(st4.spec[g].map(x => [x.name, rcE(x.eur)]), ["Sum", rcE(by[id].cost)])));
+  cards.append(c4);
+  cards.append(h("div", { class: "card" }, h("h3", { style: "margin-top:0" }, "Upgrades with no reach number"),
+    h("p", { class: "small muted", style: "margin:0 0 6px" }, "Optional items of the two-arm test. They make the run safer or easier to operate. No study gives them a gain in beam days, so they are not on the plot."),
+    tab(RC.other_upgrades.slice().sort((a, b) => b.eur - a.eur).map(x => [x.name, rcE(x.eur)]), ["All of them", rcE(RC.other_total)])));
 }
 
 /* ---------- tasks ---------- */
