@@ -287,7 +287,7 @@ HARDWARE = [
          detail="Fast 2″ tubes. Ask whether the original lender can lend them again (question for Pierfrancesco)."),
     dict(id="ls", part="Liquid calorimeter: acrylic bars, 58–60 × 58–60 × 8 cm per arm (55 cm moved out past the n_TOF frame's posts)", qty="4–6 bars", grp="Scintillators", status="make", org="MX17 collaboration", src="the JUNO liquid from the n_TOF set-up (70 L, PF 26 Nov); new acrylic bars (the n_TOF cans gave ~1 pe/MeV)",
          who="Pierfrancesco / Dylan", state="to make", need="2027-04-01", b="Liquid calorimeter: acrylic bars, wrap, housings, filling kit, trays, prototype bar", inv=["ls"], place=["ls"], tasks=["S5", "S8", "S9", "S12", "S13", "S14"],
-         note="In the proposal (PF, 20 Nov: 'the liquid we have, the cans have to be remade'). Without them the days to 3σ go up ×2.8 (260 → 735 beam days). 67–76 % pile-up at n_TOF (γ-flash); LNL rates are far lower.",
+         note="Not in the budget baseline since 8 Dec (Dylan): the baseline is the small plastics; the liquid with 2 bars per arm adds ~€7.1k (item list, set-up liq2). In the proposal (PF, 20 Nov: 'the liquid we have, the cans have to be remade'). Without them the days to 3σ go up ×2.8 (260 → 735 beam days). 67–76 % pile-up at n_TOF (γ-flash); LNL rates are far lower.",
          detail="Plan of 4 Dec (liquid/LIQUID_PLAN.md, toys): 8 cm deep right behind the SiPM wall in place of the small plastics, 48 L for two arms (54–58 L with the 58–60 cm faces the n_TOF frame needs, 7 Dec); a PMT at each end of each bar: 8 PMTs (the plastics' 2″, 11 pe/MeV) or 12 × 3″ (23 pe/MeV); 8–12 digitizer channels. A prototype bar first (S13), Geant4 (S14). The proposal still quotes the simulated 2 cm cells."),
     # --- Trigger & DAQ
     dict(id="dig", part="Digitizers, 33–37 channels", qty="5 desktop units, or 1 V1742 + 1 desktop unit", grp="Trigger & DAQ", status="find", org="INFN / LNL", src="LNL pool; else the CERN electronics pool (desktop CAEN DT5730SB); else a CAEN loan",
@@ -591,9 +591,11 @@ def budget_from_items(cfg: str | None = None) -> None:
     for name, (bl, c, lo, hi, names) in acc.items():
         bl.update(c=c, lo=lo, hi=hi, basis=f"item list ({TI.UPDATED}), {len(names)} line{'s' if len(names) > 1 else ''}: " + "; ".join(names) +
                   (". Before: " + bl["basis"] if bl.get("basis") else ""))
-    stale = [b["item"] for b in BUDGET if b["item"] not in acc]
+    stale = [b for b in BUDGET if b["item"] not in acc and b["c"]]
+    for b in stale:  # not in the baseline set-up (e.g. the liquid with the small plastics): no cash, so the totals match the item list
+        b.update(c=0, lo=0, hi=0, basis=f"not in the baseline set-up ({cfg}) of the item list. Before: " + b["basis"])
     if stale:
-        print("warning: BUDGET lines that no item of test_items.py feeds (hand-written values kept):", stale)
+        print("note: BUDGET lines that the baseline set-up does not use (set to 0):", [b["item"] for b in stale])
     t = TI.totals(cfg)
     cash = sum(b["c"] for b in BUDGET if b["tier"] != "loan" and b["item"] in acc)
     assert cash == t["need"] + t["up"], (cash, t)

@@ -62,7 +62,7 @@ CONFIGS = [
     dict(id="liq3", name="Liquid, 3 bars per arm",
          desc=f"The same calorimeter with 3 bars per arm and 3″ PMTs: 12 PMTs, {LIQ_L[3]:.0f} L of liquid. About twice the light (toy estimate)."),
 ]
-DEFAULT_CONFIG = "liq2"   # the set-up plan.py prices (budget baseline)
+DEFAULT_CONFIG = "plast"  # the set-up plan.py prices (budget baseline; small plastics since 8 Dec, Dylan)
 PAGE_CONFIG = "plast"     # the set-up the item page opens on (Dylan, 7 Dec)
 K.CONFIG_IDS[:] = [c["id"] for c in CONFIGS]
 P, L2, L3 = K.CONFIG_IDS

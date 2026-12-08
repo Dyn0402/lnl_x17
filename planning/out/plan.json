@@ -29,7 +29,7 @@
    "name": "Only if a loan falls through"
   }
  ],
- "items_cfg": "Liquid, 2 bars per arm",
+ "items_cfg": "Small plastics",
  "workstreams": [
   {
    "id": "prop",
@@ -1284,14 +1284,14 @@
     "S13",
     "S14"
    ],
-   "note": "In the proposal (PF, 20 Nov: 'the liquid we have, the cans have to be remade'). Without them the days to 3σ go up ×2.8 (260 → 735 beam days). 67–76 % pile-up at n_TOF (γ-flash); LNL rates are far lower.",
+   "note": "Not in the budget baseline since 8 Dec (Dylan): the baseline is the small plastics; the liquid with 2 bars per arm adds ~€7.1k (item list, set-up liq2). In the proposal (PF, 20 Nov: 'the liquid we have, the cans have to be remade'). Without them the days to 3σ go up ×2.8 (260 → 735 beam days). 67–76 % pile-up at n_TOF (γ-flash); LNL rates are far lower.",
    "detail": "Plan of 4 Dec (liquid/LIQUID_PLAN.md, toys): 8 cm deep right behind the SiPM wall in place of the small plastics, 48 L for two arms (54–58 L with the 58–60 cm faces the n_TOF frame needs, 7 Dec); a PMT at each end of each bar: 8 PMTs (the plastics' 2″, 11 pe/MeV) or 12 × 3″ (23 pe/MeV); 8–12 digitizer channels. A prototype bar first (S13), Geant4 (S14). The proposal still quotes the simulated 2 cm cells.",
-   "cash": 7010,
+   "cash": 0,
    "fallback": 0,
    "tier": "need",
-   "lo": 2740,
-   "hi": 13240,
-   "basis": "item list (2026-12-08), 10 lines: Acrylic bars for the liquid; Wrap for the bars; Light-tight housing for the bars and PMTs; Optical grease; Nitrogen bubbling kit; Filling kit and storage containers; Retention trays; Prototype acrylic bar; Sample cell on a PMT; Spill kit. Before: guess, no quote (cast PMMA, polished, bonded; LNL workshop or a supplier); liquid/LIQUID_PLAN.md §5, §7"
+   "lo": 0,
+   "hi": 0,
+   "basis": "not in the baseline set-up (plast) of the item list. Before: guess, no quote (cast PMMA, polished, bonded; LNL workshop or a supplier); liquid/LIQUID_PLAN.md §5, §7"
   },
   {
    "id": "dig",
@@ -1543,10 +1543,10 @@
    "note": "n_TOF has about 60 × 16 ns, 60 × 5 ns, 20 × 2 ns and 20 × 1 ns LEMO cables and ~30 LEMO Ts, plus the small connectors and adapters (Dylan's estimate, 25 Nov). We can very likely borrow them if we return them. The Ts also do the split of the wall channels, as at n_TOF.",
    "detail": "The count agrees with the n_TOF set-up: ~120 N1081B inputs and outputs in use (n1081b_module_map.py) plus the wall, plastic and FIFO links, ~150 cables for 4 arms. Two arms need about 120: 20 wall outputs, each split by a T on its board into two 16 ns cables to the digitizer and the FIFOs (40), the FIFO sums and plastics to the trigger and digitizer (~20), ~30 between the 2 N1081Bs, the timer and DREAM, the trigger word and the clock (~10). 16 ns ≈ 3.2 m, 5 ns ≈ 1 m at ~5 ns/m.",
    "cash": 0,
-   "fallback": 7961,
+   "fallback": 7921,
    "tier": "loan",
-   "lo": 7961,
-   "hi": 7961,
+   "lo": 7921,
+   "hi": 7921,
    "basis": "item list (2026-12-08), 8 lines: LEMO 00 cables, 16 ns; LEMO 00 cables, 5 ns; LEMO 00 cables, 2 ns; LEMO 00 cables, 1 ns; LEMO T connectors; LEMO 50 Ω terminators; BNC → LEMO adapters; BNC T connectors on the PMT bases. Before: items.py splitters: LEMO 00 cable €25–49 made up; T €12–30; LEMO↔BNC adapter €15–40"
   },
   {
@@ -2031,12 +2031,12 @@
    ],
    "note": "Dylan, 7 Dec: reuse the n_TOF mechanics. The n_TOF frame is an aluminium profile box with four arm slots around the beam, and it held the windows at ±204 mm, as this test needs. On its side, on two new trestles, the beam is horizontal at 1.2 m. The arms sit left and right for the beam days; for the cosmic nights the whole frame is turned by 90° with the arms in it (Dylan, 8 Dec), so the arms, cables and gas lines stay mounted. How it is lifted and turned is to ask. Concept, clash check and parts list: mechanics/STAND_REUSE.md.",
    "detail": "Base and liquid holders ~€1.6k at the June 2026 Bosch-profile prices (the rolling-ring concept was ~€6.5k with the frames). The liquid's PMTs hit the frame's corner posts unless the liquid starts 1–5 cm further out, with a slightly larger face (58 cm for a 0.8 m frame). The frame's CAD is missing: the 30 Mar 2026 WeTransfer from Pierfrancesco (x17-x4, one STEP) expired on 2 Apr.",
-   "cash": 1700,
+   "cash": 1600,
    "fallback": 0,
    "tier": "need",
-   "lo": 1100,
-   "hi": 4200,
-   "basis": "item list (2026-12-08), 2 lines: Two-arm stand: the n_TOF arm frame on its side, on a new base; Holders for the liquid bars (30 × 30 profile, as the n_TOF liquid-cell holders). Before: items.py mech, frames"
+   "lo": 900,
+   "hi": 3600,
+   "basis": "item list (2026-12-08), 2 lines: Two-arm stand: the n_TOF arm frame on its side, on a new base; Mounts for the small plastics. Before: items.py mech, frames"
   },
   {
    "id": "gmon",
@@ -2165,7 +2165,7 @@
   {
    "id": "other_loan",
    "part": "Loan fallbacks of the item list not in the lines above",
-   "qty": "11 lines",
+   "qty": "10 lines",
    "grp": "Logistics",
    "status": "borrow",
    "org": "purchase",
@@ -2176,15 +2176,15 @@
    "b": "Loan fallbacks of the item list not in the lines above",
    "place": [],
    "tasks": [],
-   "note": "Items of the detailed list that have no line of their own here: FEU ↔ M1 signal cables; TCM ↔ FEU links; DAQ PC (DREAM and run control); DREAM rack network cables; Desk, monitors, keyboard and chair for the DAQ PC; SiPM bias supply; Pressure regulators on the bottles; Analog flow controller; Oil bubbler on the exhaust; Fast-closing valve upstream of the target; LED pulser.",
+   "note": "Items of the detailed list that have no line of their own here: FEU ↔ M1 signal cables; TCM ↔ FEU links; DAQ PC (DREAM and run control); DREAM rack network cables; Desk, monitors, keyboard and chair for the DAQ PC; SiPM bias supply; Pressure regulators on the bottles; Analog flow controller; Oil bubbler on the exhaust; Fast-closing valve upstream of the target.",
    "detail": "planning/test_items.py",
    "cash": 0,
-   "fallback": 28887,
+   "fallback": 28587,
    "tier": "loan",
    "inv": [],
-   "lo": 28887,
-   "hi": 28887,
-   "basis": "item list (2026-12-08), 11 lines: FEU ↔ M1 signal cables; TCM ↔ FEU links; DAQ PC (DREAM and run control); DREAM rack network cables; Desk, monitors, keyboard and chair for the DAQ PC; SiPM bias supply; Pressure regulators on the bottles; Analog flow controller; Oil bubbler on the exhaust; Fast-closing valve upstream of the target; LED pulser"
+   "lo": 28587,
+   "hi": 28587,
+   "basis": "item list (2026-12-08), 10 lines: FEU ↔ M1 signal cables; TCM ↔ FEU links; DAQ PC (DREAM and run control); DREAM rack network cables; Desk, monitors, keyboard and chair for the DAQ PC; SiPM bias supply; Pressure regulators on the bottles; Analog flow controller; Oil bubbler on the exhaust; Fast-closing valve upstream of the target"
   }
  ],
  "budget": [
@@ -2222,10 +2222,10 @@
   },
   {
    "item": "Liquid calorimeter: acrylic bars, wrap, housings, filling kit, trays, prototype bar",
-   "c": 7010,
-   "lo": 2740,
-   "hi": 13240,
-   "basis": "item list (2026-12-08), 10 lines: Acrylic bars for the liquid; Wrap for the bars; Light-tight housing for the bars and PMTs; Optical grease; Nitrogen bubbling kit; Filling kit and storage containers; Retention trays; Prototype acrylic bar; Sample cell on a PMT; Spill kit. Before: guess, no quote (cast PMMA, polished, bonded; LNL workshop or a supplier); liquid/LIQUID_PLAN.md §5, §7",
+   "c": 0,
+   "lo": 0,
+   "hi": 0,
+   "basis": "not in the baseline set-up (plast) of the item list. Before: guess, no quote (cast PMMA, polished, bonded; LNL workshop or a supplier); liquid/LIQUID_PLAN.md §5, §7",
    "tier": "need"
   },
   {
@@ -2278,10 +2278,10 @@
   },
   {
    "item": "Two-arm stand and arm frames",
-   "c": 1700,
-   "lo": 1100,
-   "hi": 4200,
-   "basis": "item list (2026-12-08), 2 lines: Two-arm stand: the n_TOF arm frame on its side, on a new base; Holders for the liquid bars (30 × 30 profile, as the n_TOF liquid-cell holders). Before: items.py mech, frames",
+   "c": 1600,
+   "lo": 900,
+   "hi": 3600,
+   "basis": "item list (2026-12-08), 2 lines: Two-arm stand: the n_TOF arm frame on its side, on a new base; Mounts for the small plastics. Before: items.py mech, frames",
    "tier": "need"
   },
   {
@@ -2362,9 +2362,9 @@
   },
   {
    "item": "If no n_TOF LEMO loan: ~150 LEMO cables, 21 Ts, terminators, adapters",
-   "c": 7961,
-   "lo": 7961,
-   "hi": 7961,
+   "c": 7921,
+   "lo": 7921,
+   "hi": 7921,
    "basis": "item list (2026-12-08), 8 lines: LEMO 00 cables, 16 ns; LEMO 00 cables, 5 ns; LEMO 00 cables, 2 ns; LEMO 00 cables, 1 ns; LEMO T connectors; LEMO 50 Ω terminators; BNC → LEMO adapters; BNC T connectors on the PMT bases. Before: items.py splitters: LEMO 00 cable €25–49 made up; T €12–30; LEMO↔BNC adapter €15–40",
    "tier": "loan",
    "conf": "very likely"
@@ -2413,10 +2413,10 @@
   {
    "item": "Loan fallbacks of the item list not in the lines above",
    "tier": "loan",
-   "c": 28887,
-   "lo": 28887,
-   "hi": 28887,
-   "basis": "item list (2026-12-08), 11 lines: FEU ↔ M1 signal cables; TCM ↔ FEU links; DAQ PC (DREAM and run control); DREAM rack network cables; Desk, monitors, keyboard and chair for the DAQ PC; SiPM bias supply; Pressure regulators on the bottles; Analog flow controller; Oil bubbler on the exhaust; Fast-closing valve upstream of the target; LED pulser"
+   "c": 28587,
+   "lo": 28587,
+   "hi": 28587,
+   "basis": "item list (2026-12-08), 10 lines: FEU ↔ M1 signal cables; TCM ↔ FEU links; DAQ PC (DREAM and run control); DREAM rack network cables; Desk, monitors, keyboard and chair for the DAQ PC; SiPM bias supply; Pressure regulators on the bottles; Analog flow controller; Oil bubbler on the exhaust; Fast-closing valve upstream of the target"
   }
  ],
  "loan_conf": [
