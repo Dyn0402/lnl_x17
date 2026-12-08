@@ -17,6 +17,7 @@ edge, Dylan, 7 Dec), so the guide points along the beam. Bars sit 3 mm apart (Si
   3 per arm   three bars side by side across the arm: 60.6 x 30 cm (guides all on one end, or alternating)
   4 per arm   two columns of two, guides out at both ends along the beam: 40 x 60.6 cm
   4 across    four bars side by side: 80.9 x 30 cm (wider than the wall's shadow; for comparison)
+  liquid      the liquid calorimeter's face in place of the plastics, 58 x 58 cm (2 bars) or 60 x 60 cm (3 bars)
 """
 from __future__ import annotations
 
@@ -28,6 +29,8 @@ import numpy as np
 
 sys.path.insert(0, str(Path.home() / "PycharmProjects" / "x17_facility_search" / "lnl"))
 import plastic_size as PS  # noqa: E402
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "mechanics"))
+import ntof_frame as NF  # noqa: E402
 
 HERE = Path(__file__).resolve().parent
 OUT = HERE / "out"
@@ -57,6 +60,15 @@ LAYOUTS = {
     "3 per arm, turned": (3, span(1, L), span(3, W), D_SIDE, "side"),
     "4 per arm, turned 2 x 2": (4, span(2, L), span(2, W), D_SIDE, "side"),
 }
+# The liquid calorimeter in place of the plastics (8 Dec, for planning/reach_cost.py): one square face per arm, where the
+# item list puts it (planning/test_items.py LIQ_FACE: it starts where its PMTs pass the frame's corner posts, and its
+# face keeps the angle of 55 cm at 37.4 cm). per_arm = the number of bars; the bars leave no gap in this toy.
+R_PLAST = 414.0                   # the n_TOF plastics' front (mm from the beam), which is DEPTH behind the MM window
+for _n, _rb in ((2, 29.0), (3, 41.0)):   # 2 bars with 2" PMTs, 3 bars with 3" PMTs
+    _r0 = NF.liquid_start(80.0, _rb)
+    _f = NF.liquid_face(_r0)
+    LAYOUTS[f"liquid face {_f / 10:.0f} x {_f / 10:.0f} cm, {_n} bars per arm"] = (
+        _n, [(-_f / 2, _f / 2)], [(-_f / 2, _f / 2)], DEPTH + _r0 - R_PLAST, "liquid")
 
 
 def on_plastic(Lp, us, vs, depth):

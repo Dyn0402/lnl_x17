@@ -1,5 +1,39 @@
 # Handoff
 
+## Reach against cost: a new tab on the feasibility page — updated 2026-12-08 (dylan-MS-7C84)
+
+**Resume:** done and deployed: <https://dylan-neff.web.cern.ch/facilities/lnl-feasibility.html#cost>. Dylan asked for a plot of
+reach (y) against cost (x) for about 5 scenarios, with the common costs (transport and such) factored out.
+
+**Done**
+- `planning/reach_cost.py` → `plan.json` key `reach_cost` → tab "Reach vs cost" (`site/template.html`, pane `p-cost`,
+  `reachCost()`); links to it from both Budget tabs.
+- **Cost:** needed cash per set-up from the item list. Common cost = for each item the smallest cash over the three
+  set-ups = €14,906. On the x axis: total − common (+ €2,000 for the Al end piece).
+- **Reach:** two Geant4 anchors (two-arm days to 3σ, SiPM wall + 2 small plastics per arm, no liquid, 11 µm, horizontal
+  pair, pointing + TOF): Cu hemisphere 735 beam days, Al ogive + Cu liner 105. Every other point is anchor × f_geo × f_E:
+  f_geo = pairs with an energy on both legs (`slot1_feasibility/plastics_count.py`, now with the liquid's face: 88 % of
+  the recorded pairs, ×0.14 in days; 4 plastics 45 %, ×0.29); f_E = liquid pair toy over its "2 cm, 10 pe/MeV" row
+  (×0.22 for 2 bars with 2″ PMTs, ×0.15 for 3 bars with 3″). Marker = toy at face value; bar = toy gain halved.
+- Numbers (cost on top of the common, beam days to 3σ, limit after 5.9 beam days / R(ATOMKI)):
+  A 2 plastics/arm €0.1k, 735 d, 4.8 × (Geant4) · B 4 plastics/arm (baseline) €0.3k, 216 d, 2.6 × · C B + Al €2.3k, 31 d, 0.98 × ·
+  D liquid 2 bars €7.4k, 23 d, 0.84 × · E D + Al €9.4k, 3.3 d, 0.32 × · F liquid 3 bars 3″ €46.6k, 16 d, 0.71 × · G F + Al €48.6k, 2.3 d, 0.27 ×.
+- The other upgrades (M1 cards for B, windows, gas, slow control, PDU, UPS, splitters: €16.1k) have no reach number
+  and are listed under the plot.
+
+**Gotchas**
+- Only A and the Al/Cu ratio are Geant4. B–G are scaling estimates; the liquid points rest on two toys multiplied. S14
+  (Geant4 of the liquid bars, wall-only PAIR) replaces them. Below ~10 beam days to 3σ the background-shape error
+  decides (FEASIBILITY_SIM §8 item 9), which the scaling ignores.
+- The Al holder's external conversions still rest on few MC events (R13).
+- The anchor's trigger was wall AND plastic; with the wall-only PAIR the pairs with an energy on both legs are the same
+  set, so f_geo = 1 for A.
+- `plastics_count.py` needs pandas: run it with `~/PycharmProjects/nTof_x17/.venv/bin/python` (23 s). `reach_cost.py`
+  reads its CSV and the liquid CSVs; system `python3` is enough for it.
+- A's cost is the baseline minus €157 (PLASTICS_COUNT §4), a constant in `reach_cost.py`, not recomputed from the item list.
+
+**Next steps:** S14 Geant4 for D–G; if a scenario is added, add it to `SCENARIOS` and a label offset in `LAB` (template).
+
 ## E-mails of 8 Dec recorded — updated 2026-12-08 (dylan-MS-7C84)
 
 **Resume:** Pierfrancesco's answers and the Italian co-proponents' thread are summarised in `correspondence/`; open questions in

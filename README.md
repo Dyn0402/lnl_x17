@@ -52,6 +52,10 @@ and the page; it does not duplicate those studies.
   assuming 8 h of beam per working day: day 1 scan + 1.10 MeV, day 2 H₂⁺ at 0.883 MV for 441 keV (else 1.10 MeV), days 3–7
   at 1.10 MeV, day 8 adjacent. That is 46 h at 1.10 MeV: 4.3 × R(ATOMKI) with the L19 external conversions of 26 Nov (2.66 × needs 120 h; 3.8 / 2.35 × before L19). Implications and the 2/4 µA fits: `slot1_feasibility/CN_BEAM.md`.
 
+- **Reach against cost (8 Dec, `planning/reach_cost.py`, page tab "Reach vs cost").** On top of a common €14.9k: 4 small
+  plastics per arm (+€0.3k) give 2.6 × R(ATOMKI) in the run's 5.9 beam days, the Al end piece (+€2.0k) 0.98 ×, the liquid with
+  2 bars (+€7.1k) 0.84 ×, both 0.32 ×, and 3 bars with 3″ PMTs (+€39k more) only ÷1.4 in days. Only the no-liquid rows of
+  the two holders are Geant4; the rest are toy scalings (bars: toy gain halved) until the Geant4 run S14.
 - **Gas cost (8 Dec, `gas/COST_STUDY.md`):** the planned premix Ar/CO₂/iC₄H₁₀ 93/5/2 is ~€106/m³ (CERN store, checked
   8 Dec); Ar/CH₄/CO₂ 93/5/2 €62, Ar/CO₂ 93/7 €24, Ar/CO₂ 92/8 €6, own mixer ~€8 + €5–9k hardware. Slot 1 uses ~11 m³
   (€1.8k planned), slots 1+2 ~52 m³ (€6.4k). Ar/CO₂ 93/7 drifts like 93/5/2 (lacks only the isobutane's quenching).
@@ -104,6 +108,7 @@ and the page; it does not duplicate those studies.
 | `planning/mx17_cad_mesh.py` | the Micromegas of the 3D model meshed from the CEA v1.3 STEP (7 Dec) → `site/assets/mx17_module.bin` (loaded next to the page), `planning/out/mx17_mesh.json` |
 | `slot1_feasibility/PLASTICS_COUNT.md` | how many small plastics per arm (7 Dec): 4 per arm as a turned 2 × 2 give ×3.0 the pairs with an energy on both legs (toy, `plastics_count.py`) for +€157 of cash |
 | `mechanics/` | the **stand** (7 Dec): `CAD_INVENTORY.md` lists every 3D file we have (master copy on EOS `/eos/experiment/ntof/data/x17/cad/`) and what is missing (the n_TOF frame's CAD); `STAND_REUSE.md` + `stand_reuse.py` (CadQuery): the n_TOF frame on its side on two trestles, arms remounted between cosmic and beam positions, clash check, parts list ~€1.6k |
+| `planning/reach_cost.py` | **reach against cost** (8 Dec): 7 scenarios (2 or 4 small plastics, liquid with 2 or 3 bars, each with or without the Al end piece) with the cash on top of the common cost (€14.9k, every set-up pays it) and the reach. Two Geant4 anchors (no liquid, Cu and Al holders); the rest is anchor × geometric toy (`plastics_count.py`) × liquid pair toy (`liquid/out/`), a scaling estimate until S14. Page tab "Reach vs cost" (`lnl-feasibility.html#cost`) |
 | `planning/two_arm_estimates.py` | the two-arm reach rows from `sim2arm/out/summary_reach_pass2*.csv` → `planning/out/two_arm_reach.csv`, `beam_days.csv` |
 | `proposal/figsrc/make_figures.py` | the proposal figures at print size (`proposal/latex/figures/fig_event`, `fig_predictions`, `fig_reach`, the n_TOF photo); `make_ntof_fans.py` redraws the n_TOF run-145 tracks |
 | `planning/figures.py` | the reach figure of the page (`proposal/latex/figures/limit_vs_days.*`; no longer in the proposal) |

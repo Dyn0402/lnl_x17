@@ -49,6 +49,12 @@ internal pairs as the background B.
 | 4 | 2 × 2, guides along the beam | 47 % | 3.2 | 0.27 |
 | **4** | **2 × 2 turned, guides sideways (the new plan)** | **45 %** | **3.0** | **0.29** |
 
+**Added 8 Dec 2026: the liquid's face in the same toy.** The liquid calorimeter replaces the plastics with one square
+face per arm, 58 × 58 cm for 2 bars and 60 × 60 cm for 3 bars (`planning/test_items.py` `LIQ_FACE`). In the same toy,
+88 % of the recorded pairs have both legs on this face. The gain is 6.0 against the n_TOF layout, and the days to 3σ are
+0.14 of the n_TOF layout, from the coverage alone. The energy response of the liquid is a separate factor
+(`liquid/LIQUID_PLAN.md` §4–5). `planning/reach_cost.py` multiplies the two for the "Reach vs cost" tab of the page.
+
 The background grows about as fast as the signal, so the days fall roughly as one over the gain. A third plastic per arm
 almost doubles the pairs with an energy sum. A fourth, in a 2 × 2, triples them. Four side by side do little better than
 three, because the outer bars lie beyond the shadow of the 50 × 50 cm wall. The 2 × 2 works because it covers both

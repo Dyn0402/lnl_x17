@@ -18,7 +18,7 @@ HERE = Path(__file__).resolve().parent
 OUT = HERE / "out"
 OUT.mkdir(exist_ok=True)
 
-UPDATED = "2026-12-07"
+UPDATED = "2026-12-08"
 DEADLINE = "2026-12-10T23:59:00+01:00"   # PAC proposal deadline, CET
 PAC = ("2027-01-25", "2027-01-29")
 
@@ -663,10 +663,11 @@ def main() -> None:
     import test_items as TI  # noqa: E402  the detailed item list; it writes out/test_items.json
     TI.main()
     budget_from_items()
+    import reach_cost as RC  # noqa: E402  reach against cost for a few set-ups (page tab "Reach vs cost")
     data = dict(
         updated=UPDATED, deadline=DEADLINE, pac=PAC, links=LINKS, tiers=TIERS, items_cfg=next(c["name"] for c in TI.CONFIGS if c["id"] == TI.DEFAULT_CONFIG), workstreams=WORKSTREAMS, phases=PHASES,
         milestones=MILESTONES, tasks=TASKS, hardware=hardware_rows(), budget=BUDGET, loan_conf=LOAN_CONF, questions=QUESTIONS,
-        risks=RISKS, proposal=PROPOSAL, slot2=SLOT2, reach=reach_rows(), beam=beam_rows(),
+        risks=RISKS, proposal=PROPOSAL, slot2=SLOT2, reach=reach_rows(), beam=beam_rows(), reach_cost=RC.data(),
         reach_model=dict(r_atomki=E.R_ATOMKI, r_megii=E.R_MEG2_90, days_on_res=E.DAYS_ON_RES, oper_eff=E.OPER_EFF,
                          beam_day_h=E.BEAM_DAY_H, run_beam_days=E.RUN_BEAM_DAYS,
                          sim_tag=E.SIM_TAG, cal_2arm_per_day=list(E.CAL_2ARM_PER_DAY)),
