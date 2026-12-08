@@ -459,7 +459,7 @@ item("alcap", "target", "Lighter Al end piece", spec="Al ogive with a Cu liner, 
 # 12. Stand and mechanics
 item("stand", "mech", "Two-arm stand: the n_TOF arm frame on its side, on a new base",
      spec="two opposite arms with their windows at ±204 mm from the beam (the n_TOF placement); two positions: arms left and right (beam) or top and bottom (cosmics), "
-          "by remounting the arms in the frame's four slots; beam at ~1.2 m; every support ≥ 27 cm from the target",
+          "by turning the whole frame with the arms by 90° on its trestles (Dylan, 8 Dec; how it is lifted is to ask); beam at ~1.2 m; every support ≥ 27 cm from the target",
      qty=1, unit="stand", how="make", org=LNL, frm="reuse the n_TOF frame (ask) + a base of 45 × 45 profile built by us or the LNL workshop", who="Dylan / Pierfrancesco",
      state="to decide", need="2027-05-17", hw="stand", lump=(1300, 800, 3000), pconf="estimate",
      basis="mechanics/stand_reuse.py BOM (7 Dec 2026): two A-frame trestles of 45 × 45 profile, brackets, feet, Al plates, CHF ~1,180; 30 × 30 prices from "

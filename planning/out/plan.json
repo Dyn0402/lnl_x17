@@ -2029,7 +2029,7 @@
     "L3",
     "R3"
    ],
-   "note": "Dylan, 7 Dec: reuse the n_TOF mechanics. The n_TOF frame is an aluminium profile box with four arm slots around the beam, and it held the windows at ±204 mm, as this test needs. On its side, on two new trestles, the beam is horizontal at 1.2 m. The arms sit left and right for the beam days and are remounted top and bottom for the cosmic nights, so nothing has to roll. Concept, clash check and parts list: mechanics/STAND_REUSE.md.",
+   "note": "Dylan, 7 Dec: reuse the n_TOF mechanics. The n_TOF frame is an aluminium profile box with four arm slots around the beam, and it held the windows at ±204 mm, as this test needs. On its side, on two new trestles, the beam is horizontal at 1.2 m. The arms sit left and right for the beam days; for the cosmic nights the whole frame is turned by 90° with the arms in it (Dylan, 8 Dec), so the arms, cables and gas lines stay mounted. How it is lifted and turned is to ask. Concept, clash check and parts list: mechanics/STAND_REUSE.md.",
    "detail": "Base and liquid holders ~€1.6k at the June 2026 Bosch-profile prices (the rolling-ring concept was ~€6.5k with the frames). The liquid's PMTs hit the frame's corner posts unless the liquid starts 1–5 cm further out, with a slightly larger face (58 cm for a 0.8 m frame). The frame's CAD is missing: the 30 Mar 2026 WeTransfer from Pierfrancesco (x17-x4, one STEP) expired on 2 Apr.",
    "cash": 1700,
    "fallback": 0,
@@ -2445,7 +2445,7 @@
   },
   {
    "who": "Pierfrancesco",
-   "q": "Stand (Dylan, 7 Dec: reuse the n_TOF frame on its side, arms remounted between the cosmic and beam positions, mechanics/STAND_REUSE.md). Can the n_TOF frame and its chamber brackets come to LNL, and who owns them (INFN Roma)? Please resend the 3D files of 30 Mar 2026 (WeTransfer 'x17-x4-22-07-25 singolo step', expired 2 Apr): we have no CAD of the frame. Until then, its outer size and profile by tape measure."
+   "q": "Stand (Dylan, 7 Dec: reuse the n_TOF frame on its side, the whole frame turned by 90° with the arms between the cosmic and beam positions (8 Dec), mechanics/STAND_REUSE.md). Can the n_TOF frame and its chamber brackets come to LNL, and who owns them (INFN Roma)? Please resend the 3D files of 30 Mar 2026 (WeTransfer 'x17-x4-22-07-25 singolo step', expired 2 Apr): we have no CAD of the frame. Until then, its outer size and profile by tape measure."
   },
   {
    "who": "Pierfrancesco",

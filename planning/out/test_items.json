@@ -4027,7 +4027,7 @@
    "id": "stand",
    "sec": "mech",
    "name": "Two-arm stand: the n_TOF arm frame on its side, on a new base",
-   "spec": "two opposite arms with their windows at ±204 mm from the beam (the n_TOF placement); two positions: arms left and right (beam) or top and bottom (cosmics), by remounting the arms in the frame's four slots; beam at ~1.2 m; every support ≥ 27 cm from the target",
+   "spec": "two opposite arms with their windows at ±204 mm from the beam (the n_TOF placement); two positions: arms left and right (beam) or top and bottom (cosmics), by turning the whole frame with the arms by 90° on its trestles (Dylan, 8 Dec; how it is lifted is to ask); beam at ~1.2 m; every support ≥ 27 cm from the target",
    "unit": "stand",
    "calc": "the n_TOF frame is reused (€0); the base and the fixings are bought",
    "how": "make",

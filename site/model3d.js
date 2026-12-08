@@ -4,7 +4,7 @@
    Frames: model3d.py lab (mm): x right looking downstream, y up, z along the beam. three.js (m): X = x, Y = y, Z = -z,
    so a camera on +Z looks downstream. Arm frame (r, t, z) -> (X, Y, Z) = (r, t, -z) inside the arm's group, which is
    turned about the beam axis: arm B at 0, arm A at 180 degrees; for the cosmics both arms turn by +90 degrees (B on top),
-   which stands for remounting them in the top and bottom slots of the n_TOF frame (the frame itself is a fixed lab part). */
+   together with the n_TOF frame (frame "roll"): the whole frame is turned on its trestles (Dylan, 8 Dec 2026). */
 import * as THREE from "three";
 import { OrbitControls } from "three/addons/controls/OrbitControls.js";
 import { CSS2DRenderer, CSS2DObject } from "three/addons/renderers/CSS2DRenderer.js";
@@ -308,7 +308,7 @@ function build() {
   for (const g of M.groups) {
     if (!inCfg(g)) continue;
     if (g.frame === "lab") { const h = addSolids(g, lab, null); if (g.label) { const L = label(g.label); L.userData.gid = g.id; L.position.copy(g.lpos ? V(g.lpos) : labelPos(h)); lab.add(L); } }
-    else if (g.frame === "roll") addSolids(g, rollG, null);
+    else if (g.frame === "roll") { const h = addSolids(g, rollG, null); if (g.label) { const L = label(g.label); L.userData.gid = g.id; L.position.copy(g.lpos ? V(g.lpos) : labelPos(h)); rollG.add(L); } }
     else for (const a of ["A", "B"]) addSolids(g, arms[a], a);
   }
   for (const a of ["A", "B"]) { const L = label("Arm " + a, "arm"); L.position.set(0.62, 0, 0); arms[a].add(L); }
@@ -497,9 +497,12 @@ function computeClear() {
   const fixedC = () => colliders(fixed);
   for (const [pos, ang] of [["beam", 0], ["cosmic", Math.PI / 2]]) {
     roll = ang; applyRoll(); root.updateMatrixWorld(true);
-    const mov = colliders([...rollG.children.filter(h => h.userData.gid), ...arms.A.children.filter(h => h.userData.gid), ...arms.B.children.filter(h => h.userData.gid)]);
+    // the frame turns with the arms: arm parts are checked against the frame and the lab, the frame against the lab
+    const rollC = colliders(rollG.children.filter(h => !h.isCSS2DObject && h.userData.gid && GROUP[h.userData.gid] && GROUP[h.userData.gid].clash));
+    const armC = colliders([...arms.A.children.filter(h => h.userData.gid), ...arms.B.children.filter(h => h.userData.gid)]);
+    const mov = [...rollC, ...armC];
     const fx = fixedC(), pairs = new Map();
-    for (const a of mov) for (const b of fx) {
+    for (const [a, b] of [...mov.flatMap(a => fx.map(b => [a, b])), ...armC.flatMap(a => rollC.map(b => [a, b]))]) {
       if (a.g.id.startsWith("stand") && b.g.id.startsWith("stand")) continue;
       const d = a.ring ? ringDist(a.ring, b.box) : boxDist(a.box, b.box);
       const k = a.g.id + "|" + (a.arm || "") + "|" + b.g.id;
@@ -584,8 +587,8 @@ function renderPanel() {
     <div class="m3secs">${secs.map(id => `<label><input type="checkbox" data-m3sec="${id}" ${hiddenSec.has(id) ? "" : "checked"}><i style="background:var(${SECCOL[id] || "--muted"})"></i>${esc(SEC[id].name)}</label>`).join("")}</div>
     <div class="dvgh"><span>Clearance, beam position (arms left and right)</span><span></span></div>${clearRows("beam")}
     <div class="dvgh"><span>Clearance, cosmic position (arms above and below)</span><span></span></div>${clearRows("cosmic")}
-    <p class="small muted" style="margin:4px 0 0">Checked between the arms (with their holders) and the fixed parts (the n_TOF frame and its trestles, beam line, target,
-      γ monitor and mounts, pipe support, rack, gas, trays), on the boxes of the drawn solids. It is only as good as the guessed sizes and places.</p>
+    <p class="small muted" style="margin:4px 0 0">Checked between the arms (with their holders) and the n_TOF frame, which turns with them, and between both and the fixed
+      parts (the trestles, beam line, target, γ monitor and mounts, pipe support, rack, gas, trays), on the boxes of the drawn solids. It is only as good as the guessed sizes and places.</p>
     <div class="dvgh"><span>Not drawn</span><span>${cov.missing.length} items</span></div>
     <p class="small" style="margin:4px 0 0">${cov.missing.map(i => `<a href="#it-${i}" data-jump="${i}">${esc(ITEM[i].name)}</a>`).join(" · ") || "Nothing."}</p>`;
 }
@@ -651,7 +654,7 @@ function renderTop() {
     <span class="lab small muted">Detector on its own</span><span class="seg" role="group" aria-label="Detector on its own">
       <button data-m3det="" aria-pressed="${!det}" title="The whole set-up in the hall">Whole set-up</button>${dets.map(d => `<button data-m3det="${d.id}" aria-pressed="${det === d.id}" title="${esc(d.name)} alone, with every connector and cable to the rack, and what it needs from the item list">${esc(d.name.replace(/ with its.*| \(.*\)/, ""))}</button>`).join("")}</span>
     <span class="m3br"></span>
-    <span class="lab small muted">Stand</span>${seg("roll", rollTarget ? 1 : 0, [[0, "Beam position", "Arms left and right of the target (the beam days)"], [1, "Cosmic position", "Arms remounted in the frame's top and bottom slots (the cosmic nights)"]])}
+    <span class="lab small muted">Stand</span>${seg("roll", rollTarget ? 1 : 0, [[0, "Beam position", "Arms left and right of the target (the beam days)"], [1, "Cosmic position", "The whole frame turned by 90° with the arms: arms above and below (the cosmic nights)"]])}
     <span class="lab small muted">Colour</span>${seg("col", colorBy, [["look", "Materials"], ["sec", "Section"], ["status", "Status"], ["src", "Size from"], ["cost", "€ and loans", "Bright parts still cost money (orange) or wait for a loan (violet)"]])}
     <span class="m3br"></span>
     <span class="lab small muted">Show only</span><span class="seg" role="group" aria-label="Show only">

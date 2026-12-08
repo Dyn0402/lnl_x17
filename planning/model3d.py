@@ -5,9 +5,9 @@
 The page (site/model3d.js, the "3D model" tab of lnl-test-items.html) draws what this file lists. Nothing here is a CAD
 design: it is a mock-up to see how the parts fit together, how big the arms are with their PMTs, where the rack and the
 gas go, and what touches what in the beam position (arms left and right) and in the cosmic position (arms above and below
-the target). The stand is the n_TOF arm frame on its side, on two trestles (mechanics/STAND_REUSE.md): the arms are
-remounted from the side slots to the top and bottom slots, so the page turns them by 90 degrees about the beam while the
-frame stays.
+the target). The stand is the n_TOF arm frame on its side, on two trestles (mechanics/STAND_REUSE.md). Between the two
+positions the whole frame turns by 90 degrees about the beam with the arms in it (Dylan, 8 Dec 2026), so the page turns
+the frame and the arms together while the trestles stay.
 
 Frames (mm). Lab: origin at the target, x to the right when looking downstream, y up, z along the beam (downstream).
 The floor is at y = -BEAM_H. Arm parts are given once in the arm frame (r, t, z): r = distance from the beam axis along
@@ -56,8 +56,8 @@ def grp(id, name, sec, items, frame, solids, *, src, dims="", note="", only=None
     """One clickable part.
 
     items    item ids of test_items.py; for an arm part a dict {"A": [...], "B": [...]} when the arms differ
-    frame    "arm" (drawn on both arms, moves with them between the positions), "roll" (moves with the arms, drawn once;
-             unused since the n_TOF frame replaced the rolling stand) or "lab" (fixed)
+    frame    "arm" (drawn on both arms, moves with them between the positions), "roll" (moves with the arms, drawn once:
+             the n_TOF frame, which turns with the arms) or "lab" (fixed)
     solids   shapes (box, frame, cyl, tube, hemi, wedge) in that frame
     only     set-up ids that have this part (None: all)
     layer    explode index of an arm part (0 = the chamber, outwards)
@@ -400,8 +400,9 @@ grp("pmts_plast", "2″ PMTs with bases", "calo", ["pmt2", "hv_pmt"], "arm", pp,
 # ------------------------------------------------------------------------------------------------- the stand
 # The n_TOF arm frame on its side, on two new trestles (Dylan, 7 Dec 2026; mechanics/STAND_REUSE.md, mechanics/stand_reuse.py).
 # The frame is an aluminium profile box with four arm slots around the beam; its size is in mechanics/ntof_frame.py,
-# ESTIMATED from the photos of 2-22 Jul 2026 until its CAD arrives. It stays fixed: the arms are remounted from the side
-# slots (beam days) to the top and bottom slots (cosmic nights).
+# ESTIMATED from the photos of 2-22 Jul 2026 until its CAD arrives. Between the beam days and the cosmic nights the whole
+# frame turns by 90 degrees about the beam with the arms in it (Dylan, budget notes of 8 Dec 2026): its cross-section is
+# square, so it sits on the trestles the same way after a quarter turn.
 S, P, L = NF.CUBE_S, NF.CUBE_P, NF.CUBE_L
 h = S / 2 - P / 2
 cube = [box((sx * h, sy * h, 0), (P, P, L), m="profile") for sx in (-1, 1) for sy in (-1, 1)]
@@ -409,14 +410,16 @@ for sz in (-1, 1):
     z = sz * (L / 2 - P / 2)
     cube += [box((0, sy * h, z), (S - 2 * P, P, P), m="profile") for sy in (-1, 1)]
     cube += [box((sx * h, 0, z), (P, S - 2 * P, P), m="profile") for sx in (-1, 1)]
-grp("stand_frame", "n_TOF arm frame, on its side", "mech", ["stand"], "lab", cube, src="photo" if not NF.MEASURED else "spec",
+grp("stand_frame", "n_TOF arm frame, on its side", "mech", ["stand"], "roll", cube, src="photo" if not NF.MEASURED else "spec",
     clash=True, support=True,
     dims=f"{S / 10:.0f} × {S / 10:.0f} × {L / 10:.0f} cm, {P:.0f} mm profile "
          f"({'measured' if NF.MEASURED else 'ESTIMATED from photos, 78–86 cm; CAD asked from Pierfrancesco'})",
     note="The frame that held the four arms around the vertical n_TOF beam. On its side the beam is horizontal and its four "
-         "slots are left, right, above and below the target. The arms sit in the side slots for the beam days and are "
-         "remounted in the top and bottom slots for the cosmic nights. The black brackets hold each chamber and wall in "
-         "its slot, as at n_TOF.", label="n_TOF frame", lpos=(0, S / 2 + 120, -L / 2))
+         "slots are left, right, above and below the target. The arms sit in two opposite slots. Between the beam days and "
+         "the cosmic nights the whole frame turns by 90° about the beam with the arms, cables and gas lines on it (Dylan, "
+         "8 Dec), so the arms are not unbolted. The square frame sits on the trestles the same way after a quarter turn. "
+         "How it is lifted and turned (a crane or hoist in the hall, or a turning jig) is still to ask (ask). The black "
+         "brackets hold each chamber and wall in its slot, as at n_TOF.", label="n_TOF frame", lpos=(0, S / 2 + 120, -L / 2))
 BP, BW = NF.BASE_P, NF.BASE_W
 y_top, y_floor = -S / 2 - BP / 2, FLOOR + 40 + BP / 2
 zt, Lleg, ym = L / 2 - P / 2, (-S / 2 - BP) - (FLOOR + 40 + BP), ((-S / 2 - BP / 2) + (FLOOR + 40 + BP / 2)) / 2

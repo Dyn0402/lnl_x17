@@ -18,7 +18,8 @@ the LNL test wants it.
 
 We therefore turn the frame on its side. The beam is then horizontal, and the four slots are left, right, top and
 bottom of it. For the beam days the two arms go in the left and right slots. For the cosmic nights the same arms are
-unbolted and remounted in the top and bottom slots. Nothing has to roll, so the rings, the rollers and the rotation
+unbolted and remounted in the top and bottom slots. (Since 8 Dec 2026 the plan is instead to turn the whole frame with
+the arms in it: see §5.) Nothing has to roll continuously, so the rings, the rollers and the rotation
 lock are no longer needed.
 
 ![The concept in the beam and cosmic positions](figures/stand_reuse_views.png)
@@ -118,17 +119,21 @@ the profile.
 
 ## 5. What it changes elsewhere
 
-- **The roll.** The plan asked for a stand that rolls 90°. Remounting two arms takes perhaps half a day, two people and
-  a survey, and we already plan one survey per orientation. The gas lines, the cables and the M1 cards must be long
-  enough for both slots.
+- **The roll.** The plan asked for a stand that rolls 90°. Since 8 Dec 2026 the plan is to turn the whole frame by 90°
+  about the beam with the arms in it (Dylan: probably how we would actually do it). The arms then stay bolted in their
+  slots, and the cables and gas lines stay connected. The frame's cross-section is square, so it sits on the trestles
+  the same way after a quarter turn. The load to turn is the frame and both arms, roughly 100 kg with the liquid (the
+  frame's own mass is a guess). We still need a way to lift and turn it: a crane or hoist in the hall, or a turning jig
+  on the trestles (ask LNL). The fallback is the first idea: unbolt the arms and remount them in the other two slots,
+  which takes perhaps half a day and two people. Either way, we plan one survey per orientation. The gas lines and the
+  cables must be long enough, with some slack, to follow the quarter turn.
 - **Overhead load.** In the cosmic week the top arm, 40–45 kg with the liquid, sits on the frame above the target.
   LNL's rules for overhead loads and seismic anchoring are still to ask (already in `test_items.py`).
 - **Material near the target.** The frame's corner posts run along the beam at ~54 cm from it, between the arms and
   outside their acceptance. The end squares are ≥ 36 cm upstream and downstream. Both respect the "every support ≥ 27 cm
   from the target" rule. They still go into the Geant4 geometry (task R3).
-- **The 3D model.** Since 7 Dec `planning/model3d.py` draws this concept: the frame and the trestles are fixed parts,
-  and the page's "Cosmic position" turns the arms by 90°, which stands for remounting them in the top and bottom
-  slots. Its clearance check finds every arm part at least 5 mm from the frame and the trestles in both positions, for
+- **The 3D model.** Since 7 Dec `planning/model3d.py` draws this concept. Since 8 Dec the trestles are fixed parts,
+  and the page's "Cosmic position" turns the frame and the arms together by 90°. Its clearance check finds every arm part at least 5 mm from the frame and the trestles in both positions, for
   all three set-ups. The closest parts are the PMTs passing the corner posts (5–8 mm, the margin we chose) and the
   housing of the bottom 3-bar arm above a trestle rail (8 mm).
 - **The plastics.** In the small-plastics set-up the plastics' PMTs also run past the corner posts. The plastics
