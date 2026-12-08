@@ -237,6 +237,10 @@ What this shows:
   `mixtures.py`, together with two ethane mixtures (Ar/CO₂/C₂H₆ 93/5/2 and 92/4/4). The ethane T_ci of 7.6 % is
   recalled, not read from the standard **(check ISO 10156 Table 2)**.
 
+**Cost study (added 2026-12-08):** `COST_STUDY.md` compares the cost per m³ of every option (store prices checked on
+8 Dec, other suppliers, an own mixer) with the performance of this study. Ar/CO₂ 93/7 drifts like 93/5/2 at a quarter
+of the price; the bench test M5 should include it.
+
 **Price check and budget choice (added 2026-12-07).** For the budget we assume Ar/CO₂/iC₄H₁₀ 93/5/2 (Dylan, 7 Dec).
 We searched for a supplier price outside CERN. No supplier publishes a price for this ternary mixture, so it is a quote
 request **(ask)**. The closest public price is Air Liquide Germany's P10 (Ar/CH₄ 90/10), at €584 net for a 50 L bottle

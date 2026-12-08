@@ -1,5 +1,32 @@
 # Handoff
 
+## Gas cost against performance: CERN prices checked, other suppliers, own mixer — updated 2026-12-08 (dylan-MS-7C84)
+
+**Resume:** `gas/COST_STUDY.md` is done (analysis only; plan.py still budgets 3 bottles of Ar/CO₂/iC₄H₁₀ 93/5/2).
+Next is Dylan's decision on §9: add Ar/CO₂ 93/7 to bench test M5, and the questions to the store, LNL and CEA.
+
+**Done**
+- CERN store checked on EDH (Chrome, 8 Dec): every code in §3 matches the 29 Sep scrape except Ar/CO₂ 82/18
+  (CHF 44.82 → 62.40). Per m³: 93/5/2 isobutane €106, methane 93/5/2 €62, Ar/CO₂ 93/7 €24, 92/8 €6, 82/18 €5.6;
+  pure Ar €7.8, so an own mixer runs at ~€8/m³. The 93/5/2 bank (60 m³, €32/m³) stays at CERN.
+- Other suppliers (§4, URLs): nobody publishes a 93/5/2 price. CERN prices match the negotiated SIAD / Sapio / Messer
+  contracts and are 2–3.5× below Air Liquide list. European suppliers label even Ar/CH₄ 95/5 flammable (UN 1954).
+- Magboltz: Ar/CO₂ 92/8, 82/18, 80/20 added, and fine water steps for 93/7 and 90/10 (33 tables, desktop, no failures).
+  82/18 and 80/20: D_T ~150, spread ~16 % even at 0.5–1 % water, but 11–15 µm/ns (2.1–2.9 µs drift, 35–50 DREAM samples).
+- Result: Ar/CO₂ 93/7 drifts like 93/5/2 at a quarter of the price; what it lacks is isobutane's quenching (NSW:
+  93/5/2 baseline, 93/7 backup, iC₄H₁₀ lowers the strip HV 55–70 V). Volumes: slot 1 ~11 m³ (€1.8k planned),
+  slots 1+2 ~52 m³ (€6.4k). Mixer hardware €4.5–6k (Ar+CO₂) or €6.5–11k (with isobutane); the 3-gas mixer breaks
+  even at ~75 m³ against 93/5/2 and ~135 m³ against the methane premix. Cheap gas buys flow, which buys dryness (§7).
+
+**Next steps (for Dylan to decide)**
+1. Bench test M5 with a third gas, Ar/CO₂ 93/7 class 1 (CHF 169): mesh gain and discharges without isobutane.
+2. Ask the store: 92/8 grade and impurities; class 1 vs class 3 price of 93/7; may bottles leave CERN.
+3. Ask LNL: supplier and price for 93/7, 93/5/2 (both kinds), and the SDS flammability of the two 93/5/2 premixes.
+4. If a gas changes, update `planning/test_items.py` gas_run, plan.py `gas`, then build and redeploy the page.
+
+**Gotchas:** `cost_study.py` reads the Magboltz tables through analyze.py; a new gas needs its tables first
+(`magboltz/run_local.sh`, logs to `$WORK_DATA/lnl_x17/gas_logs`). Mixer hardware prices are in `CAPEX` at the top.
+
 ## Budget notes of 8 Dec: detector detail views, NIM bin, Dylan's network gear, DREAM cables — updated 2026-12-08 (dylan-MS-7C84)
 
 **Resume:** all 8 items of the hub note `~/.claude-hub/notes/dylan/archive/Budget Notes.md` are done, deployed and ticked.

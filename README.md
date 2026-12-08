@@ -47,6 +47,10 @@ and the page; it does not duplicate those studies.
   assuming 8 h of beam per working day: day 1 scan + 1.10 MeV, day 2 H₂⁺ at 0.883 MV for 441 keV (else 1.10 MeV), days 3–7
   at 1.10 MeV, day 8 adjacent. That is 46 h at 1.10 MeV: 4.3 × R(ATOMKI) with the L19 external conversions of 26 Nov (2.66 × needs 120 h; 3.8 / 2.35 × before L19). Implications and the 2/4 µA fits: `slot1_feasibility/CN_BEAM.md`.
 
+- **Gas cost (8 Dec, `gas/COST_STUDY.md`):** the planned premix Ar/CO₂/iC₄H₁₀ 93/5/2 is ~€106/m³ (CERN store, checked
+  8 Dec); Ar/CH₄/CO₂ 93/5/2 €62, Ar/CO₂ 93/7 €24, Ar/CO₂ 92/8 €6, own mixer ~€8 + €5–9k hardware. Slot 1 uses ~11 m³
+  (€1.8k planned), slots 1+2 ~52 m³ (€6.4k). Ar/CO₂ 93/7 drifts like 93/5/2 (lacks only the isobutane's quenching):
+  add it to bench test M5. No mixer for slot 1; a 3-gas mixer pays only beyond ~75 m³.
 - **Gas (26 Nov, `gas/GAS_STUDY.md`):** the drift is limited to ≤ 700 V (A sparked at 800 V at n_TOF), so ≤ 224 V/cm on B.
   Water moves the drift-velocity peak up; only low-quencher non-flammable premixes (Ar/iC₄H₁₀ 98.2/1.8, Ar/CH₄ 96/4) peak in
   that window with 0.1–0.5 % water (v within 7–8 % at ~175 V/cm, D_T ~520–570 µm/√cm). NSW 93/5/2 spreads 39 % (peak above
@@ -85,6 +89,7 @@ and the page; it does not duplicate those studies.
 | `proposal/lnl_template/` | the official LNL templates from Indico 50487 |
 | `planning/plan.py` | **single source** of tasks, phases, milestones, hardware, budget, questions, risks → `planning/out/plan.json` |
 | `planning/test_items.py`, `test_items_core.py` | the **item list of the two-arm test** (6 Dec): every item with its count, provider, state and cost for three set-ups (small plastics; liquid with 2 or 3 bars per arm), and the cable-by-cable connection table → `planning/out/test_items.json`, `.csv`. `plan.py` takes its BUDGET numbers from it (`budget_from_items`). The three audit reports behind it are in `planning/audit_2026-12-06/` |
+| `gas/COST_STUDY.md` | the gas cost against its performance (8 Dec): CERN store prices checked, third-party prices, own mixer, flow and water, recommendation |
 | `gas/GAS_STUDY.md` | the Micromegas gas: Magboltz study of 18 mixtures × water at ≤ 700–800 V drift, ISO 10156 flammability, recommendation (26 Nov) |
 | `sim2arm/` | the Geant4 two-arm study: `TWO_ARM_STUDY.md`, the fit cut to one arm pair, L15/L16 condor jobs, the slide note |
 | `sim2arm/EPC_L19.md` | external conversions at ×100 statistics (run L19, 26 Nov): 21/day at 1.10 MeV, 74/day at 441 keV, signal-like; 195 d to 3σ, 4.3 × in 46 h; §8 the follow-up checks (cosmics ×2.5, μ 3°, 4 µA). Fits: `run_l19.sh`, `run_l19_full.sh`, `run_l19_all.sh` (the reach grid the page reads), `run_l19_checks.sh` |

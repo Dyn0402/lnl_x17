@@ -1,0 +1,12 @@
+option,slot 1,slots 1+2,slots 1+2 hi
+"93/5/2 isobutane premix, 50 L",1755,6435,9361
+"93/5/2 isobutane premix, bank (CERN only)",1913,1913,3826
+Ar/CH4/CO2 93/5/2 premix,1245,3735,5602
+Ar/CO2 93/7 premix (class 1),362,1447,2170
+"Ar/CO2 92/8 premix, 30 L",104,364,521
+Ar/CO2 90/10 premix,647,2589,3883
+Ar/CO2 82/18 premix (welding grade),67,334,534
+own mixer: Ar + CO2 + iC4H10 (93/5/2),8304,8550,8797
+own mixer: Ar + CO2 + CH4 (93/5/2),8264,8511,8757
+"Ar/CO2 97.5/2.5 premix, 10 L (as 97/3)",1447,6752,10128
+own mixer: Ar + CO2 (97/3 shown),4033,4361,4526

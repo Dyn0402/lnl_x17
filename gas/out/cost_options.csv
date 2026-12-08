@@ -1,0 +1,12 @@
+key,label,gas,chf_per_m3,eur_per_m3,mixture_non_flammable,flammable_bottle_on_site,capex_eur
+pre_iso,"93/5/2 isobutane premix, 50 L",ArCO2Iso_93_5_2,99.4,106.4,True,False,0
+bank_iso,"93/5/2 isobutane premix, bank (CERN only)",ArCO2Iso_93_5_2,29.8,31.9,True,False,0
+pre_ch4,Ar/CH4/CO2 93/5/2 premix,ArCH4CO2_93_5_2,58.2,62.2,True,False,0
+pre_9307,Ar/CO2 93/7 premix (class 1),ArCO2_93_7,22.5,24.1,True,False,0
+pre_9208,"Ar/CO2 92/8 premix, 30 L",ArCO2_92_8,5.6,6.0,True,False,0
+pre_9010,Ar/CO2 90/10 premix,ArCO2_90_10,40.3,43.1,True,False,0
+pre_8218,Ar/CO2 82/18 premix (welding grade),ArCO2_82_18,5.2,5.6,True,False,0
+mix_iso,own mixer: Ar + CO2 + iC4H10 (93/5/2),ArCO2Iso_93_5_2,7.9,8.4,True,True,9000
+mix_ch4,own mixer: Ar + CO2 + CH4 (93/5/2),ArCH4CO2_93_5_2,7.8,8.3,True,True,9000
+pre_9753,"Ar/CO2 97.5/2.5 premix, 10 L (as 97/3)",ArCO2_97_3,107.3,114.8,True,False,0
+mix_co2,own mixer: Ar + CO2 (97/3 shown),ArCO2_97_3,7.3,7.8,True,False,5000
