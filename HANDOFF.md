@@ -2,7 +2,7 @@
 
 ## Budget notes of 8 Dec (second batch): MM window, Rohacell, gas fittings, SiPM boards, PMT split, FEU cables — updated 2026-12-08 (dylan-MS-7C84)
 
-**Resume:** all 7 items added to `~/.claude-hub/notes/dylan/archive/Budget Notes.md` on 8 Dec are done, deployed and ticked; the
+**Resume:** all 8 items added to `~/.claude-hub/notes/dylan/archive/Budget Notes.md` on 8 Dec are done, deployed and ticked; the
 note has no open item. Dylan adds new `- [ ]` items there; tick only the ones done, by their full text.
 
 **Done (deployed to dylan-neff.web.cern.ch/facilities/lnl-test-items.html):**
@@ -33,6 +33,10 @@ note has no open item. Dylan adds new `- [ ]` items there; tick only the ones do
 7. **FEU cables in the whole set-up:** one blue bundle per arm, 8 plugs in each of its two FEUs, breaking out at the chamber's corner
    into one cable per MEC8 output (routes get `fan`, `fan_rad`; M1 anchors `mec0–15`, `mecv0–15`, `brk`). FEU faces have 16 connectors
    (2 columns of 8, as in the 29 Jun crate photo), in the rack and in the chamber's detail view.
+8. **Cosmic position (later the same day):** the whole n_TOF frame now turns by 90° with the arms in it (Dylan: "probably how we'd
+   actually do it"), instead of remounting the arms. `stand_frame` is in the roll group; the clearance check tests the arms against
+   the frame and both against the fixed parts (new: pumping branch 4.2 cm from the frame in the beam position). STAND_REUSE.md §5
+   keeps remounting as the fallback. **Ask LNL:** how to lift and turn ~100 kg (crane or hoist in the hall, or a turning jig).
 - Totals: 16 ns LEMO 51 → 59 used (71 with spares) for the small plastics, 67 (81) with 12 PMTs, against n_TOF's ~60 (estimate): ~10–20
   may have to be bought (~€0.5–1k, not in the cash total). Needed cash, small plastics: €15,113 → €15,206.
 - Clearance unchanged at 1.4 cm (n_TOF frame to the wall's Ts, arm A, beam position); in the cosmic position the line's pumping
