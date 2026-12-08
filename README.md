@@ -58,6 +58,11 @@ and the page; it does not duplicate those studies.
   liquid 5 cm from the 70 L (+€51k, or +€16k if 16 PMTs are lent) 24 and 1.5; 8 cm with 32 × 3″ PMTs (+€124k) 18 and 1.1.
   Four arms with the same detectors gain only ÷1.4–1.8 (Geant4); the Al end piece and a full-coverage energy detector
   are the two large steps. Only the no-liquid rows are Geant4; the rest are toy scalings until the Geant4 run S14.
+- **Gas sensors, are they worth it (8 Dec, `gas/SENSOR_VALUE.md`):** yes, but not to calibrate the reconstruction. At LNL the
+  tracks give the drift velocity to better than 1 % within minutes, and slot 1 needs it only to a few percent. The sensors pay
+  by showing where the water enters (windows, feeds, flow, slot-2 mixer) and by helping to run the 9 beam days. An exhaust
+  sensor does not lag the chamber. Minimal set ~€1.5k: 3 modules, logger, 2 hall sensors. Open: Dylan wrote "not planning" to
+  build them while plan.py `slow` has them as "need" **(ask)**.
 - **Gas cost (8 Dec, `gas/COST_STUDY.md`):** the planned premix Ar/CO₂/iC₄H₁₀ 93/5/2 is ~€106/m³ (CERN store, checked
   8 Dec); Ar/CH₄/CO₂ 93/5/2 €62, Ar/CO₂ 93/7 €24, Ar/CO₂ 92/8 €6, own mixer ~€8 + €5–9k hardware. Slot 1 uses ~11 m³
   (€1.8k planned), slots 1+2 ~52 m³ (€6.4k). Ar/CO₂ 93/7 drifts like 93/5/2 (lacks only the isobutane's quenching).
@@ -102,6 +107,7 @@ and the page; it does not duplicate those studies.
 | `planning/plan.py` | **single source** of tasks, phases, milestones, hardware, budget, questions, risks → `planning/out/plan.json` |
 | `planning/test_items.py`, `test_items_core.py` | the **item list of the two-arm test** (6 Dec): every item with its count, provider, state and cost for three set-ups (small plastics; liquid with 2 or 3 bars per arm), and the cable-by-cable connection table → `planning/out/test_items.json`, `.csv`. `plan.py` takes its BUDGET numbers from it (`budget_from_items`). The three audit reports behind it are in `planning/audit_2026-12-06/` |
 | `gas/COST_STUDY.md` | the gas cost against its performance (8 Dec): CERN store prices checked, third-party prices, own mixer, flow and water, recommendation |
+| `gas/SENSOR_VALUE.md` | are the gas sensors worth ~€2k for the LNL test (8 Dec): what the tracks calibrate alone, what only the sensors give, the lag, recommendation |
 | `gas/GAS_STUDY.md` | the Micromegas gas: Magboltz study of 18 mixtures × water at ≤ 700–800 V drift, ISO 10156 flammability, recommendation (26 Nov) |
 | `sim2arm/` | the Geant4 two-arm study: `TWO_ARM_STUDY.md`, the fit cut to one arm pair, L15/L16 condor jobs, the slide note |
 | `sim2arm/EPC_L19.md` | external conversions at ×100 statistics (run L19, 26 Nov): 21/day at 1.10 MeV, 74/day at 441 keV, signal-like; 195 d to 3σ, 4.3 × in 46 h; §8 the follow-up checks (cosmics ×2.5, μ 3°, 4 µA). Fits: `run_l19.sh`, `run_l19_full.sh`, `run_l19_all.sh` (the reach grid the page reads), `run_l19_checks.sh` |

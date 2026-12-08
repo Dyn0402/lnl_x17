@@ -1,5 +1,34 @@
 # Handoff
 
+## Gas sensors: are they worth the cost? — updated 2026-12-08 (dylan-MS-7C84)
+
+**Resume:** analysis written (`gas/SENSOR_VALUE.md`); next: Dylan decides whether the sensor modules stay in the plan.
+
+**Goal:** Dylan asked whether ~€2k of gas sensors (water, pressure, temperature, flow) is worth it for the LNL test, given
+that an exhaust sensor may lag the chamber and that a sensor-based calibration may not be realistic.
+
+**Done:** `gas/SENSOR_VALUE.md` (8 sections), from existing notes and the Magboltz table only; README read-first bullet and
+file-table row. No change to `planning/plan.py`, no site rebuild.
+- Verdict: yes, but not for the reconstruction. The tracks give v to < 1 % within minutes at LNL (~47 Hz of beam legs with
+  an MM track per arm at 1.10 MeV), and slot 1 needs v only to a few percent (opening angle = chord to the charge centroids;
+  pointing cuts 15° and 3°).
+- Sensors alone: absolute calibration not realistic (±350 ppm chip accuracy against 150–300 ppm needed for 1 % in v);
+  relative, anchored on the tracks, ±0.2–0.4 % (datasheet numbers).
+- Lag: the outlet sensor reads the gas that was in the chamber (0.5–1 h residence); the limit is the unknown mixing
+  inside the chamber, bracketed by a sensor before and after.
+- Their value: the source of the water (decides windows, feeds, flow, slot-2 mixer), the water when v is blind to it,
+  separating causes, and operations in the 9 beam days.
+- Recommendation: 3 modules + logger + 2 hall sensors (~€1.5k); skip the O₂ cell and the Pt100s; use them first in M5.
+
+**Next steps:**
+1. **Ask Dylan:** he wrote "I'm not planning to build these gas sensors", but plan.py `slow` has 3 modules as tier "need"
+   ("Critical since 6 Dec"). If they are dropped or kept, set plan.py (`slow`, `slowup`, BUDGET) accordingly, rebuild
+   and redeploy the page.
+2. If kept: BUDGET line "Gas and environment sensors" is €2,500 (basis: 4 chambers + gas fixes); the two-chamber set is ~€1.5k.
+
+**Gotchas:** the per-track v precision (10–20 %) is scaled from chamber D at n_TOF, and the diffusion constant of water in
+argon is from memory (§8 of the note lists what is not established).
+
 ## Budget baseline = small plastics; borrow list for Dylan's budget e-mail — updated 2026-12-08 (dylan-MS-7C84)
 
 **Resume:** baseline switched and deployed; Dylan is sending his budget summary e-mail. Next: the open loan questions below.
