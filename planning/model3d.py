@@ -241,7 +241,8 @@ grp("walls", "SiPM wall", "walls", ["walls"], "arm", wall, src="geant", layer=1,
     note="The bars run along the beam. The trigger and the time of flight between the arms. The enclosure is 12 cm wider "
          "and 12 cm longer than the 50 × 50 cm bar array, with the bars in the middle: that is the space the wall needs.",
     anchors=dict(sig_up=(W0 + WD, 0, -425), sig_dn=(W0 + WD, 0, 425), bias=(W0 + WD / 2, -200, -330)))
-# The summing boards as photographed at n_TOF (Dylan's photos of 17 Jul 2026; test_items.py wall_boards): INFN Milano
+# The summing boards as photographed at n_TOF (Dylan's photos of 17 Jul 2026, planning/model3d_ref/ntof_sipm_board*_20260717.jpg;
+# test_items.py wall_boards): INFN Milano
 # "SiPM gamma-flash recovery" boards, ~12 x 8 cm, flat on an aluminium plate past each end of the bars, facing out of the
 # arm. Their inputs (the blue micro-coax from the SiPMs) are on the edge towards the bars, the LEMO outputs on the far edge,
 # each with a LEMO T on it (Dylan, 8 Dec: "put the lemo splitters on the detectors themselves"). At LNL all 20 bars are

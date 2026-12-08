@@ -1,5 +1,48 @@
 # Handoff
 
+## Budget notes of 8 Dec (second batch): MM window, Rohacell, gas fittings, SiPM boards, PMT split, FEU cables — updated 2026-12-08 (dylan-MS-7C84)
+
+**Resume:** all 7 items added to `~/.claude-hub/notes/dylan/archive/Budget Notes.md` on 8 Dec are done, deployed and ticked; the
+note has no open item. Dylan adds new `- [ ]` items there; tick only the ones done, by their full text.
+
+**Done (deployed to dylan-neff.web.cern.ch/facilities/lnl-test-items.html):**
+1. **Chamber gas fittings:** a short tube, a white plastic inline filter and a plastic on/off valve on the inlet; the outlet the
+   same after the gas sensor (`gas_chin`, `gas_chout`, new looks `pfit`, `pfit2`; item `gas_valves`). Lines stay the aluminium-barrier tube.
+2. **Rohacell holes:** the CAD's 36 Rohacell screw holes are shifted by −30 mm in x and y against the board's and the support plate's
+   holes, so one row on two sides fell ~16 mm inside the active area. A CAD error: `mx17_cad_mesh.py` `fix_rohacell()` redraws the
+   sheet with the holes moved onto the screws. Worth telling Timoté (CEA) if the STEP is used for anything else.
+3. **Mylar window:** it was in the CAD but invisible: the 60 µm foil sat on the flange face and lost the depth test. Now drawn as
+   aluminised Mylar (mirror-like on the 2 Jul photo along the beam), with a polygon offset and a silver emissive (`LOOK.window`,
+   `po`, `em`/`ei` in `site/model3d.js`). No shadows on it.
+4. **SiPM wall readout** (Dylan's photos of 17 Jul, copies in `planning/model3d_ref/ntof_sipm_board*_20260717.jpg`). The boards are
+   INFN Milano "SiPM gamma-flash recovery" Rev.01: 12 bar-end inputs (2 micro-coax each), 3 group outputs OUT1–OUT3 (4 bars each),
+   a 4th output (label unreadable; maybe a sum) and an ENABLE (TTL) input, the n_TOF γ-flash blanking from N1081B M6.C. n_TOF data:
+   8 channels per wall (4 groups × top/bottom), 32 for 4 walls, 16 bars per wall. That fits 3 outputs per board with 2+2+1+1 boards
+   per bar-end level (12 boards). Dylan's "5 outputs" are the 5 LEMO sockets of one board, not 5 group outputs. For LNL: 2 boards at
+   each end of the bars, all 20 bars read, 5 segments × 2 ends = 10 outputs per wall, 20 in all (`wall_boards` qty 8 boards).
+   `wall_dark` (upgrade) removed; ×7 pairs instead of ×5 with the wall-only PAIR (FRESH_LOOK §5.1 toy).
+   Knock-on: digitizer 33–37 channels → 40 (5 desktop units or V1742 + 1; fallback €1,331), wall OR takes 5 of the N1081B section's
+   6 inputs (the OR uses all 6; n_TOF ORed input 5 on 13 Jul), 428F: 5 sections per wall.
+5. **LEMO Ts on the wall boards** (as on the photo): each wall output leaves as two 16 ns cables (digitizer, 428F). New groups
+   `wall_tees` and the boards drawn from the photo (`wall_boards`, inside the wall's depth); the wall's detail view redrawn.
+6. **PMTs split at the detector** (Dylan: "I know we split them directly at the detector"): a BNC T on each base (new item `bnc_t`),
+   2 BNC → LEMO adapters, two 16 ns cables per PMT; no 428F for the PMTs, so the 428F count is 3 (walls only). **Conflict to raise:**
+   the n_TOF DAQ notes (`nTof_x17_DAQ/n1081b/RUN_MODES_2026-07.md`, `threshold_ladder.py`) say the plastics went through a linear
+   FIFO from 17 Jul 2026, "no more BNC split", at ~2× the amplitude (x17_facility_search daq_trigger/PLAN.md lesson 5). The 428F's
+   2 spare sections (+1 unit) can take the PMTs again if needed.
+7. **FEU cables in the whole set-up:** one blue bundle per arm, 8 plugs in each of its two FEUs, breaking out at the chamber's corner
+   into one cable per MEC8 output (routes get `fan`, `fan_rad`; M1 anchors `mec0–15`, `mecv0–15`, `brk`). FEU faces have 16 connectors
+   (2 columns of 8, as in the 29 Jun crate photo), in the rack and in the chamber's detail view.
+- Totals: 16 ns LEMO 51 → 59 used (71 with spares) for the small plastics, 67 (81) with 12 PMTs, against n_TOF's ~60 (estimate): ~10–20
+  may have to be bought (~€0.5–1k, not in the cash total). Needed cash, small plastics: €15,113 → €15,206.
+- Clearance unchanged at 1.4 cm (n_TOF frame to the wall's Ts, arm A, beam position); in the cosmic position the line's pumping
+  branch is 2.7 cm from arm A's boards (was 4.5 cm from the chamber).
+- Central inventory (`x17_facility_search/inventory/inventory.py` walls) has the board facts.
+
+**Next steps:** ask Pierfrancesco / INFN Milano what ENABLE needs with no γ flash and what the 4th output is; whether the 4 bars unread at
+n_TOF have their SiPMs connected; the bias wiring (one cable per wall or per board). Dylan to settle T or FIFO for the PMTs. Count n_TOF's
+16 ns cables.
+
 ## Gas cost against performance: decided, documented, on the site — updated 2026-12-08 (dylan-MS-7C84)
 
 **Resume:** done. **Decided (Dylan, 8 Dec): the NSW gas Ar/CO₂/iC₄H₁₀ 93/5/2 stays the baseline; an Ar/CO₂ mixture
