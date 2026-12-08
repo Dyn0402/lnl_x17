@@ -14,6 +14,11 @@ and the page; it does not duplicate those studies.
 
 ## Read this first (2026-11-18, reach updated 2026-11-19)
 
+- **8 Dec: Pierfrancesco ill; co-proponents' replies.** PF has a high fever and hands the 9 Dec meeting to Dylan. Answers to
+  the budget questions: the JUNO liquid has its fluors, Ciro has the SiPM card design, a van is "in principle" fine,
+  custom gas mixtures are expensive at LNL, the mechanics files will be resent. Massimi and Gervino approve the draft as is;
+  Gustavino asks to stress the 3D tracking to the target and the θ acceptance vs ATOMKI and MEG II.
+  `correspondence/2026-12-08_mastinu_budget_answers.md`, `correspondence/2026-12-08_coproponents_draft_proposal.md`.
 - **27 Nov (later): same-arm pairs and the trigger acceptance (run L20, `sim2arm/SAME_ARM.md`).** At 441 keV ~2 × 10⁵
   selected same-arm internal pairs per beam day sit on ~5 × 10⁶ pairs from γ rays converting in the Cu hemisphere (×22 at
   every angle, no cut separates them); the same-arm sample measures the holder's conversions and scattering. Same ratio at

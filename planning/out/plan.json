@@ -2445,11 +2445,11 @@
   },
   {
    "who": "Pierfrancesco",
-   "q": "Stand (Dylan, 7 Dec: reuse the n_TOF frame on its side, the whole frame turned by 90° with the arms between the cosmic and beam positions (8 Dec), mechanics/STAND_REUSE.md). Can the n_TOF frame and its chamber brackets come to LNL, and who owns them (INFN Roma)? Please resend the 3D files of 30 Mar 2026 (WeTransfer 'x17-x4-22-07-25 singolo step', expired 2 Apr): we have no CAD of the frame. Until then, its outer size and profile by tape measure."
+   "q": "Stand (Dylan, 7 Dec: reuse the n_TOF frame on its side, the whole frame turned by 90° with the arms between the cosmic and beam positions (8 Dec), mechanics/STAND_REUSE.md). Can the n_TOF frame and its chamber brackets come to LNL, and who owns them (INFN Roma)? Please resend the 3D files of 30 Mar 2026 (WeTransfer 'x17-x4-22-07-25 singolo step', expired 2 Apr): we have no CAD of the frame. 8 Dec: PF will send them again (correspondence/2026-12-08_mastinu_budget_answers.md). Until then, its outer size and profile by tape measure."
   },
   {
    "who": "Pierfrancesco",
-   "q": "Liquid scintillator: 70 L (PF, 26 Nov). Still open: is it the JUNO liquid (LAB + 2.5 g/L PPO + 3 mg/L bis-MSB)? Where is it now, and how much sat in the n_TOF cans since July? Was it bubbled with nitrogen, stored dark? Can the German group supply ~30 L more of the same batch for four arms? Who can build acrylic bars (LNL workshop)? How many PMTs (2″ or 3″) can you find? The plan (liquid/LIQUID_PLAN.md): 8 cm deep acrylic bars right behind the SiPM wall, read at both ends, in place of the small plastics."
+   "q": "Liquid scintillator: 70 L (PF, 26 Nov). 8 Dec: PF confirms the fluors are in it, so the weak n_TOF light was the can walls, not missing fluors. Still open: the exact recipe (LAB + 2.5 g/L PPO + 3 mg/L bis-MSB)? Where is it now, and how much sat in the n_TOF cans since July? Was it bubbled with nitrogen, stored dark? Can the German group supply ~30 L more of the same batch for four arms? Who can build acrylic bars (LNL workshop)? How many PMTs (2″ or 3″) can you find? The plan (liquid/LIQUID_PLAN.md): 8 cm deep acrylic bars right behind the SiPM wall, read at both ends, in place of the small plastics."
   },
   {
    "who": "Pierfrancesco",
@@ -2469,7 +2469,7 @@
   },
   {
    "who": "Pierfrancesco",
-   "q": "Author list: affiliations for Massimi, Mengoni, Gervino, Gustavino, Cosentino; anyone else (n_TOF, CEA, Torino)?"
+   "q": "Author list: affiliations for Mengoni, Gustavino, Cosentino; anyone else (n_TOF, CEA, Torino)? 6 Dec: Massimi (Dept. of Physics and Astronomy, Univ. Bologna; INFN) and Gervino (Dipartimento di Fisica and INFN Torino) gave theirs and approve submission as is; Gustavino (7 Dec) asks to stress the 3D tracking back to the target and the θ acceptance vs ATOMKI (90°) and MEG II (wide angle) (correspondence/2026-12-08_coproponents_draft_proposal.md)."
   },
   {
    "who": "LNL Accelerator Division",
@@ -2493,7 +2493,7 @@
   },
   {
    "who": "LNL Accelerator Division",
-   "q": "Gas: we plan a non-flammable argon premix from the CERN store (Ar/CO₂/iC₄H₁₀ 93/5/2, or Ar/CH₄/CO₂ 93/5/2; ISO 10156 non-flammable). Does LNL agree with the classification, what does it need for bottles in the hall (storage, exhaust, O₂ monitor), and does LNL stock argon premixes?"
+   "q": "Gas: we plan a non-flammable argon premix from the CERN store (Ar/CO₂/iC₄H₁₀ 93/5/2, or Ar/CH₄/CO₂ 93/5/2; ISO 10156 non-flammable). Does LNL agree with the classification, what does it need for bottles in the hall (storage, exhaust, O₂ monitor), and does LNL stock argon premixes? 8 Dec (PF): pure gases are cheap at LNL, custom mixtures usually expensive; LNL has some pressure reducers, and he asks which one we need (the argon fitting?): to answer."
   },
   {
    "who": "CEA (Stephan, DREAM)",
@@ -2501,11 +2501,15 @@
   },
   {
    "who": "CEA (Stephan, DREAM)",
-   "q": "Can he come to LNL for the installation (13–18 June 2027) and the beam (4–17 July), flying both trips (Dylan drives the van)? Can CEA lend a vehicle for the van trip?"
+   "q": "Can he come to LNL for the installation (13–18 June 2027) and the beam (4–17 July), flying both trips (Dylan drives the van)? Can CEA lend a vehicle for the van trip? (8 Dec, PF: with an INFN contract Dylan can in principle rent a van and drive it.)"
   },
   {
    "who": "Pierfrancesco",
    "q": "INFN pays Stephan's mission (~€3.6k, 20 days): which fund, documented costs or a daily allowance, and are there rooms in the LNL guest house in June–July?"
+  },
+  {
+   "who": "Ciro (SiPM wall cards)",
+   "q": "The design files (schematic + PCB layout) of the SiPM wall readout cards? PF does not have them (8 Dec) and says to ask Ciro directly."
   },
   {
    "who": "CERN electronics pool",

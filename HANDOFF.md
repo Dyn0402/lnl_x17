@@ -1,5 +1,25 @@
 # Handoff
 
+## E-mails of 8 Dec recorded — updated 2026-12-08 (dylan-MS-7C84)
+
+**Resume:** Pierfrancesco's answers and the Italian co-proponents' thread are summarised in `correspondence/`; open questions in
+`planning/plan.py` updated, page redeployed. **Dylan runs the 9 Dec meeting** in place of PF (ill).
+
+**Done**
+- `correspondence/2026-12-08_mastinu_budget_answers.md`: JUNO liquid has the fluors (so the n_TOF light loss was the cans);
+  no SiPM card design (ask Ciro); van "in principle yes"; LNL: pure gases cheap, custom mixtures expensive, some reducers
+  (which fitting do we need?); n_TOF mechanics will be resent.
+- `correspondence/2026-12-08_coproponents_draft_proposal.md` (translated): Massimi and Gervino approve as is, with
+  affiliations; Massimi thinks ATOMKI subtracted a no-sample background (arXiv:2611.21719 recommended); Gustavino wants the
+  3D tracking to the target and the θ acceptance vs ATOMKI (90°) / MEG II (±45°) stressed.
+- plan.py QUESTIONS: stand, liquid, LNL gas, CEA van, author list updated; new question for Ciro.
+
+**Next steps**
+1. Proposal text (Overleaf vs `proposal/latex/` — check which is master): add Massimi's and Gervino's affiliations;
+   Gustavino's two emphasis points.
+2. Reply to PF on the reducer (bottle-side fitting + 6 mm outlet for the CEA flow controller); write to Ciro.
+3. Prepare the 9 Dec meeting (costs page: dylan-neff.web.cern.ch/facilities/lnl-test-items.html).
+
 ## Budget notes of 8 Dec (second batch): MM window, Rohacell, gas fittings, SiPM boards, PMT split, FEU cables — updated 2026-12-08 (dylan-MS-7C84)
 
 **Resume:** all 8 items added to `~/.claude-hub/notes/dylan/archive/Budget Notes.md` on 8 Dec are done, deployed and ticked; the
