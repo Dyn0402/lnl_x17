@@ -42,7 +42,8 @@ parts (`parts_lnl`, `parts_time`) and one pair table per depth (`sel_front`, `se
 `/eos/experiment/ntof/data/x17/lnl/R12/<sample>_<target>_<geom>/`.
 
 **Next steps:**
-1. When a geometry is done: `ssh lxplus 'bash /afs/cern.ch/work/d/dneff/git/x17_lnl/analysis/r12/combine_r12_all.sh lab8 dome300'`
+1. When a geometry is done: `ssh lxplus 'bash …/analysis/r12/backfill_sel_r12.sh R12 200'` (tables of the early jobs), then
+   `ssh lxplus 'bash /afs/cern.ch/work/d/dneff/git/x17_lnl/analysis/r12/combine_r12_all.sh lab8 dome300'`
    (`NEPC=1050` for pvt8 and thin8). Compare `001` and `005` counts per `condor.log`; read every failure.
 2. `rsync -a lxplus:/eos/experiment/ntof/data/x17/lnl/target/sel_r12/ $WORK_DATA/x17_facility_search/sel_r12_chunks/`,
    `python liquid/sim/combine_r12.py`, then `python liquid/sim/cell_nd.py scan …` and `reach …` (E_sum window scan
@@ -54,8 +55,11 @@ parts (`parts_lnl`, `parts_time`) and one pair table per depth (`sel_front`, `se
 **Gotchas:**
 - 22 EOS uploads failed once or twice and then succeeded in test R12s (12:21–12:28, error 3010 "unauthorized identity",
   several nodes at the same time): a short EOS episode, `eosio` retried.
-- `run_job_r12.sh` was extended at 16:43 (per-job pair tables) after 21 jobs had started; the text before the new
-  block is byte-identical, so those jobs are not affected.
+- `run_job_r12.sh` was extended at 16:43 to write one pair table per job. That first version did nothing: `eosio out`
+  removes the local parts, so the merge found no files (guarded, so no job failed; "WARN per-job table" in ~2,400
+  job logs is this). Fixed at 21:49 (the parts are staged back in). Jobs started before 21:49 have parts only:
+  `backfill_sel_r12.sh R12 200` lists them and submits `backfill_job_r12.sh` (rerun it after the campaign).
+- A running job is not affected by an edit of `run_job_r12.sh`: bash reads the whole 4 kB script at start.
 - The R12s tables in `sel_r12_test` are for plumbing tests only (E1_18.15 and M1_15.1 are missing).
 - The cosmics in `cell_nd.py` get the energy response (the as-built `two_arm_nd.py` leaves them ideal).
 

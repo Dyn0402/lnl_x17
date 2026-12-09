@@ -55,16 +55,22 @@ if [ $MODE = sel ]; then
 fi
 if [ $MODE = parts ]; then
   # one pair table per job and per depth as well (wall-only legs, singles kept), so that the merge stage is a
-  # concatenation (the merge of one job's parts takes ~5 s and 250 MB).  Guarded: the parts above are the product
-  # the sizing test covered, and a failure here must not fail the job (merge_r12.sh can still merge the parts).
+  # concatenation (the merge of one job's parts takes ~5 s and 250 MB).  eosio out removed the local parts, so they
+  # are staged back in.  Guarded: the parts are the product the sizing test covered, and a failure here must not fail
+  # the job (backfill_sel_r12.sh makes the missing tables from the parts on EOS).
+  for s in parts_lnl parts_time; do
+    for k in $(seq 0 $((NSUB - 1))); do
+      [ -s $s/${PFX}_${TAG}s${k}_t0.npz ] || $EOSIO in $D/$s/${PFX}_${TAG}s${k}_t0.npz $s/${PFX}_${TAG}s${k}_t0.npz > /dev/null 2>&1 || true
+    done
+  done
   for CAL in front full; do
     mkdir -p sel_$CAL
-    if ( set +u; source $LCG > /dev/null 2>&1
+    if [ $(ls parts_lnl | wc -l) = $NSUB ] && [ $(ls parts_time | wc -l) = $NSUB ] && ( set +u; source $LCG > /dev/null 2>&1
          LEG=wall CAL=$CAL ARM_PHI=0,0,0,0 python3 $A/lnl_merge_cell.py parts_lnl/*.npz -o sel_$CAL/${PFX}_${TAG}_sel.npz > sel_$CAL.log 2>&1 ) \
        && $EOSIO out sel_$CAL/${PFX}_${TAG}_sel.npz $D/sel_$CAL/${PFX}_${TAG}_sel.npz; then
       head -1 sel_$CAL.log | sed "s|^|sel_$CAL: |"
     else
-      echo "WARN per-job table sel_$CAL failed"; tail -5 sel_$CAL.log
+      echo "WARN per-job table sel_$CAL failed"; tail -5 sel_$CAL.log 2> /dev/null
     fi
     rm -f sel_$CAL.log
   done
