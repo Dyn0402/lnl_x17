@@ -47,36 +47,48 @@ parts (`parts_lnl`, `parts_time`) and one pair table per depth (`sel_front`, `se
 **Key files:** `liquid/CELL_DESIGN.md`, `liquid/mech/`, `liquid/sim/cell_nd.py`, `liquid/sim/combine_r12.py`,
 `liquid/sim/lxplus/` (`submit_r12.sh`, `campaign_r12.sh`, `run_job_r12.sh`, `combine_r12_all.sh`, `combine_sel.py`).
 
-## Sign-off for the LNL proposal; Dylan submits; the set-up it assumes — updated 2026-12-09 (dylan-MS-7C84)
+## LNL proposal: final text, ready to submit (deadline 10 Dec, 23:59 CET) — updated 2026-12-09 (dylan-MS-7C84)
 
-**Resume:** read `proposal/SETUP_ASSUMED.md` §5–6; Dylan decides the wording and submits by 10 Dec, 23:59 CET.
+**Resume:** submit from the laptop: `git pull`, then the four steps below; the PDF is `proposal/out/lnl_x17_pac_proposal_2026-12-09.pdf`.
 
-**Goal:** record Gigi Cosentino's answers on the "Draft proposal" thread, and review what set-up the proposal assumes.
+**Goal:** submit the slot-1 proposal to the January 2027 LNL PAC. The INFN co-proponents decided to submit (Gigi
+Cosentino, 9 Dec 12:24); Pierfrancesco is ill, so Dylan submits. Spokesperson and GLIMOS stay P. Mastinu (Dylan).
 
-**Done:**
-- `correspondence/2026-12-09_cosentino_go_ahead.md`: the INFN side decided to submit (9 Dec 12:24). Digitizers from
-  "various INFN groups", PMTs/HV/cables "somehow", DREAM agreement to be signed by the LNL director (Gigi hopes);
-  Pierfrancesco ill, so Dylan submits. No 9 Dec meeting took place as far as the mailbox shows.
-- `planning/plan.py`: P6, P7 done; P3 (INFN-AAI), P8, P9 active, due 10 Dec; notes on `dream`, `pmt`, `dig`; author
-  question widened; new question on the DREAM agreement. Page rebuilt; site 119a4ee on master; only
-  `facilities/lnl-feasibility.html` rsynced.
-- x17_facility_search 1a11bc9: FACILITY.md dated block, dashboard `lnl_cn` EXTRA + LOG; site data files deployed.
-- `proposal/SETUP_ASSUMED.md`: Overleaf = repo e3ab53e (3 Dec); abstract 1 page, body 5 pages. The proposal's numbers
-  are all "liquid working" (2 cm cells) with the n_TOF trigger; the plan's baseline is 4 plastics per arm, no liquid,
-  wall-only pair trigger. The 260 beam days survive roughly (toy: 216 for 4 plastics, no liquid), but the pair counts,
-  the 13–19 MeV E_sum window and the energy-scale sentence need a calorimeter. Proposed wording (a) trigger and (b)
-  energy detector, not applied.
+**Done (9 Dec):**
+- Gigi's answers: `correspondence/2026-12-09_cosentino_go_ahead.md` (digitizers from INFN groups, PMTs/HV/cables
+  "somehow", DREAM agreement to be signed by the LNL director; none confirmed). plan.py, the feasibility page,
+  x17_facility_search FACILITY.md and the dashboard updated.
+- Set-up review: `proposal/SETUP_ASSUMED.md` (the proposal's numbers are the "liquid working" Geant4 case; the budget
+  baseline is 4 plastics per arm, no liquid, wall-only pair trigger).
+- Text: `proposal/TEXT_CHANGES_2026-12-09.md`. Applied A (wall-only pair trigger), A′ (0.8 % = energy on both legs),
+  B (energy detector: plastics or liquid in development; rates assume plastics + liquid at design response), D (cosmic
+  rejection in the abstract), G (loans from CEA and INFN groups), and three consistency edits. Not used: C, E, F
+  (Gustavino's points).
+- Authors: Neff and Mastinu (INFN LNL), Cosentino (LNS), Gervino (Torino), Gustavino (Roma), Manna (Univ. + INFN
+  Bologna, guess), Massimi (Univ. + INFN Bologna), Mengoni (INFN Bologna, guess), Milazzo (Trieste), Mucciola (ENEA
+  Bologna, his e-mail 9 Dec 17:28).
+- Dylan's e-mail with the PDF went to all co-proponents (9 Dec 17:22): last look, check affiliations, "submit tonight".
+- Abstract 1 page, body 5 pages, with and without the red markers. Repo, Overleaf (b723456) and the site PDF agree.
 
-**Later on 9 Dec:** A, A′, B, D, G applied (not C, E, F), plus three consistency edits (TEXT_CHANGES top); Dylan's
-affiliation INFN LNL; the proposal sent to all co-proponents for a last look and the affiliations (Manna, Mengoni,
-Mucciola are guesses). Repo, Overleaf and the site PDF agree. `\drafttrue` is still on: hide the markers once the
-affiliations are confirmed, then `make`.
+**Where it stopped:** `macros.tex` still has `\drafttrue`, so red "[?]" stay on Manna and Mengoni. The committed
+`proposal/out/lnl_x17_pac_proposal_2026-12-09.pdf` is the clean build (no markers) of the current text.
 
-**Next steps (all 10 Dec):**
-1. Dylan: INFN-AAI login for the Indico submission (if none, ask Gigi now).
-2. Get the missing affiliations (Mengoni, Gustavino, Cosentino, Manna, Milazzo, Mucciola, Dylan's own).
-3. Decide §5 (a), (b) and the Gustavino wording; `\draftfalse`; `make`; check the page counts; push to Overleaf.
-4. Beam Time Request form, Targets Request Form, PDF upload on Indico (event 50487).
+**Next steps (10 Dec at the latest):**
+1. Read new replies in the "Draft proposal" thread (CERN mail); fix any name or affiliation in
+   `proposal/latex/abstract_content.tex` (remove the `\todo{?}` of anyone confirmed).
+2. Final build: set `\draftfalse` in `proposal/latex/macros.tex`, `make -C proposal/latex` (needs revtex4: on the desktop
+   it is in `~/texmf`; if the laptop lacks it, use Overleaf's PDF or the committed one). Check "abstract: 1", "body: 5".
+3. Submit (`proposal/STRUCTURE.md` §3): INFN-AAI login → online Beam Time Request → Targets Request Form (target:
+   metallic Li 10–12 µm, natural, boron-free, on the Cu hemisphere 300 µm; beam: Table I) → upload the PDF on Indico
+   (event 50487; `abstract.pdf` and `body.pdf` separately if it asks for two files). Keep the confirmation e-mail
+   (password for later changes).
+4. After: push the final text to Overleaf (`git clone https://git.overleaf.com/6afdf0e8d237ac71ebb14b1f`, copy
+   `*_content.tex` and `macros.tex`, push), mark plan.py P8/P9 done, rebuild and redeploy the page.
+
+**Gotchas:**
+- No INFN-AAI login yet as far as the repo knows (plan.py P3). If it fails, an INFN co-proponent must submit.
+- The hub's Thunderbird draft (CERN) could not be edited by Dylan; sending through the approval card worked.
+- Overleaf can drift: diff against the repo before each push (it was identical all day).
 
 ## Liquid: options against cost, PVT walls answered — updated 2026-12-09 (dylan-MS-7C84)
 
