@@ -1,6 +1,6 @@
 # The X17 lifetime in our simulations and estimates: plan
 
-Dylan Neff, 9 December 2026. Status: generator done and validated (§5), runs TAU1/TAU2 being submitted (§6).
+Dylan Neff, 9 December 2026. Status: generator done and validated (§5); runs TAU1/TAU2 submitted on 9 Dec, running (§6).
 
 ## 1. Why this plan
 

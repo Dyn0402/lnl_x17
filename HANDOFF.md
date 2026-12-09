@@ -1,19 +1,41 @@
 # Handoff
 
-## X17 lifetime: plan for the simulations — updated 2026-12-09 (dylan-MS-7C84)
+## X17 lifetime: Geant4 runs TAU1/TAU2 on condor — updated 2026-12-09 23:40 (dylan-MS-7C84)
 
-**Resume:** read `lifetime/X17_LIFETIME_PLAN.md`, then start task R16 (the generator change).
+**Resume:** check the campaign and the merges: `ssh lxplus 'tail -5 /afs/cern.ch/work/d/dneff/git/x17_lnl/analysis/tau/campaign_tau.log; tail -3 /afs/cern.ch/work/d/dneff/git/x17_lnl/analysis/tau/merge_loop_tau.log'`, then `bash lifetime/run_tau_fits.sh`.
 
-**Goal (Dylan, 9 Dec):** include the X17 lifetime of arXiv:2612.11335 (τ = 4.9 ± 1.2 ps, ATOMKI ⁴He) in all future
-simulations and estimates, and run new Geant4 for it.
+**Goal (Dylan, 9 Dec):** include the X17 lifetime of arXiv:2612.11335 (τ = 4.9 ± 1.2 ps) in the simulations; run the
+LNL targets now.
 
-**Done:** the plan (`lifetime/X17_LIFETIME_PLAN.md`: decay lengths, the rule, the generator design with a τ mixture for
-reweighting, runs TAU1/TAU2, how LNL could measure the lifetime); tasks R16–R19 in `planning/plan.py`, page redeployed;
-the rule added to the CLAUDE.md of lnl_x17, x17_facility_search and nTof_x17. Nothing simulated yet.
+**Done:**
+- `--x17-tau <ps>` in MX17_Full_Geant (bcce414 on `lnl_cell`, cherry-picked to `main` as 9cde1bf, both pushed). Binary
+  `MX17_Full_Geant/bin/mx17_full_sim_tau_bcce414` on lxplus. Validated (plan §5): no option = the old events exactly;
+  same kinematics at every τ for the same seed; mean decay length 0.591 ± 0.011 mm at 4.9 ps (expected 0.601).
+- Where the X17 decays in the built Cu hemisphere (plan Table 2): at 4.9 ps 44 % inside the hemisphere, 7 % in the Li,
+  32 % in the Cu, 18 % beyond the Cu; at 26 ps 44 % beyond. My earlier "~60 % beyond" estimate was too optimistic.
+- Campaign TAU1 + TAU2 (`lifetime/lxplus/`): X17 only, τ = 0, 4.9, 26, 2, 10 ps (in that order), same seeds for every τ
+  of a set-up. As-built four arms (as L18) with dome300 and ogAl: 30 jobs × 8 × 25k = 6M X17 per τ. R12 cells
+  lab8/pvt8/thin8 with dome300: 40 jobs × 13 × 15k = 7.8M per τ. 25 samples, ~850 jobs, ~600 core-h (estimate).
+- Sizing: test cluster TAU1test (4830767/8, 10 jobs, 0 failed): 33 min, 89 % CPU, 1.7 GB peak, verdict OK; the cell jobs
+  are R12's X17 jobs (41 min, 1.6 GB, 97 %). Requests 1 CPU, 3 GB. No override used.
+- Driver `campaign_tau.sh` (setsid on lxplus, log `analysis/tau/campaign_tau.log`) submits each sample into the room
+  under the 1,000-core cap (R12 holds ~970 cores until ~10 Dec), `max_materialize` = the room. First sample: cluster
+  4830773 (dome300, τ = 0), 23:15. `merge_loop_tau.sh` (setsid, every 20 min) merges finished samples to EOS
+  `target/sel_tau/` (asb_<target>/ and the R12 variants lab5 … thin8).
+- Fits: `TA_X17_TABLE` in `sim2arm/two_arm_nd.py` and `liquid/sim/cell_nd.py` swaps the X17 table; `lifetime/run_tau_fits.sh`
+  fetches the tables and runs every τ, `lifetime/tau_summary.py` writes `lifetime/out/tau_reach.csv`.
 
-**Next steps:** R16: `--x17-tau` / `--x17-tau-mix` in MX17_Full_Geant `src/X17PrimaryGenerator.cc` (`GeneratePair`,
-`GeneratePairFromParent`), branch from main, build and validate on lxplus (no Geant4 on the desktop), merge into main
-and lnl_cell. Then TAU1 (X17-only samples, test cluster first).
+**Next steps:**
+1. When samples finish: compare `001`/`005` counts per `condor.log` in `~/condor/lnl/TAU1/*/logs/`, read every failure.
+2. `bash lifetime/run_tau_fits.sh` (dome300 first; ogAl; the cells need R12's own tables in sel_r12 and its E_sum window
+   as `CELL_WIN`). Compare τ only within these samples: the X17 template statistics alone move the days by ~10 %
+   (L18-only X17: 213 d vs 241 d for the proposal's L10 + L18).
+3. Write the result into `lifetime/X17_LIFETIME_PLAN.md` §6, plan.py R17, then R18 (can LNL measure τ).
+4. After the campaign: `condor_budget size` on the full logs; delete `TAU1s`, `TAU1t`, `TAU1test` on EOS and in ~/condor.
+
+**Gotchas:** the L18 job script `l15/run_job.sh` peaked at 6 GB on one 100k-event job (charged 2+ cores); `run_job_tau.sh`
+splits jobs into 25k sub-runs. `merge_chunks.sh` expects one part per job and does not work on sub-run parts; use
+`merge_tau.sh`. The R12 session removed the local `MX17_Full_Geant_lnlcell` worktree.
 
 ## Liquid cell for four arms: mechanics done, Geant4 run R12 on condor — updated 2026-12-09 (dylan-MS-7C84)
 

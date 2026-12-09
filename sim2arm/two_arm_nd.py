@@ -136,6 +136,21 @@ def files_epc(cfg, kind, det):
     return fl
 
 
+#: X17 lifetime (lifetime/X17_LIFETIME_PLAN.md, run TAU1, 2026-12-09): TA_X17_TABLE=<merged table> replaces the
+#: configuration's X17 signal table (the prompt L10 + L18 X17) by one sample, e.g. $WORK_DATA/x17_facility_search/
+#: sel_tau/asb_dome300/TAU1_X17_tau4.9_dome300_sel.npz.  The backgrounds are prompt and stay.  Use a new --tag per table.
+X17_TABLE = os.environ.get('TA_X17_TABLE', '')
+
+
+def files_x17(cfg, kind, det):
+    if kind == 'x17':
+        f = Path(X17_TABLE)
+        if not f.exists():
+            raise FileNotFoundError(f)
+        return [f]
+    return files_epc(cfg, kind, det) if EPC_RUN else _FILES0(cfg, kind, det)
+
+
 def singles_own(hw):
     _IN_SINGLES[0] = True
     try:
@@ -160,6 +175,8 @@ def set_pair(name):
     if EPC_RUN:
         SN.files = files_epc
         G.singles = singles_own
+    if X17_TABLE:
+        SN.files = files_x17
     G._CACHE.clear()
     G._SEG.clear()
     SN._TAB.clear()

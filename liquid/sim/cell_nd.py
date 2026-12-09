@@ -52,7 +52,14 @@ _LOAD_T = T.load_cos
 
 def files_cell(cfg, kind, det):
     """the R12 tables of the current variant; the high-statistics gamma table is added to the EPC pair component
-    (not when the singles are read: their rows must match the standard gamma table's n_generated)."""
+    (not when the singles are read: their rows must match the standard gamma table's n_generated).
+    TA_X17_TABLE (two_arm_nd.py; X17 lifetime run TAU2, 2026-12-09) replaces the X17 table; '{variant}' in it is the
+    current variant, e.g. $WORK_DATA/x17_facility_search/sel_tau/{variant}/TAU1_X17_tau4.9_dome300_sel.npz."""
+    if kind == 'x17' and T.X17_TABLE:
+        f = Path(T.X17_TABLE.format(variant=_STATE['variant']))
+        if not f.exists():
+            raise FileNotFoundError(f)
+        return [f]
     fl = _FILES0(cfg, kind, det)
     if det == 'bigP' and kind == 'epc' and not T._IN_SINGLES[0]:
         f = W / _STATE['variant'] / f'R12epc_gam_8Be_{SN.mc_tag(cfg)}_bigP_sel.npz'

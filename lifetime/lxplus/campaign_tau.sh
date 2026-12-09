@@ -1,7 +1,8 @@
 #!/usr/bin/env bash
 # campaign_tau.sh   (lnl_x17 lifetime, runs TAU1 + TAU2, 2026-12-09)
-# Submits the X17 lifetime samples one by one, each only when our cores leave room for all its jobs under the
-# 1,000-core cap (condor_budget status), so that the campaign fills in behind R12 instead of competing with it.
+# Submits the X17 lifetime samples one by one into the room our cores leave under the 1,000-core cap (condor_budget
+# status): a sample is submitted when >= 8 cores are free, with max_materialize = the free cores - 3 (at most its job
+# count), so the campaign fills in beside R12 (which holds ~740 cores until ~10 Dec) instead of competing with it.
 # Order: the proposal target first.  Every submission is <= 50 jobs of 1 core / 3 GB; sizing from the test cluster
 # TAU1test (run_job_tau.sh) and from R12's X17 jobs (run_job_r12.sh, 41 min median, 1.6 GB peak).
 #   setsid nohup bash campaign_tau.sh > campaign_tau.log 2>&1 < /dev/null &
@@ -17,9 +18,10 @@ TN() { [ $1 = ogAl ] && echo ogAl300cu12r8m4 || echo $1; }
 room() { condor_budget status 2>/dev/null | awk '/^our cores now/ {print 1000 - $4 - $6}'; }
 while read -r G T NJ NEV NSUB FL TAU; do
   [ -d $L/X17_m16.8_tau${TAU}_$(TN $T)_$G ] && { echo "skip $G $T $TAU (submitted)"; continue; }
-  until r=$(room); [ -n "$r" ] && [ "$r" -ge $((NJ + 5)) ]; do sleep 600; done
-  echo "$(date +%F' '%T) room $r: $G $T tau $TAU"
-  bash $S/submit_tau.sh TAU1 $TAU $G $T $NJ $NEV $NSUB $FL $NJ 2>&1 | tail -2
+  until r=$(room); [ -n "$r" ] && [ "$r" -ge 8 ]; do sleep 600; done
+  MM=$((r - 3)); [ $MM -gt $NJ ] && MM=$NJ
+  echo "$(date +%F' '%T) room $r: $G $T tau $TAU, max_materialize $MM"
+  bash $S/submit_tau.sh TAU1 $TAU $G $T $NJ $NEV $NSUB $FL $MM 2>&1 | tail -2
   sleep 60
 done < $LIST
 rm -f $LIST
