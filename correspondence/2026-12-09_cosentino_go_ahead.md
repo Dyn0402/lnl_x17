@@ -38,7 +38,8 @@ Recorded 2026-12-09 from Dylan's CERN mailbox, thread "Draft proposal" (continue
   - DREAM: the loan agreement needs the LNL director's signature; Pierfrancesco may not have asked him yet.
 - Gigi gave no comment on the text of the proposal and no answer on the author list. The affiliations of Mengoni,
   Gustavino, Cosentino, Manna, Milazzo and Mucciola are still missing (only Massimi's and Gervino's are known, 6 Dec).
-- No meeting took place on 9 Dec, as far as the mailbox shows.
+- The INFN side met or talked on 9 Dec (Gigi: "We have briefly reviewed the points"; Dylan's reply calls it the meeting
+  today). Dylan did not attend, and no minutes are in the mailbox.
 
 ## 3. Dylan's reply to all, 9 Dec (evening)
 
