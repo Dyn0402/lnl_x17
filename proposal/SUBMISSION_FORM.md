@@ -16,7 +16,7 @@ opens. Nothing was typed, uploaded or submitted. The Submit button stays disable
 
 | Field | Required | Proposed value | Status |
 |---|---|---|---|
-| Title | yes | "Test and calibration of the MX17 spectrometer on 7Li(p,e+e-)8Be, in preparation for an X17 search at LNL (MX17)" | acronym to confirm |
+| Title | yes | "Test and calibration of the MX17 spectrometer on 7Li(p,e+e-)8Be, in preparation for an X17 search at LNL (MX17)" | Dylan, 9 Dec |
 | Authors | yes | Add myself (D. Neff, submitter), then Mastinu and the co-proponents of the abstract page | Dylan submits (9 Dec) |
 | Comments | no | – | |
 | Attachments | (yes) | `out/submit/MX17_LNL_Abstract.pdf` (1 p), `out/submit/MX17_LNL_Proposal.pdf` (5 p) | built 9 Dec |

@@ -364,7 +364,7 @@
    "dep": [
     "P7"
    ],
-   "t": "Freeze text (authors and affiliations, \\draftfalse, the wording choices A–G of proposal/TEXT_CHANGES_2026-12-09.md: A, A′, B, D, G applied 9 Dec, C, E, F not used); spokesperson and GLIMOS stay P. Mastinu (Dylan, 9 Dec); fill the online Beam Time Request and Targets Request Form (keep the confirmation password)"
+   "t": "Freeze text (authors and affiliations, \\draftfalse, the wording choices A–G of proposal/TEXT_CHANGES_2026-12-09.md: A, A′, B, D, G applied 9 Dec, C, E, F not used); spokesperson and GLIMOS stay P. Mastinu (Dylan, 9 Dec); 9 Dec: the beam, target and days questions are now in the Indico form itself (answers in proposal/SUBMISSION_FORM.md); the two PDFs are built (proposal/out/submit/)"
   },
   {
    "id": "P9",
@@ -375,7 +375,7 @@
    "dep": [
     "P8"
    ],
-   "t": "Submit on Indico (event 50487). Deadline is 10 Dec 23:59 CET. 9 Dec: Pierfrancesco is ill, so Gigi Cosentino asked Dylan to submit"
+   "t": "Submit on Indico (event 50487). Deadline is 10 Dec 23:59 CET (the Indico page says 15 Dec). 9 Dec: Pierfrancesco is ill, so Gigi Cosentino asked Dylan to submit; dry run of the form done on the laptop (logged in, nothing submitted); submit 10 Dec with a note that Dylan submits for Pierfrancesco (proposal/SUBMISSION_FORM.md §3)"
   },
   {
    "id": "P10",

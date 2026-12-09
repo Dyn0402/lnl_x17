@@ -47,48 +47,40 @@ parts (`parts_lnl`, `parts_time`) and one pair table per depth (`sel_front`, `se
 **Key files:** `liquid/CELL_DESIGN.md`, `liquid/mech/`, `liquid/sim/cell_nd.py`, `liquid/sim/combine_r12.py`,
 `liquid/sim/lxplus/` (`submit_r12.sh`, `campaign_r12.sh`, `run_job_r12.sh`, `combine_r12_all.sh`, `combine_sel.py`).
 
-## LNL proposal: final text, ready to submit (deadline 10 Dec, 23:59 CET) — updated 2026-12-09 (dylan-MS-7C84)
+## LNL proposal: final text, ready to submit (deadline 10 Dec, 23:59 CET) — updated 2026-12-09 (dylan-Yoga)
 
-**Resume:** submit from the laptop: `git pull`, then the four steps below; the PDF is `proposal/out/lnl_x17_pac_proposal_2026-12-09.pdf`.
+**Resume:** submit on 10 Dec from the laptop's Chrome: Indico 50487 → "Submit new abstract", fill it from `proposal/SUBMISSION_FORM.md`.
 
 **Goal:** submit the slot-1 proposal to the January 2027 LNL PAC. The INFN co-proponents decided to submit (Gigi
-Cosentino, 9 Dec 12:24); Pierfrancesco is ill, so Dylan submits. Spokesperson and GLIMOS stay P. Mastinu (Dylan).
+Cosentino, 9 Dec 12:24); Pierfrancesco is ill, so Dylan submits. Spokesperson and GLIMOS stay P. Mastinu on the abstract page.
 
 **Done (9 Dec):**
-- Gigi's answers: `correspondence/2026-12-09_cosentino_go_ahead.md` (digitizers from INFN groups, PMTs/HV/cables
-  "somehow", DREAM agreement to be signed by the LNL director; none confirmed). plan.py, the feasibility page,
-  x17_facility_search FACILITY.md and the dashboard updated.
-- Set-up review: `proposal/SETUP_ASSUMED.md` (the proposal's numbers are the "liquid working" Geant4 case; the budget
-  baseline is 4 plastics per arm, no liquid, wall-only pair trigger).
-- Text: `proposal/TEXT_CHANGES_2026-12-09.md`. Applied A (wall-only pair trigger), A′ (0.8 % = energy on both legs),
-  B (energy detector: plastics or liquid in development; rates assume plastics + liquid at design response), D (cosmic
-  rejection in the abstract), G (loans from CEA and INFN groups), and three consistency edits. Not used: C, E, F
-  (Gustavino's points).
-- Authors: Neff and Mastinu (INFN LNL), Cosentino (LNS), Gervino (Torino), Gustavino (Roma), Manna (Univ. + INFN
-  Bologna, guess), Massimi (Univ. + INFN Bologna), Mengoni (INFN Bologna, guess), Milazzo (Trieste), Mucciola (ENEA
-  Bologna, his e-mail 9 Dec 17:28).
-- Dylan's e-mail with the PDF went to all co-proponents (9 Dec 17:22): last look, check affiliations, "submit tonight".
-- Abstract 1 page, body 5 pages, with and without the red markers. Repo, Overleaf (b723456) and the site PDF agree.
+- Text frozen as on Overleaf b723456 (= repo): authors and affiliations, changes A, A′, B, D, G of
+  `proposal/TEXT_CHANGES_2026-12-09.md`. Dylan's e-mail with the PDF went to all co-proponents at 17:22.
+- Dry run of the Indico form (laptop, evening): logged in as D. Neff through INFN-AAI, the form opens. Nothing was typed,
+  uploaded or submitted. There is no separate Beam Time Request or Targets form any more: beam, target and days are
+  questions in the Indico form. Every field and Dylan's answers: `proposal/SUBMISSION_FORM.md`.
+- Answers (Dylan): title ends "(MX17)"; category nuclear physics; CN; self service "group is ready"; beams p and H2+
+  ("different beam during data taking period"); energy change yes; target from the LNL Target Service yes; other
+  services none; 0 preparation days; 9 beam days.
+- Two PDFs for the upload, built from the Overleaf clone with `\draftfalse` (Overleaf keeps one document and `\drafttrue`):
+  `proposal/out/submit/MX17_LNL_Abstract.pdf` (1 page) and `proposal/out/submit/MX17_LNL_Proposal.pdf` (5 pages).
 
-**Where it stopped:** `macros.tex` still has `\drafttrue`, so red "[?]" stay on Manna and Mengoni. The committed
-`proposal/out/lnl_x17_pac_proposal_2026-12-09.pdf` is the clean build (no markers) of the current text.
-
-**Next steps (10 Dec at the latest):**
-1. Read new replies in the "Draft proposal" thread (CERN mail); fix any name or affiliation in
-   `proposal/latex/abstract_content.tex` (remove the `\todo{?}` of anyone confirmed).
-2. Final build: set `\draftfalse` in `proposal/latex/macros.tex`, `make -C proposal/latex` (needs revtex4: on the desktop
-   it is in `~/texmf`; if the laptop lacks it, use Overleaf's PDF or the committed one). Check "abstract: 1", "body: 5".
-3. Submit (`proposal/STRUCTURE.md` §3): INFN-AAI login → online Beam Time Request → Targets Request Form (target:
-   metallic Li 10–12 µm, natural, boron-free, on the Cu hemisphere 300 µm; beam: Table I) → upload the PDF on Indico
-   (event 50487; `abstract.pdf` and `body.pdf` separately if it asks for two files). Keep the confirmation e-mail
-   (password for later changes).
-4. After: push the final text to Overleaf (`git clone https://git.overleaf.com/6afdf0e8d237ac71ebb14b1f`, copy
-   `*_content.tex` and `macros.tex`, push), mark plan.py P8/P9 done, rebuild and redeploy the page.
+**Next steps (10 Dec):**
+1. Read new replies in the "Draft proposal" thread (CERN mail). If a name or affiliation changes (Manna and Mengoni
+   still carry `\todo{?}`), fix `proposal/latex/abstract_content.tex` and rebuild the two PDFs
+   (`proposal/SUBMISSION_FORM.md` §4).
+2. Fill the form from `proposal/SUBMISSION_FORM.md` §2; put the note of §3 (Dylan submits for Pierfrancesco, who is ill)
+   in Comments or Additional notes; attach the two PDFs. Dylan checks and clicks Submit himself.
+3. Keep the confirmation e-mail. Then mark plan.py P8/P9 done, rebuild and redeploy the page; push any text change to Overleaf.
 
 **Gotchas:**
-- No INFN-AAI login yet as far as the repo knows (plan.py P3). If it fails, an INFN co-proponent must submit.
-- The hub's Thunderbird draft (CERN) could not be edited by Dylan; sending through the approval card worked.
-- Overleaf can drift: diff against the repo before each push (it was identical all day).
+- The form says the submitter is the spokesperson and the GLIMOS ("Authors" line of the instructions; the GLIMOS menu
+  has only "Spokeperson is also GLIMOS"). Hence the note.
+- Claude in Chrome: two browsers can be connected (desktop and laptop). Pick the laptop's explicitly; on 9 Dec the first
+  try went to the desktop's Chrome by mistake.
+- Deadline: the Indico event page says 15 Dec 23:59 CET; the plan keeps 10 Dec.
+- Overleaf can drift: diff against the repo before each push.
 
 ## Liquid: options against cost, PVT walls answered — updated 2026-12-09 (dylan-MS-7C84)
 
