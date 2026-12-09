@@ -310,6 +310,7 @@ matters, because they were the largest item of the slot 2 budget (`x17_facility_
    position response that a cosmic map corrects to 3 %. The bench measurement also replaces the 0.04 scale of §2.3.
 3. Do it first with the borrowed 2" PMTs, then with a 3" PMT if one can be borrowed, to measure the gain of §5 before
    buying.
+4. **A soak test of PVT (EJ-200) in the liquid** if plastic-scintillator walls are considered (§9c).
 
 ## 9. What this changes
 
@@ -342,6 +343,40 @@ it agrees with §3–4 here. In short:
   held by a frame** (~1 MeV per lepton); the other walls can stay 10 mm. Build the prototype bar that way, and put the
   real wall thickness into the Geant4 run of §9.
 - For four arms, LAB against 6–8 cm PVT plates is compared in TRIGGER_OPTIONS §8.8.3. Decide after the prototype bar.
+
+## 9c. Update 2026-12-09: plastic scintillator as the container walls? (open)
+
+Dylan asked whether the walls could be plastic scintillator (PVT, EJ-200), so that the energy lost in the wall is also
+measured. This is not decided; it is to be explored in a new session.
+
+**Optics: it would work.** PVT and LAB give about the same light per MeV (~10⁴ photons) and emit at about the same
+wavelength (~425–430 nm), so the PMTs see one pulse with nearly one scale. PVT has a higher index than LAB (1.58 against
+1.48), so the light enters the wall freely, and at the outer air gap it is trapped from 39° on. (Values from memory,
+not checked against a source.)
+
+**Gain: small at the front, possibly larger at the seams.**
+- A 3–5 mm acrylic front window costs ~1 MeV per lepton. The mean loss can be added back with the Micromegas angle
+  (thickness / cos θ × ~2.3 MeV/cm), which leaves only the straggling, a few tenths of an MeV. A PVT front window
+  recovers only that.
+- The walls between bars (2 × 10 mm acrylic plus a gap, ~7 % of a 55 cm face with 3 bars, a rough estimate) are dead
+  strips that §4 does not count. PVT seam walls would make them active. Fewer bars or thin shared walls also help.
+  The Geant4 run of §9 should include the seams.
+
+**Chemistry: the main unknown. No published test of PVT or polystyrene in LAB was found (web search, 9 Dec).**
+- The Saint-Gobain/Luxium BC-400/408 datasheet and Eljen list aromatic solvents as dissolving the plastic. LAB is an
+  alkylbenzene; neither names it.
+- Daya Bay (arXiv:1202.2000) and SNO+ (arXiv:2011.12924) tested LAB against acrylic only: LAB is mild (no effect on
+  stressed acrylic in 30 h; pseudocumene broke it in 1 h). Double Chooz let only PFA, PTFE, PP, PE and glass touch its
+  target. NOvA's PVC/fibre compatibility results were not found. LiquidO's fibres in LAB have a PMMA cladding, so the
+  polystyrene core never touches the liquid.
+- Polystyrene-type plastics are among the most prone to environmental stress crazing, with oils and hydrocarbons as
+  typical triggers (plasticisation). A stressed PVT wall in LAB could craze (scatter light, lose TIR) or leach and
+  yellow the liquid over weeks to months. Our guess: no outright dissolution, but crazing is plausible.
+
+**Test before relying on it (add to §8):** soak EJ-200 offcuts in our LAB (one free, one bent in a three-point clamp,
+one with a polished machined edge), with an acrylic offcut and a jar of plain liquid as controls; room temperature and
+~40 °C; inspect at 1, 2 and 4 weeks for crazing, weight gain and the liquid's transmission at 430 nm. Repeat with
+polystyrene if it is a candidate. If PVT fails: the thin acrylic front window plus the angle correction.
 
 ## 10. Limits of this study
 

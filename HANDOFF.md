@@ -1,21 +1,30 @@
 # Handoff
 
-## Liquid: front wall and the arm stack — updated 2026-12-09 (dylan-MS-7C84)
+## Liquid: front wall, the arm stack and PVT walls — updated 2026-12-09 (dylan-Yoga)
 
-**Resume:** LIQUID_PLAN §9b added (thin front wall, no thin layer); Dylan will follow up on the liquids.
+**Resume:** explore PVT (plastic scintillator) container walls for the LAB bars: LIQUID_PLAN §9c, chemistry open.
 
-**Goal:** Dylan asked (9 Dec) whether the SiPM wall plus a thin liquid layer could be the trigger/timing layer, with
-thick plastic behind for the calorimetry.
+**Goal:** the LAB calorimeter bars for slot 1: how much energy the acrylic walls cost, and whether the walls could be
+active (plastic scintillator) instead of dead.
 
-**Done:** `liquid/LIQUID_PLAN.md` §9b. Analysis and numbers in `x17_facility_search/trigger_scint/TRIGGER_OPTIONS.md` §8.8
-(70 × 60 × 2 plate PMT count, cosmic E_sum vs plate thickness, ATOMKI lifetime paper arXiv:2612.11335, the arm stack).
-- Verdict: no thin layer between the wall and the calorimeter (it stops the median lepton); calorimeter 6–8 cm directly
-  behind the wall; LAB bars need a 3–5 mm front window (10 mm costs ~2.5 MeV per lepton, not in the §4 toy).
+**Done:**
+- `liquid/LIQUID_PLAN.md` §9b (earlier today, desktop): no thin layer between the wall and the calorimeter; 3–5 mm
+  acrylic front window (10 mm costs ~2.5 MeV per lepton). Numbers in `x17_facility_search/trigger_scint/TRIGGER_OPTIONS.md` §8.8.
+- `liquid/LIQUID_PLAN.md` §9c (laptop): Dylan's idea of PVT walls. Optics fine (same light per MeV and wavelength;
+  index 1.58 vs 1.48). The front gain is small if the mean wall loss is corrected with the MM angle; the seams between
+  bars (~7 % of the face with 3 bars, rough) are a dead loss not yet counted anywhere. Web search found no published
+  test of PVT/polystyrene in LAB; datasheets say aromatic solvents attack PVT; polystyrene-type plastics craze in oils.
+- §8 item 4: the soak test.
 
 **Next steps:**
-1. Dylan's follow-up on the liquids.
-2. Prototype bar with a thin front window; Geant4 run of §9 with the real wall thickness.
+1. New session: explore the PVT-wall idea further (Dylan). Options to weigh: PVT seam walls only; fewer, wider bars;
+   thin shared walls; a soak test (§9c) before any design relies on it. Maybe ask Eljen/Luxium directly about LAB.
+2. Prototype bar with a thin front window; Geant4 run of §9 with the real wall thicknesses and the seams.
 3. Four arms: LAB (+~30 L) or 6–8 cm PVT, after the prototype's bench test.
+
+**Gotchas / decisions:**
+- The light-yield and index values in §9c are from memory, not checked.
+- LiquidO fibres in LAB are not evidence for PVT: their PMMA cladding is what touches the liquid.
 
 
 ## Transport: CEA shuttle to CERN, then two van trips LNL ↔ CERN — updated 2026-12-08 (dylan-MS-7C84)
