@@ -327,6 +327,22 @@ matters, because they were the largest item of the slot 2 budget (`x17_facility_
 - **Questions for Pierfrancesco:** where the liquid is and in what state; nitrogen and storage; the recipe; more
   liquid of the same batch for four arms; the PMTs he has.
 
+## 9b. Update 2026-12-09: the front wall, and the thin layer again
+
+Dylan asked again (9 Dec) whether the SiPM wall plus a thin, wide liquid layer could do the trigger and timing, with
+thick plastic behind as the calorimeter. The answer is in `x17_facility_search/trigger_scint/TRIGGER_OPTIONS.md` §8.8.3;
+it agrees with §3–4 here. In short:
+- A 2 cm LAB layer with two 10 mm acrylic walls is ~4.1 g/cm² along the lepton's path, about the range of the median
+  X17 lepton (8.6 MeV, ~4.4 g/cm²). The lepton would lose ~4 MeV in the liquid and ~5 MeV in the acrylic and stop
+  before the plastic behind. With 3 mm walls the layer still takes ~5.5 MeV. (Range and stopping-power estimates.)
+- The trigger and the timing do not need the liquid (§3).
+- **New: the front wall of the 8 cm bars costs energy that §4 does not count.** §4 charges a generic 15 % tail for the
+  material before the liquid, and §7 proposes ~10 mm acrylic walls. A 10 mm acrylic front wall takes ~2.5 MeV per
+  lepton at cos ≈ 0.87 (~5 MeV per pair), unmeasured and with straggling. **The front window should be 3–5 mm,
+  held by a frame** (~1 MeV per lepton); the other walls can stay 10 mm. Build the prototype bar that way, and put the
+  real wall thickness into the Geant4 run of §9.
+- For four arms, LAB against 6–8 cm PVT plates is compared in TRIGGER_OPTIONS §8.8.3. Decide after the prototype bar.
+
 ## 10. Limits of this study
 
 - Every number after §1 is a toy. The ray-trace has no Fresnel losses, no wavelength dependence and a simple wrap. Its

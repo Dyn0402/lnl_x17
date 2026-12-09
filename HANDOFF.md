@@ -1,5 +1,23 @@
 # Handoff
 
+## Liquid: front wall and the arm stack — updated 2026-12-09 (dylan-MS-7C84)
+
+**Resume:** LIQUID_PLAN §9b added (thin front wall, no thin layer); Dylan will follow up on the liquids.
+
+**Goal:** Dylan asked (9 Dec) whether the SiPM wall plus a thin liquid layer could be the trigger/timing layer, with
+thick plastic behind for the calorimetry.
+
+**Done:** `liquid/LIQUID_PLAN.md` §9b. Analysis and numbers in `x17_facility_search/trigger_scint/TRIGGER_OPTIONS.md` §8.8
+(70 × 60 × 2 plate PMT count, cosmic E_sum vs plate thickness, ATOMKI lifetime paper arXiv:2612.11335, the arm stack).
+- Verdict: no thin layer between the wall and the calorimeter (it stops the median lepton); calorimeter 6–8 cm directly
+  behind the wall; LAB bars need a 3–5 mm front window (10 mm costs ~2.5 MeV per lepton, not in the §4 toy).
+
+**Next steps:**
+1. Dylan's follow-up on the liquids.
+2. Prototype bar with a thin front window; Geant4 run of §9 with the real wall thickness.
+3. Four arms: LAB (+~30 L) or 6–8 cm PVT, after the prototype's bench test.
+
+
 ## Transport: CEA shuttle to CERN, then two van trips LNL ↔ CERN — updated 2026-12-08 (dylan-MS-7C84)
 
 **Resume:** baseline switched and deployed; next: the three questions below.
