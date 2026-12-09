@@ -1,5 +1,31 @@
 # Handoff
 
+## Sign-off for the LNL proposal; Dylan submits; the set-up it assumes — updated 2026-12-09 (dylan-MS-7C84)
+
+**Resume:** read `proposal/SETUP_ASSUMED.md` §5–6; Dylan decides the wording and submits by 10 Dec, 23:59 CET.
+
+**Goal:** record Gigi Cosentino's answers on the "Draft proposal" thread, and review what set-up the proposal assumes.
+
+**Done:**
+- `correspondence/2026-12-09_cosentino_go_ahead.md`: the INFN side decided to submit (9 Dec 12:24). Digitizers from
+  "various INFN groups", PMTs/HV/cables "somehow", DREAM agreement to be signed by the LNL director (Gigi hopes);
+  Pierfrancesco ill, so Dylan submits. No 9 Dec meeting took place as far as the mailbox shows.
+- `planning/plan.py`: P6, P7 done; P3 (INFN-AAI), P8, P9 active, due 10 Dec; notes on `dream`, `pmt`, `dig`; author
+  question widened; new question on the DREAM agreement. Page rebuilt; site 119a4ee on master; only
+  `facilities/lnl-feasibility.html` rsynced.
+- x17_facility_search 1a11bc9: FACILITY.md dated block, dashboard `lnl_cn` EXTRA + LOG; site data files deployed.
+- `proposal/SETUP_ASSUMED.md`: Overleaf = repo e3ab53e (3 Dec); abstract 1 page, body 5 pages. The proposal's numbers
+  are all "liquid working" (2 cm cells) with the n_TOF trigger; the plan's baseline is 4 plastics per arm, no liquid,
+  wall-only pair trigger. The 260 beam days survive roughly (toy: 216 for 4 plastics, no liquid), but the pair counts,
+  the 13–19 MeV E_sum window and the energy-scale sentence need a calorimeter. Proposed wording (a) trigger and (b)
+  energy detector, not applied.
+
+**Next steps (all 10 Dec):**
+1. Dylan: INFN-AAI login for the Indico submission (if none, ask Gigi now).
+2. Get the missing affiliations (Mengoni, Gustavino, Cosentino, Manna, Milazzo, Mucciola, Dylan's own).
+3. Decide §5 (a), (b) and the Gustavino wording; `\draftfalse`; `make`; check the page counts; push to Overleaf.
+4. Beam Time Request form, Targets Request Form, PDF upload on Indico (event 50487).
+
 ## Liquid: options against cost, PVT walls answered — updated 2026-12-09 (dylan-MS-7C84)
 
 **Resume:** read `liquid/LIQUID_PLAN.md` §9d, then `~/PycharmProjects/x17_facility_search/trigger_scint/SCINT_OPTIONS.md` §0.
