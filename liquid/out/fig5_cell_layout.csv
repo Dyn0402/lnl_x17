@@ -1,0 +1,11 @@
+quantity,value_cm
+inner_u,58
+inner_v,58
+inner_depth,5 (or 8)
+window,0.4
+back_plate,0.8
+side_walls,1.0
+end_walls,1.2
+ribs,5 x 0.4
+rib_end_gap,1.5
+pmt_diameter,5.1

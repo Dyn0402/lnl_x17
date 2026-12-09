@@ -1,0 +1,217 @@
+n_ribs,t_win_mm,depth_cm,quantity,value,unit
+5,4,5,liquid volume,16.27,L
+5,4,5,mass of liquid,13.99,kg
+5,4,5,mass of acrylic,7.005,kg
+5,4,5,net expansion of the liquid against the cell,11.23,mL per K
+5,4,5,expansion volume for +-15 K,336.8,mL
+5,4,5,volume the cell takes per kPa (window + back plate + liquid compression),2.049,mL per kPa
+5,4,5,pressure rise of a cell closed without expansion volume,5.478,kPa per K
+5,4,5,window stress per kPa of extra pressure,0.4068,MPa per kPa
+5,4,5,temperature rise that brings the closed standing cell to 5 MPa,1.275,K
+5,4,5,temperature rise that brings the closed standing cell to 10 MPa,3.518,K
+5,4,5,pressure for 5 MPa in the window (uniform),12.29,kPa
+5,4,5,pressure for 10 MPa in the window (uniform),24.58,kPa
+5,4,5,design pressure at the bottom of the standing cell,5.716,kPa
+5,4,5,pneumatic test pressure (1.25 x),7.145,kPa
+5,4,5,pneumatic test pressure as a water column,72.83,cm of water
+5,4,5,"global bending, horizontal cell hung by two edges: window stress",0.1211,MPa
+5,4,5,end wall (12 mm) at the bottom pressure,0.0498,MPa
+5,4,5,"standing cell at 2 g (transport, filled): window stress",4.32,MPa
+5,4,8,liquid volume,26.03,L
+5,4,8,mass of liquid,22.39,kg
+5,4,8,mass of acrylic,8.326,kg
+5,4,8,net expansion of the liquid against the cell,17.96,mL per K
+5,4,8,expansion volume for +-15 K,538.9,mL
+5,4,8,volume the cell takes per kPa (window + back plate + liquid compression),2.057,mL per kPa
+5,4,8,pressure rise of a cell closed without expansion volume,8.732,kPa per K
+5,4,8,window stress per kPa of extra pressure,0.4068,MPa per kPa
+5,4,8,temperature rise that brings the closed standing cell to 5 MPa,0.7995,K
+5,4,8,temperature rise that brings the closed standing cell to 10 MPa,2.207,K
+5,4,8,pressure for 5 MPa in the window (uniform),12.29,kPa
+5,4,8,pressure for 10 MPa in the window (uniform),24.58,kPa
+5,4,8,design pressure at the bottom of the standing cell,5.716,kPa
+5,4,8,pneumatic test pressure (1.25 x),7.145,kPa
+5,4,8,pneumatic test pressure as a water column,72.83,cm of water
+5,4,8,"global bending, horizontal cell hung by two edges: window stress",0.1133,MPa
+5,4,8,end wall (12 mm) at the bottom pressure,0.1275,MPa
+5,4,8,"standing cell at 2 g (transport, filled): window stress",4.32,MPa
+5,3.2,5,liquid volume,16.27,L
+5,3.2,5,mass of liquid,13.99,kg
+5,3.2,5,mass of acrylic,6.685,kg
+5,3.2,5,net expansion of the liquid against the cell,11.23,mL per K
+5,3.2,5,expansion volume for +-15 K,336.8,mL
+5,3.2,5,volume the cell takes per kPa (window + back plate + liquid compression),3.775,mL per kPa
+5,3.2,5,pressure rise of a cell closed without expansion volume,2.974,kPa per K
+5,3.2,5,window stress per kPa of extra pressure,0.6356,MPa per kPa
+5,3.2,5,temperature rise that brings the closed standing cell to 5 MPa,0.8598,K
+5,3.2,5,temperature rise that brings the closed standing cell to 10 MPa,3.505,K
+5,3.2,5,pressure for 5 MPa in the window (uniform),7.866,kPa
+5,3.2,5,pressure for 10 MPa in the window (uniform),15.73,kPa
+5,3.2,5,design pressure at the bottom of the standing cell,5.716,kPa
+5,3.2,5,pneumatic test pressure (1.25 x),7.145,kPa
+5,3.2,5,pneumatic test pressure as a water column,72.83,cm of water
+5,3.2,5,"global bending, horizontal cell hung by two edges: window stress",0.1483,MPa
+5,3.2,5,end wall (12 mm) at the bottom pressure,0.0498,MPa
+5,3.2,5,"standing cell at 2 g (transport, filled): window stress",6.75,MPa
+5,3.2,8,liquid volume,26.03,L
+5,3.2,8,mass of liquid,22.39,kg
+5,3.2,8,mass of acrylic,8.006,kg
+5,3.2,8,net expansion of the liquid against the cell,17.96,mL per K
+5,3.2,8,expansion volume for +-15 K,538.9,mL
+5,3.2,8,volume the cell takes per kPa (window + back plate + liquid compression),3.783,mL per kPa
+5,3.2,8,pressure rise of a cell closed without expansion volume,4.749,kPa per K
+5,3.2,8,window stress per kPa of extra pressure,0.6356,MPa per kPa
+5,3.2,8,temperature rise that brings the closed standing cell to 5 MPa,0.5384,K
+5,3.2,8,temperature rise that brings the closed standing cell to 10 MPa,2.195,K
+5,3.2,8,pressure for 5 MPa in the window (uniform),7.866,kPa
+5,3.2,8,pressure for 10 MPa in the window (uniform),15.73,kPa
+5,3.2,8,design pressure at the bottom of the standing cell,5.716,kPa
+5,3.2,8,pneumatic test pressure (1.25 x),7.145,kPa
+5,3.2,8,pneumatic test pressure as a water column,72.83,cm of water
+5,3.2,8,"global bending, horizontal cell hung by two edges: window stress",0.1396,MPa
+5,3.2,8,end wall (12 mm) at the bottom pressure,0.1275,MPa
+5,3.2,8,"standing cell at 2 g (transport, filled): window stress",6.75,MPa
+6,3,5,liquid volume,16.16,L
+6,3,5,mass of liquid,13.9,kg
+6,3,5,mass of acrylic,6.736,kg
+6,3,5,net expansion of the liquid against the cell,11.15,mL per K
+6,3,5,expansion volume for +-15 K,334.5,mL
+6,3,5,volume the cell takes per kPa (window + back plate + liquid compression),2.504,mL per kPa
+6,3,5,pressure rise of a cell closed without expansion volume,4.453,kPa per K
+6,3,5,window stress per kPa of extra pressure,0.4895,MPa per kPa
+6,3,5,temperature rise that brings the closed standing cell to 5 MPa,1.136,K
+6,3,5,temperature rise that brings the closed standing cell to 10 MPa,3.429,K
+6,3,5,pressure for 5 MPa in the window (uniform),10.21,kPa
+6,3,5,pressure for 10 MPa in the window (uniform),20.43,kPa
+6,3,5,design pressure at the bottom of the standing cell,5.716,kPa
+6,3,5,pneumatic test pressure (1.25 x),7.145,kPa
+6,3,5,pneumatic test pressure as a water column,72.83,cm of water
+6,3,5,"global bending, horizontal cell hung by two edges: window stress",0.1576,MPa
+6,3,5,end wall (12 mm) at the bottom pressure,0.0498,MPa
+6,3,5,"standing cell at 2 g (transport, filled): window stress",5.049,MPa
+6,3,8,liquid volume,25.86,L
+6,3,8,mass of liquid,22.24,kg
+6,3,8,mass of acrylic,8.135,kg
+6,3,8,net expansion of the liquid against the cell,17.84,mL per K
+6,3,8,expansion volume for +-15 K,535.2,mL
+6,3,8,volume the cell takes per kPa (window + back plate + liquid compression),2.511,mL per kPa
+6,3,8,pressure rise of a cell closed without expansion volume,7.104,kPa per K
+6,3,8,window stress per kPa of extra pressure,0.4895,MPa per kPa
+6,3,8,temperature rise that brings the closed standing cell to 5 MPa,0.7119,K
+6,3,8,temperature rise that brings the closed standing cell to 10 MPa,2.15,K
+6,3,8,pressure for 5 MPa in the window (uniform),10.21,kPa
+6,3,8,pressure for 10 MPa in the window (uniform),20.43,kPa
+6,3,8,design pressure at the bottom of the standing cell,5.716,kPa
+6,3,8,pneumatic test pressure (1.25 x),7.145,kPa
+6,3,8,pneumatic test pressure as a water column,72.83,cm of water
+6,3,8,"global bending, horizontal cell hung by two edges: window stress",0.1487,MPa
+6,3,8,end wall (12 mm) at the bottom pressure,0.1275,MPa
+6,3,8,"standing cell at 2 g (transport, filled): window stress",5.049,MPa
+6,2.3,5,liquid volume,16.16,L
+6,2.3,5,mass of liquid,13.9,kg
+6,2.3,5,mass of acrylic,6.456,kg
+6,2.3,5,net expansion of the liquid against the cell,11.15,mL per K
+6,2.3,5,expansion volume for +-15 K,334.5,mL
+6,2.3,5,volume the cell takes per kPa (window + back plate + liquid compression),5.389,mL per kPa
+6,2.3,5,pressure rise of a cell closed without expansion volume,2.069,kPa per K
+6,2.3,5,window stress per kPa of extra pressure,0.8328,MPa per kPa
+6,2.3,5,temperature rise that brings the closed standing cell to 5 MPa,0.4091,K
+6,2.3,5,temperature rise that brings the closed standing cell to 10 MPa,3.311,K
+6,2.3,5,pressure for 5 MPa in the window (uniform),6.004,kPa
+6,2.3,5,pressure for 10 MPa in the window (uniform),12.01,kPa
+6,2.3,5,design pressure at the bottom of the standing cell,5.716,kPa
+6,2.3,5,pneumatic test pressure (1.25 x),7.145,kPa
+6,2.3,5,pneumatic test pressure as a water column,72.83,cm of water
+6,2.3,5,"global bending, horizontal cell hung by two edges: window stress",0.202,MPa
+6,2.3,5,end wall (12 mm) at the bottom pressure,0.0498,MPa
+6,2.3,5,"standing cell at 2 g (transport, filled): window stress",8.59,MPa
+6,2.3,8,liquid volume,25.86,L
+6,2.3,8,mass of liquid,22.24,kg
+6,2.3,8,mass of acrylic,7.855,kg
+6,2.3,8,net expansion of the liquid against the cell,17.84,mL per K
+6,2.3,8,expansion volume for +-15 K,535.2,mL
+6,2.3,8,volume the cell takes per kPa (window + back plate + liquid compression),5.397,mL per kPa
+6,2.3,8,pressure rise of a cell closed without expansion volume,3.306,kPa per K
+6,2.3,8,window stress per kPa of extra pressure,0.8328,MPa per kPa
+6,2.3,8,temperature rise that brings the closed standing cell to 5 MPa,0.256,K
+6,2.3,8,temperature rise that brings the closed standing cell to 10 MPa,2.072,K
+6,2.3,8,pressure for 5 MPa in the window (uniform),6.004,kPa
+6,2.3,8,pressure for 10 MPa in the window (uniform),12.01,kPa
+6,2.3,8,design pressure at the bottom of the standing cell,5.716,kPa
+6,2.3,8,pneumatic test pressure (1.25 x),7.145,kPa
+6,2.3,8,pneumatic test pressure as a water column,72.83,cm of water
+6,2.3,8,"global bending, horizontal cell hung by two edges: window stress",0.1917,MPa
+6,2.3,8,end wall (12 mm) at the bottom pressure,0.1275,MPa
+6,2.3,8,"standing cell at 2 g (transport, filled): window stress",8.59,MPa
+4,4,5,liquid volume,16.38,L
+4,4,5,mass of liquid,14.09,kg
+4,4,5,mass of acrylic,6.874,kg
+4,4,5,net expansion of the liquid against the cell,11.3,mL per K
+4,4,5,expansion volume for +-15 K,339.1,mL
+4,4,5,volume the cell takes per kPa (window + back plate + liquid compression),4.115,mL per kPa
+4,4,5,pressure rise of a cell closed without expansion volume,2.746,kPa per K
+4,4,5,window stress per kPa of extra pressure,0.6003,MPa per kPa
+4,4,5,temperature rise that brings the closed standing cell to 5 MPa,1.132,K
+4,4,5,temperature rise that brings the closed standing cell to 10 MPa,4.165,K
+4,4,5,pressure for 5 MPa in the window (uniform),8.329,kPa
+4,4,5,pressure for 10 MPa in the window (uniform),16.66,kPa
+4,4,5,design pressure at the bottom of the standing cell,5.716,kPa
+4,4,5,pneumatic test pressure (1.25 x),7.145,kPa
+4,4,5,pneumatic test pressure as a water column,72.83,cm of water
+4,4,5,"global bending, horizontal cell hung by two edges: window stress",0.1209,MPa
+4,4,5,end wall (12 mm) at the bottom pressure,0.0498,MPa
+4,4,5,"standing cell at 2 g (transport, filled): window stress",6.266,MPa
+4,4,8,liquid volume,26.21,L
+4,4,8,mass of liquid,22.54,kg
+4,4,8,mass of acrylic,8.117,kg
+4,4,8,net expansion of the liquid against the cell,18.08,mL per K
+4,4,8,expansion volume for +-15 K,542.5,mL
+4,4,8,volume the cell takes per kPa (window + back plate + liquid compression),4.123,mL per kPa
+4,4,8,pressure rise of a cell closed without expansion volume,4.386,kPa per K
+4,4,8,window stress per kPa of extra pressure,0.6003,MPa per kPa
+4,4,8,temperature rise that brings the closed standing cell to 5 MPa,0.709,K
+4,4,8,temperature rise that brings the closed standing cell to 10 MPa,2.608,K
+4,4,8,pressure for 5 MPa in the window (uniform),8.329,kPa
+4,4,8,pressure for 10 MPa in the window (uniform),16.66,kPa
+4,4,8,design pressure at the bottom of the standing cell,5.716,kPa
+4,4,8,pneumatic test pressure (1.25 x),7.145,kPa
+4,4,8,pneumatic test pressure as a water column,72.83,cm of water
+4,4,8,"global bending, horizontal cell hung by two edges: window stress",0.1131,MPa
+4,4,8,end wall (12 mm) at the bottom pressure,0.1275,MPa
+4,4,8,"standing cell at 2 g (transport, filled): window stress",6.266,MPa
+5,3,5,liquid volume,16.27,L
+5,3,5,mass of liquid,13.99,kg
+5,3,5,mass of acrylic,6.605,kg
+5,3,5,net expansion of the liquid against the cell,11.23,mL per K
+5,3,5,expansion volume for +-15 K,336.8,mL
+5,3,5,volume the cell takes per kPa (window + back plate + liquid compression),4.531,mL per kPa
+5,3,5,pressure rise of a cell closed without expansion volume,2.478,kPa per K
+5,3,5,window stress per kPa of extra pressure,0.7232,MPa per kPa
+5,3,5,temperature rise that brings the closed standing cell to 5 MPa,0.6474,K
+5,3,5,temperature rise that brings the closed standing cell to 10 MPa,3.438,K
+5,3,5,pressure for 5 MPa in the window (uniform),6.914,kPa
+5,3,5,pressure for 10 MPa in the window (uniform),13.83,kPa
+5,3,5,design pressure at the bottom of the standing cell,5.716,kPa
+5,3,5,pneumatic test pressure (1.25 x),7.145,kPa
+5,3,5,pneumatic test pressure as a water column,72.83,cm of water
+5,3,5,"global bending, horizontal cell hung by two edges: window stress",0.1573,MPa
+5,3,5,end wall (12 mm) at the bottom pressure,0.0498,MPa
+5,3,5,"standing cell at 2 g (transport, filled): window stress",7.68,MPa
+5,3,8,liquid volume,26.03,L
+5,3,8,mass of liquid,22.39,kg
+5,3,8,mass of acrylic,7.926,kg
+5,3,8,net expansion of the liquid against the cell,17.96,mL per K
+5,3,8,expansion volume for +-15 K,538.9,mL
+5,3,8,volume the cell takes per kPa (window + back plate + liquid compression),4.538,mL per kPa
+5,3,8,pressure rise of a cell closed without expansion volume,3.958,kPa per K
+5,3,8,window stress per kPa of extra pressure,0.7232,MPa per kPa
+5,3,8,temperature rise that brings the closed standing cell to 5 MPa,0.4053,K
+5,3,8,temperature rise that brings the closed standing cell to 10 MPa,2.152,K
+5,3,8,pressure for 5 MPa in the window (uniform),6.914,kPa
+5,3,8,pressure for 10 MPa in the window (uniform),13.83,kPa
+5,3,8,design pressure at the bottom of the standing cell,5.716,kPa
+5,3,8,pneumatic test pressure (1.25 x),7.145,kPa
+5,3,8,pneumatic test pressure as a water column,72.83,cm of water
+5,3,8,"global bending, horizontal cell hung by two edges: window stress",0.1484,MPa
+5,3,8,end wall (12 mm) at the bottom pressure,0.1275,MPa
+5,3,8,"standing cell at 2 g (transport, filled): window stress",7.68,MPa

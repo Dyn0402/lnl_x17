@@ -1,0 +1,58 @@
+#!/usr/bin/env bash
+# run_job_r12.sh <tag> <seed> <nevents per sub-run> <eos sample dir> <prefix> <argfile> <nsub> <mode>   (lnl_x17 R12, 2026-12-09)
+# R12: the calorimeter cell behind the SiPM wall (liquid/CELL_DESIGN.md).  NSUB Geant4 sub-runs of <nevents> each
+# (seeds seed, seed+1, ...); each sub-run is reduced on its own, because the reduction reads the whole ROOT file.
+#   mode parts: one part per sub-run to $D/parts_lnl and $D/parts_time (merged later by merge_r12.sh)
+#   mode sel:   the high-statistics gamma run (external conversions): one pair table per job and per depth
+#               ($D/sel_front, $D/sel_full; wall-only legs, no singles); the parts only for the first KEEP_PARTS jobs
+# Everything in the scratch dir, out with eosio (checksummed); ROOT deleted after each sub-run.
+set -eo pipefail
+TAG=$1; SEED=$2; NEV=$3; D=$4; PFX=$5; AF=$6; NSUB=${7:-1}; MODE=${8:-parts}
+G=/afs/cern.ch/work/d/dneff/git/x17_lnl/MX17_Full_Geant
+A=/afs/cern.ch/work/d/dneff/git/x17_lnl/analysis/r12
+EXE=$(sed -n 1p $AF)
+ARGS=$(sed -n 2p $AF)
+LCG=/cvmfs/sft.cern.ch/lcg/views/LCG_106/x86_64-el9-gcc13-opt/setup.sh
+EOSIO=/afs/cern.ch/user/d/dneff/bin/eosio
+cd "${_CONDOR_SCRATCH_DIR:-$PWD}"
+echo "node $(hostname) tag $TAG seed $SEED n $NSUB x $NEV mode $MODE $(date)"
+mkdir -p parts_lnl parts_time
+: > job.log
+for k in $(seq 0 $((NSUB - 1))); do
+  P=${PFX}_${TAG}s$k
+  ( set +u; source $G/scripts/setup_lxplus.sh > /dev/null 2>&1
+    $EXE -t 1 -n $NEV -o ./$P -s $((SEED + k)) $ARGS > $P.log 2>&1 )
+  grep -q "Run Summary" $P.log || { echo "sim $k did not finish"; tail -30 $P.log; exit 1; }
+  if grep -q "Overlap is detected" $P.log; then echo "geometry overlap"; grep -A6 "Overlap is detected" $P.log | head -30; exit 1; fi
+  [ $k = 0 ] && grep -n "Calorimeter cell\|Scintillator scored\|Arm . front face\|SiPM bars" $P.log | head -12
+  echo "sub-run $k: $(ls -la ${P}_t0.root | awk '{print $5}') bytes $(date +%T)"
+  ( set +u; source $LCG > /dev/null 2>&1
+    python3 $A/lnl_reduce.py ${P}_t0.root -o parts_lnl/${P}_t0.npz
+    python3 $A/lnl_time.py ${P}_t0.root -o parts_time/${P}_t0.npz
+    if [ $MODE = sel ]; then python3 $A/lnl_first.py ${P}_t0.root parts_lnl/${P}_t0.npz | cut -c1-200; fi )
+  rm -f ${P}_t0.root
+  { echo "== sub-run $k"; head -60 $P.log; echo ...; tail -25 $P.log; } >> job.log
+  rm -f $P.log
+  if [ $MODE = parts ]; then
+    $EOSIO out parts_lnl/${P}_t0.npz $D/parts_lnl/${P}_t0.npz
+    $EOSIO out parts_time/${P}_t0.npz $D/parts_time/${P}_t0.npz
+  fi
+done
+if [ $MODE = sel ]; then
+  for CAL in front full; do
+    mkdir -p sel_$CAL
+    ( set +u; source $LCG > /dev/null 2>&1
+      LEG=wall CAL=$CAL DROP_SG=1 ARM_PHI=0,0,0,0 python3 $A/lnl_merge_cell.py parts_lnl/*.npz -o sel_$CAL/${PFX}_${TAG}_sel.npz | head -1 )
+    $EOSIO out sel_$CAL/${PFX}_${TAG}_sel.npz $D/sel_$CAL/${PFX}_${TAG}_sel.npz
+  done
+  n=$((10#${TAG#job}))
+  if [ $n -lt ${KEEP_PARTS:-20} ]; then
+    for f in parts_lnl/*.npz; do
+      $EOSIO out $f $D/parts_lnl/$(basename $f)
+      $EOSIO out parts_time/$(basename $f) $D/parts_time/$(basename $f)
+    done
+  fi
+fi
+$EOSIO out job.log $D/logs/${PFX}_$TAG.log
+rm -rf parts_lnl parts_time sel_front sel_full job.log
+echo "done $(date)"
