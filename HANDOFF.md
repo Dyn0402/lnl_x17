@@ -22,6 +22,9 @@ LNL targets now.
   under the 1,000-core cap (R12 holds ~970 cores until ~10 Dec), `max_materialize` = the room. First sample: cluster
   4830773 (dome300, τ = 0), 23:15. `merge_loop_tau.sh` (setsid, every 20 min) merges finished samples to EOS
   `target/sel_tau/` (asb_<target>/ and the R12 variants lab5 … thin8).
+- First sample through the whole chain (10 Dec 00:15): dome300 τ = 0, 30/30 jobs (no retries), 6M X17, merged and fitted:
+  267 d to 3σ on the reference row (horiz, LNL calibrated, MM 15° + TOF, direct). Prompt against prompt, the days move
+  ~25 % with the X17 sample alone (L18 only: 213 d; the proposal's L10 + L18: 241 d), so compare τ within TAU1 only.
 - Fits: `TA_X17_TABLE` in `sim2arm/two_arm_nd.py` and `liquid/sim/cell_nd.py` swaps the X17 table; `lifetime/run_tau_fits.sh`
   fetches the tables and runs every τ, `lifetime/tau_summary.py` writes `lifetime/out/tau_reach.csv`.
 
