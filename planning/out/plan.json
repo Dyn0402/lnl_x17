@@ -364,7 +364,7 @@
    "dep": [
     "P7"
    ],
-   "t": "Freeze text (authors and affiliations, \\draftfalse, Gustavino wording yes/no); fill the online Beam Time Request and Targets Request Form (keep the confirmation password)"
+   "t": "Freeze text (authors and affiliations, \\draftfalse, the wording choices A–G of proposal/TEXT_CHANGES_2026-12-09.md: A, A′, B, D, G applied 9 Dec, C, E, F not used); spokesperson and GLIMOS stay P. Mastinu (Dylan, 9 Dec); fill the online Beam Time Request and Targets Request Form (keep the confirmation password)"
   },
   {
    "id": "P9",
@@ -2469,7 +2469,7 @@
   },
   {
    "who": "Pierfrancesco / Gigi Cosentino",
-   "q": "Author list, needed by 10 Dec: affiliations for Mengoni, Gustavino, Cosentino, Manna, Milazzo, Mucciola, and Dylan's own; anyone else (n_TOF, CEA, Torino)? 9 Dec: Gigi signed off for the INFN side without answering this. 6 Dec: Massimi (Dept. of Physics and Astronomy, Univ. Bologna; INFN) and Gervino (Dipartimento di Fisica and INFN Torino) gave theirs and approve submission as is; Gustavino (7 Dec) asks to stress the 3D tracking back to the target and the θ acceptance vs ATOMKI (90°) and MEG II (wide angle) (correspondence/2026-12-08_coproponents_draft_proposal.md)."
+   "q": "Author list, needed by 10 Dec. 9 Dec: all ten names and affiliations are in the abstract (proposal/TEXT_CHANGES_2026-12-09.md §0); still to confirm: Dylan's own (INFN LNL from Jan 2027, or CEA Irfu), Mengoni (INFN Bologna, ENEA or CERN?), Manna (Univ. + INFN Bologna, or CERN?), Mucciola (INFN Bari or CERN?). Earlier: anyone else (n_TOF, CEA, Torino)? 9 Dec: Gigi signed off for the INFN side without answering this. 6 Dec: Massimi (Dept. of Physics and Astronomy, Univ. Bologna; INFN) and Gervino (Dipartimento di Fisica and INFN Torino) gave theirs and approve submission as is; Gustavino (7 Dec) asks to stress the 3D tracking back to the target and the θ acceptance vs ATOMKI (90°) and MEG II (wide angle) (correspondence/2026-12-08_coproponents_draft_proposal.md)."
   },
   {
    "who": "LNL Accelerator Division",
