@@ -47,3 +47,7 @@ Dylan sent the updated proposal to all the co-proponents, as a reply in the same
 author list, the wall-only pair trigger, the energy-detector sentence, the cosmic rejection in the abstract and the loans
 (`proposal/TEXT_CHANGES_2026-12-09.md`). He asked everyone to take a last look and to check their affiliations, and said he
 would submit that night. The guesses to confirm are Manna, Mengoni and Mucciola.
+
+**Riccardo Mucciola, 9 Dec 17:28 (to Dylan):** he will read the proposal as soon as he can. His current affiliation is
+"Agenzia Nazionale per le Nuove Tecnologie, l'Energia e lo Sviluppo Economico Sostenibile (ENEA), Bologna, Italy" (put in
+the abstract the same evening; it replaces the guess INFN Bari).
