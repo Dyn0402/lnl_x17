@@ -91,11 +91,11 @@ little room for them.
 
 1. **INFN-AAI account and "Risorse IT"** (`STRUCTURE.md` §3). LNL warns that the IT request can take days. If Dylan
    has no INFN-AAI login today, ask Gigi or calcolo@lnl.infn.it now, or have an INFN co-proponent with a login submit.
-2. **Authors and affiliations.** Known: Massimi (Dept. of Physics and Astronomy, Univ. Bologna; INFN), Gervino
+2. **Authors and affiliations.** Done 9 Dec, with four still to confirm (`TEXT_CHANGES_2026-12-09.md` §0). Before that: Known: Massimi (Dept. of Physics and Astronomy, Univ. Bologna; INFN), Gervino
    (Dipartimento di Fisica and INFN Torino), Mastinu (INFN LNL). Missing: Mengoni, Gustavino, Cosentino, Manna,
    Milazzo, Mucciola, and Dylan's own affiliation **(ask)**. Who is on the list at all is also open (n_TOF, CEA).
-3. **Spokesperson and GLIMOS** are both P. Mastinu. Does that stay while Dylan submits **(ask Gigi)**?
-4. Decide on §5 (a), (b) and the Gustavino wording, then set `\draftfalse`, run `make`, and check that the body is
+3. **Spokesperson and GLIMOS** are both P. Mastinu. Decided (Dylan, 9 Dec): both stay Pierfrancesco.
+4. Decide on the wording changes A–G (all written out in `TEXT_CHANGES_2026-12-09.md`; §5 here is A and B), then set `\draftfalse`, run `make`, and check that the body is
    still 5 pages and the abstract 1.
 5. Fill the online Beam Time Request, then the Targets Request Form. Keep the confirmation e-mail: it holds the password
    for later changes.
