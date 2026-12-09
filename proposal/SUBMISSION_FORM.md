@@ -21,7 +21,7 @@ opens. Nothing was typed, uploaded or submitted. The Submit button stays disable
 | Comments | no | – | |
 | Attachments | (yes) | `out/submit/MX17_LNL_Abstract.pdf` (1 p), `out/submit/MX17_LNL_Proposal.pdf` (5 p) | built 9 Dec |
 | GLIMOS | yes | "Spokeperson is also GLIMOS" (only option) | |
-| Experiment category | yes | "nuclear physics" (or "test of detectors") | choose |
+| Experiment category | yes | nuclear physics | Dylan, 9 Dec |
 | Accelerator | yes | CN | |
 | Self service operations | yes | I understand and the group is ready | Dylan, 9 Dec |
 | Single or multiple beams | yes | "different beam during data taking period" (p, then H2+) | |
