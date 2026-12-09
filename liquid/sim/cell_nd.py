@@ -37,7 +37,7 @@ import pandas as pd           # noqa: E402
 import two_arm_nd as T        # noqa: E402
 
 SN, G, N = T.SN, T.G, T.N
-W = Path(os.environ['WORK_DATA']) / 'x17_facility_search' / 'sel_r12'
+W = Path(os.environ.get('R12_SEL', Path(os.environ['WORK_DATA']) / 'x17_facility_search' / 'sel_r12'))
 OUT = HERE.parent / 'out'
 VARIANTS = ['lab5', 'lab8', 'pvt5', 'pvt8']
 RESPS = ['LNL calibrated', 'big plates, poor']

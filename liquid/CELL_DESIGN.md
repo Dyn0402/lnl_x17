@@ -149,6 +149,42 @@ Table 3 and Figure 4 show the following.
   not think this is worth the smaller margin.
 - **On the top and bottom arms the same window is at 0.3 to 0.6 MPa.**
 
+### 4b. A thinner window on more ribs (added 9 Dec, after the first Geant4 test)
+
+The first Geant4 test of the cell (section 11) showed that the acrylic in front of and inside the liquid is not a small
+effect. A lepton loses about 0.9 MeV in a 4 mm acrylic window, and this energy is not measured. We therefore asked how
+thin the window can be.
+
+The window stress depends on the ratio of the rib spacing to the window thickness. A thinner window therefore needs
+ribs that are closer together. Table 3b gives the result of the same plate calculation on a finer grid (1.25 mm), with
+each rib as a line support. On this grid the reference design (5 ribs, 4 mm) is at 1.9 MPa, against 2.2 MPa in
+Table 3, where each rib is a clamped strip 4 mm wide. The real rib is between the two.
+
+*Table 3b. Thinner windows on more ribs: the largest window stress in a standing, full cell at the nominal thickness
+and at the thinnest sheet that the tolerance allows, the bulge after creep, the face area covered by ribs, and the
+energy that a lepton loses in the window at normal incidence (`liquid/out/cell_mech_thin.csv`).*
+
+| ribs (thickness) | rib spacing | window, nominal (thinnest) | stress, nominal (thinnest) | bulge after creep | face covered by ribs | lost in the window |
+|---|---|---|---|---|---|---|
+| 5 (4 mm) | 97 mm | 4 mm (3.2) | 1.9 MPa (3.0) | 0.3 mm | 3.4 % | 0.93 MeV |
+| 6 (4 mm) | 83 mm | 3 mm (2.3) | 2.5 MPa (4.3) | 0.4 mm | 4.1 % | 0.70 MeV |
+| **8 (3 mm)** | 64 mm | **3 mm (2.3)** | **1.6 MPa (2.6)** | 0.2 mm | 4.1 % | 0.70 MeV |
+| 8 (3 mm) | 64 mm | 2.5 mm (1.9) | 2.2 MPa (3.9) | 0.3 mm | 4.1 % | 0.58 MeV |
+| 11 (2 mm) | 48 mm | 2 mm (1.4) | 2.6 MPa (5.2) | 0.2 mm | 3.8 % | 0.46 MeV |
+| 14 (2 mm) | 39 mm | 2 mm (1.4) | 2.0 MPa (4.2) | 0.1 mm | 4.8 % | 0.46 MeV |
+| 19 (1.5 mm) | 29 mm | 1.5 mm (1.0) | 2.6 MPa (5.9) | 0.05 mm | 4.9 % | 0.35 MeV |
+
+- **A 3 mm window on 8 ribs has a larger margin than the 4 mm window on 5 ribs** (1.6 MPa against 1.9 MPa), and it
+  saves a quarter of the loss in the window. It costs three more ribs to glue.
+- **A 2 mm window needs 14 ribs and a measured sheet.** At the nominal 2 mm the stress is 2.0 MPa. A sheet at the
+  lower tolerance (1.4 mm) is at 4.2 MPa, so every sheet has to be measured and a sheet below about 1.8 mm rejected.
+  Cast acrylic is not commonly sold below 2 mm.
+- **The rib tension stays at 0.12 to 0.15 MPa** along the rib. At the two ends of a rib the line-support model gives
+  1.0 to 1.5 MPa. This value depends on the grid, since the end of a line support is a singular point. It says that
+  the rib ends need a glue fillet and a rounded end, and that a finite-element check should look there first.
+- The Geant4 run simulates the 4 mm window on 5 ribs and the 2 mm window on 14 ribs. Section 11 gives what the
+  thinner window is worth in beam days.
+
 ## 5. Ribs, joints and the other walls
 
 - **The ribs are in tension.** The liquid pushes the window and the back plate apart, and the ribs hold them

@@ -53,6 +53,22 @@ if [ $MODE = sel ]; then
     done
   fi
 fi
+if [ $MODE = parts ]; then
+  # one pair table per job and per depth as well (wall-only legs, singles kept), so that the merge stage is a
+  # concatenation (the merge of one job's parts takes ~5 s and 250 MB).  Guarded: the parts above are the product
+  # the sizing test covered, and a failure here must not fail the job (merge_r12.sh can still merge the parts).
+  for CAL in front full; do
+    mkdir -p sel_$CAL
+    if ( set +u; source $LCG > /dev/null 2>&1
+         LEG=wall CAL=$CAL ARM_PHI=0,0,0,0 python3 $A/lnl_merge_cell.py parts_lnl/*.npz -o sel_$CAL/${PFX}_${TAG}_sel.npz > sel_$CAL.log 2>&1 ) \
+       && $EOSIO out sel_$CAL/${PFX}_${TAG}_sel.npz $D/sel_$CAL/${PFX}_${TAG}_sel.npz; then
+      head -1 sel_$CAL.log | sed "s|^|sel_$CAL: |"
+    else
+      echo "WARN per-job table sel_$CAL failed"; tail -5 sel_$CAL.log
+    fi
+    rm -f sel_$CAL.log
+  done
+fi
 $EOSIO out job.log $D/logs/${PFX}_$TAG.log
 rm -rf parts_lnl parts_time sel_front sel_full job.log
 echo "done $(date)"

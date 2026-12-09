@@ -4,6 +4,7 @@
 # cans (lnl_x17 liquid/CELL_DESIGN.md).  Four arms, all 20 SiPM bars read.  MX17_Full_Geant branch lnl_cell.
 #   geom  lab8: LAB 58 x 58 x 8 cm in cast acrylic, 4 mm window, 8 mm back, 10 mm walls, 5 ribs of 4 mm
 #         pvt8: a bare PVT plate 58 x 58 x 8 cm
+#         thin8: the LAB cell with a 2 mm window on 14 ribs of 2 mm (CELL_DESIGN section 4b)
 #         both 2.5 cm behind the SiPM container and scored in two parts (front 5 cm, rear 3 cm): one run gives 5 and 8 cm
 #   target dome300: the built Cu hemisphere (as L18, R11);  ogAl: the Al ogive + Cu liner (ogAl300cu12r8m4, as L12)
 #   sample X17_m16.8 | M1_18.15 E1_18.15 M1_15.1 E1_15.1 | gam_8Be | epc (gam_8Be, mode sel: per-job pair tables) | cosmicdisk
@@ -23,6 +24,7 @@ case $TGT in
 esac
 case $GEOM in
   lab8) DET="--no-ls --sipm-readout 20 0 --cal-cell 58 58 8 --cal-walls 4 8 10 --cal-ribs 5 4 --cal-split 5 --plastic-gap 2.5" ;;
+  thin8) DET="--no-ls --sipm-readout 20 0 --cal-cell 58 58 8 --cal-walls 2 8 10 --cal-ribs 14 2 --cal-split 5 --plastic-gap 2.5" ;;
   pvt8) DET="--no-ls --sipm-readout 20 0 --big-plastic 58 58 8 --cal-split 5 --plastic-gap 2.5" ;;
   *) echo "unknown geom $GEOM"; exit 1 ;;
 esac

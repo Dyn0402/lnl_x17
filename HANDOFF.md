@@ -1,5 +1,52 @@
 # Handoff
 
+## Liquid cell for four arms: mechanics done, Geant4 run R12 on condor — updated 2026-12-09 16:45 (dylan-MS-7C84)
+
+**Resume:** read `liquid/CELL_DESIGN.md` §0 and §4b, then check the campaign: `ssh lxplus 'condor_q dneff -nobatch | grep -c run_job_r12; condor_q dneff -hold | tail -3'`.
+
+**Goal (Dylan, 9 Dec):** follow up the options study with Geant4, for the four-detector set-up from the start; do the
+mechanical calculations of the cell; make sure the cell can be filled and the PMTs mounted without losing liquid.
+
+**Done:**
+- `liquid/CELL_DESIGN.md`: one cast-acrylic cell per arm, 58 × 58 × 5 (or 8) cm, PMTs dry on the two end walls
+  (beam direction, horizontal on all four arms). Plate calculation `liquid/mech/cell_mech.py` (validated against
+  Timoshenko): 4 mm window on 5 ribs = 1.9–2.2 MPa standing (limit 5 MPa), 0.25 mm bulge; closed cell without
+  expansion volume +5.5 kPa/K. Fill loop by gravity through a dry-break coupling, reservoir on the high port with no
+  valve, N₂ bag. §4b (`cell_mech_thin.py`): 3 mm on 8 ribs = 1.6 MPa, 2 mm on 14 ribs = 2.0 MPa.
+- MX17_Full_Geant branch `lnl_cell` (4a72e69, pushed): `--cal-cell`, `--cal-walls`, `--cal-ribs`, `--cal-split`,
+  `--plastic-gap`. lxplus clone `…/x17_lnl/MX17_Full_Geant_twoarm` is on `lnl_cell`; binary `bin/mx17_full_sim_cell_4a72e69`.
+- First Geant4 look (200 k X17 per geometry): median E_sum 8.7 MeV in the LAB cell (4 mm window, 5 ribs) against
+  11.3 MeV for a bare PVT plate. The window and ribs take ~2.7 MeV of the pair's energy. This is why `thin8` was added.
+- Run R12 submitted 9 Dec 14:55 (24 clusters 4829812–4829835, 11,910 jobs, ledger estimate 11,456 core-h, 740 cores
+  at once): geometries `lab8` (4 mm, 5 ribs), `pvt8` (bare PVT), `thin8` (2 mm, 14 ribs), all 8 cm scored as front
+  5 cm + rear 3 cm, target dome300, four arms, 20 SiPM bars. Sizing tests R12s (16 jobs, peak 2.9 GB: too close) and
+  R12s2 (17 jobs, 97 % CPU, peak 2.6 GB, verdict OK). No override used.
+
+**In progress:** R12 was starting slowly (33 running at 16:44, the n_TOF group is over its quota). Each job writes
+parts (`parts_lnl`, `parts_time`) and one pair table per depth (`sel_front`, `sel_full`) to
+`/eos/experiment/ntof/data/x17/lnl/R12/<sample>_<target>_<geom>/`.
+
+**Next steps:**
+1. When a geometry is done: `ssh lxplus 'bash /afs/cern.ch/work/d/dneff/git/x17_lnl/analysis/r12/combine_r12_all.sh lab8 dome300'`
+   (`NEPC=1050` for pvt8 and thin8). Compare `001` and `005` counts per `condor.log`; read every failure.
+2. `rsync -a lxplus:/eos/experiment/ntof/data/x17/lnl/target/sel_r12/ $WORK_DATA/x17_facility_search/sel_r12_chunks/`,
+   `python liquid/sim/combine_r12.py`, then `python liquid/sim/cell_nd.py scan …` and `reach …` (E_sum window scan
+   first; `--pairs all horiz vert`). Run the subsample test before quoting days.
+3. Fill `liquid/CELL_DESIGN.md` §11, then update `planning/plan.py` (S13, S14, hardware line `ls`), rebuild the page,
+   `x17_facility_search/trigger_scint/SCINT_OPTIONS.md` (Geant4 section), and `condor_budget size` on the full logs.
+4. Remove the worktree `~/CLionProjects/MX17_Full_Geant_lnlcell` (branch `lnl_cell` stays on origin).
+
+**Gotchas:**
+- 22 EOS uploads failed once or twice and then succeeded in test R12s (12:21–12:28, error 3010 "unauthorized identity",
+  several nodes at the same time): a short EOS episode, `eosio` retried.
+- `run_job_r12.sh` was extended at 16:43 (per-job pair tables) after 21 jobs had started; the text before the new
+  block is byte-identical, so those jobs are not affected.
+- The R12s tables in `sel_r12_test` are for plumbing tests only (E1_18.15 and M1_15.1 are missing).
+- The cosmics in `cell_nd.py` get the energy response (the as-built `two_arm_nd.py` leaves them ideal).
+
+**Key files:** `liquid/CELL_DESIGN.md`, `liquid/mech/`, `liquid/sim/cell_nd.py`, `liquid/sim/combine_r12.py`,
+`liquid/sim/lxplus/` (`submit_r12.sh`, `campaign_r12.sh`, `run_job_r12.sh`, `combine_r12_all.sh`, `combine_sel.py`).
+
 ## Sign-off for the LNL proposal; Dylan submits; the set-up it assumes — updated 2026-12-09 (dylan-MS-7C84)
 
 **Resume:** read `proposal/SETUP_ASSUMED.md` §5–6; Dylan decides the wording and submits by 10 Dec, 23:59 CET.
