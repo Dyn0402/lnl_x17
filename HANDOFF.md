@@ -1,5 +1,21 @@
 # Handoff
 
+## Liquid: options against cost, PVT walls answered — updated 2026-12-09 (dylan-MS-7C84)
+
+**Resume:** read `liquid/LIQUID_PLAN.md` §9d, then `~/PycharmProjects/x17_facility_search/trigger_scint/SCINT_OPTIONS.md` §0.
+
+**Goal:** the follow-up asked for in the entry below (PVT walls), done as part of a wider study of the scintillator
+behind the SiPM wall: options, performance and cost.
+
+**Done:** `liquid/LIQUID_PLAN.md` §9d. PVT walls can gain at most ~7 % (3 mm acrylic window against none), so the
+idea is dropped. One cell per arm instead of bars; window 3–4 mm on ribs; 5 cm of LAB is enough for the pairs and 8 cm
+buys the cosmic margin; 70 L = four cells 58 × 58 × 5 cm or two at 8 cm; one tube per end may be enough (to be tested).
+
+**Not done:** `planning/test_items.py` and `planning/reach_cost.py` still describe two bars per arm (slot 1) and three
+bars with 24 tubes (four arms). Change them only after Dylan decides.
+
+**Next steps:** the Geant4 run and the prototype cell (SCINT_OPTIONS §10); the TNE raw-plate quote.
+
 ## Liquid: front wall, the arm stack and PVT walls — updated 2026-12-09 (dylan-Yoga)
 
 **Resume:** explore PVT (plastic scintillator) container walls for the LAB bars: LIQUID_PLAN §9c, chemistry open.

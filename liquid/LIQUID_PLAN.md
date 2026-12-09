@@ -378,6 +378,30 @@ one with a polished machined edge), with an acrylic offcut and a jar of plain li
 ~40 °C; inspect at 1, 2 and 4 weeks for crazing, weight gain and the liquid's transmission at 430 nm. Repeat with
 polystyrene if it is a candidate. If PVT fails: the thin acrylic front window plus the angle correction.
 
+## 9d. Update 2026-12-09: options against cost (bars or one cell, PVT walls, number of PMTs)
+
+The full study is `x17_facility_search/trigger_scint/SCINT_OPTIONS.md` (script `scint_options.py`). It compares 14
+ways to build the layer behind the SiPM wall with one counting estimate, built on Geant4 depth profiles. It is a
+scaling estimate, like the rest of this note. The points that change this plan are the following.
+
+- **One cell per arm instead of two or three bars.** The seam of the two-bar design costs only about 1 % in beam days,
+  so the argument is cost and work: fewer walls, fewer joints, half the tubes. Seven narrow tubes per arm would cost
+  14 %.
+- **The PVT-wall idea of §9c can gain at most about 7 %.** This is the difference between a 3 mm acrylic window and no
+  window at all. With the chemistry unknown, we do not pursue it. The soak test of §9c is no longer needed for the
+  design.
+- **The window should be 3 to 4 mm.** The beam days rise by 4 % at 4 mm, 10 % at 5 mm and 40 % at 10 mm. A 3 mm
+  window needs ribs every 12 to 15 cm (rough stress estimate, to be checked by the builder).
+- **Depth: 5 cm of LAB is enough for the pairs.** The days are flat from 5 to 10 cm. The 8 cm depth buys cosmic
+  rejection without the pointing cut, which matters on vertical arms.
+- **The 70 L give four cells 58 × 58 × 5 cm (67 L) or two cells 58 × 58 × 8 cm (54 L).**
+- **In the counting estimate the light yield does not matter between 4 and 100 pe/MeV.** One tube per end would then be
+  enough, and four arms could run on the 8 borrowed tubes (about €9k to €10k instead of the +€51k of `reach_cost.py`).
+  The pair-mass toy of §4 disagrees (10 → 20 pe/MeV is worth ×0.71), so the Geant4 reach fit must decide. Slot 1 can
+  test it by recording runs with one tube per end switched off.
+- **Against 5 to 6 cm PVT plates** the liquid gives the same days within 7 % and saves €2k to €10k for two arms,
+  depending on the raw-plate price.
+
 ## 10. Limits of this study
 
 - Every number after §1 is a toy. The ray-trace has no Fresnel losses, no wavelength dependence and a simple wrap. Its
