@@ -402,6 +402,14 @@ scaling estimate, like the rest of this note. The points that change this plan a
 - **Against 5 to 6 cm PVT plates** the liquid gives the same days within 7 % and saves €2k to €10k for two arms,
   depending on the raw-plate price.
 
+## 9e. Update 2026-12-09 (evening): the cell for four arms, its mechanics and the Geant4 run
+
+`liquid/CELL_DESIGN.md` holds the follow-up Dylan asked for: one cell design for all four arms, the plate calculation
+of the window on ribs, the expansion volume, the closed filling loop with dry PMTs, and the Geant4 run R12 (still
+running on 9 Dec). The first Geant4 look contradicts one statement of §9d: the acrylic window is not a few-percent
+effect on the energy, since 4 mm of window and the ribs take about 2.7 MeV of the 11.3 MeV that a bare PVT plate
+measures. The cost in beam days is not known until the fit is done.
+
 ## 10. Limits of this study
 
 - Every number after §1 is a toy. The ray-trace has no Fresnel losses, no wavelength dependence and a simple wrap. Its

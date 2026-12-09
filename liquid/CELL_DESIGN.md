@@ -305,9 +305,33 @@ flash point (about 143 °C), but it softens some plastics and rubbers, so it mus
 
 ## 11. Geant4 check (run R12)
 
-*To be filled in when the run is merged and fitted. The run simulates the cell of Table 1 at 8 cm depth, scored in a
-front part of 5 cm and a rear part of 3 cm, so that it gives the 5 cm and the 8 cm cell at once. It uses four arms, all
-20 SiPM bars and the wall-only PAIR trigger. A bare PVT plate of the same size is the comparison.*
+**Status on 9 Dec, 22:00: the run is on condor and about a quarter done. No reach number exists yet.**
+
+The run simulates three calorimeters behind the SiPM wall, each for four arms, all 20 SiPM bars and the wall-only
+PAIR trigger, on the built Cu hemisphere target:
+
+| name | calorimeter |
+|---|---|
+| `lab8` | the cell of Table 1: LAB behind a 4 mm acrylic window, 5 ribs of 4 mm |
+| `thin8` | the same cell with a 2 mm window on 14 ribs of 2 mm (Table 3b) |
+| `pvt8` | a bare PVT plate of the same face, with no window |
+
+Each calorimeter is 8 cm deep and is scored in a front part of 5 cm and a rear part of 3 cm. One run therefore gives
+the 5 cm and the 8 cm depth. The samples are the X17, the four IPC samples, the ⁸Be γ lines (twice: a standard run with
+the singles, and a high-statistics run for the external conversions) and cosmic muons.
+
+**First look (200,000 X17 events per calorimeter, sizing test).** We call E_sum the energy of the two arms of a pair,
+summed over the SiPM wall and the calorimeter. The median E_sum of the X17 pairs is 8.7 MeV in `lab8` and 11.3 MeV in
+`pvt8`. The acrylic window and the ribs therefore take about 2.7 MeV of the pair's energy. A lepton loses about
+0.9 MeV in 4 mm of acrylic at normal incidence, and the leptons cross the window at an angle. The rear 3 cm holds only
+about 2 % of the calorimeter energy in both cases, so 5 cm of depth contains the leptons.
+
+This first look says that the window is not a small effect. It does not yet say what the window costs in beam days.
+That number needs the fit with all backgrounds, with the E_sum window re-optimised for each calorimeter
+(`liquid/sim/cell_nd.py`).
+
+*To be filled in: the reach for the three calorimeters at 5 and 8 cm, for four arms and for the horizontal and the
+vertical pair; the cosmic and γ rates; the subsample test of the MC statistics.*
 
 ## 12. Limits and open points
 

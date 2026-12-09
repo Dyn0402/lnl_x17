@@ -15,7 +15,7 @@ the rule added to the CLAUDE.md of lnl_x17, x17_facility_search and nTof_x17. No
 `GeneratePairFromParent`), branch from main, build and validate on lxplus (no Geant4 on the desktop), merge into main
 and lnl_cell. Then TAU1 (X17-only samples, test cluster first).
 
-## Liquid cell for four arms: mechanics done, Geant4 run R12 on condor — updated 2026-12-09 16:45 (dylan-MS-7C84)
+## Liquid cell for four arms: mechanics done, Geant4 run R12 on condor — updated 2026-12-09 (dylan-MS-7C84)
 
 **Resume:** read `liquid/CELL_DESIGN.md` §0 and §4b, then check the campaign: `ssh lxplus 'condor_q dneff -nobatch | grep -c run_job_r12; condor_q dneff -hold | tail -3'`.
 
@@ -37,7 +37,9 @@ mechanical calculations of the cell; make sure the cell can be filled and the PM
   5 cm + rear 3 cm, target dome300, four arms, 20 SiPM bars. Sizing tests R12s (16 jobs, peak 2.9 GB: too close) and
   R12s2 (17 jobs, 97 % CPU, peak 2.6 GB, verdict OK). No override used.
 
-**In progress:** R12 was starting slowly (33 running at 16:44, the n_TOF group is over its quota). Each job writes
+**In progress (9 Dec 22:01):** 3,046 of 11,910 R12 jobs ended, 727 running, no failure, no hold; two evictions, both
+restarted. Expected to finish in the morning of 10 Dec. Backfill cluster 4830762 (7 jobs, 2,438 tables) was running;
+its logs are in `…/condor/lnl/R12/backfill_1209_2151/logs/` (each `bf_*.out` must end with "0 failed"). Each job writes
 parts (`parts_lnl`, `parts_time`) and one pair table per depth (`sel_front`, `sel_full`) to
 `/eos/experiment/ntof/data/x17/lnl/R12/<sample>_<target>_<geom>/`.
 
@@ -50,7 +52,8 @@ parts (`parts_lnl`, `parts_time`) and one pair table per depth (`sel_front`, `se
    first; `--pairs all horiz vert`). Run the subsample test before quoting days.
 3. Fill `liquid/CELL_DESIGN.md` §11, then update `planning/plan.py` (S13, S14, hardware line `ls`), rebuild the page,
    `x17_facility_search/trigger_scint/SCINT_OPTIONS.md` (Geant4 section), and `condor_budget size` on the full logs.
-4. Remove the worktree `~/CLionProjects/MX17_Full_Geant_lnlcell` (branch `lnl_cell` stays on origin).
+4. Delete the plumbing-test data when done: `$WORK_DATA/x17_facility_search/sel_r12_test*` and EOS
+   `…/lnl/target/sel_r12_test`, `…/lnl/R12t`, `…/lnl/R12s`, `…/lnl/R12s2`.
 
 **Gotchas:**
 - 22 EOS uploads failed once or twice and then succeeded in test R12s (12:21–12:28, error 3010 "unauthorized identity",
