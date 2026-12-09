@@ -1,5 +1,16 @@
 # Proposed text changes for the LNL proposal, 9 Dec 2026 (for Dylan to decide)
 
+**Decided and applied (Dylan, 9 Dec):** A, A′ (the Acceptance variant), B, D and G (long version). **Not used:** C, E, F
+(Gustavino's points stay out). Three consistency edits were made with them:
+1. B's second sentence became "The rates below assume the plastic scintillators followed by a liquid calorimeter at its
+   design response." The Geant4 rates use the n_TOF plastics with the liquid behind them, and A′ says that the energy sum
+   needs a plastic on each leg.
+2. §III: "a trigger rate of 218 Hz per arm" became "a single-arm trigger rate", and the cosmic 1.9 Hz became "single-arm
+   triggers in both arms at once". These are wall AND plastic rates, so they are not the new wall-only pair trigger.
+3. Fig. 4 caption: "liquid cells at their design response" became "liquid calorimeter at its design response" (one name).
+With `\draftfalse` the abstract is 1 page and the body 5, with the figures on the same pages as before. The draft
+markers stay on until the four affiliations are confirmed.
+
 Each change shows the paragraph as it is now. ~~Struck text~~ is removed and **bold text** is added. Nothing in this
 file has been applied to the proposal. Only the author list (§0) is already in `latex/abstract_content.tex`.
 

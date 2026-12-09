@@ -113,7 +113,7 @@ TASKS = [
     dict(id="P7", ws="prop", due="2026-12-03", who="Dylan", status="done", dep=["P6"],
          t="Circulate to co-proponents; comments by 7 Dec. Pierfrancesco sent it on 3 Dec. Massimi and Gervino approve as is (6 Dec), Gustavino asks two emphases (7 Dec, on hold). 9 Dec: Gigi Cosentino says the INFN side has decided to submit (correspondence/2026-12-09_cosentino_go_ahead.md)"),
     dict(id="P8", ws="prop", due="2026-12-10", who="Dylan", status="active", dep=["P7"],
-         t="Freeze text (authors and affiliations, \\draftfalse, the wording choices A–G of proposal/TEXT_CHANGES_2026-12-09.md); spokesperson and GLIMOS stay P. Mastinu (Dylan, 9 Dec); fill the online Beam Time Request and Targets Request Form (keep the confirmation password)"),
+         t="Freeze text (authors and affiliations, \\draftfalse, the wording choices A–G of proposal/TEXT_CHANGES_2026-12-09.md: A, A′, B, D, G applied 9 Dec, C, E, F not used); spokesperson and GLIMOS stay P. Mastinu (Dylan, 9 Dec); fill the online Beam Time Request and Targets Request Form (keep the confirmation password)"),
     dict(id="P9", ws="prop", due="2026-12-10", who="Dylan", status="active", dep=["P8"],
          t="Submit on Indico (event 50487). Deadline is 10 Dec 23:59 CET. 9 Dec: Pierfrancesco is ill, so Gigi Cosentino asked Dylan to submit"),
     dict(id="P10", ws="prop", due="2026-12-04", who="Dylan", status="todo",
