@@ -67,6 +67,11 @@ parts (`parts_lnl`, `parts_time`) and one pair table per depth (`sel_front`, `se
   the 13–19 MeV E_sum window and the energy-scale sentence need a calorimeter. Proposed wording (a) trigger and (b)
   energy detector, not applied.
 
+**Later on 9 Dec:** A, A′, B, D, G applied (not C, E, F), plus three consistency edits (TEXT_CHANGES top); Dylan's
+affiliation INFN LNL; the proposal sent to all co-proponents for a last look and the affiliations (Manna, Mengoni,
+Mucciola are guesses). Repo, Overleaf and the site PDF agree. `\drafttrue` is still on: hide the markers once the
+affiliations are confirmed, then `make`.
+
 **Next steps (all 10 Dec):**
 1. Dylan: INFN-AAI login for the Indico submission (if none, ask Gigi now).
 2. Get the missing affiliations (Mengoni, Gustavino, Cosentino, Manna, Milazzo, Mucciola, Dylan's own).

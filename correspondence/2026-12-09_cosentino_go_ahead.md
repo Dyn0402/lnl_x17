@@ -39,3 +39,10 @@ Recorded 2026-12-09 from Dylan's CERN mailbox, thread "Draft proposal" (continue
 - Gigi gave no comment on the text of the proposal and no answer on the author list. The affiliations of Mengoni,
   Gustavino, Cosentino, Manna, Milazzo and Mucciola are still missing (only Massimi's and Gervino's are known, 6 Dec).
 - No meeting took place on 9 Dec, as far as the mailbox shows.
+
+## 3. Dylan's reply to all, 9 Dec (evening)
+
+Dylan sent the updated proposal to all the co-proponents, as a reply in the same thread. Since 3 Dec the proposal has the
+author list, the wall-only pair trigger, the energy-detector sentence, the cosmic rejection in the abstract and the loans
+(`proposal/TEXT_CHANGES_2026-12-09.md`). He asked everyone to take a last look and to check their affiliations, and said he
+would submit that night. The guesses to confirm are Manna, Mengoni and Mucciola.
