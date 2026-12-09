@@ -1,6 +1,6 @@
 # The X17 lifetime in our simulations and estimates: plan
 
-Dylan Neff, 9 December 2026. Status: plan, nothing simulated yet.
+Dylan Neff, 9 December 2026. Status: generator done and validated (§5), runs TAU1/TAU2 being submitted (§6).
 
 ## 1. Why this plan
 
@@ -59,11 +59,24 @@ mass than in ⁴He.
 
 What this means for each set-up:
 
-- **LNL (Li film on the 300 µm Cu hemisphere).** The decay length is twice the Cu thickness. For a pair leaving the
-  Cu at normal incidence, about 60 % of the X17 cross the Cu before they decay. These pairs do not scatter in the Cu
-  and do not lose energy in it. The X17 peak in θ and in E_sum should therefore be sharper than in our prompt
+- **LNL (Li film on the 300 µm Cu hemisphere).** The decay length is twice the Cu thickness. However, the Li film
+  lines the inside of the hemisphere, so an X17 that flies outward crosses the curved Cu wall at an angle, and an X17
+  that flies inward decays in the vacuum inside the hemisphere. Table 2 gives where the X17 decay in the Geant4
+  geometry (3,000 events per lifetime, 9 Dec). At 4.9 ps only 18 % of the X17 decay beyond the Cu, and a third of the
+  X17 that fly outward. At 26 ps the fraction beyond the Cu is 44 %. The pairs from these decays do not scatter in
+  the Cu and do not lose energy in it, so the X17 peak in θ and in E_sum should be somewhat sharper than in our prompt
   simulations. The external conversions and the IPC pairs do not get this benefit, because they start in the Cu or in
   the Li film. This is the set-up where the lifetime matters most.
+
+  Table 2. Where the X17 decays in the built Cu hemisphere (dome300), X17 at 18.15 MeV, m = 16.8 MeV.
+
+  | τ | inside the hemisphere (vacuum) | in the Li film | in the Cu | beyond the Cu |
+  |---|---|---|---|---|
+  | 4.9 ps | 43.5 % | 6.9 % | 31.9 % | 17.7 % |
+  | 26 ps | 40.9 % | 1.8 % | 13.4 % | 43.9 % |
+
+  An earlier estimate in this plan (about 60 % beyond the Cu at normal incidence) ignored the curved wall and the X17
+  that fly inward. It was too optimistic.
 - **n_TOF and the ILL (³He gas in a capsule of radius 10 mm).** The decay length (1.0 mm) is short compared with the
   gas volume. A quick toy (vertices uniform in the capsule, isotropic X17) gives 5.6 % of the X17 decaying outside the
   gas at 4.9 ps, and 26 % at 26 ps. The effect on the acceptance is small, but it should be checked once.
@@ -85,6 +98,22 @@ What this means for each set-up:
 6. Every result that depends on the lifetime says which τ it used.
 
 ## 5. The generator: `--x17-tau` in MX17_Full_Geant
+
+**Done 9 Dec.** MX17_Full_Geant branch `x17_tau` (commit bcce414, from `lnl_cell`), binary
+`MX17_Full_Geant/bin/mx17_full_sim_tau_bcce414` on lxplus. The EventTree gains `prod_x/y/z` (production vertex) and
+`x17_ell_mm`; `vtx_x/y/z` is now the decay vertex. Validation (3,000 X17 in dome300, same seed):
+
+1. Without the option, the new binary gives the same events as the old one (`cell_4a72e69`): identical kinematics
+   and the same 698,581 hits.
+2. For the same seed, the X17 kinematics are identical at every τ. Only the decay vertex moves.
+3. The mean decay length is 0.591 ± 0.011 mm at 4.9 ps (expected 0.601 mm) and 3.14 ± 0.06 mm at 26 ps (expected
+   3.19 mm). The vertex moves exactly along the X17 direction.
+
+We did not build the mixture option (step 4 below). Since the X17 samples are cheap, a separate sample per τ is
+simpler, and it needs no change in the reduction. Because every τ uses the same seeds, the comparison between two
+lifetimes is made on the same X17 kinematics, which removes most of the statistical noise.
+
+The original design:
 
 All our Geant4 signal samples come from `X17PrimaryGenerator::GeneratePair` in MX17_Full_Geant
 (`src/X17PrimaryGenerator.cc:265`). It samples a vertex and calls `GeneratePairFromParent`, which emits the X17
@@ -114,9 +143,11 @@ The X17 samples are a small part of a campaign. In R12 they were 20 jobs per geo
 2 % of the cores. A lifetime run is therefore cheap, but it still goes through `condor_budget size` with a test cluster
 first.
 
-**Run TAU1: the proposal target.** Geometry as in the proposal (the 300 µm Cu hemisphere, two arms and the
-four-arm variant), X17 at 18.15 MeV and at 17.64 MeV, m = 16.8 MeV, with the τ mixture. Outputs, all as a function of
-τ:
+**Run TAU1: the proposal target and the Al holder.** The as-built four arms (as L18) with the built Cu hemisphere
+(dome300) and with the Al ogive + Cu liner (ogAl300cu12r8m4, as L13/R10). X17 at 18.15 MeV, m = 16.8 MeV, τ = 0, 2,
+4.9, 10 and 26 ps, 3 million X17 per sample (as L18). The τ = 0 sample is new too: it uses the same seeds as the other
+lifetimes, and for ogAl no X17 sample existed. Scripts: `lifetime/lxplus/submit_tau.sh` and `run_job_tau.sh` (L18's
+reducers, sub-runs of 25,000 events so that a job stays under 3 GB). Outputs, all as a function of τ:
 
 1. the fraction of X17 decaying in the Li, in the Cu and behind the Cu;
 2. the pair acceptance;
@@ -126,7 +157,11 @@ four-arm variant), X17 at 18.15 MeV and at 17.64 MeV, m = 16.8 MeV, with the τ 
 We expect a sharper peak and a better reach at 4.9 ps than for a prompt decay. If this is confirmed, the proposal
 numbers (prompt) are conservative. The PAC talk in January could then say so.
 
-**Run TAU2: the R12 geometries.** The same X17 sample for `lab8`, `pvt8` and `thin8`, once R12 is combined. The cell
+**Run TAU2: the R12 geometries.** The same X17 samples for `lab8`, `pvt8` and `thin8` with dome300, as R12's X17
+sample (20 jobs × 13 sub-runs × 15,000 events), through R12's job script. They run in the same campaign as TAU1.
+
+The X17 at 17.64 MeV (the 441 keV resonance) is not in this campaign. No prompt X17 sample at 17.64 MeV exists yet,
+so it would be a new sample for every lifetime. The cell
 comparison of `liquid/CELL_DESIGN.md` §11 is then quoted at 4.9 ps and at τ = 0.
 
 ## 7. Can LNL measure the lifetime?
@@ -138,7 +173,8 @@ therefore test the ATOMKI lifetime with the same set-up. There are four ways to 
    for a prompt decay. The run TAU1 gives the templates. The question is how many signal events are needed to tell
    4.9 ps from 0 and from 26 ps.
 2. **Two backings.** Take data with the 300 µm Cu hemisphere and with a thicker one (for example 1 mm). For a prompt
-   decay both peaks are blurred. For τ = 4.9 ps about 60 % of the X17 cross 300 µm, but only about 20 % cross 1 mm.
+   decay both peaks are blurred. For τ = 4.9 ps, 18 % of the X17 decay beyond 300 µm of Cu (Table 2), and fewer
+   beyond 1 mm.
    The ratio of the two peak yields measures the decay length, and most systematics cancel in the ratio. The cost is
    beam time split between two targets.
 3. **ATOMKI's method.** Thin scintillators right behind the backing tag the pairs that cross them. This needs new
