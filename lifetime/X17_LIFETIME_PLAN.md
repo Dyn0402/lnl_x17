@@ -1,0 +1,178 @@
+# The X17 lifetime in our simulations and estimates: plan
+
+Dylan Neff, 9 December 2026. Status: plan, nothing simulated yet.
+
+## 1. Why this plan
+
+On 7 December 2026 the ATOMKI group posted a measurement of the X17 lifetime, τ = 4.9 ± 1.2 ps
+(Krasznahorkay et al., arXiv:2612.11335). Until now every one of our simulations and estimates has assumed that the
+X17 decays at the point where it is produced. Since the decay length is comparable to our target backings, this
+assumption is no longer safe. From now on, every new X17 signal simulation and every new estimate includes the decay
+length. This plan says how we do that and which simulations we run first.
+
+## 2. What the paper measures
+
+The reaction is ³H(p,e⁺e⁻)⁴He at E_p = 900 keV, so the transition energy is about 20.5 MeV. The tritium target sits on
+a 0.4 mm thick Mo disk, and the pairs must cross this backing to reach the COPE spectrometer.
+
+The argument has two steps. First, an X17 that decays inside the Mo gives a pair that scatters in the Mo. In the ATOMKI
+simulation this scattering removes the 110° peak completely for a prompt decay. The peak is seen with the same width
+as in their thin-target data of 2021, so most X17 must decay behind the backing. This gives τ > 2 ps. Second, two
+1 mm thick plastic scintillators behind the backing tag the pairs that cross them. The fraction of the anomaly in
+coincidence with each scintillator is compared with simulations at several lifetimes. The two scintillators give
+4.9(13) ps and 5.0(26) ps, and the average is τ = 4.9 ± 1.2 ps. The paper converts this to ε_e = 5.7×10⁻⁵ for a
+protophobic vector, just below the FASER exclusion (6×10⁻⁵ < ε_e < 1.2×10⁻⁴).
+
+We should treat the number with care, for three reasons:
+
+1. It is one preprint from the group that claims the anomaly. It has not been reproduced.
+2. The energy-sum resolution is poor because of the thick backing, so the X17 pairs are not separated from the
+   external pairs by energy. The result rests on the 100°–125° excess, the cosmic subtraction and the simulation of
+   the scintillator efficiencies.
+3. ATOMKI's own preliminary 8Be number from the COPE slides is a decay length of 2.9 ± 1.0 mm, or τ = 26 ± 9 ps
+   (`fresh_look/research/01_x17_experiments.md` §COPE). The new value is about 2σ shorter. The paper does not
+   mention the slide value.
+
+For these reasons we do not replace the prompt decay by τ = 4.9 ps. We add the lifetime as a parameter, with 4.9 ps as
+the baseline, and we always keep the prompt case next to it.
+
+## 3. What the lifetime changes, and what it does not
+
+The lifetime does not change how many X17 are produced. The ratio R = Γ_X/Γ_γ, the X17/IPC normalisation and the
+branching ratio to e⁺e⁻ stay as they are. The lifetime only moves the point where the X17 decays.
+
+The mean decay length in the laboratory is L = βγ·cτ, with βγ = p/m. For τ = 4.9 ps, cτ = 1.47 mm. The X17 takes
+almost the whole transition energy. Since its mass is fixed near 17 MeV, a lower transition energy leaves it slower,
+and it decays sooner. The recoil of the compound nucleus changes these numbers by about 1 %.
+
+Table 1. Mean decay length for τ = 4.9 ps, and for τ from 3.7 to 6.1 ps (the ±1σ range).
+
+| Transition | E (MeV) | βγ (m = 16.7–16.94 MeV) | L at 4.9 ps | L for 3.7–6.1 ps |
+|---|---|---|---|---|
+| ⁴He, ATOMKI (E_p = 0.90 MeV) | 20.49 | 0.68–0.71 | 1.0 mm | 0.75–1.3 mm |
+| ⁸Be 18.15 (E_p = 1.03–1.10 MeV) | 18.15–18.22 | 0.39–0.44 | 0.6 mm | 0.43–0.80 mm |
+| ⁸Be, E_p = 1.225 MeV | 18.33 | 0.41–0.45 | 0.63 mm | 0.46–0.83 mm |
+| ⁸Be 17.64 | 17.64 | 0.29–0.34 | 0.46 mm | 0.32–0.62 mm |
+
+In ⁸Be the X17 is produced close to threshold. For this reason the decay length in ⁸Be depends more on the assumed
+mass than in ⁴He.
+
+What this means for each set-up:
+
+- **LNL (Li film on the 300 µm Cu hemisphere).** The decay length is twice the Cu thickness. For a pair leaving the
+  Cu at normal incidence, about 60 % of the X17 cross the Cu before they decay. These pairs do not scatter in the Cu
+  and do not lose energy in it. The X17 peak in θ and in E_sum should therefore be sharper than in our prompt
+  simulations. The external conversions and the IPC pairs do not get this benefit, because they start in the Cu or in
+  the Li film. This is the set-up where the lifetime matters most.
+- **n_TOF and the ILL (³He gas in a capsule of radius 10 mm).** The decay length (1.0 mm) is short compared with the
+  gas volume. A quick toy (vertices uniform in the capsule, isotropic X17) gives 5.6 % of the X17 decaying outside the
+  gas at 4.9 ps, and 26 % at 26 ps. The effect on the acceptance is small, but it should be checked once.
+- **The other facility estimates (`x17_facility_search`).** A solid target with a backing behaves like LNL. A gas
+  cell behaves like n_TOF.
+- **High-energy set-ups (the collider and beam-dump toys in `x17_facility_search/colliders/`).** There the boost is
+  large and the decay length decides whether the X17 decays inside the detector at all. In these set-ups the lifetime
+  is the main question, not a correction.
+
+## 4. The rule for every new simulation and estimate
+
+1. The X17 lifetime is a parameter of every new X17 signal sample and every new estimate.
+2. The baseline is τ = 4.9 ps (arXiv:2612.11335). The prompt decay (τ = 0) is always shown next to it.
+3. A lifetime scan uses τ = 0, 2, 4.9, 10 and 26 ps. Here 2 ps is ATOMKI's lower limit and 26 ps is their preliminary
+   ⁸Be value.
+4. The decay length is computed from the transition energy and the mass of the run, never taken from ⁴He.
+5. The backgrounds (IPC, external conversions, cosmics, neutrons) are prompt. Their samples do not change, so we only
+   re-run the X17 signal samples.
+6. Every result that depends on the lifetime says which τ it used.
+
+## 5. The generator: `--x17-tau` in MX17_Full_Geant
+
+All our Geant4 signal samples come from `X17PrimaryGenerator::GeneratePair` in MX17_Full_Geant
+(`src/X17PrimaryGenerator.cc:265`). It samples a vertex and calls `GeneratePairFromParent`, which emits the X17
+isotropically, boosts it with `--cm-beta`, and fires the e⁻ and e⁺ from that same vertex. The change is small:
+
+1. New options. `--x17-tau <ps>` (default 0, which is the present behaviour) and `--x17-tau-mix <ps,ps,...>` (see
+   step 4).
+2. In `GeneratePairFromParent`, for the X17 only (not for the IPC call), draw the decay distance
+   ℓ = −βγ·cτ·ln(u) in the laboratory. Use the X17 momentum after the `--cm-beta` boost. Move the e⁺e⁻ vertex by ℓ
+   along the X17 direction. The X17 itself is not tracked, since it does not interact with matter.
+3. Write the truth to the output: the production vertex, the decay vertex and ℓ. The reduction scripts then have what
+   they need to reweight and to study where the X17 decays.
+4. Reweighting, so that one sample serves every τ. Draw ℓ from a mixture of exponentials with lifetimes
+   τ_k = 0.5, 1.5, 5, 15 and 40 ps. Each event then gets the weight w(τ) = f_τ(ℓ) / g(ℓ), where f_τ is the exponential
+   for the τ we want and g is the mixture. The weights stay moderate for any τ from about 1 ps to 30 ps. The prompt case
+   comes from the samples we already have (R12 and the L runs), which are all prompt.
+5. Validation. With `--x17-tau 0` the output must be identical to the present binary for the same seed. With
+   `--x17-tau 4.9` the ℓ distribution must be an exponential with the mean of Table 1. The reweighted mixture must
+   reproduce a dedicated sample at 4.9 ps within statistics.
+
+The change goes on a branch from `main`, is merged into `main`, and then into `lnl_cell` so that the R12 geometries
+can use it. Geant4 is not installed on the desktop, so the build and the tests run on lxplus.
+
+## 6. The first Geant4 runs (LNL)
+
+The X17 samples are a small part of a campaign. In R12 they were 20 jobs per geometry (3.9 million X17 events), about
+2 % of the cores. A lifetime run is therefore cheap, but it still goes through `condor_budget size` with a test cluster
+first.
+
+**Run TAU1: the proposal target.** Geometry as in the proposal (the 300 µm Cu hemisphere, two arms and the
+four-arm variant), X17 at 18.15 MeV and at 17.64 MeV, m = 16.8 MeV, with the τ mixture. Outputs, all as a function of
+τ:
+
+1. the fraction of X17 decaying in the Li, in the Cu and behind the Cu;
+2. the pair acceptance;
+3. the width of the θ peak and the E_sum distribution of the selected pairs;
+4. the reach (days to 3σ and the limit in units of R(ATOMKI)), using the existing prompt background samples.
+
+We expect a sharper peak and a better reach at 4.9 ps than for a prompt decay. If this is confirmed, the proposal
+numbers (prompt) are conservative. The PAC talk in January could then say so.
+
+**Run TAU2: the R12 geometries.** The same X17 sample for `lab8`, `pvt8` and `thin8`, once R12 is combined. The cell
+comparison of `liquid/CELL_DESIGN.md` §11 is then quoted at 4.9 ps and at τ = 0.
+
+## 7. Can LNL measure the lifetime?
+
+This is the exciting part. If the X17 exists in ⁸Be, the lifetime changes how its peak looks in our data. We can
+therefore test the ATOMKI lifetime with the same set-up. There are four ways to do it, from cheapest to most work:
+
+1. **The shape of the peak.** At 4.9 ps the θ peak is narrower and E_sum is closer to the full transition energy than
+   for a prompt decay. The run TAU1 gives the templates. The question is how many signal events are needed to tell
+   4.9 ps from 0 and from 26 ps.
+2. **Two backings.** Take data with the 300 µm Cu hemisphere and with a thicker one (for example 1 mm). For a prompt
+   decay both peaks are blurred. For τ = 4.9 ps about 60 % of the X17 cross 300 µm, but only about 20 % cross 1 mm.
+   The ratio of the two peak yields measures the decay length, and most systematics cancel in the ratio. The cost is
+   beam time split between two targets.
+3. **ATOMKI's method.** Thin scintillators right behind the backing tag the pairs that cross them. This needs new
+   hardware near the target.
+4. **The vertex from the Micromegas.** A test of a 0.6 mm decay length needs a vertex resolution well below 1 mm.
+   After the scattering in the Cu, this is probably out of reach for our chambers. TAU1 will give the distance of
+   closest approach to check it.
+
+None of this is needed before the X17 is seen. However, the target holder for the beam run is being designed now
+(Pierfrancesco), and a second backing thickness costs little if it is planned early. The decision belongs to slot 1;
+the measurement itself is more likely a slot-2 goal.
+
+## 8. Outside LNL
+
+1. **n_TOF (`nTof_x17`).** One check: an X17 sample at 4.9 ps and at τ = 0 in the n_TOF geometry, and the change in
+   the acceptance of the paper's selection. If the change is a few percent, we quote it as a systematic in the paper.
+2. **The facility estimates (`x17_facility_search`).** The analytic estimates get a factor for the fraction of X17 that
+   decay behind the backing, where a backing exists. The physics constants list in that repo's `CLAUDE.md` gets the
+   lifetime and the decay lengths of Table 1.
+3. **The collider and beam-dump toys.** The decay length is the main parameter there. Before quoting any number, these
+   toys must use βγ·cτ with the real boost.
+
+## 9. Order of work
+
+| Step | What | Where | Depends on |
+|---|---|---|---|
+| 1 | `--x17-tau` and `--x17-tau-mix`, truth output, validation | MX17_Full_Geant, lxplus | |
+| 2 | TAU1 on the proposal target: decay fractions, acceptance, peak shape, reach vs τ | lnl_x17 `lifetime/` | 1 |
+| 3 | Measuring the lifetime at LNL: templates, statistics needed, the two-backing option | lnl_x17 `lifetime/` | 2 |
+| 4 | TAU2 on the R12 geometries | lnl_x17 `liquid/` | 1, R12 combined |
+| 5 | n_TOF check, facility estimates, collider toys | nTof_x17, x17_facility_search | 1 |
+
+## References
+
+- A.J. Krasznahorkay et al., "Measuring the lifetime of the X17 particle", arXiv:2612.11335 (7 Dec 2026).
+- FASER Collaboration, "Constraints on a Long-Lived X17 Vector Boson with FASER", arXiv:2611.03904 (2026).
+- ATOMKI COPE slides with the preliminary ⁸Be decay length: see `fresh_look/research/01_x17_experiments.md`.

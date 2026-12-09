@@ -6,6 +6,9 @@ Read `README.md` and the newest `HANDOFF.md` entry first.
 - **Numbers come from elsewhere.** Physics, Geant4 reach, targets, budget, DAQ: `~/PycharmProjects/x17_facility_search`
   (`lnl/FEASIBILITY_SIM.md`, `lnl/target/`, `budget/items.py`, `daq_trigger/PLAN.md`, `slow_control/`). Detector geometry:
   MX17_Full_Geant `include/SimConfig.hh`, MX17_Geant `shared/MX17ModuleGeometry.hh`. Cite the section; never re-derive silently.
+- **X17 lifetime (since 9 Dec 2026):** every new X17 signal sample and estimate includes it: τ = 4.9 ps baseline
+  (arXiv:2612.11335), prompt next to it, scans at 0/2/4.9/10/26 ps; only the signal samples are re-run, the backgrounds
+  are prompt. Plan, decay lengths and runs TAU1/TAU2: `lifetime/X17_LIFETIME_PLAN.md`; tasks R16–R19.
 - **Hardware facts** (owner, location, condition) live in the central inventory `x17_facility_search/inventory/inventory.py`;
   `plan.py` HARDWARE refers to it with `inv=[ids]` and keeps only what this run needs (lender to ask, date, budget line).
 - **Scaling estimates are marked as such** until a simulation replaces them (`two_arm_estimates.py` is one).

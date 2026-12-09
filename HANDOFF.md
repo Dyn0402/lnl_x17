@@ -1,5 +1,20 @@
 # Handoff
 
+## X17 lifetime: plan for the simulations — updated 2026-12-09 (dylan-MS-7C84)
+
+**Resume:** read `lifetime/X17_LIFETIME_PLAN.md`, then start task R16 (the generator change).
+
+**Goal (Dylan, 9 Dec):** include the X17 lifetime of arXiv:2612.11335 (τ = 4.9 ± 1.2 ps, ATOMKI ⁴He) in all future
+simulations and estimates, and run new Geant4 for it.
+
+**Done:** the plan (`lifetime/X17_LIFETIME_PLAN.md`: decay lengths, the rule, the generator design with a τ mixture for
+reweighting, runs TAU1/TAU2, how LNL could measure the lifetime); tasks R16–R19 in `planning/plan.py`, page redeployed;
+the rule added to the CLAUDE.md of lnl_x17, x17_facility_search and nTof_x17. Nothing simulated yet.
+
+**Next steps:** R16: `--x17-tau` / `--x17-tau-mix` in MX17_Full_Geant `src/X17PrimaryGenerator.cc` (`GeneratePair`,
+`GeneratePairFromParent`), branch from main, build and validate on lxplus (no Geant4 on the desktop), merge into main
+and lnl_cell. Then TAU1 (X17-only samples, test cluster first).
+
 ## Liquid cell for four arms: mechanics done, Geant4 run R12 on condor — updated 2026-12-09 16:45 (dylan-MS-7C84)
 
 **Resume:** read `liquid/CELL_DESIGN.md` §0 and §4b, then check the campaign: `ssh lxplus 'condor_q dneff -nobatch | grep -c run_job_r12; condor_q dneff -hold | tail -3'`.
