@@ -17,13 +17,13 @@ opens. Nothing was typed, uploaded or submitted. The Submit button stays disable
 | Field | Required | Proposed value | Status |
 |---|---|---|---|
 | Title | yes | "Test and calibration of the MX17 spectrometer on 7Li(p,e+e-)8Be, in preparation for an X17 search at LNL (MX17)" | acronym to confirm |
-| Authors | yes | the submitter (spokesperson) plus co-proponents (Add myself / search / manual) | **(ask)** who submits |
+| Authors | yes | Add myself (D. Neff, submitter), then Mastinu and the co-proponents of the abstract page | Dylan submits (9 Dec) |
 | Comments | no | – | |
-| Attachments | (yes) | abstract.pdf (1 p), body.pdf (≤ 5 p) | local PDFs are from 3 Dec, abstract still has \todo authors: build final from Overleaf |
+| Attachments | (yes) | `out/submit/MX17_LNL_Abstract.pdf` (1 p), `out/submit/MX17_LNL_Proposal.pdf` (5 p) | built 9 Dec |
 | GLIMOS | yes | "Spokeperson is also GLIMOS" (only option) | |
 | Experiment category | yes | "nuclear physics" (or "test of detectors") | choose |
 | Accelerator | yes | CN | |
-| Self service operations | yes | one of: group ready / needs training / no self service | **(ask)** PF |
+| Self service operations | yes | I understand and the group is ready | Dylan, 9 Dec |
 | Single or multiple beams | yes | "different beam during data taking period" (p, then H2+) | |
 | Ion Beam | yes | p | |
 | Ion beam (bis) | no | H2+ | |
@@ -34,10 +34,27 @@ opens. Nothing was typed, uploaded or submitted. The Submit button stays disable
 | Beam type | yes | continuous | |
 | Change of beam energy | yes | yes | |
 | Targets to be used | yes | metallic Li (natural, 92.4 % 7Li), 10–12 µm (0.6 mg/cm²), on a 300 µm Cu backing | |
-| Targets from LNL Target Service? | yes | yes / no | **(ask)** PF: who makes the Li targets (CN glovebox?) |
-| Other LNL services | no | none / Mechanical workshop / … | **(ask)** |
-| Days for preparation | yes | ? (the cosmic-ray week uses no beam) | **(ask)** |
+| Targets from LNL Target Service? | yes | yes | Dylan, 9 Dec |
+| Other LNL services | no | none | Dylan, 9 Dec |
+| Days for preparation | yes | 0 | Dylan, 9 Dec |
 | Beam-time days | yes | 9 | |
 | Privacy information | yes | yes (read agenda.infn.it/event/50487/privacy) | |
 | Check pdf attached files | yes | "I'm ready to submit the proposal" | |
-| Additional notes | no | e.g. June or July 2027; H2+ day falls back to 1.10 MeV if the beam test fails | |
+| Additional notes | no | the note of §3 | |
+
+## 3. Who submits, and the note (Dylan, 9 Dec)
+
+The page asks that the submitter be the spokesperson and the GLIMOS. Pierfrancesco Mastinu, the spokesperson and GLIMOS
+on the abstract page, is ill and cannot submit. Dylan submits instead, and the form gets this note (Comments or
+Additional notes):
+
+> This proposal is submitted by D. Neff on behalf of the spokesperson and GLIMOS, P. Mastinu (INFN LNL), who is ill and
+> cannot submit it himself. P. Mastinu remains the spokesperson and the GLIMOS of the experiment, as stated on the
+> abstract page.
+
+## 4. The two PDFs
+
+Built 9 Dec from the Overleaf project (same text as `latex/`, Overleaf b723456 = repo 54f3f24), with `\draftfalse` so the red
+markers are hidden. Overleaf keeps the single combined `main.tex` and `\drafttrue`. To rebuild: copy `latex/`, set
+`\draftfalse` in `macros.tex`, run `pdflatex` twice on `abstract.tex` and on `body.tex`.
+Two markers were still open in the abstract's author list: A. Manna [?] and A. Mengoni [?].
