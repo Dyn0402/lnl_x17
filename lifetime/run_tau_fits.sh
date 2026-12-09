@@ -15,7 +15,14 @@ PY=${PY:-$HOME/PycharmProjects/nTof_x17/.venv/bin/python}
 export WORK_DATA=${WORK_DATA:-/media/ucla/work} OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1
 T=$WORK_DATA/x17_facility_search/sel_tau
 mkdir -p $T
-rsync -a lxplus:/eos/experiment/ntof/data/x17/lnl/target/sel_tau/ $T/
+# fetch with xrootd (the FUSE view of a freshly xrdcp'd file can be stale on the lxplus node: rsync saw it "vanish")
+X=root://eosexperiment.cern.ch; R=/eos/experiment/ntof/data/x17/lnl/target/sel_tau
+for d in $(ssh lxplus "xrdfs $X ls $R"); do
+  for f in $(ssh lxplus "xrdfs $X ls $d" | grep "/TAU1_.*_sel.npz$"); do
+    l=$T/${f#$R/}; [ -s $l ] && continue
+    mkdir -p $(dirname $l); ssh lxplus "xrdcp -s $X/$f -" > $l.part && mv $l.part $l && echo "fetched ${f#$R/}"
+  done
+done
 TAUS="0 2 4.9 10 26"
 for tau in $TAUS; do
   f=$T/asb_dome300/TAU1_X17_tau${tau}_dome300_sel.npz
@@ -42,4 +49,4 @@ if ls $WORK_DATA/x17_facility_search/sel_r12/lab8/R12_M1_18.15_dome300_bigP_sel.
 else
   echo "cells: R12's own tables are not in sel_r12 yet (combine_r12.py, CELL_DESIGN section 11)"
 fi
-python3 lifetime/tau_summary.py
+$PY lifetime/tau_summary.py

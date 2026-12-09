@@ -1,0 +1,5 @@
+setup,pair,resp,level,mc,ecut,tau_ps,days_floor1,days_raw,S_win,n_sig,days_floor1_rel,days_raw_rel,S_win_rel,n_sig_rel
+asb_dome300,horiz,LNL calibrated,MM 15° + TOF,direct,13-19,0.0,267.20486731957504,232.19919663172132,1.8038331143052289,21302,1.0,1.0,1.0,1.0
+asb_dome300,horiz,LNL calibrated,MM 15° + TOF,transplant,13-19,0.0,146.39722150907107,51.29857249285032,1.5304338354799405,8030,1.0,1.0,1.0,1.0
+asb_dome300,horiz,"LNL calibrated, LS off",MM 15° + TOF,direct,13-20,0.0,645.0600556198596,107.78124916207148,0.4413705792555875,14625,1.0,1.0,1.0,1.0
+asb_dome300,horiz,"LNL calibrated, LS off",MM 15° + TOF,transplant,13-20,0.0,483.8828911642349,16.990681117469503,0.5386969537130922,5776,1.0,1.0,1.0,1.0
