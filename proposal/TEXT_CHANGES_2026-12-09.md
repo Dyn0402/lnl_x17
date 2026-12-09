@@ -70,8 +70,7 @@ trigger. With A, it is conservative (the wall-only trigger keeps ×5–7 more X1
 those two sentences can become: "**The energy sum** also needs each lepton to cross a plastic scintillator, and the small
 plastics cover only part of the TPCs. In the Geant4 simulation 0.8 % of the X17 pairs have **an energy on both legs**
 and a track in both arms." The 0.8 % then stays correct, since under the wall-only trigger a pair has an energy sum only
-if both legs cross a plastic (plan.py S10, PLASTICS_COUNT.md §1). This variant was not compiled, and it is about the same
-length.
+if both legs cross a plastic (plan.py S10, PLASTICS_COUNT.md §1). Compiled 9 Dec: with all the changes (short F and G) the body stays at 5 pages.
 
 ## B. Energy detector (§II, same paragraph, right after A)
 
