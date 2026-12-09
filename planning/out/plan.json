@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-08",
+ "updated": "2026-12-09",
  "deadline": "2026-12-10T23:59:00+01:00",
  "pac": [
   "2027-01-25",
@@ -303,8 +303,8 @@
    "ws": "prop",
    "due": "2026-11-23",
    "who": "Dylan",
-   "status": "todo",
-   "t": "Get the INFN-AAI account + 'Risorse IT' (needed to submit on Indico)"
+   "status": "active",
+   "t": "Get the INFN-AAI account + 'Risorse IT' (needed to submit on Indico). Urgent since 9 Dec: Dylan submits, and LNL says the IT request can take days"
   },
   {
    "id": "P3b",
@@ -338,44 +338,44 @@
    "ws": "prop",
    "due": "2026-11-30",
    "who": "Dylan",
-   "status": "active",
+   "status": "done",
    "dep": [
     "P5"
    ],
-   "t": "Draft to Pierfrancesco; agree the beam-day table and the machine. Sent 27 Nov (Dylan): waiting for his comments"
+   "t": "Draft to Pierfrancesco; agree the beam-day table and the machine. Sent 27 Nov; his annotated review came on 3 Dec and was applied the same day (9 beam days)"
   },
   {
    "id": "P7",
    "ws": "prop",
    "due": "2026-12-03",
    "who": "Dylan",
-   "status": "todo",
+   "status": "done",
    "dep": [
     "P6"
    ],
-   "t": "Circulate to co-proponents; comments by 7 Dec"
+   "t": "Circulate to co-proponents; comments by 7 Dec. Pierfrancesco sent it on 3 Dec. Massimi and Gervino approve as is (6 Dec), Gustavino asks two emphases (7 Dec, on hold). 9 Dec: Gigi Cosentino says the INFN side has decided to submit (correspondence/2026-12-09_cosentino_go_ahead.md)"
   },
   {
    "id": "P8",
    "ws": "prop",
-   "due": "2026-12-08",
+   "due": "2026-12-10",
    "who": "Dylan",
-   "status": "todo",
+   "status": "active",
    "dep": [
     "P7"
    ],
-   "t": "Freeze text; fill the online Beam Time Request and Targets Request Form (keep the confirmation password)"
+   "t": "Freeze text (authors and affiliations, \\draftfalse, Gustavino wording yes/no); fill the online Beam Time Request and Targets Request Form (keep the confirmation password)"
   },
   {
    "id": "P9",
    "ws": "prop",
-   "due": "2026-12-09",
+   "due": "2026-12-10",
    "who": "Dylan",
-   "status": "todo",
+   "status": "active",
    "dep": [
     "P8"
    ],
-   "t": "Submit on Indico (event 50487). Deadline is 10 Dec 23:59 CET"
+   "t": "Submit on Indico (event 50487). Deadline is 10 Dec 23:59 CET. 9 Dec: Pierfrancesco is ill, so Gigi Cosentino asked Dylan to submit"
   },
   {
    "id": "P10",
@@ -1096,7 +1096,7 @@
    "tasks": [
     "M2"
    ],
-   "note": "Half the n_TOF system. The TCM and the DREAM rack with its NIM bin, network card, LV and network cables are at CEA for us (the 10 GbE PC card is Dylan's own, 8 Dec); the FEUs and cables went back into CEA's common pool, so they must be asked for (25 Nov). Solder a LEMO on the TCM busy output before the run (daq_trigger/PLAN.md §4.2).",
+   "note": "Half the n_TOF system. The TCM and the DREAM rack with its NIM bin, network card, LV and network cables are at CEA for us (the 10 GbE PC card is Dylan's own, 8 Dec); the FEUs and cables went back into CEA's common pool, so they must be asked for (25 Nov). Solder a LEMO on the TCM busy output before the run (daq_trigger/PLAN.md §4.2). 9 Dec (Gigi Cosentino): the loan agreement needs the LNL director's signature; Gigi believes and hopes he will sign, but does not know whether Pierfrancesco has asked him yet (correspondence/2026-12-09_cosentino_go_ahead.md).",
    "detail": "A loan with a liability (the full 8-FEU system was valued at €72k in the budget). DREAM is busy 298 µs per event: with every single-arm trigger at 1 µA it is 96 % live at 1.10 MeV and 88 % on the 441 keV day (a SINGLE prescale is kept ready, daq_trigger/PLAN.md).",
    "cash": 0,
    "fallback": 0,
@@ -1240,7 +1240,7 @@
    "tasks": [
     "S1"
    ],
-   "note": "The n_TOF PMTs went back to their lender. Borrow again or find others that fit; buying is the expensive fallback. With the liquid plan of 4 Dec these 8 × 2″ PMTs read the liquid bars instead (two bars per arm, liquid/LIQUID_PLAN.md §5).",
+   "note": "The n_TOF PMTs went back to their lender. Borrow again or find others that fit; buying is the expensive fallback. 9 Dec (Gigi Cosentino): PMTs, HV and cables 'can also be sourced somehow' on the INFN side; no lender named yet (correspondence/2026-12-09_cosentino_go_ahead.md). With the liquid plan of 4 Dec these 8 × 2″ PMTs read the liquid bars instead (two bars per arm, liquid/LIQUID_PLAN.md §5).",
    "detail": "Fast 2″ tubes. Ask whether the original lender can lend them again (question for Pierfrancesco).",
    "cash": 0,
    "fallback": 17600,
@@ -1311,7 +1311,7 @@
    "tasks": [
     "S2"
    ],
-   "note": "20 wall outputs (all 20 bars read, 2 boards at each end: Dylan, 8 Dec) + 8 or 12 PMTs + the γ monitor + 4 trigger-word bits: 33 channels with the small plastics or 8 liquid PMTs, 37 with 12. More than a V1742 (32 ch): 40 channels. '10–20 channels we could find' (Pierfrancesco).",
+   "note": "20 wall outputs (all 20 bars read, 2 boards at each end: Dylan, 8 Dec) + 8 or 12 PMTs + the γ monitor + 4 trigger-word bits: 33 channels with the small plastics or 8 liquid PMTs, 37 with 12. More than a V1742 (32 ch): 40 channels. '10–20 channels we could find' (Pierfrancesco). 9 Dec (Gigi Cosentino): 'we might be able to find solutions for the digitizer, thanks to modules made available by various INFN groups'; no group named yet (correspondence/2026-12-09_cosentino_go_ahead.md).",
    "detail": "CERN pool options (epool, 25 Nov 2026; x17_facility_search/inventory/CERN_EPOOL.md §4): CAEN DT5730SB desktop, 8 ch, 14 bit, 500 MS/s, 124.38 CHF/month, 5 in stock (4 units = 32 ch, no VME crate needed); CAEN V1720 VME, 8 ch, 12 bit, 250 MS/s, 59.49, only 2 in stock. The pool has no V1742 or V1730. 500 MS/s sampling is 10 times coarser than the V1742; whether it keeps σ_t ≲ 0.5 ns per arm is to check on cosmics (task R4). Price if bought: V1742 €9,500, CAEN offer 26OFC.01101.",
    "cash": 0,
    "fallback": 1331,
@@ -2468,8 +2468,8 @@
    "q": "'Commission II': which INFN commission, and when must the request be in? Results before that date?"
   },
   {
-   "who": "Pierfrancesco",
-   "q": "Author list: affiliations for Mengoni, Gustavino, Cosentino; anyone else (n_TOF, CEA, Torino)? 6 Dec: Massimi (Dept. of Physics and Astronomy, Univ. Bologna; INFN) and Gervino (Dipartimento di Fisica and INFN Torino) gave theirs and approve submission as is; Gustavino (7 Dec) asks to stress the 3D tracking back to the target and the θ acceptance vs ATOMKI (90°) and MEG II (wide angle) (correspondence/2026-12-08_coproponents_draft_proposal.md)."
+   "who": "Pierfrancesco / Gigi Cosentino",
+   "q": "Author list, needed by 10 Dec: affiliations for Mengoni, Gustavino, Cosentino, Manna, Milazzo, Mucciola, and Dylan's own; anyone else (n_TOF, CEA, Torino)? 9 Dec: Gigi signed off for the INFN side without answering this. 6 Dec: Massimi (Dept. of Physics and Astronomy, Univ. Bologna; INFN) and Gervino (Dipartimento di Fisica and INFN Torino) gave theirs and approve submission as is; Gustavino (7 Dec) asks to stress the 3D tracking back to the target and the θ acceptance vs ATOMKI (90°) and MEG II (wide angle) (correspondence/2026-12-08_coproponents_draft_proposal.md)."
   },
   {
    "who": "LNL Accelerator Division",
@@ -2494,6 +2494,10 @@
   {
    "who": "LNL Accelerator Division",
    "q": "Gas: we plan a non-flammable argon premix from the CERN store (Ar/CO₂/iC₄H₁₀ 93/5/2, or Ar/CH₄/CO₂ 93/5/2; ISO 10156 non-flammable). Does LNL agree with the classification, what does it need for bottles in the hall (storage, exhaust, O₂ monitor), and does LNL stock argon premixes? 8 Dec (PF): pure gases are cheap at LNL, custom mixtures usually expensive; LNL has some pressure reducers, and he asks which one we need (the argon fitting?): to answer."
+  },
+  {
+   "who": "Pierfrancesco / LNL director",
+   "q": "DREAM loan agreement (liability cover, the full system valued at €72k): has Pierfrancesco asked the LNL director to sign it? 9 Dec, Gigi Cosentino: he believes and hopes the director will sign (correspondence/2026-12-09_cosentino_go_ahead.md)."
   },
   {
    "who": "CEA (Stephan, DREAM)",
