@@ -364,7 +364,7 @@
    "dep": [
     "P7"
    ],
-   "t": "Freeze text (authors and affiliations, \\draftfalse, the wording choices A–G of proposal/TEXT_CHANGES_2026-12-09.md: A, A′, B, D, G applied 9 Dec, C, E, F not used); spokesperson and GLIMOS stay P. Mastinu (Dylan, 9 Dec); 9 Dec: the beam, target and days questions are now in the Indico form itself (answers in proposal/SUBMISSION_FORM.md); the two PDFs are built (proposal/out/submit/). Done 10 Dec: final, with the ATOMKI lifetime"
+   "t": "Freeze text (authors and affiliations, \\draftfalse, the wording choices A–G of proposal/TEXT_CHANGES_2026-12-09.md: A, A′, B, D, G applied 9 Dec, C, E, F not used); spokesperson and GLIMOS: P. Mastinu (9 Dec), then D. Neff at PF's suggestion (10 Dec, Indico #34 edited); 9 Dec: the beam, target and days questions are now in the Indico form itself (answers in proposal/SUBMISSION_FORM.md); the two PDFs are built (proposal/out/submit/). Done 10 Dec: final, with the ATOMKI lifetime"
   },
   {
    "id": "P9",
@@ -2470,7 +2470,7 @@
  "questions": [
   {
    "who": "Pierfrancesco",
-   "q": "Answered 27 Nov (Dylan, Overleaf): spokesperson and GLIMOS both P. Mastinu. History: spokesperson(s) and GLIMOS for the abstract page? 26 Nov: PF has no idea who the GLIMOS is and asks where we saw it: the abstract must give 'the names of the Group Leader In Matter of Safety (GLIMOS)', on LNL's 'Details for submission' page (lnl.infn.it/en/details-for-submissions), not in the .tex template. Who it should be is not stated: ask LNL (pacbeams@lnl.infn.it)."
+   "q": "Changed 10 Dec: spokesperson and GLIMOS both D. Neff (PF's suggestion; Indico #34 edited). Answered 27 Nov (Dylan, Overleaf): spokesperson and GLIMOS both P. Mastinu. History: spokesperson(s) and GLIMOS for the abstract page? 26 Nov: PF has no idea who the GLIMOS is and asks where we saw it: the abstract must give 'the names of the Group Leader In Matter of Safety (GLIMOS)', on LNL's 'Details for submission' page (lnl.infn.it/en/details-for-submissions), not in the .tex template. Who it should be is not stated: ask LNL (pacbeams@lnl.infn.it)."
   },
   {
    "who": "Pierfrancesco",

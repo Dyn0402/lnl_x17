@@ -40,9 +40,13 @@ opens. Nothing was typed, uploaded or submitted. The Submit button stays disable
 | Beam-time days | yes | 9 | |
 | Privacy information | yes | yes (read agenda.infn.it/event/50487/privacy) | |
 | Check pdf attached files | yes | "I'm ready to submit the proposal" | |
-| Additional notes | no | the note of §3 | |
+| Additional notes | no | empty (the note of §3 was removed on 10 Dec evening) | |
 
 ## 3. Who submits, and the note (Dylan, 9 Dec)
+
+**Superseded 10 Dec (evening):** Pierfrancesco asked that Dylan be the spokesperson. D. Neff is now spokesperson and
+GLIMOS on both PDFs and on Indico #34, and the note below was deleted from the form
+(`correspondence/2026-12-10_spokesperson_neff.md`).
 
 The page asks that the submitter be the spokesperson and the GLIMOS. Pierfrancesco Mastinu, the spokesperson and GLIMOS
 on the abstract page, is ill and cannot submit. Dylan submits instead, and the form gets this note (Comments or

@@ -1,5 +1,17 @@
 # Handoff
 
+## LNL proposal: Dylan is now spokesperson and GLIMOS (Indico #34 edited) — updated 2026-12-10 (dylan-Yoga)
+
+**Resume:** done. Left: tell the co-proponents (#34, final PDFs, Dylan spokesperson, the lifetime sentences); redeploy the site page (`cd ~/PycharmProjects/dylan-cern-site && scripts/deploy-eos.sh`; lxplus
+login was not open on the laptop; the build is committed on master).
+
+- Pierfrancesco replied that Dylan should be spokesperson. Dylan chose spokesperson **and** GLIMOS (the form's only
+  GLIMOS option).
+- `abstract_content.tex` and `body_content.tex` changed (only those lines), PDFs rebuilt into `proposal/out/submit/`,
+  replaced on Indico; note in Comments and Additional notes deleted. Record: `correspondence/2026-12-10_spokesperson_neff.md`.
+- Overleaf 13683c4 = repo `proposal/latex/`. plan.py, site template, SUBMISSION_FORM, SETUP_ASSUMED, FACILITY.md updated.
+
+
 ## LNL PAC proposal SUBMITTED: Indico abstract #34 — updated 2026-12-10 (dylan-Yoga)
 
 **Resume:** done. Left: keep the Indico confirmation e-mail; tell the co-proponents it is in (#34, final PDFs).

@@ -94,7 +94,7 @@ little room for them.
 2. **Authors and affiliations.** Done 9 Dec, with four still to confirm (`TEXT_CHANGES_2026-12-09.md` §0). Before that: Known: Massimi (Dept. of Physics and Astronomy, Univ. Bologna; INFN), Gervino
    (Dipartimento di Fisica and INFN Torino), Mastinu (INFN LNL). Missing: Mengoni, Gustavino, Cosentino, Manna,
    Milazzo, Mucciola, and Dylan's own affiliation **(ask)**. Who is on the list at all is also open (n_TOF, CEA).
-3. **Spokesperson and GLIMOS** are both P. Mastinu. Decided (Dylan, 9 Dec): both stay Pierfrancesco.
+3. **Spokesperson and GLIMOS** are both P. Mastinu. Decided (Dylan, 9 Dec): both stay Pierfrancesco. **Changed 10 Dec:** both D. Neff, at Pierfrancesco's suggestion (`correspondence/2026-12-10_spokesperson_neff.md`).
 4. Decide on the wording changes A–G (all written out in `TEXT_CHANGES_2026-12-09.md`; §5 here is A and B), then set `\draftfalse`, run `make`, and check that the body is
    still 5 pages and the abstract 1.
 5. Fill the online Beam Time Request, then the Targets Request Form. Keep the confirmation e-mail: it holds the password

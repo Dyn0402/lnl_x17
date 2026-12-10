@@ -110,7 +110,7 @@ each figure is declared about a page before where it should appear. `make` print
 `~/texmf/tex/latex/` on the desktop, from Ubuntu's texlive-publishers). `make zip` rebuilds the upload zip. Overleaf and the
 repo were identical on 2026-11-19 (no edits had been made on Overleaf). From now on they can drift: pick one as the master
 (Overleaf's Git integration can be added as a remote here). 2026-11-24: synced by `git push` to
-`https://git.overleaf.com/6afdf0e8d237ac71ebb14b1f` (diff Overleaf against the repo before each push: Dylan edits there). Last push 2026-12-10: Overleaf 092f3fc = repo `proposal/latex/` (Mengoni). Earlier, 2026-11-27: Overleaf fe77111 = repo
+`https://git.overleaf.com/6afdf0e8d237ac71ebb14b1f` (diff Overleaf against the repo before each push: Dylan edits there). Last push 2026-12-10: Overleaf 13683c4 = repo `proposal/latex/` (D. Neff spokesperson). Earlier, 2026-11-27: Overleaf fe77111 = repo
 2e22ca1 `proposal/latex/`.
 
 ## Sources

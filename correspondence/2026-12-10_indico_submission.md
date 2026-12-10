@@ -21,6 +21,9 @@ Screenshot of the confirmation: `2026-12-10_indico_submitted_34.jpg`.
 
 ## 2. The note that Pierfrancesco could not submit
 
+**Superseded the same evening:** Pierfrancesco asked that Dylan be the spokesperson. The PDFs now give D. Neff as
+spokesperson and GLIMOS, and this note was deleted from the form (`2026-12-10_spokesperson_neff.md`).
+
 The call asks that the submitter be the spokesperson and the GLIMOS. Pierfrancesco Mastinu is ill and could not submit,
 so Dylan submitted for him. The same note went into both Comments and Additional notes:
 
