@@ -58,3 +58,6 @@ Built 9 Dec from the Overleaf project (same text as `latex/`, Overleaf b723456 =
 markers are hidden. Overleaf keeps the single combined `main.tex` and `\drafttrue`. To rebuild: copy `latex/`, set
 `\draftfalse` in `macros.tex`, run `pdflatex` twice on `abstract.tex` and on `body.tex`.
 Two markers were still open in the abstract's author list: A. Manna [?] and A. Mengoni [?].
+10 Dec: Manna is now CERN (her e-mail), five authors added (Monetti, Steiger, Walter, Kowalewicz, Böhles), and the
+abstract PDF rebuilt; only A. Mengoni [?] is still open. In the Indico Authors field, enter all 15 authors
+(`correspondence/2026-12-10_author_list_replies.md`).
