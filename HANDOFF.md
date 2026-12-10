@@ -10,8 +10,9 @@ same on all three). It holds the four arms (SiPM wall planes, MX17 modules, brac
 (still ESTIMATE). Later the same day: interactive 3D page https://dylan-neff.web.cern.ch/notes/ntof-apparatus-3d.html
 (`mechanics/ntof_apparatus_mesh.py` → `ntof_apparatus_viewer.py`). It shows the loose pieces are two corner posts
 *inside* the box's corners (284–339 mm from the beam): if the frame's posts are there, the PMT clash of STAND_REUSE §3
-goes away. One wall plane is incomplete in the file (8 bars, a plate, a bar empty). Next: ask Pierfrancesco whether the
-outer frame is in another file, or measure it at EAR2.
+goes away. One wall plane is incomplete in the file (8 bars, a plate, a bar empty). Dylan: we have no outer-structure info; fill the model in so it is the same on all sides (done, orange parts in the
+viewer). The holders of the liquids and plastics (Bosch 30×30 extensions) have no CAD: built on site 29–30 Jun, only the
+order OC26-0450 and photos (CAD_INVENTORY §3). Next: if needed, model the holders from the order list and the photos.
 
 ## X17 lifetime: Geant4 runs TAU1/TAU2 on condor — updated 2026-12-09 23:40 (dylan-MS-7C84)
 

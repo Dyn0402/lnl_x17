@@ -73,7 +73,8 @@ from it:
   long and has a foot at its lower end. The other two corners have no post. So the frame's posts appear to sit
   **inside** the box's corners (within 345 mm of the beam), and not at 400 mm as our photo estimate assumes. However,
   the legs and cross members of the frame are not in the file, and the size of the whole frame is still unknown.
-- Interactive 3D view of the file, with the missing posts and our estimate drawn as dashed outlines, and the EAR2 photos:
+- Interactive 3D view of the file, with the missing corner posts and wall parts filled in by symmetry (orange, a
+  180° turn of real parts about the beam, Dylan 10 Dec: "the same on all sides"), and the EAR2 photos:
   <https://dylan-neff.web.cern.ch/notes/ntof-apparatus-3d.html> (`ntof_apparatus_mesh.py` → `ntof_apparatus_viewer.py`).
 - One wall plane (+X in the viewer) is incomplete in the file: one plate, one frame bar and 8 of its 20 scintillator
   bars are empty shapes, probably an export problem.
@@ -89,6 +90,7 @@ The parts in this table have no 3D model in hand. The list is in order of how mu
 | **The outer profile frame of the n_TOF set-up** (the tall aluminium frame that carries the arms at EAR2) | INFN: Giorgio De Angelis finished "i supporti per le micromegas" and Evaristo Cisbani's group shipped "il frame micromegas" (mail of 13 Jun 2026) | The arms and their brackets came on 10 Dec 2026 (section 2.1), but the outer frame is not in that file, apart from three loose pieces. **Ask Pierfrancesco whether the outer frame is in another file.** Until then, measure it at EAR2. |
 | The SiPM wall planes and their frames ("cornici", reworked in Bologna) | Cisbani's group, INFN Roma | Their notes and photos are on the INFN share `pandora.infn.it/ws-pianiscintillatori/` (credentials in the mail of 13 Jun 2026). Ask Cisbani for the CAD. |
 | The LNL CN beam-line end and the floor around it | LNL | Ask Pierfrancesco for a drawing of the line end (flange, pipe supports, floor, beam height). |
+| **The holders of the liquid cells and plastics added for July 2026** (Bosch 30 × 30 extensions outside the frame) | nobody: **no CAD exists** | Searched again on 10 Dec 2026 (mail from Stephan, Timoté and Pierfrancesco). Stephan and Timoté built them at CERN on 29–30 Jun 2026 in the workshop (cut, drill, "lego"), with no drawing (mail "Support installation MX17/nTOF", 18–19 Jun). The only record is the order (`quotes/OC26-0450`: 30 × 30 profile 8 × 800, 16 × 600, 16 × 200, 2 × 2000 mm, brackets, nuts) and the photos (`ntof_frame/photos/`, the holder with a tape measure on 17 Jul). Timoté's clamps (`assembly of scintillators.stp`) were dropped on 29 Jun, because the cans had to go one vertical and one horizontal. |
 | The clamps actually used for the n_TOF cans (printed later, then zip-tied) | whoever printed them (ask) | Not needed for LNL, since the cans are not reused. |
 | The new parts for LNL: liquid bars and housing, plastic mounts, base | nobody yet | We draw them (section 4 starts this). |
 

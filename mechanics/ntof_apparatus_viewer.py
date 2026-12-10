@@ -34,7 +34,9 @@ THREE = Path.home() / "PycharmProjects/dylan-cern-site/js/vendor/three"
 PHOTOS = [("planning/model3d_ref/ntof_frame_side_south_20260707.jpg", "EAR2, 7 Jul 2026, from the south side. The tall "
            "aluminium profile frame carries the arms. Arm A is the plate at the top right."),
           ("planning/model3d_ref/ntof_frame_top_view_20260710.jpg", "EAR2, 10 Jul 2026, from above, along the beam."),
-          ("planning/model3d_ref/ntof_frame_top_oblique_20260722.jpg", "EAR2, 22 Jul 2026, from above at an angle.")]
+          ("planning/model3d_ref/ntof_frame_top_oblique_20260722.jpg", "EAR2, 22 Jul 2026, from above at an angle."),
+          ("planning/model3d_ref/ntof_ls_holder_63cm_tape_20260717.jpg", "EAR2, 17 Jul 2026: a liquid-cell holder of Bosch "
+           "30 × 30 profile, built on site, with a tape measure (63 cm).")]
 
 Q = 20.0                                  # quantisation: 1/20 mm
 X0, Y0, Z0 = -175.0, -1064.0, 513.0       # middle of the box along the beam, beam axis (STEP frame)
@@ -50,6 +52,8 @@ GROUPS = [
     ("loose", "Loose pieces of the outer frame", "#e15759", True, 1.0),
     ("cables", "Cables", "#444444", False, 1.0),
     ("screws", "Screws", "#999999", False, 1.0),
+    ("fill", "Filled in by symmetry (not in the file)", "#f28e2b", True, 1.0),
+    ("fillplate", "Filled in: a wall plate (not in the file)", "#f28e2b", True, 0.35),
 ]
 GIDX = {g[0]: i for i, g in enumerate(GROUPS)}
 SCREW = ("screw", "vite_", "Screw")
@@ -88,6 +92,35 @@ def box(lo, hi):
     I = np.array([0, 2, 1, 0, 3, 2, 4, 5, 6, 4, 6, 7, 0, 1, 5, 0, 5, 4, 2, 3, 7, 2, 7, 6, 1, 2, 6, 1, 6, 5, 3, 0, 4, 3, 4, 7],
                  np.uint32)
     return P, I
+
+
+def fill_by_symmetry(parts):
+    """Dylan, 10 Dec 2026: fill in what the file lacks so that the set-up is the same on all sides.
+
+    The parts are copied by a rotation of 180 degrees about the beam axis, (X, Y, Z) -> (-X, Y, -Z):
+    - the two corner posts of the loose body (at the corners +X+Z and -X+Z) go to the two empty corners;
+    - in the wall plane on +X, the plate, the frame bar and the 8 scintillator bars that are empty in the file are taken
+      from the wall plane on -X. A part is copied only where the +X wall has no part of the same name.
+    """
+    out = []
+
+    def rot(P):
+        return (P * np.array([-1, 1, -1], np.float32)).astype(np.float32)
+
+    for g, l, P, I in parts:
+        if g == "loose":
+            out.append(("fill", "Corner posts: the loose body turned by 180° about the beam (filled in)", rot(P), I))
+    leaf = lambda l: l.split(" / ")[-1]
+    centre = lambda P: (P.min(0) + P.max(0)) / 2
+    have = [(leaf(l), centre(P)) for g, l, P, I in parts if g in ("plates", "wallframe", "scint") and centre(P)[0] > 250]
+    for g, l, P, I in parts:
+        if g in ("plates", "wallframe", "scint") and centre(P)[0] < -250:
+            R = rot(P)
+            c = centre(R)
+            if not any(n == leaf(l) and np.abs(c - hc).max() < 5 for n, hc in have):
+                out.append(("fillplate" if g == "plates" else "fill", l + " (copied from the -X wall plane, filled in)", R, I))
+    print(f"filled in by symmetry: {len(out)} parts")
+    return out
 
 
 def to_page(P):
@@ -132,7 +165,7 @@ def main():
         parts.append((g, label, P, I))
     flush_board()
 
-    # the loose body is one part of three solids: split it by connected vertices is overkill, keep it whole
+    parts += fill_by_symmetry(parts)
     labels = sorted({l for _, l, _, _ in parts})
     lidx = {l: i for i, l in enumerate(labels)}
     blobs, header = [], {"groups": [], "labels": labels, "q": Q}
@@ -245,8 +278,8 @@ figure { margin: 0; } figcaption { font-size: 13px; color: var(--mute); }
 <header>
 <h1>The n_TOF X17 apparatus in 3D: what the CAD holds, and what it does not</h1>
 <p>10 December 2026. Pierfrancesco's CAD of the four arms (<code>X17 x4 22 07 25_2025-10-21.step</code>, Shapr3D, parts
-dated October 2025), drawn as it is in the file. The beam is vertical, as at EAR2. The dashed outlines are <b>not</b> in
-the file: they show what is missing.</p>
+dated October 2025), drawn as it is in the file. The beam is vertical, as at EAR2. The <b>orange</b> parts are not in the
+file: we filled them in by symmetry, so that the set-up is the same on all sides (section 2).</p>
 </header>
 <div class="wrap">
   <div id="view"><div id="loading">Loading the model (~1M triangles)…</div>
@@ -257,9 +290,9 @@ the file: they show what is missing.</p>
     <h2>In the file</h2><div id="groups"></div>
     <label style="display:block;margin-top:6px">Opacity of the wall plates
       <input id="plateop" type="range" min="0" max="1" step="0.05" value="0.35"></label>
-    <h2>Not in the file (dashed)</h2>
-    <label class="g"><input type="checkbox" id="g_posts" checked><span class="sw ghost" style="border-color:#e15759"></span>
-      <span>Corner posts at the two empty corners (a guess: the loose posts, mirrored)</span></label>
+    <h2>Other guesses (dashed)</h2>
+    <label class="g"><input type="checkbox" id="g_posts"><span class="sw ghost" style="border-color:#e15759"></span>
+      <span>Corner posts at the two empty corners (the old dashed guess; now filled in, orange)</span></label>
     <label class="g"><input type="checkbox" id="g_est"><span class="sw ghost" style="border-color:#7a3db8"></span>
       <span>Our photo estimate of the frame (ntof_frame.py: 800 mm cube, 40 mm profile)</span></label>
     <label class="g"><input type="checkbox" id="g_beam" checked><span class="sw" style="background:#1f77b4"></span>
@@ -284,12 +317,23 @@ loose body of three solids (red). They form two corner posts. The first post has
 pieces, 618 mm and 170 mm long. It sits in the gap between two wall planes, 284 to 339 mm from the beam on both axes,
 and it runs 783 mm along the beam, from 490 mm below the middle of the box to 293 mm above it. The second post, at the
 next corner, is 800 mm long and has a foot at its lower end. The other two corners have no post.</p>
+<p><b>Filled in (orange).</b> The file is not the same on all sides, and the real set-up was. We therefore fill in the
+missing parts by turning real parts of the file by 180° about the beam axis. The two corner posts go to the two empty
+corners. In the +X wall plane, the empty plate, frame bar and 8 bars are copied from the -X wall plane. The orange parts
+are therefore our guess, not Pierfrancesco's drawing. Untick them to see the file alone.</p>
 <p>This suggests that the frame around the arms has posts in the corners of the wall planes, about 0.8 m long along the
-beam. If so, the posts sit inside 345 mm from the beam, and not at 400 mm as our photo estimate assumes. The dashed red
-posts at the two empty corners show this guess. However, the photos show a taller frame that reaches the floor. Its legs, its
+beam. If so, the posts sit inside 345 mm from the beam, and not at 400 mm as our photo estimate assumes. The orange posts
+at the two empty corners show this guess. However, the photos show a taller frame that reaches the floor. Its legs, its
 cross members and the liquid-cell holders of June 2026 are not in the file either. We therefore still need the frame's
 drawing from Pierfrancesco, or a tape measure at EAR2.</p>
-<h2>3. The photos</h2>
+<h2>3. The holders of the liquid cells and plastics: no model</h2>
+<p>For the run of July 2026, holders for the liquid cells and the plastic paddles were added on the outside of the
+frame. No model of these holders exists. Stephan and Timoté built them at CERN on 29–30 June 2026 from Bosch 30 × 30
+profile, cut and drilled in the workshop, as a "lego" assembly. The only record is the order of 22 June 2026 (New
+Ingenia offer OC26-0450): 8 × 800 mm, 16 × 600 mm, 16 × 200 mm and 2 × 2 m of profile, with brackets and nuts. Timoté's
+3D clamps of 25 June were printed but not used, because the cans had to be mounted one vertical and one horizontal (the
+expansion volume). The photos below, and the tape-measured holder photo of 17 July, are therefore all we have.</p>
+<h2>4. The photos</h2>
 </section>
 <div class="photos">
 %%PHOTOS%%
@@ -347,8 +391,9 @@ drawing from Pierfrancesco, or a tape measure at EAR2.</p>
     document.getElementById("groups").append(row);
   }
   document.getElementById("plateop").oninput = e => {
-    const m = meshes.plates; if (!m) return; const o = +e.target.value;
-    m.material.opacity = o; m.material.transparent = o < 1; m.material.depthWrite = o >= 1; m.material.needsUpdate = true;
+    const o = +e.target.value;
+    for (const m of [meshes.plates, meshes.fillplate]) { if (!m) continue;
+      m.material.opacity = o; m.material.transparent = o < 1; m.material.depthWrite = o >= 1; m.material.needsUpdate = true; }
   };
 
   // what is not in the file: dashed outlines of boxes
@@ -377,7 +422,7 @@ drawing from Pierfrancesco, or a tape measure at EAR2.</p>
       }
     }
   }
-  est.visible = false;
+  est.visible = false; posts.visible = false;
   const beam = new THREE.Mesh(new THREE.CylinderGeometry(4, 4, 1600, 16), new THREE.MeshBasicMaterial({ color: 0x1f77b4 }));
   scene.add(posts, est, beam);
   document.getElementById("g_posts").onchange = e => posts.visible = e.target.checked;
