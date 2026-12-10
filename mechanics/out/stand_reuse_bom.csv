@@ -1,18 +1,21 @@
 item,profile,n,length_m,chf,src
 trestle top rail,45 x 45,2,2.6,85,guess (45 x 45 not quoted)
 trestle floor rail,45 x 45,2,2.6,85,guess (45 x 45 not quoted)
-trestle leg,45 x 45,4,2.68,95,guess (45 x 45 not quoted)
-trestle brace,45 x 45,4,3.49,119,guess (45 x 45 not quoted)
-floor rail along the beam,45 x 45,2,1.43,50,guess (45 x 45 not quoted)
-side diagonal,45 x 45,2,1.96,66,guess (45 x 45 not quoted)
-holder rail,30 x 30,4,2.76,50,OC26-0450
-holder cross bar,30 x 30,4,3.44,59,OC26-0450
-holder stand-off,30 x 30,8,0.79,39,OC26-0450
-angle brackets 30 x 30 (sets),,16,,77,OC26-0450
-angle brackets 45 x 45 (sets),,32,,288,guess
-"fixing brackets M6 (sets of 4), holders to cube",,4,,100,OC26-0450
+trestle leg,45 x 45,4,2.92,102,guess (45 x 45 not quoted)
+trestle brace,45 x 45,4,3.68,125,guess (45 x 45 not quoted)
+floor rail along the beam,45 x 45,2,1.92,65,guess (45 x 45 not quoted)
+side diagonal,45 x 45,2,2.41,79,guess (45 x 45 not quoted)
+extension stub,45 x 45,8,1.07,60,guess (45 x 45 not quoted)
+extension end bar,45 x 45,8,4.55,165,guess (45 x 45 not quoted)
+holder rail,30 x 30,4,1.98,0,n_TOF stock (OC26-0450 pieces)
+holder cross bar,30 x 30,4,2.96,0,n_TOF stock (OC26-0450 pieces)
+holder stand-off,30 x 30,8,1.12,0,n_TOF stock (OC26-0450 pieces)
+angle brackets 30 x 30 (sets),,32,,0,n_TOF stock
+angle brackets 45 x 45 (sets),,64,,576,guess
+"fixing brackets M6 (sets of 4), holders to cube",,4,,0,n_TOF stock
 levelling feet,,4,,100,guess
 "Al plates: cube to base, arm-slot adapters",,6,,240,guess
 packing and delivery,,1,,67,OC26-0450
-TOTAL (CHF),,,,1520,
-TOTAL (EUR),,,,1626,
+TOTAL (CHF),,,,1749,
+TOTAL (EUR),,,,1871,
+TOTAL (CHF) if the n_TOF stock is not found,,,,2139,

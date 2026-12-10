@@ -423,7 +423,7 @@
    "due": "2027-04-15",
    "who": "Dylan",
    "status": "todo",
-   "t": "Geant4: two-arm geometry with the real target holder and stand (MX17_Full_Geant branch from lnl_target)"
+   "t": "Geant4: two-arm geometry with the real target holder and stand (MX17_Full_Geant branch from lnl_target). 10 Dec: the n_TOF arm mechanics from the CAD (wall plates and bar frames, corner brackets, the four corner posts; 248 Al boxes, 40.6 kg) are in as --mechanics data/geometry/ntof_mechanics_g4.csv (main and lnl_cell; table from mechanics/ntof_mechanics.py); pairs unchanged within the statistics. Still to do: the end squares, the extension and the trestles, and a background run with them"
   },
   {
    "id": "R4",
@@ -900,7 +900,7 @@
    "tier": "need",
    "lo": 0,
    "hi": 1000,
-   "basis": "item list (2026-12-08), 1 line: Repair of B's drift connection. Before: items.py driftfix (guess)"
+   "basis": "item list (2026-12-10), 1 line: Repair of B's drift connection. Before: items.py driftfix (guess)"
   },
   {
    "id": "win",
@@ -950,7 +950,7 @@
    "tier": "low",
    "lo": 500,
    "hi": 2500,
-   "basis": "item list (2026-12-08), 1 line: New aluminised-mylar drift windows. Before: items.py windows €2.5k for 4, × 2/4"
+   "basis": "item list (2026-12-10), 1 line: New aluminised-mylar drift windows. Before: items.py windows €2.5k for 4, × 2/4"
   },
   {
    "id": "mmCD",
@@ -1085,7 +1085,7 @@
    "tier": "high",
    "lo": 6000,
    "hi": 10000,
-   "basis": "item list (2026-12-08), 1 line: New CERN-design M1 cards for B. Before: items.py m1: 12 cards €24k → €2k/card"
+   "basis": "item list (2026-12-10), 1 line: New CERN-design M1 cards for B. Before: items.py m1: 12 cards €24k → €2k/card"
   },
   {
    "id": "dream",
@@ -1246,7 +1246,7 @@
     "S1"
    ],
    "note": "The scintillators are available; their PMTs went back to the lender (next line).",
-   "detail": "Behind the SiPM wall: the energy and the SINGLE leg. All 8 can be had (Dylan, 7 Dec 2026); 4 per arm as a 2 × 2 with the light guides on the 20 cm edges, leaving sideways, give ×3.0 the pairs with an energy on both legs against 2 per arm (toy, slot1_feasibility/PLASTICS_COUNT.md).",
+   "detail": "Behind the SiPM wall: the energy and the SINGLE leg. All 8 can be had (Dylan, 7 Dec 2026); 4 per arm as a 2 × 2 with the light guides on the 20 cm edges, leaving sideways, give ×3.2 the pairs with an energy on both legs against 2 per arm (toy, slot1_feasibility/PLASTICS_COUNT.md).",
    "cash": 0,
    "fallback": 0,
    "tier": ""
@@ -1288,7 +1288,7 @@
    "tier": "loan",
    "lo": 17600,
    "hi": 17600,
-   "basis": "item list (2026-12-08), 1 line: 2″ PMTs with bases. Before: guess; Hamamatsu Italia scale"
+   "basis": "item list (2026-12-10), 1 line: 2″ PMTs with bases. Before: guess; Hamamatsu Italia scale"
   },
   {
    "id": "ls",
@@ -1360,7 +1360,7 @@
    "inv": [],
    "lo": 1331,
    "hi": 1331,
-   "basis": "item list (2026-12-08), 1 line: Digitizer channels for the scintillators. Before: epool CEP-0579, 124.38 CHF/month each, 5 in stock (25 Nov 2026); 2 months × 1.07 €/CHF; low 3 units (24 ch), high 4 months. If the pool cannot lend off site: V1742 €9,500 (CAEN offer 26OFC.01101)"
+   "basis": "item list (2026-12-10), 1 line: Digitizer channels for the scintillators. Before: epool CEP-0579, 124.38 CHF/month each, 5 in stock (25 Nov 2026); 2 months × 1.07 €/CHF; low 3 units (24 ch), high 4 months. If the pool cannot lend off site: V1742 €9,500 (CAEN offer 26OFC.01101)"
   },
   {
    "id": "vme",
@@ -1388,7 +1388,7 @@
    "inv": [],
    "lo": 250,
    "hi": 250,
-   "basis": "item list (2026-12-08), 1 line: VME crate and optical bridge. Before: epool (25 Nov 2026): Schroff 7-slot VME64x tower CEP-0542 32.45 + V3718 bridge CEP-0606 73.55 CHF/month, × 2–4 months; none needed with desktop digitizers. To buy: VME8004B + A4818 €4,760 (CAEN offer)"
+   "basis": "item list (2026-12-10), 1 line: VME crate and optical bridge. Before: epool (25 Nov 2026): Schroff 7-slot VME64x tower CEP-0542 32.45 + V3718 bridge CEP-0606 73.55 CHF/month, × 2–4 months; none needed with desktop digitizers. To buy: VME8004B + A4818 €4,760 (CAEN offer)"
   },
   {
    "id": "n1081",
@@ -1429,7 +1429,7 @@
    "tier": "loan",
    "lo": 34900,
    "hi": 34900,
-   "basis": "item list (2026-12-08), 1 line: CAEN N1081B programmable logic units. Before: CAEN offer, €6,980 each"
+   "basis": "item list (2026-12-10), 1 line: CAEN N1081B programmable logic units. Before: CAEN offer, €6,980 each"
   },
   {
    "id": "timer",
@@ -1469,7 +1469,7 @@
    "tier": "loan",
    "lo": 2720,
    "hi": 2720,
-   "basis": "item list (2026-12-08), 1 line: Dual timer. Before: CAEN offer"
+   "basis": "item list (2026-12-10), 1 line: Dual timer. Before: CAEN offer"
   },
   {
    "id": "fifo",
@@ -1509,7 +1509,7 @@
    "tier": "loan",
    "lo": 6870,
    "hi": 6870,
-   "basis": "item list (2026-12-08), 1 line: Linear fan-in/fan-outs. Before: CAEN offer, €2,290 each"
+   "basis": "item list (2026-12-10), 1 line: Linear fan-in/fan-outs. Before: CAEN offer, €2,290 each"
   },
   {
    "id": "nimbin",
@@ -1538,7 +1538,7 @@
    "inv": [],
    "lo": 5110,
    "hi": 5110,
-   "basis": "item list (2026-12-08), 1 line: NIM bin with supply and fan tray, for the main rack. Before: CAEN offer €5,110 (12 slots); GANIL tender €4,390"
+   "basis": "item list (2026-12-10), 1 line: NIM bin with supply and fan tray, for the main rack. Before: CAEN offer €5,110 (12 slots); GANIL tender €4,390"
   },
   {
    "id": "lemo",
@@ -1588,7 +1588,7 @@
    "tier": "loan",
    "lo": 7921,
    "hi": 7921,
-   "basis": "item list (2026-12-08), 8 lines: LEMO 00 cables, 16 ns; LEMO 00 cables, 5 ns; LEMO 00 cables, 2 ns; LEMO 00 cables, 1 ns; LEMO T connectors; LEMO 50 Ω terminators; BNC → LEMO adapters; BNC T connectors on the PMT bases. Before: items.py splitters: LEMO 00 cable €25–49 made up; T €12–30; LEMO↔BNC adapter €15–40"
+   "basis": "item list (2026-12-10), 8 lines: LEMO 00 cables, 16 ns; LEMO 00 cables, 5 ns; LEMO 00 cables, 2 ns; LEMO 00 cables, 1 ns; LEMO T connectors; LEMO 50 Ω terminators; BNC → LEMO adapters; BNC T connectors on the PMT bases. Before: items.py splitters: LEMO 00 cable €25–49 made up; T €12–30; LEMO↔BNC adapter €15–40"
   },
   {
    "id": "split",
@@ -1616,7 +1616,7 @@
    "inv": [],
    "lo": 200,
    "hi": 1700,
-   "basis": "item list (2026-12-08), 1 line: 50 Ω resistive splitters for the wall signals. Before: items.py splitters: 20 × €10–84; n_TOF's Ts do the job for the test"
+   "basis": "item list (2026-12-10), 1 line: 50 Ω resistive splitters for the wall signals. Before: items.py splitters: 20 × €10–84; n_TOF's Ts do the job for the test"
   },
   {
    "id": "pc",
@@ -1712,7 +1712,7 @@
    "inv": [],
    "lo": 580,
    "hi": 800,
-   "basis": "item list (2026-12-08), 1 line: Switched power distribution units. Before: items.py pdu"
+   "basis": "item list (2026-12-10), 1 line: Switched power distribution units. Before: items.py pdu"
   },
   {
    "id": "lv",
@@ -1752,7 +1752,7 @@
    "tier": "loan",
    "lo": 1850,
    "hi": 1850,
-   "basis": "item list (2026-12-08), 1 line: Low-voltage supply for DREAM. Before: items.py lvfeu: Datatec, 30 Oct 2026"
+   "basis": "item list (2026-12-10), 1 line: Low-voltage supply for DREAM. Before: items.py lvfeu: Datatec, 30 Oct 2026"
   },
   {
    "id": "cernrent",
@@ -1778,7 +1778,7 @@
    "inv": [],
    "lo": 1145,
    "hi": 2291,
-   "basis": "item list (2026-12-08), 6 lines: Low-voltage supply for DREAM; CAEN N1081B programmable logic units; Dual timer; Linear fan-in/fan-outs; NIM bin with supply and fan tray, for the main rack; Self-triggered channel for the γ monitor. Before: CERN epool catalogue monthly fees (read 25 Nov 2026): 2 × N1081B 70.30 + N93B 14.96 + 4 × 428F 14.76 + NIM bin UEN01 12.18 + 300 W PS UEP22M 27.40 + fan tray 6.09 + Delta SM3545-D LV 24.88 = 285 CHF/month; × 2 months (the LNL run, Dylan 25 Nov) × 1.07 €/CHF. Low: 3 FIFOs; high: 2 bins and 4 months (also the June–July cosmic test). Whether the modules may go to LNL is still to ask"
+   "basis": "item list (2026-12-10), 6 lines: Low-voltage supply for DREAM; CAEN N1081B programmable logic units; Dual timer; Linear fan-in/fan-outs; NIM bin with supply and fan tray, for the main rack; Self-triggered channel for the γ monitor. Before: CERN epool catalogue monthly fees (read 25 Nov 2026): 2 × N1081B 70.30 + N93B 14.96 + 4 × 428F 14.76 + NIM bin UEN01 12.18 + 300 W PS UEP22M 27.40 + fan tray 6.09 + Delta SM3545-D LV 24.88 = 285 CHF/month; × 2 months (the LNL run, Dylan 25 Nov) × 1.07 €/CHF. Low: 3 FIFOs; high: 2 bins and 4 months (also the June–July cosmic test). Whether the modules may go to LNL is still to ask"
   },
   {
    "id": "hv",
@@ -1804,7 +1804,7 @@
    "inv": [],
    "lo": 21624,
    "hi": 21624,
-   "basis": "item list (2026-12-08), 4 lines: HV channels for the Micromegas; HV channels for the PMTs; SHV cables for the Micromegas; SHV cables for the PMTs. Before: CAEN offer"
+   "basis": "item list (2026-12-10), 4 lines: HV channels for the Micromegas; HV channels for the PMTs; SHV cables for the Micromegas; SHV cables for the PMTs. Before: CAEN offer"
   },
   {
    "id": "gas",
@@ -1832,7 +1832,7 @@
    "inv": [],
    "lo": 1816,
    "hi": 3117,
-   "basis": "item list (2026-12-08), 4 lines: Premix bottles for the LNL run; Relief bubbler on the inlet; Leak-test kit; Premix bottle for the CEA Saclay bench. Before: items.py gas"
+   "basis": "item list (2026-12-10), 4 lines: Premix bottles for the LNL run; Relief bubbler on the inlet; Leak-test kit; Premix bottle for the CEA Saclay bench. Before: items.py gas"
   },
   {
    "id": "gasup",
@@ -1858,7 +1858,7 @@
    "inv": [],
    "lo": 2030,
    "hi": 5020,
-   "basis": "item list (2026-12-08), 6 lines: Two-inlet change-over regulator; Logged bottle-pressure gauges; Electronic mass-flow controller; Supply and readout cable of the flow controller; Flushing bypass; Parallel feeds: needle valve and rotameter per chamber"
+   "basis": "item list (2026-12-10), 6 lines: Two-inlet change-over regulator; Logged bottle-pressure gauges; Electronic mass-flow controller; Supply and readout cable of the flow controller; Flushing bypass; Parallel feeds: needle valve and rotameter per chamber"
   },
   {
    "id": "gaslines",
@@ -1884,7 +1884,7 @@
    "inv": [],
    "lo": 345,
    "hi": 750,
-   "basis": "item list (2026-12-08), 2 lines: Low-permeation tube, 6 mm; Compression fittings, 6 mm. Before: items.py gaslines; critical since 26 Nov (gas/GAS_STUDY.md §8)"
+   "basis": "item list (2026-12-10), 2 lines: Low-permeation tube, 6 mm; Compression fittings, 6 mm. Before: items.py gaslines; critical since 26 Nov (gas/GAS_STUDY.md §8)"
   },
   {
    "id": "slow",
@@ -1913,7 +1913,7 @@
    "inv": [],
    "lo": 850,
    "hi": 1800,
-   "basis": "item list (2026-12-08), 2 lines: Sensor logger; Gas sensor modules. Before: items.py slowctl"
+   "basis": "item list (2026-12-10), 2 lines: Sensor logger; Gas sensor modules. Before: items.py slowctl"
   },
   {
    "id": "slowup",
@@ -1941,7 +1941,7 @@
    "inv": [],
    "lo": 1130,
    "hi": 1810,
-   "basis": "item list (2026-12-08), 4 lines: Hall temperature, humidity and pressure; Chamber temperature; Trace-oxygen cell; Water reference. Before: slow_control/SENSOR_OPTIONS.md"
+   "basis": "item list (2026-12-10), 4 lines: Hall temperature, humidity and pressure; Chamber temperature; Trace-oxygen cell; Water reference. Before: slow_control/SENSOR_OPTIONS.md"
   },
   {
    "id": "tgt",
@@ -2057,10 +2057,10 @@
      "name": "Liquid-cell and plastic holders: Stephan's Bosch 30 × 30 profile and fittings (New Ingenia order OC26-0450)",
      "qty": "23.2 m of profile in 42 cut pieces + 150 brackets + 10 sets of 4 fixing brackets (as ordered)",
      "owner": "MX17 collaboration (ask: Stephan (CEA) ordered it, Riccardo Mucciola placed the order through CERN, CHF 1,637.55)",
-     "where": "CERN n_TOF EAR2, built into the holders (ask: still assembled? how much was left over?)",
+     "where": "(ask) unknown; probably taken apart after the July 2026 run (Dylan, 10 Dec 2026)",
      "cond": "good",
      "avail_l": "ours to take",
-     "note": "What was ordered (offer OC26-0450, New Ingenia, Delémont, 22 Jun 2026, updated 24 Jun; copy in EOS x17/cad/quotes/): Bosch Rexroth strut profile 30 × 30 (3 842 990 720), cut and machined to length: 8 × 800 mm, 16 × 600 mm, 16 × 200 mm, 2 × 2000 mm (23.2 m). Brackets 30 × 30 8/8 set (3 842 523 528): 50 + 60 = 110. Brackets R28 × 28 × 38 8-10 set (3 842 515 547): 40. Fixing brackets M6 P60-30 (3 842 537 862): 10 sets of 4, with screws. Stephan's request also had 60 M6 rectangular nuts (3 842 501 753); the offer has a second line of 60 brackets 3 842 523 528 in their place, so whether nuts came is (ask). Delivered to CERN for 29 Jun 2026. Stephan and Timoté (CEA) built the holders of the liquid cans and plastics from it at the CERN workshop on 29–30 Jun 2026, with no drawing (photo 17 Jul: a holder 63 cm wide). No CAD exists (mail searched 10 Dec 2026). For LNL: the profile and fittings can be taken apart and recut for the stand base and the liquid/plastic holders (lnl_x17 correspondence/2026-06-22_aune_bosch_order.md)."
+     "note": "What was ordered (offer OC26-0450, New Ingenia, Delémont, 22 Jun 2026, updated 24 Jun; copy in EOS x17/cad/quotes/): Bosch Rexroth strut profile 30 × 30 (3 842 990 720), cut and machined to length: 8 × 800 mm, 16 × 600 mm, 16 × 200 mm, 2 × 2000 mm (23.2 m). Brackets 30 × 30 8/8 set (3 842 523 528): 50 + 60 = 110. Brackets R28 × 28 × 38 8-10 set (3 842 515 547): 40. Fixing brackets M6 P60-30 (3 842 537 862): 10 sets of 4, with screws. Stephan's request also had 60 M6 rectangular nuts (3 842 501 753); the offer has a second line of 60 brackets 3 842 523 528 in their place, so whether nuts came is (ask; Dylan does not know, 10 Dec 2026). Delivered to CERN for 29 Jun 2026. Stephan and Timoté (CEA) built the holders of the liquid cans and plastics from it at the CERN workshop on 29–30 Jun 2026, with no drawing (photo 17 Jul: a holder 63 cm wide). No CAD exists (mail searched 10 Dec 2026). Dylan, 10 Dec 2026: all of it can go to LNL. For LNL: the profile and fittings can be taken apart and recut for the stand base and the liquid/plastic holders (lnl_x17 correspondence/2026-06-22_aune_bosch_order.md)."
     }
    ],
    "place": [
@@ -2071,13 +2071,13 @@
     "R3"
    ],
    "note": "Dylan, 7 Dec: reuse the n_TOF mechanics. The n_TOF frame is an aluminium profile box with four arm slots around the beam, and it held the windows at ±204 mm, as this test needs. On its side, on two new trestles, the beam is horizontal at 1.2 m. The arms sit left and right for the beam days; for the cosmic nights the whole frame is turned by 90° with the arms in it (Dylan, 8 Dec), so the arms, cables and gas lines stay mounted. How it is lifted and turned is to ask. Concept, clash check and parts list: mechanics/STAND_REUSE.md.",
-   "detail": "Base and liquid holders ~€1.6k at the June 2026 Bosch-profile prices (the rolling-ring concept was ~€6.5k with the frames). The liquid's PMTs hit the frame's corner posts unless the liquid starts 1–5 cm further out, with a slightly larger face (58 cm for a 0.8 m frame). The arms' CAD came on 10 Dec, without the outer frame (mechanics/CAD_INVENTORY.md §2.1). Mounting stock we already have: Stephan's June 2026 Bosch 30 × 30 order (23.2 m of profile in 42 cut pieces, 150 brackets, 10 sets of 4 fixing brackets), built into the n_TOF holders (inventory ls_holders; correspondence/2026-06-22_aune_bosch_order.md); how much is free is to ask.",
-   "cash": 1600,
+   "detail": "The arms' CAD came on 10 Dec (mechanics/CAD_INVENTORY.md §2.1): the frame's corner posts are 55 mm profile 68 cm over, 78 cm long, from 47.5 cm upstream to 31 cm downstream of the target; the end squares are not in it (ask Pierfrancesco). So the liquid's PMTs pass 3–4 cm outside the posts with the liquid where planned (37.4 cm, 55 × 55 cm). We close the frame with new 45 × 45 end squares on short extensions of the posts, at +47.5 cm (past the wall and its boards; the trestle there clears the bottom arm in the cosmic position) and at −57.5 cm (past the line's pumping branch, which hangs below the axis at 43–53 cm; the grey cabinet beside the line may be in the way: ask). New parts: base and extensions CHF ~1.75k (~€1.9k) at the June 2026 Bosch-profile prices; the liquid holders come from Stephan's June 2026 Bosch 30 × 30 order (23.2 m of profile in 42 cut pieces, 150 brackets, 10 sets of 4 fixing brackets; inventory ls_holders; correspondence/2026-06-22_aune_bosch_order.md), which can all go to LNL (Dylan, 10 Dec); where it is now is to ask (CHF ~0.4k more if it is not found). The passive mechanics are in Geant4 as an option (MX17_Full_Geant --mechanics).",
+   "cash": 2150,
    "fallback": 0,
    "tier": "need",
-   "lo": 900,
-   "hi": 3600,
-   "basis": "item list (2026-12-08), 2 lines: Two-arm stand: the n_TOF arm frame on its side, on a new base; Mounts for the small plastics. Before: items.py mech, frames"
+   "lo": 1100,
+   "hi": 4100,
+   "basis": "item list (2026-12-10), 2 lines: Two-arm stand: the n_TOF arm frame on its side, on a new base; Mounts for the small plastics. Before: items.py mech, frames"
   },
   {
    "id": "gmon",
@@ -2127,7 +2127,7 @@
    "inv": [],
    "lo": 1600,
    "hi": 3000,
-   "basis": "item list (2026-12-08), 1 line: Transport to LNL and back: CEA shuttle to CERN, then two van trips driven by Dylan. Before: guess"
+   "basis": "item list (2026-12-10), 1 line: Transport to LNL and back: CEA shuttle to CERN, then two van trips driven by Dylan. Before: guess"
   },
   {
    "id": "mission",
@@ -2153,7 +2153,7 @@
    "inv": [],
    "lo": 2600,
    "hi": 5600,
-   "basis": "item list (2026-12-08), 1 line: Stephan's mission to LNL, paid by INFN"
+   "basis": "item list (2026-12-10), 1 line: Stephan's mission to LNL, paid by INFN"
   },
   {
    "id": "other_need",
@@ -2177,7 +2177,7 @@
    "inv": [],
    "lo": 1255,
    "hi": 3990,
-   "basis": "item list (2026-12-08), 9 lines: LEMO connector on the TCM busy output; Support sheet under the bars; Mains distribution; Beam-pipe support moved upstream; Mount for the γ monitor; Grounding kit; Consumables; Network cables: from the DAQ PC, to the N1081Bs and the HV, and spares; LEMO → MCX adapter cables"
+   "basis": "item list (2026-12-10), 9 lines: LEMO connector on the TCM busy output; Support sheet under the bars; Mains distribution; Beam-pipe support moved upstream; Mount for the γ monitor; Grounding kit; Consumables; Network cables: from the DAQ PC, to the N1081Bs and the HV, and spares; LEMO → MCX adapter cables"
   },
   {
    "id": "other_low",
@@ -2201,7 +2201,7 @@
    "inv": [],
    "lo": 1500,
    "hi": 5000,
-   "basis": "item list (2026-12-08), 2 lines: Lighter Al end piece; Uninterruptible supply for the PC"
+   "basis": "item list (2026-12-10), 2 lines: Lighter Al end piece; Uninterruptible supply for the PC"
   },
   {
    "id": "other_loan",
@@ -2225,7 +2225,7 @@
    "inv": [],
    "lo": 28587,
    "hi": 28587,
-   "basis": "item list (2026-12-08), 10 lines: FEU ↔ M1 signal cables; TCM ↔ FEU links; DAQ PC (DREAM and run control); DREAM rack network cables; Desk, monitors, keyboard and chair for the DAQ PC; SiPM bias supply; Pressure regulators on the bottles; Analog flow controller; Oil bubbler on the exhaust; Fast-closing valve upstream of the target"
+   "basis": "item list (2026-12-10), 10 lines: FEU ↔ M1 signal cables; TCM ↔ FEU links; DAQ PC (DREAM and run control); DREAM rack network cables; Desk, monitors, keyboard and chair for the DAQ PC; SiPM bias supply; Pressure regulators on the bottles; Analog flow controller; Oil bubbler on the exhaust; Fast-closing valve upstream of the target"
   }
  ],
  "budget": [
@@ -2234,7 +2234,7 @@
    "c": 300,
    "lo": 0,
    "hi": 1000,
-   "basis": "item list (2026-12-08), 1 line: Repair of B's drift connection. Before: items.py driftfix (guess)",
+   "basis": "item list (2026-12-10), 1 line: Repair of B's drift connection. Before: items.py driftfix (guess)",
    "tier": "need"
   },
   {
@@ -2242,7 +2242,7 @@
    "c": 1876,
    "lo": 1816,
    "hi": 3117,
-   "basis": "item list (2026-12-08), 4 lines: Premix bottles for the LNL run; Relief bubbler on the inlet; Leak-test kit; Premix bottle for the CEA Saclay bench. Before: items.py gas",
+   "basis": "item list (2026-12-10), 4 lines: Premix bottles for the LNL run; Relief bubbler on the inlet; Leak-test kit; Premix bottle for the CEA Saclay bench. Before: items.py gas",
    "tier": "need"
   },
   {
@@ -2250,7 +2250,7 @@
    "c": 3238,
    "lo": 2030,
    "hi": 5020,
-   "basis": "item list (2026-12-08), 6 lines: Two-inlet change-over regulator; Logged bottle-pressure gauges; Electronic mass-flow controller; Supply and readout cable of the flow controller; Flushing bypass; Parallel feeds: needle valve and rotameter per chamber",
+   "basis": "item list (2026-12-10), 6 lines: Two-inlet change-over regulator; Logged bottle-pressure gauges; Electronic mass-flow controller; Supply and readout cable of the flow controller; Flushing bypass; Parallel feeds: needle valve and rotameter per chamber",
    "tier": "low"
   },
   {
@@ -2258,7 +2258,7 @@
    "c": 1145,
    "lo": 1145,
    "hi": 2291,
-   "basis": "item list (2026-12-08), 6 lines: Low-voltage supply for DREAM; CAEN N1081B programmable logic units; Dual timer; Linear fan-in/fan-outs; NIM bin with supply and fan tray, for the main rack; Self-triggered channel for the γ monitor. Before: CERN epool catalogue monthly fees (read 25 Nov 2026): 2 × N1081B 70.30 + N93B 14.96 + 4 × 428F 14.76 + NIM bin UEN01 12.18 + 300 W PS UEP22M 27.40 + fan tray 6.09 + Delta SM3545-D LV 24.88 = 285 CHF/month; × 2 months (the LNL run, Dylan 25 Nov) × 1.07 €/CHF. Low: 3 FIFOs; high: 2 bins and 4 months (also the June–July cosmic test). Whether the modules may go to LNL is still to ask",
+   "basis": "item list (2026-12-10), 6 lines: Low-voltage supply for DREAM; CAEN N1081B programmable logic units; Dual timer; Linear fan-in/fan-outs; NIM bin with supply and fan tray, for the main rack; Self-triggered channel for the γ monitor. Before: CERN epool catalogue monthly fees (read 25 Nov 2026): 2 × N1081B 70.30 + N93B 14.96 + 4 × 428F 14.76 + NIM bin UEN01 12.18 + 300 W PS UEP22M 27.40 + fan tray 6.09 + Delta SM3545-D LV 24.88 = 285 CHF/month; × 2 months (the LNL run, Dylan 25 Nov) × 1.07 €/CHF. Low: 3 FIFOs; high: 2 bins and 4 months (also the June–July cosmic test). Whether the modules may go to LNL is still to ask",
    "tier": "need"
   },
   {
@@ -2274,7 +2274,7 @@
    "c": 2200,
    "lo": 1600,
    "hi": 3000,
-   "basis": "item list (2026-12-08), 1 line: Transport to LNL and back: CEA shuttle to CERN, then two van trips driven by Dylan. Before: guess",
+   "basis": "item list (2026-12-10), 1 line: Transport to LNL and back: CEA shuttle to CERN, then two van trips driven by Dylan. Before: guess",
    "tier": "need"
   },
   {
@@ -2282,7 +2282,7 @@
    "c": 3600,
    "lo": 2600,
    "hi": 5600,
-   "basis": "item list (2026-12-08), 1 line: Stephan's mission to LNL, paid by INFN",
+   "basis": "item list (2026-12-10), 1 line: Stephan's mission to LNL, paid by INFN",
    "tier": "need"
   },
   {
@@ -2290,7 +2290,7 @@
    "c": 1250,
    "lo": 500,
    "hi": 2500,
-   "basis": "item list (2026-12-08), 1 line: New aluminised-mylar drift windows. Before: items.py windows €2.5k for 4, × 2/4",
+   "basis": "item list (2026-12-10), 1 line: New aluminised-mylar drift windows. Before: items.py windows €2.5k for 4, × 2/4",
    "tier": "low"
   },
   {
@@ -2298,7 +2298,7 @@
    "c": 470,
    "lo": 345,
    "hi": 750,
-   "basis": "item list (2026-12-08), 2 lines: Low-permeation tube, 6 mm; Compression fittings, 6 mm. Before: items.py gaslines; critical since 26 Nov (gas/GAS_STUDY.md §8)",
+   "basis": "item list (2026-12-10), 2 lines: Low-permeation tube, 6 mm; Compression fittings, 6 mm. Before: items.py gaslines; critical since 26 Nov (gas/GAS_STUDY.md §8)",
    "tier": "need"
   },
   {
@@ -2306,7 +2306,7 @@
    "c": 1400,
    "lo": 850,
    "hi": 1800,
-   "basis": "item list (2026-12-08), 2 lines: Sensor logger; Gas sensor modules. Before: items.py slowctl",
+   "basis": "item list (2026-12-10), 2 lines: Sensor logger; Gas sensor modules. Before: items.py slowctl",
    "tier": "need"
   },
   {
@@ -2314,15 +2314,15 @@
    "c": 1460,
    "lo": 1130,
    "hi": 1810,
-   "basis": "item list (2026-12-08), 4 lines: Hall temperature, humidity and pressure; Chamber temperature; Trace-oxygen cell; Water reference. Before: slow_control/SENSOR_OPTIONS.md",
+   "basis": "item list (2026-12-10), 4 lines: Hall temperature, humidity and pressure; Chamber temperature; Trace-oxygen cell; Water reference. Before: slow_control/SENSOR_OPTIONS.md",
    "tier": "low"
   },
   {
    "item": "Two-arm stand and arm frames",
-   "c": 1600,
-   "lo": 900,
-   "hi": 3600,
-   "basis": "item list (2026-12-08), 2 lines: Two-arm stand: the n_TOF arm frame on its side, on a new base; Mounts for the small plastics. Before: items.py mech, frames",
+   "c": 2150,
+   "lo": 1100,
+   "hi": 4100,
+   "basis": "item list (2026-12-10), 2 lines: Two-arm stand: the n_TOF arm frame on its side, on a new base; Mounts for the small plastics. Before: items.py mech, frames",
    "tier": "need"
   },
   {
@@ -2330,7 +2330,7 @@
    "c": 21624,
    "lo": 21624,
    "hi": 21624,
-   "basis": "item list (2026-12-08), 4 lines: HV channels for the Micromegas; HV channels for the PMTs; SHV cables for the Micromegas; SHV cables for the PMTs. Before: CAEN offer",
+   "basis": "item list (2026-12-10), 4 lines: HV channels for the Micromegas; HV channels for the PMTs; SHV cables for the Micromegas; SHV cables for the PMTs. Before: CAEN offer",
    "tier": "loan"
   },
   {
@@ -2338,7 +2338,7 @@
    "c": 800,
    "lo": 200,
    "hi": 1700,
-   "basis": "item list (2026-12-08), 1 line: 50 Ω resistive splitters for the wall signals. Before: items.py splitters: 20 × €10–84; n_TOF's Ts do the job for the test",
+   "basis": "item list (2026-12-10), 1 line: 50 Ω resistive splitters for the wall signals. Before: items.py splitters: 20 × €10–84; n_TOF's Ts do the job for the test",
    "tier": "low"
   },
   {
@@ -2346,7 +2346,7 @@
    "c": 580,
    "lo": 580,
    "hi": 800,
-   "basis": "item list (2026-12-08), 1 line: Switched power distribution units. Before: items.py pdu",
+   "basis": "item list (2026-12-10), 1 line: Switched power distribution units. Before: items.py pdu",
    "tier": "low"
   },
   {
@@ -2354,7 +2354,7 @@
    "c": 8000,
    "lo": 6000,
    "hi": 10000,
-   "basis": "item list (2026-12-08), 1 line: New CERN-design M1 cards for B. Before: items.py m1: 12 cards €24k → €2k/card",
+   "basis": "item list (2026-12-10), 1 line: New CERN-design M1 cards for B. Before: items.py m1: 12 cards €24k → €2k/card",
    "tier": "high"
   },
   {
@@ -2362,7 +2362,7 @@
    "c": 1331,
    "lo": 1331,
    "hi": 1331,
-   "basis": "item list (2026-12-08), 1 line: Digitizer channels for the scintillators. Before: epool CEP-0579, 124.38 CHF/month each, 5 in stock (25 Nov 2026); 2 months × 1.07 €/CHF; low 3 units (24 ch), high 4 months. If the pool cannot lend off site: V1742 €9,500 (CAEN offer 26OFC.01101)",
+   "basis": "item list (2026-12-10), 1 line: Digitizer channels for the scintillators. Before: epool CEP-0579, 124.38 CHF/month each, 5 in stock (25 Nov 2026); 2 months × 1.07 €/CHF; low 3 units (24 ch), high 4 months. If the pool cannot lend off site: V1742 €9,500 (CAEN offer 26OFC.01101)",
    "tier": "loan"
   },
   {
@@ -2370,7 +2370,7 @@
    "c": 34900,
    "lo": 34900,
    "hi": 34900,
-   "basis": "item list (2026-12-08), 1 line: CAEN N1081B programmable logic units. Before: CAEN offer, €6,980 each",
+   "basis": "item list (2026-12-10), 1 line: CAEN N1081B programmable logic units. Before: CAEN offer, €6,980 each",
    "tier": "loan",
    "conf": "hopefully"
   },
@@ -2379,7 +2379,7 @@
    "c": 6870,
    "lo": 6870,
    "hi": 6870,
-   "basis": "item list (2026-12-08), 1 line: Linear fan-in/fan-outs. Before: CAEN offer, €2,290 each",
+   "basis": "item list (2026-12-10), 1 line: Linear fan-in/fan-outs. Before: CAEN offer, €2,290 each",
    "tier": "loan",
    "conf": "hopefully"
   },
@@ -2388,7 +2388,7 @@
    "c": 5110,
    "lo": 5110,
    "hi": 5110,
-   "basis": "item list (2026-12-08), 1 line: NIM bin with supply and fan tray, for the main rack. Before: CAEN offer €5,110 (12 slots); GANIL tender €4,390",
+   "basis": "item list (2026-12-10), 1 line: NIM bin with supply and fan tray, for the main rack. Before: CAEN offer €5,110 (12 slots); GANIL tender €4,390",
    "tier": "loan",
    "conf": "hopefully"
   },
@@ -2397,7 +2397,7 @@
    "c": 1850,
    "lo": 1850,
    "hi": 1850,
-   "basis": "item list (2026-12-08), 1 line: Low-voltage supply for DREAM. Before: items.py lvfeu: Datatec, 30 Oct 2026",
+   "basis": "item list (2026-12-10), 1 line: Low-voltage supply for DREAM. Before: items.py lvfeu: Datatec, 30 Oct 2026",
    "tier": "loan",
    "conf": "hopefully"
   },
@@ -2406,7 +2406,7 @@
    "c": 7921,
    "lo": 7921,
    "hi": 7921,
-   "basis": "item list (2026-12-08), 8 lines: LEMO 00 cables, 16 ns; LEMO 00 cables, 5 ns; LEMO 00 cables, 2 ns; LEMO 00 cables, 1 ns; LEMO T connectors; LEMO 50 Ω terminators; BNC → LEMO adapters; BNC T connectors on the PMT bases. Before: items.py splitters: LEMO 00 cable €25–49 made up; T €12–30; LEMO↔BNC adapter €15–40",
+   "basis": "item list (2026-12-10), 8 lines: LEMO 00 cables, 16 ns; LEMO 00 cables, 5 ns; LEMO 00 cables, 2 ns; LEMO 00 cables, 1 ns; LEMO T connectors; LEMO 50 Ω terminators; BNC → LEMO adapters; BNC T connectors on the PMT bases. Before: items.py splitters: LEMO 00 cable €25–49 made up; T €12–30; LEMO↔BNC adapter €15–40",
    "tier": "loan",
    "conf": "very likely"
   },
@@ -2415,7 +2415,7 @@
    "c": 250,
    "lo": 250,
    "hi": 250,
-   "basis": "item list (2026-12-08), 1 line: VME crate and optical bridge. Before: epool (25 Nov 2026): Schroff 7-slot VME64x tower CEP-0542 32.45 + V3718 bridge CEP-0606 73.55 CHF/month, × 2–4 months; none needed with desktop digitizers. To buy: VME8004B + A4818 €4,760 (CAEN offer)",
+   "basis": "item list (2026-12-10), 1 line: VME crate and optical bridge. Before: epool (25 Nov 2026): Schroff 7-slot VME64x tower CEP-0542 32.45 + V3718 bridge CEP-0606 73.55 CHF/month, × 2–4 months; none needed with desktop digitizers. To buy: VME8004B + A4818 €4,760 (CAEN offer)",
    "tier": "loan"
   },
   {
@@ -2423,7 +2423,7 @@
    "c": 2720,
    "lo": 2720,
    "hi": 2720,
-   "basis": "item list (2026-12-08), 1 line: Dual timer. Before: CAEN offer",
+   "basis": "item list (2026-12-10), 1 line: Dual timer. Before: CAEN offer",
    "tier": "loan",
    "conf": "hopefully"
   },
@@ -2432,7 +2432,7 @@
    "c": 17600,
    "lo": 17600,
    "hi": 17600,
-   "basis": "item list (2026-12-08), 1 line: 2″ PMTs with bases. Before: guess; Hamamatsu Italia scale",
+   "basis": "item list (2026-12-10), 1 line: 2″ PMTs with bases. Before: guess; Hamamatsu Italia scale",
    "tier": "loan"
   },
   {
@@ -2441,7 +2441,7 @@
    "c": 2415,
    "lo": 1255,
    "hi": 3990,
-   "basis": "item list (2026-12-08), 9 lines: LEMO connector on the TCM busy output; Support sheet under the bars; Mains distribution; Beam-pipe support moved upstream; Mount for the γ monitor; Grounding kit; Consumables; Network cables: from the DAQ PC, to the N1081Bs and the HV, and spares; LEMO → MCX adapter cables"
+   "basis": "item list (2026-12-10), 9 lines: LEMO connector on the TCM busy output; Support sheet under the bars; Mains distribution; Beam-pipe support moved upstream; Mount for the γ monitor; Grounding kit; Consumables; Network cables: from the DAQ PC, to the N1081Bs and the HV, and spares; LEMO → MCX adapter cables"
   },
   {
    "item": "Smaller items of the item list, optional",
@@ -2449,7 +2449,7 @@
    "c": 2750,
    "lo": 1500,
    "hi": 5000,
-   "basis": "item list (2026-12-08), 2 lines: Lighter Al end piece; Uninterruptible supply for the PC"
+   "basis": "item list (2026-12-10), 2 lines: Lighter Al end piece; Uninterruptible supply for the PC"
   },
   {
    "item": "Loan fallbacks of the item list not in the lines above",
@@ -2457,7 +2457,7 @@
    "c": 28587,
    "lo": 28587,
    "hi": 28587,
-   "basis": "item list (2026-12-08), 10 lines: FEU ↔ M1 signal cables; TCM ↔ FEU links; DAQ PC (DREAM and run control); DREAM rack network cables; Desk, monitors, keyboard and chair for the DAQ PC; SiPM bias supply; Pressure regulators on the bottles; Analog flow controller; Oil bubbler on the exhaust; Fast-closing valve upstream of the target"
+   "basis": "item list (2026-12-10), 10 lines: FEU ↔ M1 signal cables; TCM ↔ FEU links; DAQ PC (DREAM and run control); DREAM rack network cables; Desk, monitors, keyboard and chair for the DAQ PC; SiPM bias supply; Pressure regulators on the bottles; Analog flow controller; Oil bubbler on the exhaust; Fast-closing valve upstream of the target"
   }
  ],
  "loan_conf": [
@@ -2485,8 +2485,12 @@
    "q": "Target for the proposal: pressed Li on Cu in the existing Cu hemisphere: confirm it fits the CN line end?"
   },
   {
+   "who": "Pierfrancesco",
+   "q": "Stand along the beam (10 Dec, from the arms' CAD): the n_TOF frame's corner posts run from 47.5 cm upstream to 31 cm downstream of the target, and the CAD has no end squares. How were the posts joined at their ends at n_TOF? At LNL we would close the frame with new 45 × 45 squares at −57.5 and +47.5 cm and carry them on two trestles. Upstream that is tight: in your photo of 26 Oct the line's pumping branch (tee, pump cross, the pipe down to the pump) hangs below the axis at 43–53 cm, and the grey cabinet beside the line starts at ~55 cm on one side. How much free length is there upstream of the target, and can the pumping branch or the cabinet move? (mechanics/STAND_REUSE.md §4)"
+  },
+  {
    "who": "Stephan",
-   "q": "Mounting stock for LNL (10 Dec): your June 2026 Bosch 30 × 30 order (New Ingenia OC26-0450: 8 × 800, 16 × 600, 16 × 200, 2 × 2000 mm, 110 + 40 brackets, 10 sets of fixing brackets) went into the n_TOF holders of the liquid cans and plastics. Is it still assembled at EAR2, and how much was left over? Did the 60 M6 rectangular nuts come (the offer lists 60 more brackets in their place)? Can we take it to LNL? (correspondence/2026-06-22_aune_bosch_order.md)"
+   "q": "Mounting stock for LNL (10 Dec): your June 2026 Bosch 30 × 30 order (New Ingenia OC26-0450: 8 × 800, 16 × 600, 16 × 200, 2 × 2000 mm, 110 + 40 brackets, 10 sets of fixing brackets) went into the n_TOF holders of the liquid cans and plastics. Where is it now (Dylan, 10 Dec: unknown, probably taken apart), and how much was left over? Did the 60 M6 rectangular nuts come (the offer lists 60 more brackets in their place; Dylan does not know)? Dylan, 10 Dec: yes, all of it can go to LNL. (correspondence/2026-06-22_aune_bosch_order.md)"
   },
   {
    "who": "Pierfrancesco",
@@ -3644,7 +3648,7 @@
   }
  ],
  "reach_cost": {
-  "updated": "2026-12-08",
+  "updated": "2026-12-10",
   "scenarios": [
    {
     "id": "p2",
@@ -3658,7 +3662,7 @@
     "cost": 143,
     "cost_lo": 0,
     "cost_hi": 443,
-    "total": 14849,
+    "total": 15399,
     "f_geo": 1.0,
     "f_e": 1.0,
     "k": 1.0,
@@ -3689,23 +3693,23 @@
     "cost": 300,
     "cost_lo": 100,
     "cost_hi": 600,
-    "total": 15006,
-    "f_geo": 0.294,
+    "total": 15556,
+    "f_geo": 0.276,
     "f_e": 1.0,
     "k": 1.0,
-    "frac_both": 0.445,
+    "frac_both": 0.475,
     "pe": null,
     "days": [
-     214.68,
-     216.21,
-     435.53
+     201.62,
+     203.07,
+     409.04
     ],
     "lim": [
-     2.579,
-     2.589,
-     3.674
+     2.5,
+     2.509,
+     3.56
     ],
-    "src": "scaling estimate: Geant4 anchor (2 arms, Cu hemisphere (built), no liquid) × 0.29 (pairs with an energy on both legs, geometric toy)",
+    "src": "scaling estimate: Geant4 anchor (2 arms, Cu hemisphere (built), no liquid) × 0.28 (pairs with an energy on both legs, geometric toy)",
     "front": true
    },
    {
@@ -3720,23 +3724,23 @@
     "cost": 2300,
     "cost_lo": 1100,
     "cost_hi": 4600,
-    "total": 17006,
-    "f_geo": 0.294,
+    "total": 17556,
+    "f_geo": 0.276,
     "f_e": 1.0,
     "k": 1.0,
-    "frac_both": 0.445,
+    "frac_both": 0.475,
     "pe": null,
     "days": [
-     24.12,
-     30.9,
-     79.16
+     22.66,
+     29.02,
+     74.34
     ],
     "lim": [
-     0.865,
-     0.979,
-     1.566
+     0.838,
+     0.948,
+     1.518
     ],
-    "src": "scaling estimate: Geant4 anchor (2 arms, Al end piece, no liquid) × 0.29 (pairs with an energy on both legs, geometric toy)",
+    "src": "scaling estimate: Geant4 anchor (2 arms, Al end piece, no liquid) × 0.28 (pairs with an energy on both legs, geometric toy)",
     "front": true
    },
    {
@@ -3748,24 +3752,24 @@
     "grp": "liq2",
     "what": "The JUNO liquid, 8 cm deep in 2 acrylic bars per arm, in place of the plastics, read by the 8 borrowed 2″ PMTs.",
     "est": true,
-    "cost": 7410,
-    "cost_lo": 3040,
-    "cost_hi": 14440,
-    "total": 22116,
-    "f_geo": 0.143,
+    "cost": 7075,
+    "cost_lo": 2720,
+    "cost_hi": 14370,
+    "total": 22331,
+    "f_geo": 0.141,
     "f_e": 0.216,
     "k": 1.78,
-    "frac_both": 0.883,
+    "frac_both": 0.899,
     "pe": 10.8,
     "days": [
-     22.56,
-     40.38,
-     81.34
+     22.16,
+     39.66,
+     79.9
     ],
     "lim": [
-     0.836,
-     1.119,
-     1.588
+     0.829,
+     1.109,
+     1.574
     ],
     "src": "scaling estimate: Geant4 anchor (2 arms, Cu hemisphere (built), no liquid) × 0.14 (pairs with an energy on both legs, geometric toy) × 0.22 (energy response, pair toy) × 1.8 (toy checked on the Geant4 big plastics, Cu holder)",
     "front": false
@@ -3779,24 +3783,24 @@
     "grp": "liq2",
     "what": "The liquid with 2 bars per arm and the lighter aluminium end piece.",
     "est": true,
-    "cost": 9410,
-    "cost_lo": 4040,
-    "cost_hi": 18440,
-    "total": 24116,
-    "f_geo": 0.143,
+    "cost": 9075,
+    "cost_lo": 3720,
+    "cost_hi": 18370,
+    "total": 24331,
+    "f_geo": 0.141,
     "f_e": 0.216,
     "k": 1.0,
-    "frac_both": 0.883,
+    "frac_both": 0.899,
     "pe": 10.8,
     "days": [
-     1.9,
-     3.25,
-     8.32
+     1.87,
+     3.19,
+     8.17
     ],
     "lim": [
-     0.243,
-     0.317,
-     0.508
+     0.24,
+     0.314,
+     0.503
     ],
     "src": "scaling estimate: Geant4 anchor (2 arms, Al end piece, no liquid) × 0.14 (pairs with an energy on both legs, geometric toy) × 0.22 (energy response, pair toy)",
     "front": true
@@ -3810,24 +3814,24 @@
     "grp": "liq3",
     "what": "The liquid in 3 bars per arm with 12 new 3″ PMTs: about twice the light of the 2″ tubes.",
     "est": true,
-    "cost": 46570,
-    "cost_lo": 30405,
-    "cost_hi": 65410,
-    "total": 61276,
-    "f_geo": 0.144,
+    "cost": 46220,
+    "cost_lo": 30085,
+    "cost_hi": 65300,
+    "total": 61476,
+    "f_geo": 0.141,
     "f_e": 0.152,
     "k": 1.78,
-    "frac_both": 0.878,
+    "frac_both": 0.899,
     "pe": 22.6,
     "days": [
-     15.96,
-     28.57,
-     57.54
+     15.64,
+     27.99,
+     56.38
     ],
     "lim": [
-     0.703,
-     0.941,
-     1.335
+     0.696,
+     0.931,
+     1.322
     ],
     "src": "scaling estimate: Geant4 anchor (2 arms, Cu hemisphere (built), no liquid) × 0.14 (pairs with an energy on both legs, geometric toy) × 0.15 (energy response, pair toy) × 1.8 (toy checked on the Geant4 big plastics, Cu holder)",
     "front": false
@@ -3841,24 +3845,24 @@
     "grp": "liq3",
     "what": "The liquid with 3 bars per arm, 3″ PMTs and the lighter aluminium end piece.",
     "est": true,
-    "cost": 48570,
-    "cost_lo": 31405,
-    "cost_hi": 69410,
-    "total": 63276,
-    "f_geo": 0.144,
+    "cost": 48220,
+    "cost_lo": 31085,
+    "cost_hi": 69300,
+    "total": 63476,
+    "f_geo": 0.141,
     "f_e": 0.152,
     "k": 1.0,
-    "frac_both": 0.878,
+    "frac_both": 0.899,
     "pe": 22.6,
     "days": [
-     1.34,
-     2.3,
-     5.88
+     1.32,
+     2.25,
+     5.77
     ],
     "lim": [
-     0.204,
-     0.267,
-     0.427
+     0.202,
+     0.264,
+     0.423
     ],
     "src": "scaling estimate: Geant4 anchor (2 arms, Al end piece, no liquid) × 0.14 (pairs with an energy on both legs, geometric toy) × 0.15 (energy response, pair toy)",
     "front": true
@@ -3994,28 +3998,28 @@
     "short": "liquid 5 cm (the 70 L), 2″ PMTs",
     "holder": "cu",
     "grp": "liq2",
-    "what": "The 70 L spread over four arms: 5 cm deep, 3 bars per arm, 24 PMTs of 2″ (the 8 borrowed ones and 16 more, priced as bought). If the 16 PMTs can be borrowed, the cost is €15,745.",
+    "what": "The 70 L spread over four arms: 5 cm deep, 3 bars per arm, 24 PMTs of 2″ (the 8 borrowed ones and 16 more, priced as bought). If the 16 PMTs can be borrowed, the cost is €15,075.",
     "est": true,
-    "cost": 50945,
-    "cost_lo": 31880,
-    "cost_hi": 79530,
-    "total": 109205,
-    "f_geo": 0.126,
+    "cost": 50275,
+    "cost_lo": 31240,
+    "cost_hi": 79390,
+    "total": 108535,
+    "f_geo": 0.124,
     "f_e": 0.2,
     "k": 1.78,
-    "frac_both": 0.867,
+    "frac_both": 0.883,
     "pe": 17.3,
     "days": [
-     11.16,
-     23.94,
-     57.81
+     10.97,
+     23.53,
+     56.82
     ],
     "lim": [
-     0.588,
-     0.861,
-     1.338
+     0.583,
+     0.854,
+     1.327
     ],
-    "src": "scaling estimate: Geant4 anchor (4 arms, Cu hemisphere (built), no liquid) × 0.13 (pairs with an energy on both legs, geometric toy) × 0.20 (energy response, pair toy) × 1.8 (toy checked on the Geant4 big plastics, Cu holder)",
+    "src": "scaling estimate: Geant4 anchor (4 arms, Cu hemisphere (built), no liquid) × 0.12 (pairs with an energy on both legs, geometric toy) × 0.20 (energy response, pair toy) × 1.8 (toy checked on the Geant4 big plastics, Cu holder)",
     "front": false
    },
    {
@@ -4025,28 +4029,28 @@
     "short": "+ Al",
     "holder": "al",
     "grp": "liq2",
-    "what": "The 5 cm liquid on four arms with the lighter aluminium end piece. If the 16 PMTs can be borrowed, the cost is €17,745.",
+    "what": "The 5 cm liquid on four arms with the lighter aluminium end piece. If the 16 PMTs can be borrowed, the cost is €17,075.",
     "est": true,
-    "cost": 52945,
-    "cost_lo": 32880,
-    "cost_hi": 83530,
-    "total": 111205,
-    "f_geo": 0.126,
+    "cost": 52275,
+    "cost_lo": 32240,
+    "cost_hi": 83390,
+    "total": 110535,
+    "f_geo": 0.124,
     "f_e": 0.2,
     "k": 1.0,
-    "frac_both": 0.867,
+    "frac_both": 0.883,
     "pe": 17.3,
     "days": [
-     1.08,
-     1.49,
-     3.1
+     1.06,
+     1.47,
+     3.04
     ],
     "lim": [
-     0.183,
-     0.215,
-     0.31
+     0.181,
+     0.213,
+     0.307
     ],
-    "src": "scaling estimate: Geant4 anchor (4 arms, Al end piece, no liquid) × 0.13 (pairs with an energy on both legs, geometric toy) × 0.20 (energy response, pair toy)",
+    "src": "scaling estimate: Geant4 anchor (4 arms, Al end piece, no liquid) × 0.12 (pairs with an energy on both legs, geometric toy) × 0.20 (energy response, pair toy)",
     "front": false
    },
    {
@@ -4058,26 +4062,26 @@
     "grp": "liq3",
     "what": "The full depth on four arms: 8 cm, 4 bars per arm, 32 new 3″ PMTs. It needs about 30 L more liquid, which has no price yet.",
     "est": true,
-    "cost": 123885,
-    "cost_lo": 80580,
-    "cost_hi": 173930,
-    "total": 182145,
-    "f_geo": 0.127,
+    "cost": 123215,
+    "cost_lo": 79940,
+    "cost_hi": 173790,
+    "total": 181475,
+    "f_geo": 0.124,
     "f_e": 0.15,
     "k": 1.78,
-    "frac_both": 0.862,
+    "frac_both": 0.883,
     "pe": 25.6,
     "days": [
-     8.35,
-     17.92,
-     43.25
+     8.19,
+     17.57,
+     42.43
     ],
     "lim": [
-     0.509,
-     0.745,
-     1.158
+     0.504,
+     0.738,
+     1.147
     ],
-    "src": "scaling estimate: Geant4 anchor (4 arms, Cu hemisphere (built), no liquid) × 0.13 (pairs with an energy on both legs, geometric toy) × 0.15 (energy response, pair toy) × 1.8 (toy checked on the Geant4 big plastics, Cu holder)",
+    "src": "scaling estimate: Geant4 anchor (4 arms, Cu hemisphere (built), no liquid) × 0.12 (pairs with an energy on both legs, geometric toy) × 0.15 (energy response, pair toy) × 1.8 (toy checked on the Geant4 big plastics, Cu holder)",
     "front": false
    },
    {
@@ -4089,26 +4093,26 @@
     "grp": "liq3",
     "what": "The 8 cm liquid on four arms with the lighter aluminium end piece.",
     "est": true,
-    "cost": 125885,
-    "cost_lo": 81580,
-    "cost_hi": 177930,
-    "total": 184145,
-    "f_geo": 0.127,
+    "cost": 125215,
+    "cost_lo": 80940,
+    "cost_hi": 177790,
+    "total": 183475,
+    "f_geo": 0.124,
     "f_e": 0.15,
     "k": 1.0,
-    "frac_both": 0.862,
+    "frac_both": 0.883,
     "pe": 25.6,
     "days": [
-     0.81,
-     1.12,
-     2.32
+     0.79,
+     1.1,
+     2.27
     ],
     "lim": [
-     0.158,
-     0.186,
-     0.268
+     0.157,
+     0.184,
+     0.265
     ],
-    "src": "scaling estimate: Geant4 anchor (4 arms, Al end piece, no liquid) × 0.13 (pairs with an energy on both legs, geometric toy) × 0.15 (energy response, pair toy)",
+    "src": "scaling estimate: Geant4 anchor (4 arms, Al end piece, no liquid) × 0.12 (pairs with an energy on both legs, geometric toy) × 0.15 (energy response, pair toy)",
     "front": false
    }
   ],
@@ -4134,11 +4138,15 @@
    {
     "arms": 2,
     "name": "Two arms: the feasibility test (slot 1)",
-    "common": 14706,
+    "common": 15256,
     "common_secs": [
      {
       "name": "Shipping, safety and consumables",
       "eur": 6250
+     },
+     {
+      "name": "Stand and mechanics",
+      "eur": 1850
      },
      {
       "name": "Gas supply, table and lines",
@@ -4147,10 +4155,6 @@
      {
       "name": "Slow control and sensors",
       "eur": 1400
-     },
-     {
-      "name": "Stand and mechanics",
-      "eur": 1300
      },
      {
       "name": "Signal cables and connectors",
@@ -4204,7 +4208,7 @@
       },
       {
        "name": "Wrap for the bars",
-       "eur": 345
+       "eur": 310
       },
       {
        "name": "Light-tight housing for the bars and PMTs",
@@ -4228,7 +4232,7 @@
       },
       {
        "name": "Holders for the liquid bars (30 × 30 profile, as the n_TOF liquid-cell holders)",
-       "eur": 400
+       "eur": 100
       },
       {
        "name": "Prototype acrylic bar",
@@ -4254,7 +4258,7 @@
       },
       {
        "name": "Wrap for the bars",
-       "eur": 330
+       "eur": 280
       },
       {
        "name": "Light-tight housing for the bars and PMTs",
@@ -4278,7 +4282,7 @@
       },
       {
        "name": "Holders for the liquid bars (30 × 30 profile, as the n_TOF liquid-cell holders)",
-       "eur": 400
+       "eur": 100
       },
       {
        "name": "Sample cell on a PMT",
@@ -4343,7 +4347,7 @@
       },
       {
        "name": "Wrap, four arms × 2",
-       "eur": 690
+       "eur": 620
       },
       {
        "name": "Light-tight housings × 4",
@@ -4367,7 +4371,7 @@
       },
       {
        "name": "Holders for the bars × 4",
-       "eur": 800
+       "eur": 200
       },
       {
        "name": "Sample cell",
@@ -4393,7 +4397,7 @@
       },
       {
        "name": "Wrap, four arms × 2",
-       "eur": 690
+       "eur": 620
       },
       {
        "name": "Light-tight housings × 4",
@@ -4417,7 +4421,7 @@
       },
       {
        "name": "Holders for the bars × 4",
-       "eur": 800
+       "eur": 200
       },
       {
        "name": "Sample cell",

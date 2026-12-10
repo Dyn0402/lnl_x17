@@ -69,10 +69,19 @@ from it:
 - The outer aluminium profile frame of the photos (the tall frame that carries the wall planes at EAR2) is **not** in
   the file. The only part of it is an unnamed loose body of three solids, which form two corner posts. The first post
   has a 55 × 55 mm section, in two pieces 618 mm and 170 mm long. It sits in the gap between two wall planes, 284 to
-  339 mm from the beam on both axes, and runs 783 mm along the beam. The second post, at the next corner, is 800 mm
-  long and has a foot at its lower end. The other two corners have no post. So the frame's posts appear to sit
-  **inside** the box's corners (within 345 mm of the beam), and not at 400 mm as our photo estimate assumes. However,
-  the legs and cross members of the frame are not in the file, and the size of the whole frame is still unknown.
+  339 mm from the beam on both axes, and runs 783 mm along the beam. The second piece, at the next corner, is an
+  87 × 77 mm angle, 800 mm long, that wraps round the outside of that corner. The other two corners have nothing. So the
+  frame's posts sit **inside** the box's corners (within 345 mm of the beam), and not at 400 mm as our photo estimate
+  assumed. Dylan (10 Dec): the corners were square. So we take the square post at all four corners and leave the angle
+  piece out. The end squares and cross members of the frame are not in the file (ask).
+- **The passive mechanics as one table (10 Dec 2026).** `ntof_mechanics.py` reads the mesh dump and writes
+  `ntof_mechanics.json`: 248 boxes in the Geant4 frame (wall plates, bar frames, corner brackets, the four posts), each
+  with its fill fraction and mass (40.6 kg of aluminium, (ask) whether some parts are steel), made symmetric where the
+  file is incomplete. `ntof_frame.py` takes the frame's size from it, and so do the stand concept, the 3D model of the
+  page, the item list and the plastics toy. The same table goes to Geant4 as `out/ntof_mechanics_g4.csv`, with the wall
+  planes moved ~2 mm onto the measured SiPM wall front: MX17_Full_Geant `--mechanics data/geometry/ntof_mechanics_g4.csv`
+  (main and lnl_cell). There the boxes are overlap-checked one by one; 30 small bracket pieces overlap the sim's chamber
+  model (a few mm different from this CAD at the corners) and are left out.
 - Interactive 3D view of the file, with the missing corner posts and wall parts filled in by symmetry (orange, a
   180° turn of real parts about the beam, Dylan 10 Dec: "the same on all sides"), and the EAR2 photos:
   <https://dylan-neff.web.cern.ch/notes/ntof-apparatus-3d.html> (`ntof_apparatus_mesh.py` → `ntof_apparatus_viewer.py`).

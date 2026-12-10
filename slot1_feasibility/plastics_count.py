@@ -47,10 +47,11 @@ def span(n, w):                   # the intervals of n pieces of width w in a ro
 
 # Guides along the beam ("beam"): the bars as at n_TOF, 20 cm across and 30 cm along the beam, at the n_TOF depth.
 # Guides across the arm ("side"): the bars turned by 90 degrees, 30 cm across and 20 cm along the beam; their PMTs run
-# across the arm past the n_TOF frame's corner posts, so the plastics start at r = 424 mm (ntof_frame.start_outside_posts)
-# instead of 414: 10 mm deeper. name: (bars per arm, u intervals, v intervals, depth, guides)
+# across the arm past the n_TOF frame's corner posts. With the frame from the CAD (10 Dec 2026, mechanics/ntof_frame.py)
+# they clear the posts at the n_TOF depth, so the plastics stay at r = 414 mm (with the photo estimate of the frame
+# they had to start at 424 mm, 10 mm deeper). name: (bars per arm, u intervals, v intervals, depth, guides)
 BASE = "2 per arm, as at n_TOF"
-D_SIDE = DEPTH + 10.0
+D_SIDE = DEPTH + NF.plastics_start(20.0, 29.0) - 414.0
 LAYOUTS = {
     "2 per arm, as at n_TOF": (2, span(2, W), span(1, L), DEPTH, "beam"),
     "3 per arm, side by side": (3, span(3, W), span(1, L), DEPTH, "beam"),

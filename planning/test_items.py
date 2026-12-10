@@ -38,12 +38,13 @@ LIQ_L = {n: 2 * 8 * LIQ_FACE[n] ** 2 / 1000 for n in (2, 3)}             # litre
 LIQ_PROTO = LIQ_FACE[2] / 3 * LIQ_FACE[2] * 8 / 1000                     # a 3-bar-size prototype bar, extra in the 2-bar build
 LIQ_TOT = {2: round(LIQ_L[2] + 5 + LIQ_PROTO), 3: round(LIQ_L[3] + 5)}
 # Small plastics per arm (Dylan, 7 Dec: 6 or all 8 of the n_TOF plastics can be had). 4 per arm, as a 2 x 2 with the bars
-# turned so that their light guides and PMTs leave sideways from the 20 cm edges: x3.0 the pairs with an energy on both
-# legs against the 2 per arm of n_TOF, x0.29 the days (toy, slot1_feasibility/PLASTICS_COUNT.md). 3 per arm gives x1.7.
+# turned so that their light guides and PMTs leave sideways from the 20 cm edges: x3.2 the pairs with an energy on both
+# legs against the 2 per arm of n_TOF, x0.28 the days (toy, slot1_feasibility/PLASTICS_COUNT.md). 3 per arm gives x1.8.
 PLAST_ARM = 4
 NPL = 2 * PLAST_ARM                # small plastics = their PMTs
 FRAME_NOTE = "" if NF.MEASURED else " (n_TOF frame size estimated from photos)"
-UPDATED = "2026-12-08"
+LIQ_MOVED = NF.liquid_start(80.0, 41.0) > NF.LIQ_R0_PLAN    # False with the frame from the CAD (10 Dec 2026)
+UPDATED = "2026-12-10"
 CHF = 1.07
 
 # The comment backend of the general budget page (x17_facility_search/budget/feedback_apps_script.gs). This page writes
@@ -209,7 +210,7 @@ item("plast", "calo", "Small plastic scintillators", spec="20 × 30 × 2 cm PVT,
      calc=f"{PLAST_ARM} per arm × 2 arms, of the 8 that exist",
      note=f"The energy behind the walls (the PAIR trigger is the walls alone since 4 Dec) and the SINGLE leg. Each bar's light guide and PMT are on a 20 cm "
           f"(short) edge (Dylan, 7 Dec). {PLAST_ARM} per arm, as a 2 × 2 turned so that the guides leave sideways: 60 × 40 cm per arm, "
-          "×3.0 the pairs with an energy on both legs against n_TOF's 2 per arm and ×0.29 the days (toy; 3 per arm: ×1.7, ×0.52; "
+          "×3.2 the pairs with an energy on both legs against n_TOF's 2 per arm and ×0.28 the days (toy; 3 per arm: ×1.8, ×0.49; "
           "slot1_feasibility/PLASTICS_COUNT.md). Not needed if the liquid calorimeter takes their place.")
 item("pmt2", "calo", "2″ PMTs with bases", spec="fast 2″ tubes, negative HV, 1.2–1.5 kV at n_TOF; model not written down", qty={P: NPL, L2: 8}, unit="PMTs", how="borrow", org=INFN,
      frm="the lender of the n_TOF plastics' PMTs", who="Pierfrancesco", state="to find", need="2027-04-01", hw="pmt",
@@ -237,14 +238,16 @@ item("bars", "calo", "Acrylic bars for the liquid", spec=f"clear cast PMMA, poli
      f"{LIQ_FACE[3] / 3:.1f} × {LIQ_FACE[3]:.0f} × 8 cm (3 per arm); PMT window at each end, riser and fill port", qty={L2: 4, L3: 6}, unit="bars", how="make", org=LNL, frm="LNL workshop or a plastics supplier", who="Pierfrancesco",
      state="to make", need="2027-04-01", hw="ls", lump=(2500, 1000, 5000), pconf="guess", basis="no quote. Material alone is ~€250–450 (about 2 m² of 10 mm cast sheet); the rest is machining, polishing and bonding",
      calc=f"bars per arm × 2 arms; {LIQ_FACE[2]:.0f} × {LIQ_FACE[2]:.0f} × 8 cm (2 bars) or {LIQ_FACE[3]:.0f} × {LIQ_FACE[3]:.0f} × 8 cm (3 bars) of "
-          f"liquid per arm{FRAME_NOTE}: the planned 55 × 55 cm, moved out so that the PMTs pass the n_TOF frame's corner posts and enlarged to keep "
-          "the same angle (mechanics/STAND_REUSE.md §3)",
+          f"liquid per arm{FRAME_NOTE}: " + ("the planned 55 × 55 cm, moved out so that the PMTs pass the n_TOF frame's corner posts and enlarged to keep "
+          "the same angle (mechanics/STAND_REUSE.md §3)" if LIQ_MOVED else "the planned 55 × 55 cm. With the n_TOF frame from the CAD of the arms "
+          "(10 Dec 2026) the PMTs pass outside the frame's corner posts with the liquid where planned (mechanics/STAND_REUSE.md §3)"),
      note="Clear walls keep the light by total internal reflection: the n_TOF cans (aluminium liner, one PMT) collected about 1 pe/MeV (liquid/LIQUID_PLAN.md).",
      ask="Who builds, bonds and leak-tests them? Front wall 10 mm (LIQUID_PLAN) or 3 mm (the newer Geant4 study in nTof_x17/ntof_liquid_study says a 10 mm wall stops most 3 MeV electrons)?")
-item("wrap", "calo", "Wrap for the bars", spec="Tyvek or ESR reflector outside an air gap, then black film", qty={L2: 2.3, L3: 2.2}, unit="m²", how="buy", org=BUY, frm="to order",
-     who="Dylan", state="to order", need="2027-02-15", hw="ls", lump={L2: (345, 140, 690), L3: (330, 130, 660)}, pconf="estimate",
+_WR = {L2: 2.3 * (LIQ_FACE[2] / 58) ** 2, L3: 2.2 * (LIQ_FACE[3] / 60) ** 2}   # m²: 2.3 / 2.2 m² for 58 / 60 cm faces, by area
+item("wrap", "calo", "Wrap for the bars", spec="Tyvek or ESR reflector outside an air gap, then black film", qty={k: round(v, 1) for k, v in _WR.items()}, unit="m²", how="buy", org=BUY, frm="to order",
+     who="Dylan", state="to order", need="2027-02-15", hw="ls", lump={k: (int(round(150 * v, -1)), int(round(60 * v, -1)), int(round(300 * v, -1))) for k, v in _WR.items()}, pconf="estimate",
      basis="trigger_scint/costs.py: €60–300 per m², reflector and black film",
-     calc="the outer area of the bars (58 or 60 cm faces), plus the prototype bar with 2 bars per arm")
+     calc=f"the outer area of the bars ({LIQ_FACE[2]:.0f} or {LIQ_FACE[3]:.0f} cm faces), plus the prototype bar with 2 bars per arm")
 item("housing", "calo", "Light-tight housing for the bars and PMTs", spec="one box per arm around the bars; the PMTs stay outside it, sealed at their windows", qty={L2: 2, L3: 2}, unit="boxes", how="make",
      org=MAKE, frm="LNL workshop or us", who="Dylan / Pierfrancesco", state="to make", need="2027-04-01", hw="ls", each=(800, 300, 2000), pconf="estimate",
      basis="trigger_scint/costs.py: €300–2,000 per housing", calc="1 per arm × 2", note="The PMTs stick out 20–25 cm at both ends and pass just outside the n_TOF frame's corner posts, so a box around "
@@ -461,22 +464,28 @@ item("stand", "mech", "Two-arm stand: the n_TOF arm frame on its side, on a new 
      spec="two opposite arms with their windows at ±204 mm from the beam (the n_TOF placement); two positions: arms left and right (beam) or top and bottom (cosmics), "
           "by turning the whole frame with the arms by 90° on its trestles (Dylan, 8 Dec; how it is lifted is to ask); beam at ~1.2 m; every support ≥ 27 cm from the target",
      qty=1, unit="stand", how="make", org=LNL, frm="reuse the n_TOF frame (ask) + a base of 45 × 45 profile built by us or the LNL workshop", who="Dylan / Pierfrancesco",
-     state="to decide", need="2027-05-17", hw="stand", lump=(1300, 800, 3000), pconf="estimate",
-     basis="mechanics/stand_reuse.py BOM (7 Dec 2026): two A-frame trestles of 45 × 45 profile, brackets, feet, Al plates, CHF ~1,180; 30 × 30 prices from "
-           "New Ingenia offer OC26-0450 (22 Jun 2026), 45 × 45 and plates guessed. High: a new profile frame and machined chamber brackets, if n_TOF's cannot come",
-     calc="the n_TOF frame is reused (€0); the base and the fixings are bought",
+     state="to decide", need="2027-05-17", hw="stand", lump=(1850, 1000, 3500), pconf="estimate",
+     basis="mechanics/stand_reuse.py BOM (10 Dec 2026, frame from the CAD of the arms): two A-frame trestles of 45 × 45 profile, new end squares on extensions "
+           "of the frame's posts at −57.5 and +47.5 cm (the CAD has none), brackets, feet, Al plates, CHF ~1,750; 30 × 30 prices from New Ingenia offer OC26-0450 "
+           "(22 Jun 2026), 45 × 45 and plates guessed. High: a new profile frame and machined chamber brackets, if n_TOF's cannot come",
+     calc="the n_TOF frame is reused (€0); the base, the extensions and the fixings are bought",
      note="Dylan, 7 Dec 2026: reuse the n_TOF mechanics instead of a new rolling stand (the ring concept was €4k). The n_TOF frame is an aluminium profile box "
           "with four arm slots around the beam; on its side the beam is horizontal and two opposite slots hold the arms. Its size is estimated from photos "
           "(~0.8 m); its CAD is missing (mechanics/CAD_INVENTORY.md). Concept and clash check: mechanics/STAND_REUSE.md.",
      ask="Can the n_TOF frame and its chamber brackets come to LNL (owner, still assembled at EAR2)? Seismic and overhead-load rules at LNL?")
 item("frames", "mech", "Holders for the liquid bars (30 × 30 profile, as the n_TOF liquid-cell holders)",
      spec="carry ~35 kg per arm (liquid + acrylic) and 4 PMTs, bolted to the outside of the frame's face", qty={L2: 2, L3: 2}, unit="holders", how="make", org=LNL,
-     frm="Bosch profile (New Ingenia, CERN conditions) cut by us or the LNL workshop", who="Dylan / Pierfrancesco", state="to decide", need="2027-05-17", hw="stand",
-     each=(200, 150, 600), pconf="estimate",
-     basis="mechanics/stand_reuse.py BOM: 2 rails, 2 cross bars, 4 stand-offs, brackets, CHF ~170 per arm at OC26-0450 prices; high: 45 × 45 profile and machined plates",
+     frm="the n_TOF Bosch 30 × 30 stock (order OC26-0450), recut by us or the LNL workshop", who="Dylan / Pierfrancesco", state="to decide", need="2027-05-17", hw="stand",
+     each=(50, 0, 600), pconf="estimate",
+     basis="mechanics/stand_reuse.py BOM (10 Dec): 2 rails, 2 cross bars, 4 stand-offs and 16 bracket sets per arm, all cut from the n_TOF stock (pieces of 600, 800 "
+           "and 200 mm); ~€50 per arm of screws and nuts. Bought new at OC26-0450 prices: CHF ~200 per arm (if the stock is not found); high: 45 × 45 profile and machined plates",
      calc="1 per arm × 2",
-     note="The liquid sits just outside the frame: its PMTs must pass outside the frame's corner posts, so the liquid starts 1–5 cm further out than planned and "
-          "its face grows to keep the same angle (58 × 58 cm with 2″ PMTs, 60 × 60 cm with 3″, for a 0.8 m frame; +3–5 L per arm). Each arm weighs 40–45 kg; in the cosmic week one is overhead.")
+     note=("The liquid sits just outside the frame: its PMTs must pass outside the frame's corner posts, so the liquid starts 1–5 cm further out than planned and "
+           "its face grows to keep the same angle. " if LIQ_MOVED else
+           "The liquid sits just outside the frame. With the frame from the CAD of the arms (10 Dec 2026: corner posts 68 cm over) its PMTs pass "
+           "4 cm outside the corner posts with the liquid where planned (37.4 cm, 55 × 55 cm). ") +
+          "The 30 × 30 profile and brackets can come from the n_TOF stock of order OC26-0450 (all of it can go to LNL, Dylan, 10 Dec; where it is now: ask). "
+          "Each arm weighs 40–45 kg; in the cosmic week one is overhead.")
 item("plast_mount", "mech", "Mounts for the small plastics", spec=f"{PLAST_ARM} plastics behind each wall, a 2 × 2 with the guides and PMTs leaving sideways past the frame's corner posts" if PLAST_ARM == 4 else f"{PLAST_ARM} plastics behind each wall", qty={P: 2}, unit="sets", how="make", org=LNL, frm="LNL mechanics", who="Pierfrancesco",
      state="to decide", need="2027-05-17", hw="stand", only="small plastics only", lump=(300, 100, 600), pconf="guess", basis="no quote", calc="1 set per arm × 2")
 item("survey", "mech", "Survey of the arms and the target", spec="in the final orientation and under load; target position under vacuum", qty=2, unit="surveys", how="borrow", org=LNL,

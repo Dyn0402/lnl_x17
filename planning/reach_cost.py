@@ -68,7 +68,8 @@ BIG_G4 = dict(cu=(1.4, 3.5, "Cu hemisphere (built)"), al=(0.4, 0.9, "Al ogive + 
 #: borrowed 2" PMTs (x17_facility_search trigger_scint/TRIGGER_OPTIONS.md section 8, toy)
 BIG_LAYER = (5.0 * 1.032 / 0.86, 21.0)
 PLAST_LAYOUT, BIG_LAYOUT = "2 per arm, as at n_TOF", "big plastic 78 x 80 cm"
-LIQ2_LAYOUT, LIQ3_LAYOUT = "liquid face 58 x 58 cm, 2 bars per arm", "liquid face 60 x 60 cm, 3 bars per arm"
+#: the liquid's face as the item list sizes it (test_items.LIQ_FACE, from the n_TOF frame), as plastics_count.py names it
+LIQ2_LAYOUT, LIQ3_LAYOUT = (f"liquid face {TI.LIQ_FACE[n]:.0f} x {TI.LIQ_FACE[n]:.0f} cm, {n} bars per arm" for n in (2, 3))
 
 GROUPS = [dict(id="plast", name="Small plastics"), dict(id="liq2", name="Liquid, 2″ PMTs"),
           dict(id="liq3", name="Liquid, 3″ PMTs"), dict(id="big", name="Big plastics")]

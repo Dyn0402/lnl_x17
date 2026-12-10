@@ -3,9 +3,12 @@
 What it does (Dylan, 7 Dec 2026: reuse the n_TOF mechanics instead of a new rolling stand):
   1. builds the two arms from the real MX17 module CAD (CEA v1.3 STEP) plus boxes for the SiPM wall and the
      liquid bars with their PMTs (sizes from planning/model3d.py, which cites their sources);
-  2. builds the n_TOF cube (ESTIMATED from photos: no CAD of it yet, see CAD_INVENTORY.md), a base that puts the beam
+  2. builds the n_TOF cube (from the CAD of the arms since 10 Dec 2026, mechanics/ntof_frame.py: 55 mm corner posts
+     679 mm over, 783 mm long, the long end upstream; the end squares are not in the CAD, so we close the frame with new
+     squares on extensions of the posts at -575 and +475 mm, clear of the wall and the line's pumping branch), a base that puts the beam
      at 1.2 m, and a 30 x 30 profile holder per liquid arm (the same profile as the n_TOF liquid-cell holders);
-  3. checks for clashes between the cube and the arm parts, for the cube sizes the photos allow;
+  3. checks for clashes between the cube and the arm parts (and, for comparison, with the photo estimate of an 800 mm
+     cube of 40 mm profile that we used before the CAD);
   4. writes a bill of materials priced with the unit prices of New Ingenia offer OC26-0450 (22 Jun 2026, CERN conditions);
   5. writes a STEP of the whole concept to $WORK_DATA/lnl_x17/cad/concepts (copied to EOS by hand) and PNG views.
 
@@ -34,15 +37,21 @@ MX17_STEP = os.path.join(CAD, "mx17_module", "MX17 2026 v1.3 05 06 2026.stp")
 # ---------------------------------------------------------------------------------------------- inputs
 BEAM_H = 1200.0          # beam height above the floor: test_items.py "line" (~1.2 m, ask)
 R_WIN = 204.0            # window face from the beam axis: n_TOF placement in Geant4 (sim2arm events3d.py geometry())
-WALL_R0, WALL_T, WALL_W = 314.0, 35.0, 620.0      # SiPM wall box: model3d.py W0, WD, W_U (photo of 2 Jul 2026)
+WALL_R0, WALL_T, WALL_W = NF.WALL_FRONT, NF.WALL_BACK - NF.WALL_FRONT, NF.WALL_W   # SiPM wall plane: the CAD
+WALL_X = NF.WALL_ACROSS                                                            # across the arm: 569 mm
 LD, LW, AC = 80.0, 550.0, 10.0                    # liquid depth, width across the arm, acrylic wall: model3d.py
 PMT2 = dict(r=26.0, rb=29.0, Lg=95.0, Lb=110.0)   # 2-inch PMT with base: model3d.py PMT[2] (typical class)
 N_BARS = 2                                        # baseline liq2: 2 bars along the beam, PMT at each end across the arm
 HOUSING_GAP = 15.0                                # housing front to acrylic, model3d.py
 
-# The n_TOF cube: mechanics/ntof_frame.py (ESTIMATES from the photos until the CAD or a tape measure replaces them)
-CUBE_S, CUBE_P, CUBE_L = NF.CUBE_S, NF.CUBE_P, NF.CUBE_L
-CUBE_S_RANGE = (780.0, 860.0)
+# The n_TOF cube: mechanics/ntof_frame.py (the CAD of the arms; the photo estimate was 800 mm of 40 mm profile)
+CUBE_S, CUBE_P, CUBE_L, CUBE_Z0 = NF.CUBE_S, NF.CUBE_P, NF.CUBE_L, NF.CUBE_Z0
+PHOTO_S, PHOTO_P = 800.0, 40.0
+
+# The n_TOF mounting stock of 30 x 30 profile (OC26-0450, Stephan, June 2026; x17_facility_search inventory "ls_holders"):
+# pieces by length (mm) and brackets. Dylan, 10 Dec 2026: all of it can go to LNL; where it is now is not known (ask).
+STOCK_30 = {2000: 2, 800: 8, 600: 16, 200: 16}
+STOCK_ANGLE30, STOCK_FIX4 = 150, 10
 
 # Prices: New Ingenia offer OC26-0450, 22 Jun 2026, CHF, CERN conditions (Bosch Rexroth profile)
 CHF = dict(p30_per_m=12.96, cut=3.55, angle30=4.82, angle_r28=8.51, fix4=25.02)
@@ -88,7 +97,7 @@ def arm_parts(liq_r0, lw=LW):
     (across the arm and along the beam; 550 mm planned)."""
     LW = lw
     p = {}
-    p["wall"] = box(WALL_R0 + WALL_T / 2, 0, 0, WALL_T, WALL_W, WALL_W)
+    p["wall"] = box(WALL_R0 + WALL_T / 2, 0, 0, WALL_T, WALL_X, WALL_W)
     zin = LW / N_BARS
     zo = zin + 2 * AC
     rc = liq_r0 + LD / 2
@@ -110,19 +119,24 @@ def arm_parts(liq_r0, lw=LW):
     return p
 
 
-def cube(S=CUBE_S, P=CUBE_P, L=CUBE_L):
-    """The n_TOF frame on its side: 4 corner posts along the beam and a square at each end. Returns members
-    as (name, shape, length, profile)."""
-    m, h = [], S / 2 - P / 2
+def cube(S=CUBE_S, P=CUBE_P, L=CUBE_L, z0=CUBE_Z0):
+    """The n_TOF frame on its side: the 4 corner posts of the CAD along the beam (their middle at z0), extended at both
+    ends by stubs of 45 x 45 profile to a new end square (ntof_frame.EXTENSIONS: -575 and +475 mm). The CAD has no end
+    squares; why the new ones sit where they do is in ntof_frame.py. Returns members as (name, shape, length, profile)."""
+    m, h, EP = [], S / 2 - P / 2, NF.EXT_P
     for sx in (-1, 1):
         for sy in (-1, 1):
-            m.append(("cube post", box(sx * h, sy * h, 0, P, P, L), L, P))
-    for sz in (-1, 1):
-        z = sz * (L / 2 - P / 2)
-        for sy in (-1, 1):
-            m.append(("cube end bar", box(0, sy * h, z, S - 2 * P, P, P), S - 2 * P, P))
+            m.append(("cube post", box(sx * h, sy * h, z0, P, P, L), L, P))
+    for zp, ze in NF.EXTENSIONS:
+        ls = abs(ze - zp)
         for sx in (-1, 1):
-            m.append(("cube end bar", box(sx * h, 0, z, P, S - 2 * P, P), S - 2 * P, P))
+            for sy in (-1, 1):
+                m.append(("extension stub", box(sx * h, sy * h, (zp + ze) / 2, EP, EP, ls), ls, EP))
+        z = ze - math.copysign(EP / 2, ze)
+        for sy in (-1, 1):
+            m.append(("extension end bar", box(0, sy * h, z, S - 2 * P, EP, EP), S - 2 * P, EP))
+        for sx in (-1, 1):
+            m.append(("extension end bar", box(sx * h, 0, z, EP, S - 2 * P, EP), S - 2 * P, EP))
     return m
 
 
@@ -135,24 +149,24 @@ def base(S=CUBE_S, L=CUBE_L):
     W = NF.BASE_W
     y_top = -S / 2 - P / 2                    # the top rails carry the cube's end bars
     y_floor = -BEAM_H + 40 + P / 2            # 40 mm levelling feet
-    zt = L / 2 - CUBE_P / 2                   # under the cube's end squares
+    zts = NF.SUPPORT_Z                        # under the two new end squares
     Lleg = y_top - y_floor - P
     ym = (y_top + y_floor) / 2
-    for sz in (-1, 1):
-        m.append(("trestle top rail", box(0, y_top, sz * zt, W, P, P), W, P))
-        m.append(("trestle floor rail", box(0, y_floor, sz * zt, W, P, P), W, P))
+    for zt in zts:
+        m.append(("trestle top rail", box(0, y_top, zt, W, P, P), W, P))
+        m.append(("trestle floor rail", box(0, y_floor, zt, W, P, P), W, P))
         for sx in (-1, 1):
-            m.append(("trestle leg", box(sx * (W / 2 - P / 2), ym, sz * zt, P, Lleg, P), Lleg, P))
+            m.append(("trestle leg", box(sx * (W / 2 - P / 2), ym, zt, P, Lleg, P), Lleg, P))
             lb = math.hypot(Lleg, W / 2 - 2 * P)
             ang = math.degrees(math.atan2(W / 2 - 2 * P, Lleg))
             br = box(0, 0, 0, P, lb, P).rotate((0, 0, 0), (0, 0, 1), sx * ang)
-            m.append(("trestle brace", br.translate((sx * (W / 4 - P / 2), ym, sz * zt)), lb, P))
-    Lf = 2 * zt - P
+            m.append(("trestle brace", br.translate((sx * (W / 4 - P / 2), ym, zt)), lb, P))
+    Lf, zm = zts[1] - zts[0] - P, (zts[0] + zts[1]) / 2
     for sx in (-1, 1):
-        m.append(("floor rail along the beam", box(sx * (W / 2 - P / 2), y_floor, 0, P, P, Lf), Lf, P))
+        m.append(("floor rail along the beam", box(sx * (W / 2 - P / 2), y_floor, zm, P, P, Lf), Lf, P))
         ld = math.hypot(Lleg, Lf)
         br = box(0, 0, 0, P, ld, P).rotate((0, 0, 0), (1, 0, 0), math.degrees(math.atan2(Lf, Lleg)))
-        m.append(("side diagonal", br.translate((sx * (W / 2 - P / 2), ym, 0)), ld, P))
+        m.append(("side diagonal", br.translate((sx * (W / 2 - P / 2), ym, zm)), ld, P))
     return m, (W, L, y_floor)
 
 
@@ -179,13 +193,24 @@ def liquid_holder(arm, S=CUBE_S):
 
 # ---------------------------------------------------------------------------------------------- clash check
 def overlap(a, b):
-    try:
-        return a.intersect(b).Volume()
-    except Exception:
-        return float("nan")
+    """Overlap volume of two shapes, solid by solid (an intersection of two compounds can miss overlaps: it reported 0
+    for a trestle rail through the liquid on 10 Dec 2026)."""
+    tot = 0.0
+    for x in a.Solids():
+        bx = x.BoundingBox()
+        for y in b.Solids():
+            by = y.BoundingBox()
+            if bx.xmax < by.xmin or by.xmax < bx.xmin or bx.ymax < by.ymin or by.ymax < bx.ymin or \
+               bx.zmax < by.zmin or by.zmax < bx.zmin:
+                continue
+            try:
+                tot += x.intersect(y).Volume()
+            except Exception:
+                return float("nan")
+    return tot
 
 
-def pmt_post_clearance(S, P, liq_r0):
+def pmt_post_clearance(S, P, liq_r0, wall_back=NF.WALL_BACK):
     """Radial clearance (mm) between the PMT bases and the cube's corner posts, + = clear.
     The PMTs run across the arm from |t| = LW/2 + AC to tend, past the posts at |t| in [S/2 - P, S/2] whenever
     tend > S/2 - P. They clear the posts if they pass outside them (rc - rb >= S/2) or inside (rc + rb <= S/2 - P)."""
@@ -193,16 +218,31 @@ def pmt_post_clearance(S, P, liq_r0):
     tend = LW / 2 + AC + PMT2["Lg"] + PMT2["Lb"]
     if tend < S / 2 - P:
         return float("inf")
-    return max(rc - PMT2["rb"] - S / 2, (S / 2 - P) - (rc + PMT2["rb"]))
+    return max(rc - PMT2["rb"] - max(S / 2, wall_back), (S / 2 - P) - (rc + PMT2["rb"]))
 
 
-def liq_r0_needed(S):
-    """Smallest liquid start radius with the PMTs passing outside the corner posts, 5 mm margin."""
-    return S / 2 + PMT2["rb"] + 5 - LD / 2
+def liq_r0_needed(S, wall_back=NF.WALL_BACK):
+    """Smallest liquid start radius with the PMTs passing outside the corner posts and the wall plane, 5 mm margin."""
+    return max(S / 2, wall_back) + PMT2["rb"] + 5 - LD / 2
 
 
 # ---------------------------------------------------------------------------------------------- bill of materials
-def bom(members):
+def from_stock(members):
+    """Which 30 x 30 members can be cut from the n_TOF stock: each takes the shortest free piece at least as long."""
+    free = sorted(l for l, n in STOCK_30.items() for _ in range(n))
+    ok = []
+    for name, _, L, P in sorted(members, key=lambda m: -m[2]):
+        if P != 30.0:
+            continue
+        fit = [l for l in free if l >= L]
+        if not fit:
+            return False
+        free.remove(min(fit))
+        ok.append(name)
+    return True
+
+
+def bom(members, stock=False):
     rows = {}
     for name, _, L, P in members:
         k = (name, P)
@@ -211,7 +251,9 @@ def bom(members):
         r["length_mm"] += L
     out = []
     for r in rows.values():
-        if r["profile"] == "30 x 30":
+        if r["profile"] == "30 x 30" and stock:
+            chf, src = 0, "n_TOF stock (OC26-0450 pieces)"
+        elif r["profile"] == "30 x 30":
             chf, src = r["length_mm"] / 1000 * CHF["p30_per_m"] + r["n"] * CHF["cut"], "OC26-0450"
         else:
             chf, src = r["length_mm"] / 1000 * GUESS["p45_per_m"] + r["n"] * CHF["cut"], "guess (45 x 45 not quoted)"
@@ -223,17 +265,12 @@ def main():
     os.makedirs(OUT, exist_ok=True)
     os.makedirs(FIG, exist_ok=True)
 
-    # ---- 1. clearances for the cube sizes the photos allow
-    print("PMT-post clearance with the liquid where planned (r0 = 374 mm):")
-    for S in (780, 800, 820, 840, 860):
-        print(f"  cube {S} mm: clearance {pmt_post_clearance(S, CUBE_P, 374.0):+.0f} mm, "
-              f"liquid must start at r >= {liq_r0_needed(S):.0f} mm (+{liq_r0_needed(S) - 374:.0f})")
+    # ---- 1. clearance of the PMTs with the liquid where planned (r0 = 374 mm): the CAD frame and the old photo estimate
+    print("PMT clearance with the liquid where planned (r0 = 374 mm):")
+    for lbl, S, P in (("CAD", CUBE_S, CUBE_P), ("photo estimate (before 10 Dec)", PHOTO_S, PHOTO_P)):
+        print(f"  {lbl}: cube {S:.0f} mm, {P:.0f} mm posts: clearance {pmt_post_clearance(S, P, 374.0):+.0f} mm, "
+              f"the liquid may start from r = {liq_r0_needed(S):.0f} mm")
     liq_r0 = max(374.0, liq_r0_needed(CUBE_S))
-    print("\nTo keep the angle the liquid covers, the face grows with r0 (planned 55 x 55 x 8 cm = 24.2 L per arm):")
-    for S in (780, 800, 820, 840, 860):
-        r0 = liq_r0_needed(S)
-        w = scaled_width(r0)
-        print(f"  cube {S} mm: r0 = {r0:.0f} mm, face {w / 10:.1f} x {w / 10:.1f} cm, {LD * w * w / 1e6:.1f} L per arm")
 
     # ---- 2. parts
     arm = arm_parts(liq_r0, scaled_width(liq_r0))
@@ -246,7 +283,8 @@ def main():
     # ---- 3. clash check on the real solids (slot +x), cube at the estimate
     cube_c = cq.Compound.makeCompound([s for _, s, _, _ in cube_m])
     checks = []
-    for label, a in (("planned r0 = 374", arm374), (f"moved r0 = {liq_r0:.0f}", arm)):
+    for label, a in ((("planned r0 = 374", arm374),) if liq_r0 == 374.0 else
+                     (("planned r0 = 374", arm374), (f"moved r0 = {liq_r0:.0f}", arm))):
         for part in ("wall", "liquid bars", "PMTs"):
             v = overlap(a[part], cube_c)
             checks.append((label, part, v))
@@ -265,14 +303,22 @@ def main():
         print(f"  {c[0]:18s} {c[1]:12s} {c[2]:12.0f}")
 
     # ---- 4. bill of materials (beam position: two liquid arms)
-    members = base_m + hold_m + hold_m                   # one holder per arm; the cube is reused, not bought
-    rows = bom(members)
+    ext_m = [m for m in cube_m if m[0].startswith("extension")]   # the short-end extension is new; the cube is reused
+    members = base_m + ext_m + hold_m + hold_m           # one holder per arm
+    stock = from_stock(hold_m + hold_m)
     n_joints_30 = 2 * len(hold_m)                         # two angle brackets per 30 x 30 member end
-    n_joints_45 = 2 * len(base_m)
+    stock = stock and 2 * n_joints_30 <= STOCK_ANGLE30 and 4 <= STOCK_FIX4
+    rows = bom(members, stock)
+    new30 = sum(r["chf"] for r in bom(hold_m + hold_m) if r["profile"] == "30 x 30") + \
+        round(2 * n_joints_30 * CHF["angle30"]) + round(4 * CHF["fix4"])
+    n_joints_45 = 2 * len(base_m) + 2 * len(ext_m)
+    S0 = "n_TOF stock" if stock else "OC26-0450"
     extra = [
-        dict(item="angle brackets 30 x 30 (sets)", profile="", n=n_joints_30, length_m="", chf=round(n_joints_30 * CHF["angle30"]), src="OC26-0450"),
+        dict(item="angle brackets 30 x 30 (sets)", profile="", n=2 * n_joints_30, length_m="",
+             chf=0 if stock else round(2 * n_joints_30 * CHF["angle30"]), src=S0),
         dict(item="angle brackets 45 x 45 (sets)", profile="", n=n_joints_45, length_m="", chf=round(n_joints_45 * GUESS["angle45"]), src="guess"),
-        dict(item="fixing brackets M6 (sets of 4), holders to cube", profile="", n=4, length_m="", chf=round(4 * CHF["fix4"]), src="OC26-0450"),
+        dict(item="fixing brackets M6 (sets of 4), holders to cube", profile="", n=4, length_m="",
+             chf=0 if stock else round(4 * CHF["fix4"]), src=S0),
         dict(item="levelling feet", profile="", n=4, length_m="", chf=round(4 * GUESS["foot"]), src="guess"),
         dict(item="Al plates: cube to base, arm-slot adapters", profile="", n=6, length_m="", chf=round(6 * GUESS["plate"]), src="guess"),
         dict(item="packing and delivery", profile="", n=1, length_m="", chf=67, src="OC26-0450"),
@@ -285,7 +331,10 @@ def main():
         w.writerows(rows)
         w.writerow(dict(item="TOTAL (CHF)", chf=tot))
         w.writerow(dict(item="TOTAL (EUR)", chf=round(tot * EUR_PER_CHF)))
-    print(f"\nBOM: {len(members)} profile members, CHF {tot} (~EUR {tot * EUR_PER_CHF:.0f}); the cube itself is reused (CHF 0)")
+        if stock:
+            w.writerow(dict(item="TOTAL (CHF) if the n_TOF stock is not found", chf=tot + new30))
+    print(f"\nBOM: {len(members)} profile members, CHF {tot} (~EUR {tot * EUR_PER_CHF:.0f}); the cube itself is reused (CHF 0)"
+          + (f"; the 30 x 30 holders come from the n_TOF stock (CHF {new30} if it is not found)" if stock else ""))
     for r in rows:
         print(f"  {r['item']:48s} {r['profile']:8s} n={r['n']:<3} {str(r['length_m']):>6} m  CHF {r['chf']:>5}  {r['src']}")
 
@@ -371,7 +420,7 @@ def render(cube_m, base_m, hold_m, arm, mod, foot, liq_r0):
         ax = fig.add_subplot(1, 3, i + 1, projection="3d")
         draw(ax, items, el, az, 900)
         ax.set_title(ttl, fontsize=10)
-    fig.suptitle(f"n_TOF cube on its side (ESTIMATED {CUBE_S:.0f} mm, {CUBE_P:.0f} mm profile) on a new base, beam at "
+    fig.suptitle(f"n_TOF cube on its side (CAD: {CUBE_S:.0f} mm over the posts, {CUBE_P:.0f} mm profile) on a new base, beam at "
                  f"{BEAM_H / 1000:.1f} m; liquid {scaled_width(liq_r0) / 10:.0f} x {scaled_width(liq_r0) / 10:.0f} cm from r = {liq_r0:.0f} mm", fontsize=11)
     fig.tight_layout()
     p = os.path.join(FIG, "stand_reuse_views.png")
@@ -381,18 +430,22 @@ def render(cube_m, base_m, hold_m, arm, mod, foot, liq_r0):
     # cross-section across the beam at z = 0 (2D), beam position, showing the PMT / corner-post clash
     import matplotlib.patches as mp
     fig, axs = plt.subplots(1, 2, figsize=(12, 6), dpi=120)
-    for ax, r0, lw, ttl in ((axs[0], 374.0, LW, "Liquid where planned (55 cm from r = 374 mm): PMTs hit the corner posts"),
-                            (axs[1], liq_r0, scaled_width(liq_r0), f"Moved out to r = {liq_r0:.0f} mm and {scaled_width(liq_r0) / 10:.0f} cm wide: PMTs pass outside")):
-        h = CUBE_S / 2
+    for ax, r0, lw, S, P, ttl in (
+            (axs[0], liq_r0, scaled_width(liq_r0), CUBE_S, CUBE_P,
+             f"CAD frame ({CUBE_S:.0f} mm, {CUBE_P:.0f} mm posts): liquid where planned, PMTs pass "
+             f"{pmt_post_clearance(CUBE_S, CUBE_P, liq_r0):.0f} mm outside"),
+            (axs[1], 374.0, LW, PHOTO_S, PHOTO_P, "Our photo estimate before the CAD (800 mm, 40 mm): PMTs hit the posts")):
+        h = S / 2
+        CP = P
         for sx in (-1, 1):
             for sy in (-1, 1):
-                ax.add_patch(mp.Rectangle((sx * h - (CUBE_P if sx > 0 else 0), sy * h - (CUBE_P if sy > 0 else 0)), CUBE_P, CUBE_P,
+                ax.add_patch(mp.Rectangle((sx * h - (CP if sx > 0 else 0), sy * h - (CP if sy > 0 else 0)), CP, CP,
                                           facecolor=(0.85, 0.2, 0.2, 0.75), edgecolor="k", zorder=5))
         ax.add_patch(mp.Rectangle((-h, -h), 2 * h, 2 * h, fill=False, ls=":", color="0.6"))
         for sg in (-1, 1):
             x0 = sg * R_WIN
             ax.add_patch(mp.Rectangle((min(x0, x0 + sg * 50), -235), 50, 470, color=col["mod"]))
-            ax.add_patch(mp.Rectangle((min(sg * WALL_R0, sg * (WALL_R0 + WALL_T)), -WALL_W / 2), WALL_T, WALL_W, color=col["wall"]))
+            ax.add_patch(mp.Rectangle((min(sg * WALL_R0, sg * (WALL_R0 + WALL_T)), -WALL_X / 2), WALL_T, WALL_X, color=col["wall"]))
             ax.add_patch(mp.Rectangle((min(sg * (r0 - AC), sg * (r0 + LD + AC)), -(lw / 2 + AC)), LD + 2 * AC, lw + 2 * AC, color=col["liq"]))
             rc = r0 + LD / 2
             for st in (-1, 1):
@@ -405,8 +458,7 @@ def render(cube_m, base_m, hold_m, arm, mod, foot, liq_r0):
         ax.set_xlabel("x (mm), across the beam"); ax.set_ylabel("y (mm), up")
         ax.set_title(ttl, fontsize=10)
         ax.grid(alpha=0.3)
-    fig.suptitle(f"Cross-section at the target, beam into the page. Red squares: the cube's corner posts "
-                 f"(ESTIMATED {CUBE_S:.0f} mm cube, {CUBE_P:.0f} mm profile)", fontsize=10)
+    fig.suptitle("Cross-section at the target, beam into the page. Red squares: the cube's corner posts", fontsize=10)
     fig.tight_layout()
     p = os.path.join(FIG, "stand_reuse_section.png")
     fig.savefig(p)

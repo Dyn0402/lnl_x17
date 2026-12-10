@@ -221,14 +221,14 @@ _m1["anchors"]["brk"] = (R0 + 60, 420.0, 420.0)
 # Measured at n_TOF (MX17_Full_Geant include/SimConfig.hh and GEOMETRY_COORDINATE_CONVENTION.md §5, survey of 17 Jul
 # 2026, all four walls): the front of the SiPM enclosure is 11.0 cm behind the mylar and the enclosure is 3.5 cm deep,
 # so it fills r = 314-349 mm here. It is 62 cm long along the bars, with the 3 mm bars centred in it (20 bars of
-# 25 x 500 mm; 16 read at n_TOF, all 20 at LNL). The width across the bars is not written down anywhere. From Dylan's photo looking along the
-# n_TOF beam (2 Jul 2026, planning/model3d_ref/ntof_arms_along_beam_20260702.jpg) the black brackets, which mark the
-# width of the black-taped enclosure, span ~62 cm across the bars (900 px at ~14.5 px/cm, scaled from the 46.6 cm
-# chamber support plate next to them; +-3 cm for the perspective). So the wall takes a 62 x 62 x 3.5 cm box with the
-# bars in the middle, 6 cm of margin on every side of the bar array, and nothing else may sit in it. The SiPM cables
+# 25 x 500 mm; 16 read at n_TOF, all 20 at LNL). The width across the bars comes from the CAD of the n_TOF arms
+# (10 Dec 2026, mechanics/ntof_frame.py WALL_ACROSS): the wall plane is 56.9 cm across, between the corner posts. Before
+# the CAD we read ~62 cm from Dylan's photo along the beam (planning/model3d_ref/ntof_arms_along_beam_20260702.jpg),
+# which the CAD does not confirm. So the wall takes a 56.9 x 62 x 3.5 cm box with the bars in the middle, and nothing
+# else may sit in it. The SiPM cables
 # leave at the two ends of the bars, into the boards (INFN note of 9 May 2026, MX17_Documentation/sipm_wall).
 W0, WD = 314.0, 35.0           # measured
-W_U, W_V = 620.0, 620.0        # across the bars (photo) and along the bars (measured)
+W_U, W_V = NF.WALL_ACROSS, 620.0   # across the bars (CAD, 569 mm) and along the bars (measured; the CAD agrees)
 W_BAR = 25.0
 wall = [box((W0 + WD / 2, 0, 0), (WD, W_U, W_V), m="tape")]
 for i in range(20):
@@ -236,10 +236,11 @@ for i in range(20):
 for zc in (-262, 262):
     wall.append(box((W0 + WD / 2, 0, zc), (12, 20 * W_BAR, 20), m="pcb2"))
 grp("walls", "SiPM wall", "walls", ["walls"], "arm", wall, src="geant", layer=1, clash=True,
-    dims="black-taped enclosure 62 × 62 × 3.5 cm, its front 11.0 cm behind the mylar (r = 31.4–34.9 cm; depth and length "
-         "measured, width from a photo); 20 bars 3 × 25 × 500 mm centred in it, 6 cm from each edge",
-    note="The bars run along the beam. The trigger and the time of flight between the arms. The enclosure is 12 cm wider "
-         "and 12 cm longer than the 50 × 50 cm bar array, with the bars in the middle: that is the space the wall needs.",
+    dims=f"black-taped enclosure {W_U / 10:.1f} × 62 × 3.5 cm, its front 11.0 cm behind the mylar (r = 31.4–34.9 cm; depth "
+         "and length measured, width from the CAD of the arms); 20 bars 3 × 25 × 500 mm centred in it",
+    note="The bars run along the beam. The trigger and the time of flight between the arms. The enclosure is 7 cm wider "
+         "and 12 cm longer than the 50 × 50 cm bar array, with the bars in the middle: that is the space the wall needs. "
+         "In the CAD it is an aluminium plate in front (a frame round a window) and a full plate behind, on a bar frame.",
     anchors=dict(sig_up=(W0 + WD, 0, -425), sig_dn=(W0 + WD, 0, 425), bias=(W0 + WD / 2, -200, -330)))
 # The summing boards as photographed at n_TOF (Dylan's photos of 17 Jul 2026, planning/model3d_ref/ntof_sipm_board*_20260717.jpg;
 # test_items.py wall_boards): INFN Milano
@@ -284,9 +285,9 @@ grp("mm_brackets", "Black brackets, chamber to wall", "mech", ["stand"], "arm", 
 # liquid/LIQUID_PLAN.md and test_items.py "bars": 55 x 55 x 8 cm of liquid per arm right behind the wall, in 2 bars
 # (2" PMTs) or 3 bars (3" PMTs) of clear cast PMMA, 10 mm walls (LIQUID_PLAN; 3 mm is recommended by the Geant4 study,
 # HANDOFF next step 3), a PMT at each end. The long side runs across the arm (t).
-# With the n_TOF frame as the stand (mechanics/STAND_REUSE.md section 3) the PMTs run past the frame's corner posts, so the
-# liquid starts where its PMTs pass outside the posts (ntof_frame.liquid_start) and its face grows to cover the same
-# angle as 55 cm at 37.4 cm (ntof_frame.liquid_face). Both follow the frame's size, an ESTIMATE until it is measured.
+# With the n_TOF frame as the stand (mechanics/STAND_REUSE.md section 3) the PMTs run past the frame's corner posts. The
+# liquid starts where its PMTs pass outside the posts (ntof_frame.liquid_start) and its face keeps the angle of 55 cm at
+# 37.4 cm (ntof_frame.liquid_face). With the frame from the CAD (10 Dec 2026) that is where the liquid was planned.
 LD, AC = 80.0, 10.0
 PMT = {2: dict(r=26.0, rb=29.0, Lg=95.0, Lb=110.0), 3: dict(r=38.5, rb=41.0, Lg=120.0, Lb=130.0)}  # glass, base radii and lengths
 LIQ_GEO = {}
@@ -365,11 +366,12 @@ for cfg, nb, inch in (("liq2", 2, 2), ("liq3", 3, 3)):
 # by side (MX17_Full_Geant SimConfig backscint_*), so the guides pointed along the beam. Here the bars are turned by 90
 # degrees, 30 cm across the arm and 20 cm along the beam, so that the guides and PMTs leave sideways: along the beam the
 # PMTs would reach +-47 cm (2 x 2: +-62 cm) and, in the cosmic position, hit the trestles' top rails at +-36 cm. Sideways
-# they pass outside the frame's corner posts, as the liquid's do, so the plastics start at r = 424 mm (ntof_frame).
+# they pass outside the frame's corner posts, as the liquid's do. With the frame from the CAD the plastics stay at their
+# n_TOF depth, r = 414 mm (ntof_frame.plastics_start; 424 mm with the photo estimate of the frame).
 # 4 per arm (all 8 plastics, Dylan 7 Dec) are a 2 x 2, each column's guides outwards; 3 or 2 per arm one column with the
 # guides alternating. The guide length (110 mm) is a guess. slot1_feasibility/PLASTICS_COUNT.md compares the layouts.
 NPA = int(max(QTY["plast"].values()) // 2)
-P0 = NF.start_outside_posts(10.0, 29.0)
+P0 = NF.plastics_start(20.0, 29.0)
 PU, PV, PG, LG = 300.0, 200.0, 3.0, 110.0       # across, along the beam, gap, light-guide length
 ncol = 2 if NPA == 4 else 1
 nrow = NPA // ncol
@@ -400,41 +402,51 @@ grp("pmts_plast", "2″ PMTs with bases", "calo", ["pmt2", "hv_pmt"], "arm", pp,
 # ------------------------------------------------------------------------------------------------- the stand
 # The n_TOF arm frame on its side, on two new trestles (Dylan, 7 Dec 2026; mechanics/STAND_REUSE.md, mechanics/stand_reuse.py).
 # The frame is an aluminium profile box with four arm slots around the beam; its size is in mechanics/ntof_frame.py,
-# ESTIMATED from the photos of 2-22 Jul 2026 until its CAD arrives. Between the beam days and the cosmic nights the whole
+# from the CAD of the arms (10 Dec 2026): four 55 mm corner posts 679 mm over, 783 mm long, the long end upstream. The
+# CAD has no end squares. Our plan closes the frame with new 45 x 45 squares on stubs of the posts at -575 and +475 mm,
+# past the wall planes and their boards downstream and past the line's pumping branch upstream (ntof_frame.EXTENSIONS). Between the beam days and the cosmic nights the whole
 # frame turns by 90 degrees about the beam with the arms in it (Dylan, budget notes of 8 Dec 2026): its cross-section is
 # square, so it sits on the trestles the same way after a quarter turn.
-S, P, L = NF.CUBE_S, NF.CUBE_P, NF.CUBE_L
+S, P, L, Z0 = NF.CUBE_S, NF.CUBE_P, NF.CUBE_L, NF.CUBE_Z0
+EP = NF.EXT_P
 h = S / 2 - P / 2
-cube = [box((sx * h, sy * h, 0), (P, P, L), m="profile") for sx in (-1, 1) for sy in (-1, 1)]
-for sz in (-1, 1):
-    z = sz * (L / 2 - P / 2)
-    cube += [box((0, sy * h, z), (S - 2 * P, P, P), m="profile") for sy in (-1, 1)]
-    cube += [box((sx * h, 0, z), (P, S - 2 * P, P), m="profile") for sx in (-1, 1)]
-grp("stand_frame", "n_TOF arm frame, on its side", "mech", ["stand"], "roll", cube, src="photo" if not NF.MEASURED else "spec",
+cube = [box((sx * h, sy * h, Z0), (P, P, L), m="profile") for sx in (-1, 1) for sy in (-1, 1)]
+for zp, ze in NF.EXTENSIONS:    # stubs of 45 x 45 profile from each end of the posts to a new end square
+    cube += [box((sx * h, sy * h, (zp + ze) / 2), (EP, EP, abs(ze - zp)), m="profile") for sx in (-1, 1) for sy in (-1, 1)]
+    z = ze - math.copysign(EP / 2, ze)
+    cube += [box((0, sy * h, z), (S - 2 * P, EP, EP), m="profile") for sy in (-1, 1)]
+    cube += [box((sx * h, 0, z), (EP, S - 2 * P, EP), m="profile") for sx in (-1, 1)]
+grp("stand_frame", "n_TOF arm frame, on its side", "mech", ["stand"], "roll", cube, src="photo" if not NF.MEASURED else "cad",
     clash=True, support=True,
-    dims=f"{S / 10:.0f} × {S / 10:.0f} × {L / 10:.0f} cm, {P:.0f} mm profile "
-         f"({'measured' if NF.MEASURED else 'ESTIMATED from photos, 78–86 cm; CAD asked from Pierfrancesco'})",
+    dims=f"{S / 10:.1f} × {S / 10:.1f} cm over the posts, {P:.0f} mm posts {L / 10:.1f} cm long (CAD of the arms, 10 Dec 2026), "
+         f"from {(Z0 - L / 2) / 10:.1f} to {(Z0 + L / 2) / 10:+.1f} cm along the beam; extended to {NF.EXT_UP / 10:.1f} and "
+         f"{NF.EXT_END / 10:+.1f} cm with {EP:.0f} mm profile and new end squares (our plan)",
     note="The frame that held the four arms around the vertical n_TOF beam. On its side the beam is horizontal and its four "
          "slots are left, right, above and below the target. The arms sit in two opposite slots. Between the beam days and "
          "the cosmic nights the whole frame turns by 90° about the beam with the arms, cables and gas lines on it (Dylan, "
          "8 Dec), so the arms are not unbolted. The square frame sits on the trestles the same way after a quarter turn. "
          "How it is lifted and turned (a crane or hoist in the hall, or a turning jig) is still to ask (ask). The black "
-         "brackets hold each chamber and wall in its slot, as at n_TOF.", label="n_TOF frame", lpos=(0, S / 2 + 120, -L / 2))
+         "brackets hold each chamber and wall in its slot, as at n_TOF. The CAD has the four posts (one drawn, copied to "
+         "the other corners) but not the end squares. We close it with new squares on short extensions of the posts. "
+         "Downstream the posts stop at the end of the wall planes (31 cm), so the square goes to 47.5 cm, past the wall's "
+         "boards, and the trestle under it clears the bottom arm's liquid in the cosmic position. Upstream the line's pumping "
+         "branch hangs below the axis at 43–53 cm (photo), where the posts' long end is, so the square goes to 57.5 cm, past "
+         "it (ask LNL whether the line can change).", label="n_TOF frame", lpos=(0, S / 2 + 120, NF.EXT_UP))
 BP, BW = NF.BASE_P, NF.BASE_W
 y_top, y_floor = -S / 2 - BP / 2, FLOOR + 40 + BP / 2
-zt, Lleg, ym = L / 2 - P / 2, (-S / 2 - BP) - (FLOOR + 40 + BP), ((-S / 2 - BP / 2) + (FLOOR + 40 + BP / 2)) / 2
+Lleg, ym = (-S / 2 - BP) - (FLOOR + 40 + BP), ((-S / 2 - BP / 2) + (FLOOR + 40 + BP / 2)) / 2
 base = []
-for sz in (-1, 1):
-    base += [box((0, y_top, sz * zt), (BW, BP, BP), m="profile"), box((0, y_floor, sz * zt), (BW, BP, BP), m="profile")]
+for zt in NF.SUPPORT_Z:          # under the long end's square and the short end's new square
+    base += [box((0, y_top, zt), (BW, BP, BP), m="profile"), box((0, y_floor, zt), (BW, BP, BP), m="profile")]
     for sx in (-1, 1):
-        base.append(box((sx * (BW / 2 - BP / 2), ym, sz * zt), (BP, Lleg, BP), m="profile"))
+        base.append(box((sx * (BW / 2 - BP / 2), ym, zt), (BP, Lleg, BP), m="profile"))
         lb, ang = math.hypot(Lleg, BW / 2 - 2 * BP), math.degrees(math.atan2(BW / 2 - 2 * BP, Lleg))
-        base.append(box((sx * (BW / 4 - BP / 2), ym, sz * zt), (BP, lb, BP), m="profile", rot=[0, 0, sx * ang]))
-        base.append(box((sx * (BW / 2 - BP / 2), FLOOR + 20, sz * zt), (60, 40, 60), m="dark"))
-Lf = 2 * zt - BP
+        base.append(box((sx * (BW / 4 - BP / 2), ym, zt), (BP, lb, BP), m="profile", rot=[0, 0, sx * ang]))
+        base.append(box((sx * (BW / 2 - BP / 2), FLOOR + 20, zt), (60, 40, 60), m="dark"))
+Lf, zm = NF.SUPPORT_Z[1] - NF.SUPPORT_Z[0] - BP, sum(NF.SUPPORT_Z) / 2
 for sx in (-1, 1):
-    base.append(box((sx * (BW / 2 - BP / 2), y_floor, 0), (BP, BP, Lf), m="profile"))
-    base.append(box((sx * (BW / 2 - BP / 2), ym, 0), (BP, math.hypot(Lleg, Lf), BP), m="profile",
+    base.append(box((sx * (BW / 2 - BP / 2), y_floor, zm), (BP, BP, Lf), m="profile"))
+    base.append(box((sx * (BW / 2 - BP / 2), ym, zm), (BP, math.hypot(Lleg, Lf), BP), m="profile",
                     rot=[math.degrees(math.atan2(Lf, Lleg)), 0, 0]))
 grp("stand_base", "Two trestles under the frame", "mech", ["stand", "survey"], "lab", base, src="guess", clash=True, support=True,
     dims=f"two A-frames of {BP:.0f} × {BP:.0f} profile, {BW / 10:.0f} cm wide, under the frame's end squares; floor rails and a "

@@ -225,6 +225,11 @@ face is 58 × 58 cm with 2" PMTs (26.9 L per arm) and 60 × 60 cm with 3" PMTs (
 a prototype bar this takes about 68 L of the 70 L. The tables below still use 55 cm, and the relative days should not
 change much, since the angle is kept.
 
+**Update, 10 Dec 2026: back to 55 × 55 cm right behind the wall.** The CAD of the n_TOF arms gives the frame
+(`mechanics/ntof_frame.py`, `mechanics/STAND_REUSE.md` §3). Its corner posts are 68 cm over, not 80 cm. The PMTs
+therefore pass 3 to 4 cm outside the posts with the liquid at 37.4 cm, and the face stays 55 × 55 cm (24.2 L per arm) for
+both the 2-bar and the 3-bar builds. The tables below apply as they are.
+
 All the builds below have a 55 × 55 cm face per arm. They differ in the depth, in the number of bars and in the PMTs.
 A bar has clear acrylic walls, an air gap and a wrap, and a PMT on the acrylic end window at each end
 (`toy/builds.py`, `out/liquid_builds.csv`). The days are relative to 10 pe/MeV at full depth, two arms. Figure 3 shows

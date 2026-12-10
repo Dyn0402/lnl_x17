@@ -4,6 +4,10 @@
 short edge not long. It's possible to get 6 (even all 8) of these total (3 per detector) for the test, can we see if
 that changes anything significantly or if it roughly comes for free?" This is a toy estimate, not Geant4.*
 
+*Updated 10 Dec 2026 with the n_TOF frame from the CAD of the arms (`mechanics/ntof_frame.py`). The frame's corner posts
+are 68 cm over, not 80 cm as we estimated from the photos. The PMTs of the turned plastics therefore clear the posts at
+the n_TOF depth, and the liquid keeps its planned 55 × 55 cm face. The numbers below are the new ones.*
+
 ## 1. What the plastics do now
 
 Since 4 December the PAIR trigger is the SiPM walls alone (`planning/plan.py` S10). The small plastics therefore no
@@ -28,7 +32,8 @@ these:
 - **3 or 4 side by side:** 61 × 30 cm or 81 × 30 cm;
 - **2 × 2:** two columns of two, 40 × 61 cm, guides out at both ends along the beam;
 - **turned:** the bars turned by 90°, 30 cm across and 20 cm along the beam, so that the guides and PMTs leave
-  sideways. These sit 1 cm further out (r = 42.4 cm), because their PMTs must pass outside the n_TOF frame's corner posts.
+  sideways. Their PMTs pass outside the n_TOF frame's corner posts at the n_TOF depth (r = 41.4 cm). With our photo
+  estimate of the frame they had to sit 1 cm further out (r = 42.4 cm).
 
 ## 3. What we found
 
@@ -42,23 +47,24 @@ internal pairs as the background B.
 | plastics per arm | layout | both legs on a plastic (of the recorded pairs) | gain | days to 3σ |
 |---|---|---|---|---|
 | 2 | as at n_TOF, guides along the beam | 15 % | 1 | 1 |
-| 2 | turned, guides sideways | 13 % | 0.90 | 1.05 |
+| 2 | turned, guides sideways | 15 % | 1.0 | 0.95 |
 | 3 | side by side, guides along the beam | 27 % | 1.8 | 0.52 |
-| 3 | turned, one column, guides sideways | 25 % | 1.7 | 0.52 |
+| 3 | turned, one column, guides sideways | 27 % | 1.8 | 0.49 |
 | 4 | side by side | 29 % | 2.0 | 0.48 |
 | 4 | 2 × 2, guides along the beam | 47 % | 3.2 | 0.27 |
-| **4** | **2 × 2 turned, guides sideways (the new plan)** | **45 %** | **3.0** | **0.29** |
+| **4** | **2 × 2 turned, guides sideways (the new plan)** | **48 %** | **3.2** | **0.28** |
 
 **Added 8 Dec 2026: the liquid's face in the same toy.** The liquid calorimeter replaces the plastics with one square
-face per arm, 58 × 58 cm for 2 bars and 60 × 60 cm for 3 bars (`planning/test_items.py` `LIQ_FACE`). In the same toy,
-88 % of the recorded pairs have both legs on this face. The gain is 6.0 against the n_TOF layout, and the days to 3σ are
-0.14 of the n_TOF layout, from the coverage alone. The energy response of the liquid is a separate factor
+face per arm, 55 × 55 cm for both 2 and 3 bars since the CAD of the frame (58 × 58 and 60 × 60 cm before; see the note
+at the top; `planning/test_items.py` `LIQ_FACE`). In the same toy, 90 % of the recorded pairs have both legs on this
+face. The gain is 6.1 against the n_TOF layout, and the days to 3σ are 0.14 of the n_TOF layout, from the coverage
+alone. The face is smaller than before but closer to the target, so it covers the same angle. The energy response of the liquid is a separate factor
 (`liquid/LIQUID_PLAN.md` §4–5). `planning/reach_cost.py` multiplies the two for the "Reach vs cost" tab of the page.
 
 The script now also runs the four arms of slot 2 (column `arms` of the CSV), where a pair may have its legs in two
 adjacent arms, and the big plastics (one 78 × 80 cm plate per arm). On four arms, 13 % of the recorded pairs have both
-legs on a plastic with 2 small plastics per arm, 87 % with the liquid's face and 99 % with the big plastics. The days
-are ×0.13 and ×0.11 of the 2-per-arm layout. The gain of 7.7 for the big plastics agrees with the "×7 X17 per day" of
+legs on a plastic with 2 small plastics per arm, 88 % with the liquid's face and 99 % with the big plastics. The days
+are ×0.12 and ×0.11 of the 2-per-arm layout. The gain of 7.7 for the big plastics agrees with the "×7 X17 per day" of
 the Geant4 big-plastics runs (`x17_facility_search/lnl/FEASIBILITY_SIM.md` §9).
 
 The background grows about as fast as the signal, so the days fall roughly as one over the gain. A third plastic per arm
@@ -87,10 +93,11 @@ N1470. So in cash it comes nearly for free. The real price is that the lender mu
 ## 5. Why the bars are turned
 
 At n_TOF the guides pointed along the beam. With 2 × 2 the PMTs would then reach ±62 cm along the beam, and ±47 cm with
-2 per arm. In the cosmic position the lower arm hangs between the two trestles, which leave only ±36 cm. Turned by 90°,
-the bars keep the light guide on their short edge, but the PMTs leave sideways and pass just outside the frame's corner
-posts, as the liquid's PMTs do. The 3D model checks both positions: nothing touches. The cost of turning is small: ×3.0
-instead of ×3.2.
+2 per arm. In the cosmic position the lower arm hangs between the two trestles, which leave about ±43 cm (since the CAD
+of the frame; ±36 cm before). Turned by 90°, the bars keep the light guide on their short edge, but the PMTs leave
+sideways and pass outside the frame's corner posts, as the liquid's PMTs do. The 3D model checks both positions: nothing
+touches. Turning costs nothing: ×3.2 both ways (×3.0 with the photo estimate of the frame, which pushed the turned bars
+1 cm out).
 
 ## 6. Limits
 

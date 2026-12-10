@@ -1,5 +1,36 @@
 # Handoff
 
+## n_TOF mechanics from the CAD in all the models — 2026-12-10 13:30 (dylan-MS-7C84)
+
+Dylan: update the LNL plan, the facility planning and the Geant4 simulation with the real n_TOF mechanics. Answers:
+the Bosch stock's location is unknown (probably taken apart), the nuts are unknown, all of it can go to LNL.
+
+**Done:**
+- `mechanics/ntof_mechanics.py` → `mechanics/ntof_mechanics.json` (committed) + `mechanics/out/ntof_mechanics_g4.csv`:
+  the passive mechanics of the four arms from the STEP, 248 boxes, 40.6 kg Al, Geant4 frame, symmetric fill (square
+  post at all four corners, the angle piece left out). Needs the mesh dump only to regenerate.
+- **Geant4:** MX17_Full_Geant `--mechanics <csv>` (default off) on `main` (60077ee) and `lnl_cell` (8726e85, plus
+  f4789a6: OgiveProfile.hh include outside `#ifdef USE_ROOT`, the build without ROOT failed). Table in
+  `data/geometry/ntof_mechanics_g4.csv`. Each box is overlap-checked; 30 bracket pieces overlapping the sim's chamber PCB
+  and support plate are left out (218 placed, 38.3 kg). Local test, 3000 pairs, n_TOF and LNL Li target: hit counts
+  agree with and without within the statistics. **Not yet built on lxplus** (the lxplus clone
+  `/afs/.../git/MX17_Full_Geant` is on old main with another session's uncommitted files; I did not touch it).
+- `mechanics/ntof_frame.py` now reads the JSON: posts 55 mm, 679 mm over, 783 mm long, −475..+308 mm; wall back 342 mm.
+  Consequences, all rerun: the liquid stays where planned (37.4 cm, 55 × 55 cm; PMTs 44 mm outside the posts), the
+  turned plastics stay at 41.4 cm (×3.2 instead of ×3.0, `slot1_feasibility/PLASTICS_COUNT.md`), `reach_cost.py`
+  (layout names now from `test_items.LIQ_FACE`), the 3D model (wall 56.9 cm across from the CAD), the item list
+  (stand €1.85k, holders from the n_TOF stock), `STAND_REUSE.md`, `LIQUID_PLAN.md`, `plan.py` (stand, R3, new question),
+  the page (rebuilt and redeployed).
+- `stand_reuse.py`: overlap check now solid by solid (the compound check missed a trestle through the liquid). The CAD
+  has no end squares: we close the frame with new 45 × 45 squares on stubs at −57.5 and +47.5 cm. BOM CHF ~1.75k
+  (~2.1k without the stock).
+- x17_facility_search 1e7ebab: inventory `ntof_frame` from the CAD, `ls_holders` answers, TRIGGER_OPTIONS face 55 cm.
+
+**Open:** upstream of the target the line's pumping branch (43–53 cm, photo) and the grey cabinet (~55 cm, ±30 cm) leave
+no clean place for the upstream end square and trestle; the model's square at 53–57.5 cm overlaps the cabinet by 35 mm
+(question to Pierfrancesco in plan.py). A background run with `--mechanics` (neutrons/γ at n_TOF, or the LNL
+γ lines) is the next Geant4 step (task R3): build on lxplus first, small test cluster, lxops.
+
 ## n_TOF apparatus CAD received — 2026-12-10 11:00 (dylan-MS-7C84)
 
 Pierfrancesco resent the 3D file of the n_TOF set-up (`X17 x4 22 07 25_2025-10-21.step`, 671 MB, Shapr3D). Copied from

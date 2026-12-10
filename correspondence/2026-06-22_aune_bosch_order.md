@@ -38,6 +38,7 @@ place. Whether the nuts came, or the extra brackets, is **(ask)**.
 
 ## 3. What this means for LNL
 
-This material is the mounting stock we already have. It can be taken apart and recut for the LNL stand base and the
-holders of the liquid and plastic counters. We do not know how much of it is still assembled at EAR2, or how much was
-left over **(ask Stephan)**.
+This material is the mounting stock we already have. Dylan confirmed on 10 December 2026 that all of it can go to LNL.
+It can be recut for the LNL stand base and the holders of the liquid and plastic counters. Where it is now is not
+known: it was probably taken apart after the July run **(ask Stephan)**. Dylan does not know whether the nuts or the
+extra brackets came.

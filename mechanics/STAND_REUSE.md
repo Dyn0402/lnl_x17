@@ -1,8 +1,16 @@
 # The LNL two-arm stand from the n_TOF frame
 
-*7 December 2026. A concept, not a design. The n_TOF frame is drawn from photos, because its CAD is missing
-(`CAD_INVENTORY.md` §3). Numbers marked ESTIMATE change once the frame is measured. Script: `stand_reuse.py`. The frame's
-size: `ntof_frame.py`, read by the script, the 3D model of the page and the item list.*
+*7 December 2026, updated 10 December 2026. A concept, not a design. Since 10 Dec the n_TOF frame comes from the CAD of
+the four arms (`CAD_INVENTORY.md` §2.1), through the table of its passive mechanics (`ntof_mechanics.py`,
+`ntof_mechanics.json`). Before, it was an estimate from photos. Script: `stand_reuse.py`. The frame's size:
+`ntof_frame.py`, read by the script, the 3D model of the page, the item list and the plastics toy.*
+
+**What the CAD changed (10 Dec 2026).** The frame is smaller than we estimated: its corner posts are 68 cm over, not
+80 cm. The PMTs of the liquid therefore pass 44 mm outside the posts with the liquid where it was planned (37.4 cm,
+55 × 55 cm). The clash of §3 is gone, and the liquid no longer has to move out and grow. The CAD has no end squares, so
+we close the frame with new 45 × 45 squares on short extensions of the posts, at −57.5 and +47.5 cm (§4). Upstream this
+is tight: the line's pumping branch and a cabinet beside it are in the way (ask). The holders can come from Stephan's
+Bosch stock, so the new parts cost CHF ~1.75k, or CHF ~2.1k if the stock is not found.
 
 ## 1. The idea
 
@@ -26,89 +34,92 @@ lock are no longer needed.
 
 *Figure 1. Left: the frame on its side on two new trestles, with the arms left and right of the beam. Middle: the same,
 looking down the beam. Right: the cosmic position, with the arms in the top and bottom slots. Orange: the real CEA v1.3
-module CAD at the n_TOF position. Black: SiPM wall. Blue: liquid bars. Dark: PMTs. The frame is ESTIMATED at 0.8 m.*
+module CAD at the n_TOF position. Black: SiPM wall. Blue: liquid bars. Dark: PMTs. The frame is from the CAD (posts) and
+our plan (end squares and the extension).*
 
-## 2. What we know about the frame, and what we guessed
+## 2. What we know about the frame
 
-- **Arm position: known.** Window at 204 mm from the beam (sim2arm `events3d.py`, from the n_TOF Geant4 placement).
-- **Outer size: ESTIMATE, 0.78–0.86 m.** In the top view (2 Jul) the chamber ring is ~51 cm across and the outer square
-  looks ~1.7 times larger, which is an upper limit because the top of the frame is closer to the camera. The SiPM walls,
-  62 cm wide at 31–35 cm from the beam, sit inside the frame, so it cannot be much smaller than 0.78 m. The model uses
-  0.80 m.
-- **Profile: ESTIMATE, ~40 mm.** The liquid-cell holders added in June are Bosch 30 × 30 (offer OC26-0450), and the
-  main frame looks heavier.
-- **Length along the beam: ESTIMATE, taken equal to the width.**
-- **10 Dec 2026: the CAD of the four arms came, without the outer frame** (`CAD_INVENTORY.md` §2.1). It gives the box
-  of SiPM wall planes: 650 mm along the beam and 690 × 690 mm across, with the walls at 306–345 mm from the beam and the
-  windows at 205 mm. The file also holds two loose corner posts of the frame (55 × 55 mm, ~0.8 m along the beam). They
-  sit **inside** the corners of the box, 284–339 mm from the beam, and not at ~400 mm as the 0.80 m estimate assumes. If
-  the frame's posts are really there, the liquid's PMTs, which start behind the SiPM walls (≥ 374 mm), pass outside them,
-  and the clash of §3 goes away. The legs and cross members are not in the file, so the frame still has to be measured.
-  3D view: <https://dylan-neff.web.cern.ch/notes/ntof-apparatus-3d.html>.
-- **10 Dec 2026: the mounting stock we already have.** Stephan's Bosch order of June 2026 (New Ingenia OC26-0450) holds
-  23.2 m of 30 × 30 profile in 42 cut pieces (8 × 800, 16 × 600, 16 × 200, 2 × 2000 mm), 150 brackets and 10 sets of 4
-  fixing brackets. It was built into the n_TOF holders of the liquid cans and plastics, with no drawing. It can be
-  taken apart and recut for the LNL base and holders, which would cut the ~€1.6k of new parts in this concept. How much of
-  it is free is (ask Stephan). Details: `correspondence/2026-06-22_aune_bosch_order.md`.
+- **Arm position: known.** Window at 204 mm from the beam in Geant4 (sim2arm `events3d.py`, from the n_TOF placement),
+  205 mm in the CAD.
+- **10 Dec 2026: the CAD of the four arms** (`CAD_INVENTORY.md` §2.1). It holds the four chambers, the four SiPM wall
+  planes and one loose body with the frame's corner posts. We took the passive mechanics out of it into one table,
+  `ntof_mechanics.json` (248 boxes, 40.6 kg of aluminium), filled in by symmetry where the file is incomplete (Dylan,
+  10 Dec: "the same on all sides"; "the corners were square"). The numbers the stand needs are these:
+  - Each SiPM wall plane is 620 mm along the beam and 569 mm across. Its front (the inner plate) is 312 mm from the
+    beam and its back (the outer plate) 342 mm.
+  - The corner posts are square 55 × 55 mm profile, in the corners between the wall planes, 284–340 mm from the beam.
+    The file has one square post; we put it at all four corners. (The file also has an 87 × 77 mm angle piece round the
+    outside of another corner, which we leave out.)
+  - The posts are 783 mm long, and not centred on the target: they reach 475 mm upstream and 308 mm downstream of it.
+    At n_TOF the long end stood on the floor. On its side at LNL the long end can face either way; we keep it upstream.
+  - **The end squares are not in the CAD (ask Pierfrancesco).** At the short end the wall planes reach the posts' end
+    (310 mm against 308 mm), so a square there would cut through them. Our plan for the ends is in §4.
+- **Before the CAD** we estimated the frame from the photos of 2–22 July: 0.78–0.86 m outer size, ~40 mm profile, as
+  long as it is wide. The CAD shows that the "outer square" in the photos is the box of wall planes and posts, 0.68 m.
+  3D view of the CAD: <https://dylan-neff.web.cern.ch/notes/ntof-apparatus-3d.html>.
+- **The mounting stock we already have.** Stephan's Bosch order of June 2026 (New Ingenia OC26-0450) holds 23.2 m of
+  30 × 30 profile in 42 cut pieces (8 × 800, 16 × 600, 16 × 200, 2 × 2000 mm), 150 brackets and 10 sets of 4 fixing
+  brackets. It was built into the n_TOF holders of the liquid cans and plastics, with no drawing. Dylan, 10 Dec 2026:
+  all of it can go to LNL; where it is now is not known, probably taken apart; the nuts are not known. The two liquid
+  holders of §4 can be cut from it. Details: `correspondence/2026-06-22_aune_bosch_order.md`.
 
-## 3. The one real problem: the PMTs of the liquid hit the corner posts
+## 3. The PMTs of the liquid and the corner posts: no clash with the CAD frame
 
 The planned liquid is two acrylic bars per arm, 55 × 55 × 8 cm in total, starting at 37.4 cm from the beam, with a 2″
 PMT at each end across the arm (`planning/model3d.py`, `liquid/LIQUID_PLAN.md`). With the frame on its side, the bars
-sit in the opening of the frame's face and clear it. However, the PMTs stick out 20 cm at each end, and they run right
-through the frame's corner posts.
+sit behind the opening of the frame's face. The PMTs stick out 20 cm at each end, so they run past the frame's corner
+posts, and they must pass outside them.
 
 ![Cross-section at the target](figures/stand_reuse_section.png)
 
-*Figure 2. Cross-section at the target, looking down the beam. Left: the liquid where it is planned; the PMTs (dark)
-overlap the corner posts (red) by 15 mm. Right: the liquid moved out to 39.4 cm; the PMTs pass outside the posts.*
+*Figure 2. Cross-section at the target, looking down the beam. Left: the frame from the CAD; the PMTs (dark) pass 44 mm
+outside the corner posts (red) with the liquid where it is planned. Right: our photo estimate of the frame, 0.80 m with
+40 mm posts, for comparison; there the PMTs overlapped the posts by 15 mm.*
 
-The overlap is 5 to 45 mm, depending on the real size of the frame. The table shows how far out the liquid must start
-for its PMTs to pass outside the posts, with a 5 mm margin.
+With the photo estimate the PMTs hit the posts by 5 to 45 mm. For this reason, from 7 to 10 Dec, the plan moved the
+liquid out by 1 to 5 cm and enlarged its face to keep the same angle (58 × 58 cm with 2″ PMTs, 60 × 60 cm with 3″, for a
+0.8 m frame). With the CAD that is no longer needed. The posts' outer face is at 340 mm and the wall planes' back at
+342 mm. A PMT axis at 41.4 cm (the middle of the 8 cm liquid) with a 29 mm base radius passes 44 mm outside them; with
+the 3″ PMTs of the 3-bar build (41 mm base radius) it passes 32 mm outside. So both builds keep the planned 55 × 55 cm
+face at 37.4 cm, 24.2 L per arm. The small plastics keep their n_TOF depth (41.4 cm) too.
 
-| frame size (ESTIMATE) | overlap with the liquid as planned | liquid must start at | face that keeps the same angle | liquid per arm |
-|---|---|---|---|---|
-| 0.78 m | 5 mm | 38.4 cm | 56.5 cm | 25.5 L |
-| 0.80 m | 15 mm | 39.4 cm | 58.0 cm | 26.9 L |
-| 0.82 m | 25 mm | 40.4 cm | 59.5 cm | 28.3 L |
-| 0.86 m | 45 mm | 42.4 cm | 62.5 cm | 31.2 L |
-
-Moving the liquid out has a cost in acceptance if the face stays 55 cm. We estimated it with straight tracks from the
-target, counting the tracks that cross the Micromegas active area and then the liquid face. At 37.4 cm, 91 % of the
-Micromegas tracks reach the liquid. At 39.4 cm it is 84 %, and at 42.4 cm it is 76 %. A pair needs both legs, so moving
-the liquid out by 2 cm costs roughly 13 % of the pairs, and by 5 cm roughly 30 %. This is too much to accept.
-
-For this reason we enlarge the face as we move it out, so that it covers the same angle from the target. For a 0.8 m
-frame the face becomes 58 × 58 cm instead of 55 × 55 cm. This takes 2.7 L more liquid per arm, so 54 L for two arms,
-which the 70 L of JUNO liquid covers. The PMTs and the acrylic do not change. The housing now encloses the bars only,
-since a box around the PMTs would hit the posts. Each PMT is sealed against light at its own window instead. This should
-be checked in sim2arm (`leg_layout.py`) once the frame size is known.
-
-The 3″ PMTs of the 3-bar build are wider (base radius 41 mm against 29 mm). For a 0.8 m frame that build starts at
-40.6 cm with a 60 × 60 cm face, 28.8 L per arm. The liquid then becomes tight. With 2 bars per arm, the two arms, the
-risers and an extra prototype bar take about 68 L of the 70 L (`planning/test_items.py`, item "liquid"). With 3 bars it
-is about 63 L.
-
-Other fixes exist, but they cost more: a 90° light guide that turns each PMT outwards before the post, or new corner
-posts further out.
+The housing still encloses the bars only, and each PMT is sealed against light at its own window. A box round the PMTs
+would reach past the posts' outer face.
 
 ## 4. The parts to build, and what they cost
 
 The cube itself is reused. We build only:
 
-1. **A base: two A-frame trestles of 45 × 45 profile**, one under each end square of the frame, joined at the floor and
-   braced on each side. It puts the beam at 1.2 m. The space under the frame stays open. This matters in the cosmic
+1. **Two new end squares of 45 × 45 profile, on short extensions (stubs) of the posts.** Where they go is set by what
+   is around the frame:
+   - Downstream the posts stop at 308 mm. An end square there would cut through the wall planes (to 310 mm). A trestle
+     there would sit under the bottom arm's liquid in the cosmic position (the liquid reaches 295 mm along the beam).
+     The wall's summing boards and their LEMO Ts reach ~42 cm past the end of the bars. So four stubs of 167 mm extend
+     the posts to 475 mm, and the square closes them there.
+   - Upstream the posts reach 475 mm. However, in Pierfrancesco's photo of the line (26 Oct 2026, ±20 %), the pumping
+     branch hangs below the beam axis 43–53 cm upstream: a tee, a pump cross and the pipe down to the pump. A square at
+     the posts' end (42–47.5 cm), or a trestle under it, would run into it. A square between the target and the branch
+     would hit the wall's boards. So four stubs of 100 mm extend the posts to 575 mm, and the square sits past the
+     branch, 2 mm clear of it on the model.
+   - **This is tight, and it is the open point of the stand.** The model also has a grey cabinet beside the line (from
+     the same photo, placed ±30 cm) that starts ~55 cm upstream on arm B's side; the upstream square and its trestle
+     overlap it by 35 mm. How much free length there is upstream of the target, and whether the pumping branch or the
+     cabinet can move, is to ask (question to Pierfrancesco in `planning/plan.py`).
+2. **A base: two A-frame trestles of 45 × 45 profile**, one under each end square of the frame (552 mm upstream and
+   452 mm downstream of the target), joined at the floor and braced on each side. It puts the beam at 1.2 m. The space under the frame stays open. This matters in the cosmic
    position: the bottom arm, with its liquid and PMTs, hangs below the frame between the trestles. A first version with
    a full rectangular base clashed with that arm. The trestles are 1.3 m wide, so that the PMTs of the bottom arm
    (out to ±0.56 m with 3″ PMTs) pass inside the legs.
-2. **A holder per liquid arm, of 30 × 30 profile**, as the n_TOF liquid-cell holders: two rails along the beam behind
-   the housing, two cross bars that span the frame's face, and four short stand-offs to the corner posts. The cross
-   bars and the stand-offs sit 33 cm upstream and downstream of the target, inside the trestles. At the ends of the
-   posts the trestles carry the frame, and in the cosmic position the bottom arm's holder would land on them. A 30 × 30
-   rail sags roughly 1 mm under its 22 kg (hand estimate). This is fine for a calorimeter, and 45 × 45 is the fallback.
+3. **A holder per liquid arm, of 30 × 30 profile from the n_TOF stock**, as the n_TOF liquid-cell holders: two rails
+   along the beam behind the housing, two cross bars that span the frame's face, and four short stand-offs to the
+   corner posts. The cross bars and the stand-offs sit 23 cm upstream and downstream of the target, where the stand-offs
+   still reach the posts (the short end is at 31 cm). Every member fits in a piece of the stock (rails from the 600 mm
+   pieces, cross bars from the 800 mm, stand-offs from the 200 mm), and 32 of the 150 brackets are used. A 30 × 30 rail
+   sags roughly 1 mm under its 22 kg (hand estimate). This is fine for a calorimeter, and 45 × 45 is the fallback.
 
-The clash check (`stand_reuse.py`, on the real solids) finds no overlap between the frame, the module, the wall, the
-moved liquid and its PMTs, and none between the bottom arm and the trestles in the cosmic position.
+The clash check (`stand_reuse.py`, on the real solids, solid by solid) finds no overlap between the frame, the module,
+the wall, the liquid and its PMTs, and none between the bottom arm and the trestles in the cosmic position. (Until
+10 Dec the check intersected whole compounds, which can miss an overlap. It did miss the trestle under the short end.)
 
 The prices of the 30 × 30 profile, the cuts and the brackets come from New Ingenia offer OC26-0450 (22 Jun 2026, CERN
 conditions): CHF 12.96 per metre, CHF 3.55 per cut, CHF 4.82 per bracket set. The 45 × 45 profile, its brackets, the
@@ -116,13 +127,14 @@ feet and the plates are not in that offer, so they are guesses.
 
 | part | members | CHF | source |
 |---|---|---|---|
-| Trestles: rails, legs, braces, floor rails, side diagonals (45 × 45) | 16, 15 m | ~500 | guess (CHF 30/m) |
-| Liquid holders, two arms (30 × 30) | 16, 7.0 m | ~150 | OC26-0450 |
-| Brackets 30 × 30, fixing brackets | | ~180 | OC26-0450 |
-| Brackets 45 × 45 | | ~290 | guess |
+| Trestles: rails, legs, braces, floor rails, side diagonals (45 × 45) | 16, 15 m | ~530 | guess (CHF 30/m) |
+| Extensions and end squares, both ends (45 × 45) | 16, 5.6 m | ~225 | guess (CHF 30/m) |
+| Liquid holders, two arms (30 × 30) | 16, 6.1 m | 0 (~200 new) | n_TOF stock (OC26-0450 prices) |
+| Brackets 30 × 30, fixing brackets | | 0 (~190 new) | n_TOF stock (OC26-0450 prices) |
+| Brackets 45 × 45 | | ~580 | guess |
 | Feet, Al plates (frame to base, slot adapters) | | ~340 | guess |
 | Packing and delivery | | 67 | OC26-0450 |
-| **Total** | | **~1,520 (~€1,630)** | `out/stand_reuse_bom.csv` |
+| **Total** | | **~1,750 (~€1,870); ~2,140 if the stock is not found** | `out/stand_reuse_bom.csv` |
 
 In `planning/test_items.py` this becomes €1.3k for the stand (€0.8–3k) and €200 per liquid holder (€150–600). The
 high end covers building a new profile frame with machined chamber brackets, in case the n_TOF frame cannot come. Even
@@ -141,22 +153,27 @@ the profile.
   cables must be long enough, with some slack, to follow the quarter turn.
 - **Overhead load.** In the cosmic week the top arm, 40–45 kg with the liquid, sits on the frame above the target.
   LNL's rules for overhead loads and seismic anchoring are still to ask (already in `test_items.py`).
-- **Material near the target.** The frame's corner posts run along the beam at ~54 cm from it, between the arms and
-  outside their acceptance. The end squares are ≥ 36 cm upstream and downstream. Both respect the "every support ≥ 27 cm
-  from the target" rule. They still go into the Geant4 geometry (task R3).
+- **Material near the target.** The frame's corner posts run along the beam at 40–48 cm from it (284–340 mm on each
+  axis), in the corners between the arms and outside their acceptance. The end squares are at 43–47.5 cm downstream and
+  53–57.5 cm upstream. All respect the "every support ≥ 27 cm from the target" rule. Since 10 Dec they are in Geant4: the option
+  `--mechanics data/geometry/ntof_mechanics_g4.csv` of MX17_Full_Geant (main and lnl_cell) places the wall plates, the
+  bar frames, the corner brackets and the four posts from the CAD table, 38–41 kg of aluminium. For X17 and IPC pairs
+  (3000 events, n_TOF and LNL targets) the hit counts agree with and without them within the statistics. The neutron
+  and gamma backgrounds with them are not run yet (task R3). The end squares and the extension are not in it.
 - **The 3D model.** Since 7 Dec `planning/model3d.py` draws this concept. Since 8 Dec the trestles are fixed parts,
-  and the page's "Cosmic position" turns the frame and the arms together by 90°. Its clearance check finds every arm part at least 5 mm from the frame and the trestles in both positions, for
-  all three set-ups. The closest parts are the PMTs passing the corner posts (5–8 mm, the margin we chose) and the
-  housing of the bottom 3-bar arm above a trestle rail (8 mm).
-- **The plastics.** In the small-plastics set-up the plastics' PMTs also run past the corner posts. The plastics
-  therefore start at 42.4 cm instead of 41.4 cm.
+  and the page's "Cosmic position" turns the frame and the arms together by 90°. Since 10 Dec it draws the frame from
+  the CAD, the extension and the trestles under the two end squares, and the SiPM wall 56.9 cm across (CAD) instead of
+  62 cm (photo).
+- **The plastics.** In the small-plastics set-up the plastics' PMTs also run past the corner posts. With the CAD frame
+  they clear them at the n_TOF depth (41.4 cm); with the photo estimate they had to start at 42.4 cm.
 
 ## 6. What would settle it
 
-1. **The frame drawing**, or a tape measure: outer size, profile, length along the beam, the bracket positions.
-   Pierfrancesco's WeTransfer of 30 Mar 2026 probably had it (`CAD_INVENTORY.md` §3).
+1. **The free length upstream of the target**: the pumping branch and the cabinet beside the line (§4), and **how the
+   posts are joined at their ends**, which the CAD does not have (ask Pierfrancesco). Also whether the square post
+   really sits at all four corners (Dylan remembers square corners).
 2. **Whether the frame can come to LNL**: who owns it (INFN Roma?) and whether it is still assembled at EAR2.
-3. **sim2arm with the moved, larger liquid**, to confirm that the acceptance is kept.
+3. **Where the Bosch stock is**, and whether it was taken apart (ask Stephan).
 4. **LNL's rules** for overhead loads and anchoring.
 
 ## 7. How to rerun
@@ -166,7 +183,8 @@ the profile.
 ```
 
 It needs CadQuery (`python3 -m venv ~/.venvs/cq && ~/.venvs/cq/bin/pip install cadquery`) and the CAD in
-`$WORK_DATA/lnl_x17/cad` (from EOS `/eos/experiment/ntof/data/x17/cad`). The frame size is in `ntof_frame.py`. Set
-`MEASURED = True` there once the numbers come from the CAD or a tape measure, then rerun this script,
-`planning/test_items.py`, `planning/model3d.py` and `site/build_page.py`. It writes the clash table and the parts list to the terminal, `out/stand_reuse_bom.csv`, the figures, and the
+`$WORK_DATA/lnl_x17/cad` (from EOS `/eos/experiment/ntof/data/x17/cad`). The frame size is in `ntof_frame.py`, which
+reads `ntof_mechanics.json`. That table is made from the CAD by `python3 mechanics/ntof_mechanics.py` (it needs the mesh
+dump of `ntof_apparatus_mesh.py`). After a change, rerun this script, `planning/test_items.py`, `planning/model3d.py`,
+`slot1_feasibility/plastics_count.py` (it needs pandas), `planning/reach_cost.py` and `site/build_page.py`. It writes the clash table and the parts list to the terminal, `out/stand_reuse_bom.csv`, the figures, and the
 two STEP files to `$WORK_DATA/lnl_x17/cad/concepts/`. Copy those to EOS by hand.

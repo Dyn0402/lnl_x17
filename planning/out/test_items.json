@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-08",
+ "updated": "2026-12-10",
  "feedback_endpoint": "https://script.google.com/macros/s/AKfycby6urhEQy27p2JtRg2o4W60exJZgpk1ALF-YGcUrHJQE2rBKHbfvmI3SJwzo_kET3Gt/exec",
  "configs": [
   {
@@ -10,12 +10,12 @@
   {
    "id": "liq2",
    "name": "Liquid, 2 bars per arm",
-   "desc": "The plan of 4 Dec: a liquid calorimeter 55 × 55 × 8 cm behind each wall (58–60 cm since the arms sit in the n_TOF frame, 7 Dec), in place of the small plastics, made of 2 acrylic bars per arm with a PMT at each end: 8 PMTs (2″), 54 L of liquid."
+   "desc": "The plan of 4 Dec: a liquid calorimeter 55 × 55 × 8 cm behind each wall (58–60 cm since the arms sit in the n_TOF frame, 7 Dec), in place of the small plastics, made of 2 acrylic bars per arm with a PMT at each end: 8 PMTs (2″), 48 L of liquid."
   },
   {
    "id": "liq3",
    "name": "Liquid, 3 bars per arm",
-   "desc": "The same calorimeter with 3 bars per arm and 3″ PMTs: 12 PMTs, 58 L of liquid. About twice the light (toy estimate)."
+   "desc": "The same calorimeter with 3 bars per arm and 3″ PMTs: 12 PMTs, 48 L of liquid. About twice the light (toy estimate)."
   }
  ],
  "default_config": "plast",
@@ -1346,7 +1346,7 @@
    "fb_basis": "",
    "need": "2027-04-01",
    "hw": "plast",
-   "note": "The energy behind the walls (the PAIR trigger is the walls alone since 4 Dec) and the SINGLE leg. Each bar's light guide and PMT are on a 20 cm (short) edge (Dylan, 7 Dec). 4 per arm, as a 2 × 2 turned so that the guides leave sideways: 60 × 40 cm per arm, ×3.0 the pairs with an energy on both legs against n_TOF's 2 per arm and ×0.29 the days (toy; 3 per arm: ×1.7, ×0.52; slot1_feasibility/PLASTICS_COUNT.md). Not needed if the liquid calorimeter takes their place.",
+   "note": "The energy behind the walls (the PAIR trigger is the walls alone since 4 Dec) and the SINGLE leg. Each bar's light guide and PMT are on a 20 cm (short) edge (Dylan, 7 Dec). 4 per arm, as a 2 × 2 turned so that the guides leave sideways: 60 × 40 cm per arm, ×3.2 the pairs with an energy on both legs against n_TOF's 2 per arm and ×0.28 the days (toy; 3 per arm: ×1.8, ×0.49; slot1_feasibility/PLASTICS_COUNT.md). Not needed if the liquid calorimeter takes their place.",
    "ask": "",
    "only": "small plastics only",
    "per": {
@@ -1456,7 +1456,7 @@
    "name": "Liquid scintillator",
    "spec": "LAB-based, from the German JUNO group; 70 L exist",
    "unit": "litres",
-   "calc": "two arms of 58 × 58 × 8 cm (2 bars, 2″ PMTs) = 53.8 L or 60 × 60 × 8 cm (3 bars, 3″ PMTs) = 57.6 L (n_TOF frame size estimated from photos), + ~5 L for risers and filling losses, + 9.0 L for the prototype bar when it is an extra bar (2 bars per arm). Was 48.4 L for 55 cm faces before the arms moved into the n_TOF frame (7 Dec).",
+   "calc": "two arms of 55 × 55 × 8 cm (2 bars, 2″ PMTs) = 48.4 L or 55 × 55 × 8 cm (3 bars, 3″ PMTs) = 48.4 L, + ~5 L for risers and filling losses, + 8.1 L for the prototype bar when it is an extra bar (2 bars per arm). Was 48.4 L for 55 cm faces before the arms moved into the n_TOF frame (7 Dec).",
    "how": "have",
    "frm": "the n_TOF liquid (70 L, Pierfrancesco 26 Nov)",
    "org": "INFN LNL (Pierfrancesco)",
@@ -1469,22 +1469,22 @@
    "fb_basis": "",
    "need": "2027-02-15",
    "hw": "ls",
-   "note": "Just enough on paper: 68 L of the 70 L with 2 bars per arm. Two doubts: 16–26 L sat in the n_TOF cans since July and should not be reused, and the June handling procedure names plain LAB with no fluor. Without that liquid the prototype bar would have to be one of the arm bars.",
+   "note": "Just enough on paper: 61 L of the 70 L with 2 bars per arm. Two doubts: 16–26 L sat in the n_TOF cans since July and should not be reused, and the June handling procedure names plain LAB with no fluor. Without that liquid the prototype bar would have to be one of the arm bars.",
    "ask": "Where is the liquid, how much never sat in a can, was it kept dark and under nitrogen, and is it LAB + PPO + bis-MSB or plain LAB?",
    "only": "",
    "per": {
     "plast": null,
     "liq2": {
-     "qty": 68,
-     "n": 68,
+     "qty": 61,
+     "n": 61,
      "eur": 0,
      "lo": 0,
      "hi": 0,
      "fallback": 0
     },
     "liq3": {
-     "qty": 63,
-     "n": 63,
+     "qty": 53,
+     "n": 53,
      "eur": 0,
      "lo": 0,
      "hi": 0,
@@ -1500,7 +1500,7 @@
    "name": "Fluors, only if the liquid is plain LAB",
    "spec": "PPO 2.5 g/L and bis-MSB 3 mg/L (JUNO recipe)",
    "unit": "PPO + bis-MSB",
-   "calc": "2.5 g/L × 68 L ≈ 170 g of PPO; 3 mg/L × 68 L ≈ 0.2 g of bis-MSB",
+   "calc": "2.5 g/L × 61 L ≈ 152 g of PPO; 3 mg/L × 61 L ≈ 0.2 g of bis-MSB",
    "how": "buy",
    "frm": "chemical supplier, or the German group",
    "org": "To buy",
@@ -1519,7 +1519,7 @@
    "per": {
     "plast": null,
     "liq2": {
-     "qty": "170 g + 0.2 g",
+     "qty": "152 g + 0.2 g",
      "n": 1,
      "eur": 0,
      "lo": 0,
@@ -1527,7 +1527,7 @@
      "fallback": 0
     },
     "liq3": {
-     "qty": "170 g + 0.2 g",
+     "qty": "152 g + 0.2 g",
      "n": 1,
      "eur": 0,
      "lo": 0,
@@ -1542,9 +1542,9 @@
    "id": "bars",
    "sec": "calo",
    "name": "Acrylic bars for the liquid",
-   "spec": "clear cast PMMA, polished, bonded; inside 29.0 × 58 × 8 cm (2 per arm) or 20.0 × 60 × 8 cm (3 per arm); PMT window at each end, riser and fill port",
+   "spec": "clear cast PMMA, polished, bonded; inside 27.5 × 55 × 8 cm (2 per arm) or 18.3 × 55 × 8 cm (3 per arm); PMT window at each end, riser and fill port",
    "unit": "bars",
-   "calc": "bars per arm × 2 arms; 58 × 58 × 8 cm (2 bars) or 60 × 60 × 8 cm (3 bars) of liquid per arm (n_TOF frame size estimated from photos): the planned 55 × 55 cm, moved out so that the PMTs pass the n_TOF frame's corner posts and enlarged to keep the same angle (mechanics/STAND_REUSE.md §3)",
+   "calc": "bars per arm × 2 arms; 55 × 55 × 8 cm (2 bars) or 55 × 55 × 8 cm (3 bars) of liquid per arm: the planned 55 × 55 cm. With the n_TOF frame from the CAD of the arms (10 Dec 2026) the PMTs pass outside the frame's corner posts with the liquid where planned (mechanics/STAND_REUSE.md §3)",
    "how": "make",
    "frm": "LNL workshop or a plastics supplier",
    "org": "INFN LNL (Pierfrancesco)",
@@ -1588,7 +1588,7 @@
    "name": "Wrap for the bars",
    "spec": "Tyvek or ESR reflector outside an air gap, then black film",
    "unit": "m²",
-   "calc": "the outer area of the bars (58 or 60 cm faces), plus the prototype bar with 2 bars per arm",
+   "calc": "the outer area of the bars (55 or 55 cm faces), plus the prototype bar with 2 bars per arm",
    "how": "buy",
    "frm": "to order",
    "org": "To buy",
@@ -1607,19 +1607,19 @@
    "per": {
     "plast": null,
     "liq2": {
-     "qty": 2.3,
-     "n": 2.3,
-     "eur": 345,
-     "lo": 140,
-     "hi": 690,
+     "qty": 2.1,
+     "n": 2.1,
+     "eur": 310,
+     "lo": 120,
+     "hi": 620,
      "fallback": 0
     },
     "liq3": {
-     "qty": 2.2,
-     "n": 2.2,
-     "eur": 330,
-     "lo": 130,
-     "hi": 660,
+     "qty": 1.8,
+     "n": 1.8,
+     "eur": 280,
+     "lo": 110,
+     "hi": 550,
      "fallback": 0
     }
    },
@@ -4029,7 +4029,7 @@
    "name": "Two-arm stand: the n_TOF arm frame on its side, on a new base",
    "spec": "two opposite arms with their windows at ±204 mm from the beam (the n_TOF placement); two positions: arms left and right (beam) or top and bottom (cosmics), by turning the whole frame with the arms by 90° on its trestles (Dylan, 8 Dec; how it is lifted is to ask); beam at ~1.2 m; every support ≥ 27 cm from the target",
    "unit": "stand",
-   "calc": "the n_TOF frame is reused (€0); the base and the fixings are bought",
+   "calc": "the n_TOF frame is reused (€0); the base, the extensions and the fixings are bought",
    "how": "make",
    "frm": "reuse the n_TOF frame (ask) + a base of 45 × 45 profile built by us or the LNL workshop",
    "org": "INFN LNL (Pierfrancesco)",
@@ -4038,7 +4038,7 @@
    "conf": "",
    "prio": "need",
    "pconf": "estimate",
-   "basis": "mechanics/stand_reuse.py BOM (7 Dec 2026): two A-frame trestles of 45 × 45 profile, brackets, feet, Al plates, CHF ~1,180; 30 × 30 prices from New Ingenia offer OC26-0450 (22 Jun 2026), 45 × 45 and plates guessed. High: a new profile frame and machined chamber brackets, if n_TOF's cannot come",
+   "basis": "mechanics/stand_reuse.py BOM (10 Dec 2026, frame from the CAD of the arms): two A-frame trestles of 45 × 45 profile, new end squares on extensions of the frame's posts at −57.5 and +47.5 cm (the CAD has none), brackets, feet, Al plates, CHF ~1,750; 30 × 30 prices from New Ingenia offer OC26-0450 (22 Jun 2026), 45 × 45 and plates guessed. High: a new profile frame and machined chamber brackets, if n_TOF's cannot come",
    "fb_basis": "",
    "need": "2027-05-17",
    "hw": "stand",
@@ -4049,25 +4049,25 @@
     "plast": {
      "qty": 1,
      "n": 1,
-     "eur": 1300,
-     "lo": 800,
-     "hi": 3000,
+     "eur": 1850,
+     "lo": 1000,
+     "hi": 3500,
      "fallback": 0
     },
     "liq2": {
      "qty": 1,
      "n": 1,
-     "eur": 1300,
-     "lo": 800,
-     "hi": 3000,
+     "eur": 1850,
+     "lo": 1000,
+     "hi": 3500,
      "fallback": 0
     },
     "liq3": {
      "qty": 1,
      "n": 1,
-     "eur": 1300,
-     "lo": 800,
-     "hi": 3000,
+     "eur": 1850,
+     "lo": 1000,
+     "hi": 3500,
      "fallback": 0
     }
    },
@@ -4082,18 +4082,18 @@
    "unit": "holders",
    "calc": "1 per arm × 2",
    "how": "make",
-   "frm": "Bosch profile (New Ingenia, CERN conditions) cut by us or the LNL workshop",
+   "frm": "the n_TOF Bosch 30 × 30 stock (order OC26-0450), recut by us or the LNL workshop",
    "org": "INFN LNL (Pierfrancesco)",
    "who": "Dylan / Pierfrancesco",
    "state": "to decide",
    "conf": "",
    "prio": "need",
    "pconf": "estimate",
-   "basis": "mechanics/stand_reuse.py BOM: 2 rails, 2 cross bars, 4 stand-offs, brackets, CHF ~170 per arm at OC26-0450 prices; high: 45 × 45 profile and machined plates",
+   "basis": "mechanics/stand_reuse.py BOM (10 Dec): 2 rails, 2 cross bars, 4 stand-offs and 16 bracket sets per arm, all cut from the n_TOF stock (pieces of 600, 800 and 200 mm); ~€50 per arm of screws and nuts. Bought new at OC26-0450 prices: CHF ~200 per arm (if the stock is not found); high: 45 × 45 profile and machined plates",
    "fb_basis": "",
    "need": "2027-05-17",
    "hw": "stand",
-   "note": "The liquid sits just outside the frame: its PMTs must pass outside the frame's corner posts, so the liquid starts 1–5 cm further out than planned and its face grows to keep the same angle (58 × 58 cm with 2″ PMTs, 60 × 60 cm with 3″, for a 0.8 m frame; +3–5 L per arm). Each arm weighs 40–45 kg; in the cosmic week one is overhead.",
+   "note": "The liquid sits just outside the frame. With the frame from the CAD of the arms (10 Dec 2026: corner posts 68 cm over) its PMTs pass 4 cm outside the corner posts with the liquid where planned (37.4 cm, 55 × 55 cm). The 30 × 30 profile and brackets can come from the n_TOF stock of order OC26-0450 (all of it can go to LNL, Dylan, 10 Dec; where it is now: ask). Each arm weighs 40–45 kg; in the cosmic week one is overhead.",
    "ask": "",
    "only": "",
    "per": {
@@ -4101,16 +4101,16 @@
     "liq2": {
      "qty": 2,
      "n": 2,
-     "eur": 400,
-     "lo": 300,
+     "eur": 100,
+     "lo": 0,
      "hi": 1200,
      "fallback": 0
     },
     "liq3": {
      "qty": 2,
      "n": 2,
-     "eur": 400,
-     "lo": 300,
+     "eur": 100,
+     "lo": 0,
      "hi": 1200,
      "fallback": 0
     }
