@@ -68,6 +68,10 @@ its logs are in `…/condor/lnl/R12/backfill_1209_2151/logs/` (each `bf_*.out` m
 parts (`parts_lnl`, `parts_time`) and one pair table per depth (`sel_front`, `sel_full`) to
 `/eos/experiment/ntof/data/x17/lnl/R12/<sample>_<target>_<geom>/`.
 
+**Ops page (10 Dec):** R12 and TAU1 are on <https://dylan-neff.web.cern.ch/ops/> with their subtasks
+(`ssh lxplus 'lxops show lnl/R12'`). Tick the subtasks there as the work moves (`lxops task lnl/R12 "<task>" done`,
+skill `lxops`).
+
 **Status 10 Dec 10:00:** 11,052 of 13,710 jobs ended (the cluster totals add up to 13,710, not 11,910), with no failure,
 no hold and 3 evictions that restarted. Every signal sample (X17, M1, E1) and gam_8Be lab8 is complete. Still running:
 epc (lab8 1185/2100, pvt8 804/1050, thin8 675/1050), cosmicdisk (lab8 585/750, pvt8 388/750, thin8 330/750), gam_8Be
