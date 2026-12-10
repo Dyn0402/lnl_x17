@@ -68,6 +68,14 @@ its logs are in `…/condor/lnl/R12/backfill_1209_2151/logs/` (each `bf_*.out` m
 parts (`parts_lnl`, `parts_time`) and one pair table per depth (`sel_front`, `sel_full`) to
 `/eos/experiment/ntof/data/x17/lnl/R12/<sample>_<target>_<geom>/`.
 
+**Status 10 Dec 10:00:** 11,052 of 13,710 jobs ended (the cluster totals add up to 13,710, not 11,910), with no failure,
+no hold and 3 evictions that restarted. Every signal sample (X17, M1, E1) and gam_8Be lab8 is complete. Still running:
+epc (lab8 1185/2100, pvt8 804/1050, thin8 675/1050), cosmicdisk (lab8 585/750, pvt8 388/750, thin8 330/750), gam_8Be
+pvt8 343/400 and thin8 282/400. Our running share fell from ~730 slots at 22:00 to ~230 (busy pool, jobs idle, not the
+max_materialize), about 270 jobs/h, so the end is expected late on 10 Dec. The thin8 clusters are submitted last and
+start last. Second backfill 10 Dec 09:56: cluster 4835563, 3 jobs, 426 tables (jobs that ended 21:51–22:30 with the
+old script), logs `…/condor/lnl/R12/backfill_1210_0956/logs/`.
+
 **Next steps:**
 1. When a geometry is done: `ssh lxplus 'bash …/analysis/r12/backfill_sel_r12.sh R12 200'` (tables of the early jobs), then
    `ssh lxplus 'bash /afs/cern.ch/work/d/dneff/git/x17_lnl/analysis/r12/combine_r12_all.sh lab8 dome300'`
