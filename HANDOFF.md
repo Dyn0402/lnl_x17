@@ -258,34 +258,38 @@ gives the slots (it was 15:00 on 11 Dec before). Noted on R12's ops card.
 
 ## LNL proposal: final text, ready to submit (Indico deadline 15 Dec, 23:59 CET) — updated 2026-12-10 (dylan-MS-7C84)
 
-**Resume:** submit from the laptop's Chrome: Indico 50487 → "Submit new abstract", fill it from `proposal/SUBMISSION_FORM.md` (15 authors).
+**Resume:** text is final; submission is the section "Submit the LNL PAC proposal on Indico" at the top of this file.
 
 **Goal:** submit the slot-1 proposal to the January 2027 LNL PAC. The INFN co-proponents decided to submit (Gigi
-Cosentino, 9 Dec 12:24); Pierfrancesco is ill, so Dylan submits. Spokesperson and GLIMOS stay P. Mastinu on the abstract page.
+Cosentino, 9 Dec 12:24); Pierfrancesco is ill, so Dylan submits. Spokesperson and GLIMOS stay P. Mastinu.
 
 **Done:**
-- 9 Dec: text frozen; Dylan's e-mail with the PDF to all co-proponents at 17:22. Dry run of the Indico form (laptop):
-  every field and Dylan's answers in `proposal/SUBMISSION_FORM.md`. Nothing typed or submitted yet.
-- 10 Dec: author list from the replies (`correspondence/2026-12-10_author_list_replies.md`): Manna → CERN; Mastinu adds
-  Monetti (INFN LNL), Steiger, Walter, Kowalewicz (TUM), Böhles (JGU Mainz) and confirms his own. 15 authors, 11
-  affiliations; affiliations in `\footnotesize` so the abstract stays one page. Dylan approved the list.
-- 10 Dec: `proposal/out/submit/MX17_LNL_Abstract.pdf` rebuilt (`\draftfalse`, 1 page); `MX17_LNL_Proposal.pdf` (5 pages)
-  unchanged. Overleaf pushed (9b0ce19 = repo `proposal/latex/`). Site page redeployed.
+- 9 Dec: text sent to all co-proponents; dry run of the Indico form (`proposal/SUBMISSION_FORM.md`). Dylan told everyone
+  (9 Dec 18:13) the deadline moved to 15 Dec; the Indico page agrees. plan.py, README, STRUCTURE, x17_facility_search
+  (FACILITY.md, dashboard) now say 15 Dec.
+- 10 Dec: author list from the replies (15 authors, 11 affiliations; `correspondence/2026-12-10_author_list_replies.md`).
+- 10 Dec afternoon: final mailbox check. Only new mail: Mengoni (10:53) → affiliations 8,9 (as Massimi; he wrote "5,6",
+  the 9 Dec numbering) and "In addition" → "More recently" in the abstract. Applied; no `\todo` marker is left.
+  Everyone has answered or signed off. Gustavino's 9 Dec lifetime mail asks for no text change.
+- 10 Dec evening, Dylan's request: the ATOMKI lifetime (4.9 ± 1.2 ps, arXiv:2612.11335, ref Kra26 = [9]) as a new result
+  that makes the test more interesting. Two sentences at the end of the abstract's first paragraph, three at the end of
+  the motivation's first paragraph. Numbers from `lifetime/X17_LIFETIME_PLAN.md` Tables 1–2 (0.6 mm; 18 % decay beyond
+  the Cu). To fit 1 + 5 pages: abstract lost the "goal of this beam time" sentence (it repeated "The aim of this run"),
+  title-block gaps 0.4 → 0.25 cm; the body paragraph was cut down several times. **Co-proponents have not seen it.**
+  Submit PDFs in `proposal/out/submit/` (with it) and `proposal/out/submit/without_lifetime/` (the 10 Dec afternoon pair).
+- Overleaf 3a1158a = repo `proposal/latex/`. Site page rebuilt and committed (dylan-cern-site 903d837) but **not
+  deployed**: `scripts/deploy-eos.sh` failed (lxplus connection closed, new login needs 2FA).
 
 **Next steps:**
-1. If Mengoni answers, fix his affiliation (still a guess, INFN Sezione di Bologna, `\todo{?}`), rebuild the abstract
-   PDF (`proposal/SUBMISSION_FORM.md` §4) and push to Overleaf.
-2. Fill the form from `proposal/SUBMISSION_FORM.md` §2, with all 15 authors; put the note of §3 (Dylan submits for
-   Pierfrancesco, who is ill) in Comments or Additional notes; attach the two PDFs. Dylan checks and clicks Submit himself.
-3. Keep the confirmation e-mail. Then mark plan.py P8/P9 done, rebuild and redeploy the page.
+1. Dylan chooses which PDF pair to upload, then the top section's submission steps.
+2. Deploy the site page once lxplus is logged in: `cd ~/PycharmProjects/dylan-cern-site && scripts/deploy-eos.sh`.
+3. Optional: the TAU1 fits (commit 722a064, another session) give dome300 267 → 32 d at 4.9 ps. If Dylan wants it in the
+   text, it needs room (the body is exactly 5 pages) and a check first.
 
 **Gotchas:**
-- The form says the submitter is the spokesperson and the GLIMOS ("Authors" line of the instructions; the GLIMOS menu
-  has only "Spokeperson is also GLIMOS"). Hence the note.
-- Claude in Chrome: two browsers can be connected (desktop and laptop). Pick the laptop's explicitly; on 9 Dec the first
-  try went to the desktop's Chrome by mistake.
-- Deadline: the Indico event page says 15 Dec 23:59 CET; the plan keeps 10 Dec.
-- Overleaf can drift: diff against the repo before each push.
+- The body and abstract are both exactly full: any added line needs a cut. `make -C proposal/latex` prints page counts.
+- Submit PDFs are built from a copy of `latex/` with `\draftfalse` (SUBMISSION_FORM.md §4); Overleaf keeps `\drafttrue`.
+- Overleaf can drift: diff against the repo before each push (clone `https://git.overleaf.com/6afdf0e8d237ac71ebb14b1f`).
 
 ## Liquid: options against cost, PVT walls answered — updated 2026-12-09 (dylan-MS-7C84)
 
