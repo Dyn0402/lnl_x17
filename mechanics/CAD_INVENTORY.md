@@ -1,7 +1,7 @@
 # 3D models of the MX17 set-up: what we have and what is missing
 
-*7 December 2026. Collected from Dylan's CERN mail, the laptop and the repos. The files themselves are not in this
-repo. The master copy is on EOS, in `/eos/experiment/ntof/data/x17/cad/` (29 files, checked by md5). A working copy is
+*7 December 2026; the n_TOF apparatus added 10 December 2026. Collected from Dylan's CERN mail, the laptop and the repos. The files themselves are not in this
+repo. The master copy is on EOS, in `/eos/experiment/ntof/data/x17/cad/` (30 files, checked by md5). A working copy is
 on the desktop, in `$WORK_DATA/lnl_x17/cad/`.*
 
 ## 1. Why this list
@@ -23,6 +23,7 @@ The table lists every 3D file found. The folder is relative to the EOS copy. The
 | `liquid_cell/` | `LS X17.step` | The n_TOF liquid-scintillator can (45 × 45 cm face, neck to one PMT) | Pierfrancesco, Shapr3D, Jun 2026 (from the laptop) | 518 × 135 × 671 mm |
 | `liquid_cell/` | `assembly of scintillators.stp` | Four 3D-printed clamps ("pince scintillateur") designed for the cans; the cans inside are empty placeholders. **Not used at n_TOF:** new clamps were printed and the cans were held with zip ties (Dylan, 7 Dec 2026, from memory), so this file does not show what was mounted | Timoté (CEA), 25 Jun 2026 | 479 × 62 × 393 mm |
 | `plastic_paddle/` | `paletta_e_supportoPM.stp` + `.pdf` | A 200 × 492 × 24 mm plastic paddle with its light guide and the XP2982 PMT holder | Giorgio Cotto (Torino), 25 Jun 2026; mail "Fwd: Disegni 3D" | 200 × 69 × 663 mm |
+| `ntof_apparatus/` | `X17 x4 22 07 25_2025-10-21.step` (671 MB, md5 `9ee0593c…`) | The n_TOF set-up with its four arms: four SiPM wall planes in their frames, the four MX17 modules, the corner brackets, and a fragment of the outer frame (section 2.1) | Pierfrancesco, Shapr3D export of 10 Dec 2026; the parts are dated 9–21 Oct 2025 | 650 × 690 × 690 mm (the box of wall planes) |
 | `lnl_target/` | `sketch li target X17.step` | Pierfrancesco's sketch of the LNL Li target end | Pierfrancesco, Oct 2026 (also in `x17_facility_search/lnl/mech_models/`) | 151 × 369 × 146 mm |
 | `concepts/` | `lnl_stand_beam.step`, `lnl_stand_cosmic.step` | Our concept of the LNL stand (section 4) | `stand_reuse.py`, 7 Dec 2026 | |
 
@@ -45,20 +46,47 @@ Already in the repos, and not copied:
 - Since 7 Dec 2026 the 3D model of the items page draws the v1.3 module itself: `planning/mx17_cad_mesh.py` meshes the
   STEP into `site/assets/mx17_module.bin` (42k triangles).
 
+### 2.1 The n_TOF apparatus file (received 10 December 2026)
+
+Pierfrancesco resent the "3D drawings of the whole apparatus" on 10 Dec 2026. Dylan downloaded the file on the laptop.
+Copies are on EOS (`ntof_apparatus/`) and on the desktop (`$WORK_DATA/lnl_x17/cad/ntof_apparatus/`), with the same md5.
+`ntof_apparatus_cad.py` reads it (~4 min, ~6 GB of memory) and draws the figure below.
+
+![The n_TOF apparatus file](figures/cad_ntof_apparatus.png)
+
+*Figure. The n_TOF apparatus file. Left: 3D view. Right: the end view, looking along the beam. Grey: the SiPM wall
+planes. Blue: the MX17 modules. Orange: the corner brackets. Green: the loose body, a fragment of the outer frame.*
+
+The file shows the four arms as designed in October 2025. The beam runs along the file's x axis. We read these sizes
+from it:
+
+- The four SiPM wall planes ("Modifica_Camera", 9 Oct 2025) bolt together into a square box. The box is 650 mm long
+  along the beam and 690 × 690 mm across. Each wall plane is 650 × 569 × 39 mm. It holds two 620 × 569 × 2 mm plates,
+  a bar frame ("Staffa7/8/9") and ten modules of three scintillator bars ("Assieme_3_Scintillatori", 20 Oct 2025).
+  The wall planes sit 306 to 345 mm from the beam axis.
+- Each wall plane carries one MX17 module ("detecteur X17 x1_Modificato") on corner brackets ("Staffa5", "Staffa6").
+  The Mylar window of every module is at 205 mm from the beam axis. This agrees with the 204 mm of the Geant4 placement.
+- The outer aluminium profile frame of the photos (the tall frame that carries the wall planes at EAR2) is **not** in
+  the file. The only part of it is an unnamed loose body of three solids along one edge of the box: an 800 × 102 ×
+  112 mm piece and two bars of 55 × 55 mm section, 618 mm and 170 mm long. These look like pieces of the frame, so the
+  frame's profile is probably 55 mm, not the 40 mm we guessed. However, the size of the whole frame is still unknown.
+- The file is the design of October 2025. It does not show what was changed at EAR2 in 2026 (the liquid-cell holders,
+  the clamps of the cans).
+
 ## 3. What is missing
 
 The parts in this table have no 3D model in hand. The list is in order of how much the LNL stand needs them.
 
 | part | who has it | how to get it |
 |---|---|---|
-| **The n_TOF arm frame** (the profile box with four slots) **and its black chamber and wall brackets** | INFN: Giorgio De Angelis finished "i supporti per le micromegas" and Evaristo Cisbani's group shipped "il frame micromegas" (mail of 13 Jun 2026) | Pierfrancesco sent "3D drawings of whole apparatus" on 30 Mar 2026 as a WeTransfer (`x17-x4-22-07-25 … singolo-step`, 22.8 MB). The link expired on 2 Apr 2026 and nobody downloaded it. **Ask Pierfrancesco to resend it.** Until then, measure the frame at EAR2. |
+| **The outer profile frame of the n_TOF set-up** (the tall aluminium frame that carries the arms at EAR2) | INFN: Giorgio De Angelis finished "i supporti per le micromegas" and Evaristo Cisbani's group shipped "il frame micromegas" (mail of 13 Jun 2026) | The arms and their brackets came on 10 Dec 2026 (section 2.1), but the outer frame is not in that file, apart from three loose pieces. **Ask Pierfrancesco whether the outer frame is in another file.** Until then, measure it at EAR2. |
 | The SiPM wall planes and their frames ("cornici", reworked in Bologna) | Cisbani's group, INFN Roma | Their notes and photos are on the INFN share `pandora.infn.it/ws-pianiscintillatori/` (credentials in the mail of 13 Jun 2026). Ask Cisbani for the CAD. |
 | The LNL CN beam-line end and the floor around it | LNL | Ask Pierfrancesco for a drawing of the line end (flange, pipe supports, floor, beam height). |
 | The clamps actually used for the n_TOF cans (printed later, then zip-tied) | whoever printed them (ask) | Not needed for LNL, since the cans are not reused. |
 | The new parts for LNL: liquid bars and housing, plastic mounts, base | nobody yet | We draw them (section 4 starts this). |
 
-Our estimate of the frame comes from the photos, and section 4 shows that the result depends on its exact size. For this
-reason the frame drawing, or a tape measure at EAR2, is the first thing to get.
+Our estimate of the outer frame comes from the photos, and section 4 shows that the result depends on its exact size. For
+this reason the outer frame's drawing, or a tape measure at EAR2, is still the first thing to get.
 
 ## 4. What we built from it
 

@@ -6,6 +6,11 @@ The frame is an aluminium profile box with four arm slots around the beam (photo
 planning/model3d_ref/ntof_frame_*.jpg). Its CAD is missing (mechanics/CAD_INVENTORY.md section 3), so the three sizes
 below are ESTIMATES from the photos (mechanics/STAND_REUSE.md section 2). Replace them with the CAD or a tape measure,
 then rerun planning/model3d.py and mechanics/stand_reuse.py.
+
+10 Dec 2026: Pierfrancesco's CAD of the four arms (CAD_INVENTORY.md section 2.1) gives the box of SiPM wall planes,
+650 mm along the beam and 690 x 690 mm across, but not the outer frame. Two checks on the estimates below: the frame's
+opening must be at least 690 mm, and the three loose frame pieces in the file have a 55 x 55 mm section. A 55 mm profile
+right outside the wall planes gives an outer size of ~800 mm, as assumed. The numbers are kept until the frame is measured.
 """
 import math
 

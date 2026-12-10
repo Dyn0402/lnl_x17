@@ -38,6 +38,11 @@ module CAD at the n_TOF position. Black: SiPM wall. Blue: liquid bars. Dark: PMT
 - **Profile: ESTIMATE, ~40 mm.** The liquid-cell holders added in June are Bosch 30 × 30 (offer OC26-0450), and the
   main frame looks heavier.
 - **Length along the beam: ESTIMATE, taken equal to the width.**
+- **10 Dec 2026: the CAD of the four arms came, without the outer frame** (`CAD_INVENTORY.md` §2.1). It gives the box
+  of SiPM wall planes: 650 mm along the beam and 690 × 690 mm across, with the walls at 306–345 mm from the beam and the
+  windows at 205 mm. The frame's opening must therefore be at least 690 mm. The three loose frame pieces in the file have
+  a 55 × 55 mm section, so the profile is probably 55 mm, not 40 mm. A 55 mm profile right outside the wall planes gives
+  an outer size of ~0.80 m, as assumed. The outer frame still has to be measured.
 
 ## 3. The one real problem: the PMTs of the liquid hit the corner posts
 

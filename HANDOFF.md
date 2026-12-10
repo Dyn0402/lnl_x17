@@ -1,5 +1,14 @@
 # Handoff
 
+## n_TOF apparatus CAD received — 2026-12-10 11:00 (dylan-MS-7C84)
+
+Pierfrancesco resent the 3D file of the n_TOF set-up (`X17 x4 22 07 25_2025-10-21.step`, 671 MB, Shapr3D). Copied from
+the laptop's Downloads to EOS `x17/cad/ntof_apparatus/` and `$WORK_DATA/lnl_x17/cad/ntof_apparatus/` (md5 9ee0593c…,
+same on all three). It holds the four arms (SiPM wall planes, MX17 modules, brackets; box 650 × 690 × 690 mm, windows at
+205 mm) but **not the outer profile frame**, apart from three 55 mm pieces. Written up in `mechanics/CAD_INVENTORY.md`
+§2.1 with `figures/cad_ntof_apparatus.png` (`mechanics/ntof_apparatus_cad.py`). `ntof_frame.py` numbers unchanged
+(still ESTIMATE). Next: ask Pierfrancesco whether the outer frame is in another file, or measure it at EAR2.
+
 ## X17 lifetime: Geant4 runs TAU1/TAU2 on condor — updated 2026-12-09 23:40 (dylan-MS-7C84)
 
 **Resume:** check the campaign and the merges: `ssh lxplus 'tail -5 /afs/cern.ch/work/d/dneff/git/x17_lnl/analysis/tau/campaign_tau.log; tail -3 /afs/cern.ch/work/d/dneff/git/x17_lnl/analysis/tau/merge_loop_tau.log'`, then `bash lifetime/run_tau_fits.sh`.
