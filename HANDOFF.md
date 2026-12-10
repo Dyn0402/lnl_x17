@@ -224,6 +224,14 @@ three unchanged). That is ~720 R12 cores, ~960 with n_TOF pass 2, under the 1,00
 were idle waiting for slots. About 2,200 job-hours were left, so the end should be the evening of 10 Dec if the pool
 gives the slots (it was 15:00 on 11 Dec before). Noted on R12's ops card.
 
+**Status 10 Dec 21:00 (campaign finished):** 13,721/13,721 jobs exit 0 (`001` = `005` in every `condor.log`, 3
+evictions restarted), no pair table missing, combine done on EOS `target/sel_r12/` (48 samples, every job table).
+Local fits: `bash liquid/sim/run_r12_fits.sh` (one variant at a time: fetch, merge, coarse scan on 'all', reach with
+`--halves`, delete; ~1 h per variant, cached in `liquid/out/parts/`). One 'all' task peaks at ~50 GB even with the new
+reco_c ≥ 50° load cut, so the run went one worker; Claude Code stopped it for low memory during lab5's second event
+list. lab5 'LNL calibrated' scan is cached: best 11–16 MeV 37.8 d, 11–18 40.0 d, 9–18 45.2 d (floor = raw). Restart
+the script outside a Claude background shell (`setsid nohup`), or reduce memory first.
+
 **Next steps:**
 1. When a geometry is done: `ssh lxplus 'bash …/analysis/r12/backfill_sel_r12.sh R12 200'` (tables of the early jobs), then
    `ssh lxplus 'bash /afs/cern.ch/work/d/dneff/git/x17_lnl/analysis/r12/combine_r12_all.sh lab8 dome300'`
