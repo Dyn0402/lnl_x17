@@ -1,6 +1,6 @@
 # Handoff
 
-## X17 lifetime: TAU1/TAU2 finished, reach vs τ and a first lifetime measurement — 2026-12-10 16:30 (dylan-MS-7C84)
+## X17 lifetime: TAU1/TAU2 analysed, reach vs τ, first lifetime measurement — updated 2026-12-10 (dylan-MS-7C84)
 
 **Resume:** read `lifetime/X17_LIFETIME_PLAN.md` §6.1 and §7.1. The cell fits (TAU2) wait for R12: when R12's tables
 are in `sel_r12`, rerun `bash lifetime/run_tau_fits.sh` (it skips what is done) with `CELL_WIN` from R12's scan.
@@ -28,9 +28,17 @@ are in `sel_r12`, rerun `bash lifetime/run_tau_fits.sh` (it skips what is done) 
 3. R18 method 2 (two backings): needs a thick-Cu (~1 mm) dome sample at a few τ. Talk to Pierfrancesco before the holder
    is final.
 4. PAC talk: say the prompt numbers are conservative, quote 32 d at 4.9 ps next to 267 d prompt.
-5. `condor_budget size --all` on the TAU1 logs was started detached on lxplus (slow; output in
-   `/afs/cern.ch/work/d/dneff/git/x17_lnl/analysis/tau/budget_size.log`). Deleting the test outputs `TAU1s`, `TAU1t`,
-   `TAU1test` (EOS and ~/condor) was left for Dylan to confirm.
+5. Deleting the test outputs `TAU1s`, `TAU1t`, `TAU1test` (EOS and ~/condor) waits for Dylan's OK.
+
+**Gotchas:**
+- `condor_budget size --all` on the full logs (`analysis/tau/budget_size.log`): as-built 96 % CPU, peak 2.3 GB, median
+  34 min (max 51); cells 96 %, peak 1.6 GB, median 49 min (max 56). Its "NOT OK" is only the missing `--exe`; 1 CPU /
+  3 GB was right (cells could ask 2.1 GB).
+- `tau_measure.py`: never split the background in the MC-noise check (empty background bins blow the null term up);
+  the X17-only split is the default. Bins below 5° are not trustworthy with the present background MC.
+- lxops: `lxops task <run> "<exact name>" done --note …`; the name must match exactly, or a new subtask is created.
+- The ssh master to lxplus from 8 Dec lost its AFS token on 10 Dec ("Permission denied" on .bashrc, then hangs);
+  Dylan had to reopen it with 2FA (`ssh -fN lxplus`).
 
 ## n_TOF mechanics from the CAD in all the models — 2026-12-10 13:30 (dylan-MS-7C84)
 
