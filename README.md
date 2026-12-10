@@ -3,7 +3,7 @@
 Started 2026-11-18. Two beam slots at LNL, on ⁷Li(p,e⁺e⁻)⁸Be with the n_TOF MX17 apparatus:
 
 1. **Slot 1, the feasibility study** (`slot1_feasibility/`): two opposite arms, 8 working days on the CN in June or July 2027 (was 8 days on AN2000, and H2 2027, until 25 Nov). Proposal to the
-   Jan 2027 PAC, **deadline 10 Dec 2026, 23:59 CET**.
+   Jan 2027 PAC, **deadline 15 Dec 2026, 23:59 CET** (moved from 10 Dec).
 2. **Slot 2, the physics experiment** (`slot2_physics/`): four arms with big plastics, a later PAC.
 
 The physics, detector and reach studies behind this repo are in `~/PycharmProjects/x17_facility_search/lnl/` (and `budget/`,

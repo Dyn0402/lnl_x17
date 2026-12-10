@@ -8,7 +8,7 @@ pdf files".
 
 ## 1. The call (Jan 2027 PAC)
 
-- Deadline **10 Dec 2026, 23:59 CET**. PAC meets **25–29 Jan 2027**, hybrid.
+- Deadline **15 Dec 2026, 23:59 CET** (moved from 10 Dec; Indico event page). PAC meets **25–29 Jan 2027**, hybrid.
 - CN and AN2000 are open; Tandem only on the +20 (AGATA) line. A limited number of pulsed-beam days on the CN.
 - Allocation period (call page, re-read 2026-11-25): "from February 20th to July 30th, 2026", which must mean 2027.
   Pierfrancesco (18 Nov): probably ~6 months; say in the proposal that we want to measure in the second half of 2027.
@@ -110,7 +110,7 @@ each figure is declared about a page before where it should appear. `make` print
 `~/texmf/tex/latex/` on the desktop, from Ubuntu's texlive-publishers). `make zip` rebuilds the upload zip. Overleaf and the
 repo were identical on 2026-11-19 (no edits had been made on Overleaf). From now on they can drift: pick one as the master
 (Overleaf's Git integration can be added as a remote here). 2026-11-24: synced by `git push` to
-`https://git.overleaf.com/6afdf0e8d237ac71ebb14b1f` (diff Overleaf against the repo before each push: Dylan edits there). Last push 2026-11-27: Overleaf fe77111 = repo
+`https://git.overleaf.com/6afdf0e8d237ac71ebb14b1f` (diff Overleaf against the repo before each push: Dylan edits there). Last push 2026-12-10: Overleaf 092f3fc = repo `proposal/latex/` (Mengoni). Earlier, 2026-11-27: Overleaf fe77111 = repo
 2e22ca1 `proposal/latex/`.
 
 ## Sources

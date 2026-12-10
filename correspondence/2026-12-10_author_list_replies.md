@@ -25,5 +25,20 @@ check their name and affiliation, and to say if anyone else should be on the aut
 
 ## 3. Still open
 
-- A. Mengoni has not answered. His affiliation (INFN, Sezione di Bologna) is still a guess, with a red marker in the draft.
+- ~~A. Mengoni has not answered.~~ Answered 10 Dec, see §4.
 - Cosentino, Gustavino and Milazzo did not comment. Their affiliations come from their e-mail domains.
+
+## 4. Alberto Mengoni, 10 Dec 10:53 (to Dylan)
+
+1. His affiliation should be "5,6", the same as Massimi's. That numbering is from the version sent on 9 Dec. After the
+   five new authors were added, Massimi's affiliations are 8 (University of Bologna) and 9 (INFN Bologna), so Mengoni is
+   now 8,9. The red marker is removed.
+2. In the first paragraph of the abstract, "In addition, a 2026 study showed …" becomes "More recently, a 2026 study
+   showed …".
+
+Both were applied on 10 Dec (afternoon). The submit abstract PDF was rebuilt (1 page), and Overleaf was synced. Every
+co-proponent's affiliation is now given by the person or taken from their e-mail domain (Cosentino, Gustavino,
+Milazzo). There are no open markers left.
+
+Also in the mailbox: Dylan wrote to all on 9 Dec at 18:13 that the deadline moved to 15 Dec (the Indico event page
+says 15 Dec, 23:59 CET) and that he would submit on 10 Dec, so that anyone could take more time.

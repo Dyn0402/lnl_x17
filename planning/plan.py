@@ -18,8 +18,8 @@ HERE = Path(__file__).resolve().parent
 OUT = HERE / "out"
 OUT.mkdir(exist_ok=True)
 
-UPDATED = "2026-12-09"
-DEADLINE = "2026-12-10T23:59:00+01:00"   # PAC proposal deadline, CET
+UPDATED = "2026-12-10"
+DEADLINE = "2026-12-15T23:59:00+01:00"   # PAC proposal deadline, CET
 PAC = ("2027-01-25", "2027-01-29")
 
 # Where things live. The Overleaf link is the edit link: anyone with it can edit (Dylan, 19 Nov).
@@ -84,7 +84,7 @@ MILESTONES = [
     dict(date="2026-11-27", name="Draft v1 complete", ws="prop"),
     dict(date="2026-12-03", name="Draft to co-proponents", ws="prop"),
     dict(date="2026-12-09", name="Submit (one day of margin)", ws="prop"),
-    dict(date="2026-12-10", name="Deadline 23:59 CET", ws="prop", hard=True),
+    dict(date="2026-12-15", name="Deadline 23:59 CET (moved from 10 Dec)", ws="prop", hard=True),
     dict(date="2027-01-18", name="Technical-review feedback (~7 d before PAC)", ws="prop", est=True),
     dict(date="2027-01-25", name="PAC 25–29 Jan", ws="prop", hard=True),
     dict(date="2027-05-14", name="Go/no-go: both arms work on cosmics", ws="run", est=True),
@@ -115,7 +115,7 @@ TASKS = [
     dict(id="P8", ws="prop", due="2026-12-10", who="Dylan", status="active", dep=["P7"],
          t="Freeze text (authors and affiliations, \\draftfalse, the wording choices A–G of proposal/TEXT_CHANGES_2026-12-09.md: A, A′, B, D, G applied 9 Dec, C, E, F not used); spokesperson and GLIMOS stay P. Mastinu (Dylan, 9 Dec); 9 Dec: the beam, target and days questions are now in the Indico form itself (answers in proposal/SUBMISSION_FORM.md); the two PDFs are built (proposal/out/submit/)"),
     dict(id="P9", ws="prop", due="2026-12-10", who="Dylan", status="active", dep=["P8"],
-         t="Submit on Indico (event 50487). Deadline is 10 Dec 23:59 CET (the Indico page says 15 Dec). 9 Dec: Pierfrancesco is ill, so Gigi Cosentino asked Dylan to submit; dry run of the form done on the laptop (logged in, nothing submitted); submit 10 Dec with a note that Dylan submits for Pierfrancesco (proposal/SUBMISSION_FORM.md §3)"),
+         t="Submit on Indico (event 50487). Deadline moved to 15 Dec 23:59 CET (Indico page; Dylan to all, 9 Dec). 9 Dec: Pierfrancesco is ill, so Gigi Cosentino asked Dylan to submit; dry run of the form done on the laptop (logged in, nothing submitted); 10 Dec: Mengoni's affiliation and wording applied, no marker left, PDFs in proposal/out/submit/ final; submit with a note that Dylan submits for Pierfrancesco (proposal/SUBMISSION_FORM.md §3)"),
     dict(id="P10", ws="prop", due="2026-12-04", who="Dylan", status="todo",
          t="Talk to the LNL ⁸Be spectrometer group (T. Marchi et al.) before submitting: how this complements their AN2000 data"),
     dict(id="P11", ws="prop", due="2027-01-22", who="Dylan", status="todo",

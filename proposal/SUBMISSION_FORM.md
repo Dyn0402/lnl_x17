@@ -61,3 +61,6 @@ Two markers were still open in the abstract's author list: A. Manna [?] and A. M
 10 Dec: Manna is now CERN (her e-mail), five authors added (Monetti, Steiger, Walter, Kowalewicz, Böhles), and the
 abstract PDF rebuilt; only A. Mengoni [?] is still open. In the Indico Authors field, enter all 15 authors
 (`correspondence/2026-12-10_author_list_replies.md`).
+10 Dec (afternoon): Mengoni's e-mail gives 8,9 (same as Massimi) and "More recently" for "In addition" in the abstract.
+Both applied, the abstract PDF rebuilt with `\draftfalse` (1 page; the body PDF is unchanged, 5 pages). **No marker is
+open: the two PDFs in `out/submit/` are the ones to upload.**
