@@ -2,8 +2,7 @@
 
 ## LNL proposal: Dylan is now spokesperson and GLIMOS (Indico #34 edited) — updated 2026-12-10 (dylan-Yoga)
 
-**Resume:** done. Left: tell the co-proponents (#34, final PDFs, Dylan spokesperson, the lifetime sentences); redeploy the site page (`cd ~/PycharmProjects/dylan-cern-site && scripts/deploy-eos.sh`; lxplus
-login was not open on the laptop; the build is committed on master).
+**Resume:** done. Site page deployed. Dylan decided not to tell the co-proponents (10 Dec); no dashboard log line.
 
 - Pierfrancesco replied that Dylan should be spokesperson. Dylan chose spokesperson **and** GLIMOS (the form's only
   GLIMOS option).
