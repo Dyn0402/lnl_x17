@@ -59,7 +59,7 @@ CONFIGS = [
               "The n_TOF plastics (2 per arm there; all 8 can be had, Dylan 7 Dec), and the fallback if the liquid calorimeter is not built."),
     dict(id="liq2", name="Liquid, 2 bars per arm",
          desc="The plan of 4 Dec: a liquid calorimeter 55 × 55 × 8 cm behind each wall (58–60 cm since the arms sit in the n_TOF frame, 7 Dec), in place of the small plastics, made of "
-              f"2 acrylic bars per arm with a PMT at each end: 8 PMTs (2″), {LIQ_L[2]:.0f} L of liquid."),
+              f"2 acrylic bars per arm with a PMT at each end: 8 PMTs (2″), {LIQ_L[2]:.0f} L of liquid. The bars are a placeholder: bars or one sealed cell per arm (liquid/CELL_DESIGN.md, PMTs along the beam; turnable full with a bellows, §7a) is not decided (Dylan, 10 Dec)."),
     dict(id="liq3", name="Liquid, 3 bars per arm",
          desc=f"The same calorimeter with 3 bars per arm and 3″ PMTs: 12 PMTs, {LIQ_L[3]:.0f} L of liquid. About twice the light (toy estimate)."),
 ]
@@ -172,11 +172,11 @@ item("daq_desk", "dream", "Desk, monitors, keyboard and chair for the DAQ PC", s
 # 3. SiPM walls
 item("walls", "walls", "SiPM walls", spec="20 EJ-212 bars 3 × 26 × 500 mm each, SiPM arrays at both ends; all 20 bars read (16 at n_TOF)",
      qty=2, unit="walls", how="borrow", org=INFN, frm="INFN (bars bought by INFN Torino)", who="Pierfrancesco", state="agreed", conf="agreed",
-     need="2027-04-01", hw="walls", calc="1 wall per arm × 2, of the 4 that exist (all 4 come in the n_TOF frame, which comes assembled: Dylan, 10 Dec 2026)",
+     need="2027-04-01", hw="walls", calc="1 wall per arm × 2, of the 4 that exist. They come in the n_TOF frame, which comes assembled (Dylan, 10 Dec 2026); the bars of the 2 spare walls probably come out first, with the wall planes left in the frame, or else they stay and are not read out (Dylan, 10 Dec)",
      note="The trigger and the time of flight between the arms. Pierfrancesco confirmed on 18 Nov that they can be used. All 20 bars are read "
           "(Dylan, 8 Dec), with 2 boards at each end of the bars: with the wall-only PAIR trigger this gives about 7 times the X17 pairs of the old "
           "trigger, against 5 times with 16 bars (toy estimate, fresh_look/FRESH_LOOK.md §5.1).",
-     ask="Working assumption (Dylan, 10 Dec 2026): the 4 walls are still in the n_TOF frame and come with it. Do the 4 bars that were not read at n_TOF have their SiPM arrays and micro-coax connected?")
+     ask="Working assumption (Dylan, 10 Dec 2026): the 4 walls are still in the n_TOF frame and come with it. Can the bars of the 2 spare walls be taken out without opening the box (the wall planes stay, they hold the posts and the chamber holders)? Do the 4 bars that were not read at n_TOF have their SiPM arrays and micro-coax connected?")
 item("wall_boards", "walls", "Wall summing boards (INFN Milano \"SiPM gamma-flash recovery\")",
      spec="12 bar-end inputs (2 micro-coax each) summed in 3 groups of 4 bars: LEMO OUT1–OUT3, a 4th output and an ENABLE input (TTL); "
           "2 boards at each end of the bars give the 5 segments × 2 ends = 10 LEMO outputs per wall",

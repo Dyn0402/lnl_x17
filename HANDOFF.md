@@ -1,5 +1,30 @@
 # Handoff
 
+## Photos vs the 3D model, the chambers' holders, spare walls, turning a full cell — 2026-12-10 late (dylan-MS-7C84)
+
+Dylan's answers (10 Dec): the spare walls are probably taken out, keeping their mechanics if possible (else left in and
+not read out); the liquid in the model is a placeholder (bars or cell not decided); he would like to turn the cells full;
+look through his photos and check the MM holders on the page.
+
+**Done:**
+- `planning/model3d.py`: the chambers' black printed holders (`mm_brackets`) are now the CAD's "Staffa5/6" corner plates
+  (16 L-shaped plates in the two end planes, 2.9 kg; roll frame, all 4 corners), mapped by `cad_box()` (x=X, y=Z, z=−Y).
+  They were drawn as blocks along the chamber edges before, which was wrong. They are 15 mm off the model's plate corners
+  across the arm (the CAD's chambers are 15 mm off the axis); overlap with the chambers ≤ 1.8 mm, none with M1 cards or
+  gas fittings. Spare slots (`walls_spare`): empty wall planes from the CAD (plates + bar frame, 9.7 kg), no bars or
+  boards. End-square L brackets drawn grey (die-cast). Liquid groups labelled PLACEHOLDER.
+- `mechanics/STAND_REUSE.md` §7 (new): the photos compared with the model. Biggest finding: **at EAR2 the frame is a
+  floor-standing tower of ~1.6–2 m with continuous-looking posts; the CAD's posts are 78 cm.** If they are one piece the
+  frame on its side reaches ~1.4 m downstream (over the γ-monitor stand). Asked PF in plan.py; the model keeps 78 cm.
+- `liquid/CELL_DESIGN.md` §7a (new): why an open-reservoir cell is not turned full, and a sealed cell with a bellows that
+  can be (window ≤ 2.5 kPa in any orientation). Summary item 8.
+- test_items (walls, liq2 config text), plan.py (stand, PF question). Totals unchanged. Page rebuilt, checked in Chrome.
+
+**Open / next:**
+1. PF: post length / is the part below the arms removable; end-square profile; frame mass; a measure of the line.
+2. Supplier of a LAB-compatible bellows or FEP bag (ask); test the bubble-free fill on the prototype cell.
+3. Geant4 `--mechanics` table still in the n_TOF orientation, without end squares (R3).
+
 ## The n_TOF frame as it is, in the stand and the 3D model — 2026-12-10 evening (dylan-MS-7C84)
 
 Dylan's working assumptions (10 Dec): the n_TOF frame comes to LNL as it is, still assembled with its four SiPM wall

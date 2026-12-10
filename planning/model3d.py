@@ -273,16 +273,43 @@ grp("wall_boards", "Wall summing boards (2 at each end of the bars)", "walls", [
 grp("wall_tees", "LEMO Ts on the wall's board outputs", "cab", ["lemo_t"], "arm", tees_w, src="photo", layer=1, clash=False, sys=["det", "racks"],
     dims="one T on each of the 10 outputs", note="As at n_TOF, the splitters sit on the detector: each output leaves as two 16 ns LEMO cables, "
     "one to the digitizer and one to the 428F (Dylan, 8 Dec).")
-# Black brackets between the chamber's support plate and the wall (photo of 2 Jul: one at each end across the bars,
-# ~13 cm long, their outer edges flush with the enclosure). The number along the beam and their length are not measured.
-R_MMB = R0 + 49.7
-br = [box(((R_MMB + W0) / 2, sg * (W_U / 2 - 65), sz * 180), (W0 - R_MMB, 130, 30), m="bracket") for sg in (-1, 1) for sz in (-1, 1)]
-grp("mm_brackets", "Black brackets, chamber to wall", "mech", ["stand"], "arm", br, src="photo", layer=0, sys=["det", "stand"],
-    dims="~13 cm across the bars, filling the 6.4 cm between the chamber's support plate and the wall (photo); 2 per edge (guess)",
-    note="As at n_TOF: black brackets at the two edges of the wall, across the bars, hold the chamber. Their outer edges "
-         "mark the width of the wall's enclosure.")
+# The black 3D-printed holders of the chambers, from the CAD of the n_TOF arms (mechanics/ntof_mechanics.json, parts
+# "Staffa5" and "Staffa6", 10 Dec 2026). They are not blocks along the chamber's edges (as drawn here before 10 Dec,
+# from the photo of 2 Jul) but flat plates in the two end planes of the box of wall planes, across the beam: at each of
+# the four corners and at each end, one 10 mm L-shaped plate ("Staffa5", notched round the corner post) that takes the
+# corners of the support plates of the two chambers meeting there, and a 4.7 mm plate on its inside ("Staffa6"). That
+# is 16 plates, 2.9 kg. The photos along the n_TOF beam (2 Jul 2026, planning/model3d_ref/ntof_arms_along_beam_20260702.jpg,
+# and the top view of 10 Jul) show the same black L-shaped plates at the four corners. They are corner pieces of the frame,
+# shared by two neighbouring slots, so they are drawn once, in the frame (roll), in all four corners.
+_MECH = json.loads((HERE.parent / "mechanics" / "ntof_mechanics.json").read_text())["parts"]
+
+
+def cad_box(p, m):
+    """A box of the CAD table (Geant4 frame of the n_TOF arms: beam +Y) in the lab frame of the LNL stand, beam position.
+    The frame lies on its side with its long end downstream (ntof_frame.LONG_END): x = X, y = Z, z = -Y. This turn puts
+    the chambers' support plates of the CAD at z = -220..+250 mm, where the model's turned chambers have theirs (MM_FLIP)."""
+    lo, hi = p["lo_al"], p["hi_al"]
+    return box(((lo[0] + hi[0]) / 2, (lo[2] + hi[2]) / 2, -(lo[1] + hi[1]) / 2),
+               (hi[0] - lo[0], hi[2] - lo[2], hi[1] - lo[1]), m=m)
+
+
+hold = [cad_box(p, "bracket") for p in _MECH if p["kind"] == "bracket"]
+_hz = sorted({round(-(p["lo_al"][1] + p["hi_al"][1]) / 2) for p in _MECH if p["kind"] == "bracket" and p["name"].startswith("Staffa5")})
+grp("mm_brackets", "Black printed holders of the chambers (corner plates)", "mech", ["stand"], "roll", hold, src="cad",
+    sys=["det", "stand"],
+    dims=f"16 plates, 2.9 kg: at each corner and each end a 10 mm L-shaped plate (~13 × 19 cm, notched round the corner post) "
+         f"and a 4.7 mm plate on its inside, in the planes across the beam at z = {_hz[0] / 10:+.1f} and {_hz[-1] / 10:+.1f} cm "
+         "(CAD of the n_TOF arms, 10 Dec 2026)",
+    note="As at n_TOF: the chambers' 8 mm support plates rest at their four corners on black 3D-printed plates, which bolt to the "
+         "frame and to the wall planes. Each corner plate takes the corners of the two chambers that meet there, so all 16 stay "
+         "in the frame even with two slots empty. The CAD's chambers are an earlier version than the v1.3 module drawn here; "
+         "their support plates sit 15 mm to the side of the model's (the CAD's windows are 15 mm off the beam axis across the "
+         "arm), so the drawn holders are 15 mm off the model's plate corners across the arm. The photos along the beam (2 Jul) "
+         "and from above (10 Jul) show the same black corner plates.")
 
 # ------------------------------------------------------------------------------------------------- the liquid bars
+# PLACEHOLDER (Dylan, 10 Dec 2026: "Not sure yet, let's just do a placeholder for now"): bars or the sealed cell of
+# liquid/CELL_DESIGN.md (PMTs along the beam) is not decided. The bars below hold the place, volume and depth.
 # liquid/LIQUID_PLAN.md and test_items.py "bars": 55 x 55 x 8 cm of liquid per arm right behind the wall, in 2 bars
 # (2" PMTs) or 3 bars (3" PMTs) of clear cast PMMA, 10 mm walls (LIQUID_PLAN; 3 mm is recommended by the Geant4 study,
 # HANDOFF next step 3), a PMT at each end. The long side runs across the arm (t).
@@ -324,12 +351,14 @@ for cfg, nb, inch in (("liq2", 2, 2), ("liq3", 3, 3)):
     moved = (f"It starts at {r0 / 10:.1f} cm instead of 37.4 cm, so that its PMTs pass outside the n_TOF frame's corner posts, "
              f"and its face is {LW / 10:.1f} cm instead of 55 cm to cover the same angle (mechanics/STAND_REUSE.md §3; "
              f"{'measured frame' if NF.MEASURED else 'frame size ESTIMATED from photos'}).") if r0 > NF.LIQ_R0_PLAN else ""
-    grp(f"bars_{cfg}", "Liquid calorimeter: acrylic bars", "calo", ["bars", "liquid", "fluor", "wrap", "grease"], "arm", sol,
+    grp(f"bars_{cfg}", "Liquid calorimeter, PLACEHOLDER: acrylic bars", "calo", ["bars", "liquid", "fluor", "wrap", "grease"], "arm", sol,
         src="spec", layer=2, clash=True, only=[cfg],
         dims=f"{nb} bars per arm, inside {zin / 10:.1f} × {LW / 10:.1f} × 8 cm each; {LW / 10:.1f} × {LW / 10:.1f} × 8 cm = "
              f"{litres:.1f} L of liquid per arm; 10 mm acrylic",
-        note="Clear walls keep the light by total internal reflection. The long side runs across the arm, a PMT at each end "
-             "(liquid/LIQUID_PLAN.md §5). " + moved,
+        note="A placeholder (Dylan, 10 Dec 2026: not sure yet). Whether the liquid comes as bars (liquid/LIQUID_PLAN.md §5, "
+             "drawn here) or as one sealed cell per arm with its PMTs along the beam (liquid/CELL_DESIGN.md) is not decided; the "
+             "volume, the depth and the place behind the wall are what this drawing holds. Clear walls keep the light by total "
+             "internal reflection. The long side runs across the arm, a PMT at each end. " + moved,
         anchors=dict(fill=(rc + LD / 2 + AC, 0, -span / 2 + 40)))
     grp(f"pmts_{cfg}", f"{inch}″ PMTs with bases", "calo", ["pmt2" if inch == 2 else "pmt3", "hv_pmt"], "arm", pm,
         src="data", layer=2, clash=True, only=[cfg],
@@ -419,7 +448,7 @@ for zi, zo in NF.END_SQUARES:   # the frame's own end squares, on the ends of th
     z = (zi + zo) / 2
     cube += [box((0, sy * h, z), (S - 2 * P, EP, EP), m="profile") for sy in (-1, 1)]
     cube += [box((sx * h, 0, z), (EP, S - 2 * P, EP), m="profile") for sx in (-1, 1)]
-    cube += [box((sx * (S / 2 - P - LB / 2), sy * (S / 2 - P - LB / 2), z), (LB, LB, EP - 10), m="bracket")
+    cube += [box((sx * (S / 2 - P - LB / 2), sy * (S / 2 - P - LB / 2), z), (LB, LB, EP - 10), m="metal")
              for sx in (-1, 1) for sy in (-1, 1)]
 zs_in, zs_out = NF.END_SQUARES[0]
 zl_in, zl_out = NF.END_SQUARES[1]
@@ -440,28 +469,25 @@ grp("stand_frame", "n_TOF arm frame, on its side", "mech", ["stand"], "roll", cu
          "short end. The long end points downstream: upstream, the line's pumping branch hangs below the axis 43–53 cm from "
          "the target (photo), where a square at the long end would be; the short end's square, at 31–36.5 cm, clears it.",
     label="n_TOF frame", lpos=(0, S / 2 + 120, zs_out))
-# The two wall planes in the slots without an arm: they stay in the frame (it comes assembled). As the arms' walls,
-# with their summing boards; they are drawn in the slots above and below the target in the beam position.
+# The two slots without an arm (above and below the target in the beam position). Dylan, 10 Dec 2026: "we'll probably
+# remove those walls but keep mechanics if possible. Otherwise leave them and don't read out". So these slots keep the
+# mechanics of their wall planes, from the CAD (the inner plate round its window, the outer plate and the bar frame of the
+# +-Z planes, mechanics/ntof_mechanics.json), and lose the scintillator bars, the SiPMs and the summing boards. The wall
+# planes are part of the box: the corner posts and the chambers' holders bolt to them, so they stay. If the bars cannot be
+# taken out without opening the box, the walls stay whole and are not read out; they then weigh ~1-2 kg more each (the bars
+# alone 0.8 kg) and carry their summing boards 5 cm further out (drawn before 10 Dec; 1 cm from the trestles in the cosmic position).
 
 
-def to_slot(sol, sg):
-    """An arm-frame solid (r, t, z) of arm B moved into the +y (sg = 1) or -y (sg = -1) slot of the frame (lab, beam position)."""
-    c = sol["c"]
-    q = dict(sol, c=[-sg * c[1], sg * c[0], c[2]])
-    if "s" in sol:
-        q["s"] = [sol["s"][1], sol["s"][0], sol["s"][2]]
-    if "ax" in sol:
-        q["ax"] = {0: 1, 1: 0, 2: 2}[sol["ax"]]
-    return q
-
-
-spare = [to_slot(x, sg) for sg in (-1, 1) for x in wall + tw]
-grp("walls_spare", "SiPM wall planes of the two empty slots (in the frame)", "walls", ["walls"], "roll", spare, src="geant", clash=True,
-    dims=f"as the arms' walls: {W_U / 10:.1f} × 62 × 3.5 cm, 20 bars, with their summing boards",
-    note="The frame comes still assembled with its four SiPM wall planes (working assumption, Dylan 10 Dec 2026), so the two "
-         "slots without an arm keep theirs: above and below the target in the beam position, left and right in the cosmic "
-         "position. Whether they are read out (a cosmic veto above and below the target on the beam days) is to decide; "
-         "the item list counts only the two walls of the arms.")
+spare = [cad_box(p, "alu") for p in _MECH if p["kind"] in ("plate_in", "plate_out", "wallbar") and p["side"] in ("+Z", "-Z")]
+_spare_kg = sum(p["mass_g"] for p in _MECH if p["kind"] in ("plate_in", "plate_out", "wallbar") and p["side"] in ("+Z", "-Z")) / 1e3
+grp("walls_spare", "Empty wall planes of the two spare slots (bars out, mechanics kept)", "mech", ["stand"], "roll", spare, src="cad",
+    clash=True,
+    dims=f"2 wall planes without bars: inner plate round its window, outer plate and bar frame, {_spare_kg:.1f} kg in all "
+         "(CAD of the n_TOF arms); 31.2–34.2 cm from the beam",
+    note="Dylan, 10 Dec 2026: the two walls of the spare slots will probably be taken out, keeping their mechanics if possible; "
+         "otherwise they stay whole and are not read out. Drawn here as the first case: the wall planes stay in the box (the "
+         "corner posts and the chambers' holders bolt to them), without their scintillator bars, SiPMs and summing boards. "
+         "Above and below the target in the beam position, left and right in the cosmic position.")
 BP, BW = NF.BASE_P, NF.BASE_W
 y_rail = -S / 2 - NF.SADDLE      # top face of the trestles' top rails: SADDLE below the frame, on two saddle blocks
 y_top, y_floor = y_rail - BP / 2, FLOOR + 40 + BP / 2

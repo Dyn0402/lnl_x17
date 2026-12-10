@@ -1,6 +1,6 @@
 # The LNL two-arm stand from the n_TOF frame
 
-*7 December 2026, updated 10 December 2026 (afternoon: the frame as it is). A concept, not a design. Since 10 Dec the n_TOF frame comes from the CAD of
+*7 December 2026, updated 10 December 2026 (afternoon: the frame as it is; evening: Dylan's photos compared with the model, §7). A concept, not a design. Since 10 Dec the n_TOF frame comes from the CAD of
 the four arms (`CAD_INVENTORY.md` §2.1), through the table of its passive mechanics (`ntof_mechanics.py`,
 `ntof_mechanics.json`). Before, it was an estimate from photos. Script: `stand_reuse.py`. The frame's size:
 `ntof_frame.py`, read by the script, the 3D model of the page, the item list and the plastics toy.*
@@ -14,7 +14,7 @@ squares on the ends of the posts, in the posts' 55 mm profile (a guess). At LNL 
 **downstream**. Upstream, the line's pumping branch hangs below the axis 43–53 cm from the target, which is where the
 long end's square would be. The short end's square, at 31–36.5 cm, clears it by about 7 cm. The only new mechanics are
 then the two trestles, on Al saddle blocks, for CHF ~1.2k (guessed prices). The liquid holders and the plastics' mounts
-are cut from Stephan's stock. The 3D model of the item page draws all of this, the two spare wall planes included, and
+are cut from Stephan's stock. The 3D model of the item page draws all of this, the empty wall planes of the two spare slots included, and
 the clearance check passes in both positions, with one exception. In the cosmic position the upstream trestle passes
 6 mm from the housing of the 2-bar liquid and 16 mm from the acrylic of the 3-bar liquid, whose housing as drawn (a
 guess) reaches 4 mm into it (§4).
@@ -180,12 +180,16 @@ or €800 (plastics) against the plan of the morning of 10 Dec.
   (3000 events, n_TOF and LNL targets) the hit counts agree with and without them within the statistics. The neutron
   and gamma backgrounds with them are not run yet (task R3). The end squares and the trestles are not in it, and the
   table has the n_TOF orientation (long end upstream); at LNL the long end points downstream.
-- **The spare walls.** The frame comes with its four SiPM wall planes, so the two slots without an arm keep theirs:
-  above and below the target on the beam days. Read out, they would see the cosmic muons that cross the target
-  region vertically (to decide; the item list counts only the arms' two walls).
+- **The spare walls.** The frame comes with its four SiPM wall planes. Dylan (10 Dec, evening): the two walls of the
+  slots without an arm will probably be taken out, keeping their mechanics if possible; otherwise they stay and are
+  not read out. The model draws the first case: the two wall planes stay in the box, since the corner posts and the
+  chambers' holders bolt to them, but without their bars, SiPMs and summing boards (9.7 kg of plates and bar frames
+  for the two, from the CAD). The item list counts only the arms' two walls.
 - **The 3D model.** Since 7 Dec `planning/model3d.py` draws this concept. Since the afternoon of 10 Dec it draws the
   frame as it is: its own end squares with an L bracket in each inner corner, the long end downstream, the two spare
-  wall planes, the summing boards just outside the short end's square, and the trestles on saddle blocks. Since 8 Dec the trestles are fixed parts,
+  wall planes, the summing boards just outside the short end's square, and the trestles on saddle blocks. Since the
+  evening of 10 Dec it draws the chambers' black holders from the CAD (corner plates, §7) and the spare slots' wall
+  planes empty. Since 8 Dec the trestles are fixed parts,
   and the page's "Cosmic position" turns the frame and the arms together by 90°. Since 10 Dec it draws the frame from
   the CAD, the extension and the trestles under the two end squares, and the SiPM wall 56.9 cm across (CAD) instead of
   62 cm (photo).
@@ -194,15 +198,60 @@ or €800 (plastics) against the plan of the morning of 10 Dec.
 
 ## 6. What would settle it
 
-1. **The profile of the end squares** (55 mm as the posts?) and **the frame's mass** with its four wall planes, for the
-   90° turn and the trestles (ask Pierfrancesco).
+1. **The length of the posts.** At EAR2 the frame is a tower of about 1.6–2 m, and the CAD's posts are 78 cm (§7).
+   Do the posts run to the floor in one piece, and can the part below the arms come off? Also **the profile of the end
+   squares** (55 mm as the posts?) and **the frame's mass** with its four wall planes, for the 90° turn and the trestles
+   (ask Pierfrancesco).
 2. **A measure of the line upstream of the target**: on the model the short end passes ~7 cm from the pump cross and
    the bottom wall's boards ~3 cm from the pumping branch, from a photo good to ±20 %.
 3. **The owner's agreement** that the frame can come (INFN Roma?). We now assume it comes as it is.
 4. **Where the Bosch stock is**, so that the holders can be cut (ask Stephan). We now assume all of it comes.
 5. **LNL's rules** for overhead loads and anchoring, and how the frame is lifted and turned.
 
-## 7. How to rerun
+## 7. Dylan's photos compared with the model (10 Dec 2026, evening)
+
+Dylan asked us to look through his photos and compare them with the 3D model. We used his photos of the n_TOF set-up
+from 26 Jun to 22 Jul 2026: the frame at EAR2 from the side (1 and 7 Jul), from above (2 and 10 Jul), a top corner
+(22 Jul), the liquid can (14 Jul) and the plastics' holder with a tape measure (17 Jul). The other photos in the folder
+are not of this set-up. This is what the photos show, compared with the model.
+
+1. **The chambers' holders were drawn wrong, and are now taken from the CAD.** The black 3D-printed holders are flat,
+   L-shaped plates at the four corners of the box, in the two planes across the beam. Each plate takes the corners of
+   the support plates of the two chambers that meet at that corner. In the CAD they are the parts "Staffa5" (10 mm,
+   notched round the corner post) and "Staffa6" (4.7 mm, on its inside): 16 plates, 2.9 kg. Until today the model
+   drew the holders as four blocks per arm along the chamber's edges, between the support plate and the wall. The
+   model now draws the CAD's plates, in the frame and in all four corners, since each plate belongs to two slots. The
+   CAD's chambers sit 15 mm off the beam axis across the arm, while the model's are centred. For this reason the
+   drawn holders are 15 mm off the model's plate corners across the arm. The model's chambers overlap the holders by
+   at most 1.8 mm, which is the support plate resting on them. The M1 cards and the gas fittings do not touch them.
+2. **The end squares and their brackets agree with Dylan's answer.** The photos from above show a square on the ends
+   of the posts at the top (short) end, with a die-cast corner cube on each post and a 45° die-cast gusset in each
+   corner. The model now draws the L brackets grey, as die-cast parts, instead of black.
+3. **The summing boards** sit on aluminium plates outside the top square, one plate per side. The model has drawn them
+   there since this afternoon.
+4. **At EAR2 the frame is a tower, longer than the CAD's posts.** The side views of 1 and 7 Jul show the frame
+   standing on the floor, about 1.6 to 2 m tall. We estimated this from the size of the wall plane in the same photos,
+   so it is good to about ±15 %. The posts look continuous from a square on the floor up to the square above the arms.
+   Below the arms there are two more squares: one about 20 cm below the box of wall planes, with an aluminium cover
+   plate, and one about 30 cm above the floor, with diagonal braces. The CAD's posts are 78 cm long and stop at about
+   the first square below the arms. Therefore the CAD holds only the top of the posts, or the posts are joined below
+   that square. This matters at LNL. If the posts are one piece, the frame as it is reaches about 1.4 m downstream of
+   the target. It would then pass over the floor stand of the γ monitor (55–89 cm downstream, under the axis). The
+   stand passes between the two lower posts, so only a cross member that lands 55–89 cm downstream would hit it. A
+   third trestle would carry the far end. The other choices are to take off the part below the arms, if it is bolted,
+   or to fit four new 78 cm posts. The model keeps the CAD's 78 cm until Pierfrancesco answers (§6, item 1).
+5. **The n_TOF liquid can kept its reservoir above the liquid** (14 Jul). The carbon-fibre can stands in a holder of
+   30 × 30 Bosch profile, with its PMT in a neck on the side and a white plastic bottle above the can's upper port.
+   This is the same rule as for the LNL cell (`liquid/CELL_DESIGN.md` §7a).
+6. **The plastics' holder at n_TOF** (17 Jul) is made of 30 × 30 Bosch profile and is about 63 cm wide (read on the
+   tape measure in the photo). This agrees with the 600 mm pieces of Stephan's order, from which the plastics' mounts
+   are to be cut.
+
+The photos do not settle three things. We cannot measure the profile of the end squares, because no scale sits next to
+them and the views from above have too much perspective. They do not give the frame's mass. And we see no lifting
+points on the frame itself, so how it was put in place at EAR2 is still to ask.
+
+## 8. How to rerun
 
 ```bash
 ~/.venvs/cq/bin/python mechanics/stand_reuse.py

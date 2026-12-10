@@ -37,6 +37,8 @@ textbook cases. The material limits are taken from the literature. Code: `liquid
    can be mounted, removed or exchanged at any time with the cell full.
 7. **The 70 L fill four cells of 5 cm with about 3 L to spare** (16.3 L per cell, plus the reservoirs and lines).
    Four cells of 8 cm need 104 L.
+8. **A full cell can be turned with the frame if it holds no gas and has a sealed bellows instead of an open reservoir**
+   (section 7a, added 10 Dec). The window then carries at most 2.5 kPa in any orientation and during the turn.
 
 Figure 5 shows the cell, its three orientations and the filling loop.
 
@@ -262,7 +264,71 @@ back through the reservoir. The cell is never emptied with the high port closed,
 pulled inward.
 
 **The reservoir follows the high port.** Port A is the high port for a standing cell and for the top arm. Port B is
-the high port for the bottom arm. A cell is filled in the orientation of its arm and is not turned afterwards.
+the high port for the bottom arm. With an open reservoir, a full cell is filled in the orientation of its arm and
+is not turned afterwards. Section 7a explains why, and how a sealed cell with a bellows can be turned full.
+
+## 7a. Turning a full cell (added 10 Dec 2026)
+
+Dylan asked why a filled cell cannot be turned, since it would be much better to turn the cells full. At LNL the whole
+n_TOF frame turns by 90° about the beam between the beam days and the cosmic nights (`mechanics/STAND_REUSE.md`), so
+the cells would turn twice a day.
+
+**Why the design above does not turn a full cell.** The liquid itself does not mind the turn. The windows do not mind
+it either, since every orientation is in Table 2. The problem is the free surface in the reservoir. That surface sets
+the pressure everywhere in the cell, so the reservoir must stay above the highest point of the liquid at every moment,
+or gas enters the cell. It must also stay close to that point, or the window is overloaded. In a turn the highest point
+of the liquid moves. We take a 5 cm cell whose window is about 38 cm from the beam.
+
+- The arm that turns from the side to the top: the highest point of its liquid rises from 29 cm above the beam to
+  52 cm at about 56° of the turn, and ends at 43 cm. Its reservoir must be raised to about 60 cm before the turn. Left
+  there while the cell still stands, it loads the bottom of the window with 7.5 kPa, against the design load of
+  5.7 kPa.
+- The arm that turns from the side to the bottom: the highest point of its liquid falls from 29 cm above the beam to
+  38 cm below it. If its reservoir stays where it was, the window, which is now the lid, carries 6.5 kPa everywhere.
+  The reservoir must be lowered by about 70 cm after the turn.
+- The high port changes. Port A is the high port of a standing cell, and port B that of a bottom cell. Any bubble
+  left in the cell moves to the new highest point, which for the bottom arm is under the window.
+
+So every turn would need a person to move two reservoirs on their hoses, in the right order and to the right height.
+A mistake either lets gas into a cell or overloads a window. That is acceptable for a cell that is filled once, but
+not for a turn twice a day. For this reason the design above fills a cell in its arm's orientation and never turns it.
+
+**A cell that can be turned full.** The cell can be made blind to its orientation by removing the free surface. We
+propose two changes.
+
+1. **The cell holds no gas.** It is filled with the loop of section 7, as now. When it is full, it is left for a day
+   with its high port at the highest point, so that the last bubbles reach the reservoir. Then it is topped up and the
+   line to the reservoir is closed and taken off at the dry-break coupling.
+2. **A sealed bellows replaces the open reservoir.** A small bellows (or a bag of FEP film in a rigid pot) sits on the
+   middle of the back plate and stays connected to the cell with no valve, as the reservoir did. It takes the thermal
+   expansion: ±0.17 L for ±15 K in a 5 cm cell, ±0.27 L in an 8 cm cell. It is half full at 20 °C. Its outside is
+   vented to the nitrogen bag. A soft bellows keeps the pressure at its port close to the room's, so the cell is never
+   closed off from its expansion volume (section 6) and nothing changes when the cell turns.
+
+**The loads on the window then drop.** The pressure at a point of the window is now set by its height relative to the
+bellows, which sits at the middle of the back plate. No point of the liquid is more than 29.4 cm from the bellows.
+Therefore the window carries at most 2.5 kPa, in every orientation and at every moment of the turn, instead of
+5.7 kPa for a standing cell with a reservoir. The upper half of a standing window is at up to −2.5 kPa, so it is pulled
+in slightly. The ribs are glued to the window and to the back plate, so they carry tension as well as compression. If
+we prefer a positive pressure everywhere, a light spring on the bellows can add 2.5 kPa. The largest load is then
+5 kPa, still below the present design load.
+
+**What else changes.**
+- The leak containment must work in both positions. A tray under the cell does not, so each cell sits in a sealed
+  outer bag that drains to a bottle (section 9 already proposes it for the top arm).
+- The filling loop and the dry-break couplings stay. They are now used only to fill and to empty the cell.
+- A bubble that forms later (outgassing or a slow leak at a joint) moves at every turn. Each port keeps a small bleed
+  valve, so that a bubble can be let out at the port that is high in that orientation.
+- The frame must turn slowly and without shocks. A full cell at 2 g is near the long-term limit (section 6).
+
+**What we do not know yet.** We have no supplier for a bellows or a bag that is compatible with LAB. Stainless
+edge-welded bellows are compatible but cost of order €1k each (an estimate). The EPDM membranes of heating expansion
+tanks swell in hydrocarbons and cannot be used **(ask)**. Whether the last bubble can be removed without a vacuum fill
+is to be tested on the prototype cell.
+
+**Recommendation.** Since the frame turns twice a day, we recommend the sealed cell with a bellows. It turns with the
+frame, it needs nobody to move a reservoir, and it lowers the largest load on the window from 5.7 to 2.5 kPa. The open
+reservoir stays the fallback for a cell that is never turned.
 
 ## 8. The PMTs
 
