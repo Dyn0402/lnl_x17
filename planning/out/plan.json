@@ -713,18 +713,18 @@
    "dep": [
     "R16"
    ],
-   "t": "Run TAU1 (X17 only; backgrounds are prompt and stay), submitted 9 Dec: as-built four arms with dome300 and ogAl, tau = 0, 2, 4.9, 10, 26 ps, 6M X17 each (lifetime/lxplus/campaign_tau.sh). Where the X17 decays in dome300 (Geant4): at 4.9 ps 44 % inside the hemisphere, 7 % in the Li, 32 % in the Cu, 18 % beyond the Cu (26 ps: 44 % beyond). Then: acceptance, theta-peak width, E_sum, and the reach vs tau = 0, 2, 4.9, 10, 26 ps. Expect a sharper peak than the prompt proposal numbers: if so, say in the PAC talk that they are conservative. Test cluster + condor_budget size first (plan §6). TAU2 (same campaign): the R12 geometries lab8 / pvt8 / thin8 with dome300, 7.8M X17 per tau"
+   "t": "Runs TAU1 + TAU2 done 10 Dec (850 jobs, 0 failed; lifetime/X17_LIFETIME_PLAN.md §6.1). As-built four arms, reference row (horiz, LNL calibrated, MM 15° + TOF), days to 3σ at tau = 0 / 2 / 4.9 / 10 / 26 ps: dome300 267 / 134 / 32 / 14 / 6.3, ogAl 32 / 28 / 23 / 17 / 13. Why dome300 gains ×8 at 4.9 ps: the arms see the Cu wall edge-on, so prompt leptons cross up to ~5 mm of Cu; X17 decaying beyond the Cu (19 % of the selected pairs at 4.9 ps) keep Δθ ≈ 2° and E_sum ≈ 13.5 MeV, the signal in the 13–19 MeV window ×2.6. Checked: no-cache τ = 0, split halves (29.6 / 31.7 d), without L19 (205 → 25 d). So the proposal numbers (prompt) are conservative; say so in the PAC talk. Left: the R12 cells (TAU2) need R12's own tables (cell_nd.py, CELL_WIN from R12's scan); X17 side already: +20 % acceptance at 4.9 ps, Δθ 18.6° → 15.1°; the limit in R(ATOMKI) vs tau not refitted (~√days ESTIMATE: ×2.9 lower at 4.9 ps)"
   },
   {
    "id": "R18",
    "ws": "sim",
    "due": "2027-02-15",
    "who": "Dylan",
-   "status": "todo",
+   "status": "active",
    "dep": [
     "R17"
    ],
-   "t": "Can LNL measure the X17 lifetime in 8Be? From TAU1: peak-shape templates (4.9 vs 0 vs 26 ps) and the signal needed to separate them; two backings (300 µm vs ~1 mm Cu; at 4.9 ps 18 % of the X17 decay beyond 300 µm in Geant4) and the beam time it costs; ATOMKI-style thin scintillators behind the backing; Micromegas vertex (DOCA) resolution. Decide with Pierfrancesco before the holder is final whether a second backing thickness goes into slot 1 (plan §7)"
+   "t": "Can LNL measure the X17 lifetime in 8Be? Method 1 (peak shape) done 10 Dec (lifetime/tau_measure.py, plan §7.1): Asimov, X17 rate free, prompt backgrounds fixed, split-half MC check. dome300: if tau = 4.9 ps, prompt excluded at 3σ in ~80 live days (32 d to see the X17 itself), 26 ps in ~190 d, 2 and 10 ps not separable; the Al ogive cannot do it (~440 d), because its prompt peak is already sharp. Next: free background normalisations, a lifetime-optimised E_sum window and binning (needs more background MC: 2.5° bins unstable); method 2 (two backings, 300 µm vs ~1 mm Cu) with a thick-backing sample; ATOMKI-style thin scintillators; Micromegas vertex (DOCA). Decide with Pierfrancesco before the holder is final whether a second backing thickness goes into slot 1 (plan §7)"
   },
   {
    "id": "R19",

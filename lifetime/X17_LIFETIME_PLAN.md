@@ -1,6 +1,7 @@
 # The X17 lifetime in our simulations and estimates: plan
 
-Dylan Neff, 9 December 2026. Status: generator done and validated (§5); runs TAU1/TAU2 submitted on 9 Dec, running (§6).
+Dylan Neff, 9 December 2026. Status (10 Dec): generator done and validated (§5); runs TAU1/TAU2 finished, reach vs τ for
+the as-built four arms in §6.1 (the R12 cells wait for R12's own tables); first answer to "can LNL measure τ" in §7.1.
 
 ## 1. Why this plan
 
@@ -164,6 +165,77 @@ The X17 at 17.64 MeV (the 441 keV resonance) is not in this campaign. No prompt 
 so it would be a new sample for every lifetime. The cell
 comparison of `liquid/CELL_DESIGN.md` §11 is then quoted at 4.9 ps and at τ = 0.
 
+### 6.1 Results (10 December 2026)
+
+**The runs.** Runs TAU1 and TAU2 finished on 10 Dec at 03:30. All 850 jobs started once and ended with exit code 0,
+with no hold, no eviction and no retry (the `001` and `005` events of every `condor.log` agree). Every sample is complete:
+6 million X17 per lifetime for the as-built four arms, and 7.8 million per lifetime for each R12 cell. All the numbers
+below compare lifetimes within these samples, which share their seeds. They use the prompt backgrounds of the reference
+fit, as the rule of §4 says.
+
+**Where the selected pairs come from.** Table 3 follows the selected pairs of the two horizontal arms
+(`lifetime/tau_shape.py`, no detector response). For dome300 the decay vertex says where the X17 decayed. The
+pairs of the X17 that decay beyond the Cu are very different from the others. Their reconstructed opening angle is
+within 2° of the true one (68 % half-width), against 14–16° for the pairs that cross the Cu wall. Their deposited
+energy sum has a median of 13.5 MeV, against 11 MeV. The reason is the geometry of the hemisphere. The beam runs along
+the hemisphere's axis, and the arms sit at 90° to it, so the arms see the Cu wall almost edge-on. A lepton that starts
+in the Li film near the apex and flies towards an arm crosses the Cu at a grazing angle. Its path in the Cu can then
+reach a few millimetres (a chord of 2√(2Rt) ≈ 5 mm for R = 11 mm and t = 0.3 mm), instead of 0.3 mm. An X17 that
+decays beyond the Cu avoids this path completely.
+
+Table 3. Selected X17 pairs of the horizontal arms as a function of τ (X17 at 18.15 MeV, m = 16.8 MeV, no response).
+Acceptance relative to τ = 0. Δθ = reconstructed minus true opening angle, 68 % half-width.
+
+| τ (ps) | dome300: acceptance | dome300: decayed beyond the Cu | dome300: Δθ | dome300: E1 + E2 > 13 MeV | ogAl: acceptance | ogAl: Δθ | R12 cells: acceptance | R12 cells: Δθ |
+|---|---|---|---|---|---|---|---|---|
+| 0 | 1 | 0 % | 15.5° | 9 % | 1 | 9.9° | 1 | 18.6° |
+| 2 | 1.06 | 6 % | 14.7° | 15 % | 0.98 | 9.5° | 1.08 | 17.5° |
+| 4.9 | 1.20 | 19 % | 13.7° | 23 % | 0.98 | 8.8° | 1.20 | 15.1° |
+| 10 | 1.34 | 33 % | 12.5° | 31 % | 0.99 | 8.0° | 1.30 | 12.7° |
+| 26 | 1.50 | 49 % | 11.1° | 41 % | 0.98 | 6.7° | 1.40 | 9.1° |
+
+Figure `lifetime/out/tau_shape.png` shows the same three quantities (acceptance, Δθ and the median E1 + E2) as a
+function of τ for every set-up. With dome300 and in the R12 cells (also dome300) the acceptance increases by 20 % at
+4.9 ps, the angle gets sharper and the energy sum gets closer to the transition energy. With the Al ogive + Cu liner
+(ogAl) the acceptance does not change. Only the angle gets sharper, since the ogive's wall is light and the prompt peak
+is already narrow.
+
+**The reach.** Table 4 gives the days of beam to a 3σ signal at R(ATOMKI) on the reference row (horizontal pair,
+1.10 MeV, 1 µA, Li 11 µm, MM 15° + TOF, the L19 external conversions for dome300), from `lifetime/run_tau_fits.sh`
+and `lifetime/out/tau_reach.csv`.
+
+Table 4. Days to 3σ (days_floor1, direct MC) as a function of τ. S = selected X17 per day in the E_sum window.
+
+| τ (ps) | dome300, LNL calibrated | S per day | dome300, LS off | ogAl, LNL calibrated | S per day | ogAl, LS off |
+|---|---|---|---|---|---|---|
+| 0 | 267 | 1.80 | 645 | 32 | 11.7 | 157 |
+| 2 | 134 | 2.74 | 563 | 28 | 12.2 | 140 |
+| 4.9 | **32** | 4.63 | 247 | **23** | 12.9 | 105 |
+| 10 | 14 | 6.55 | 133 | 17 | 13.4 | 76 |
+| 26 | 6.3 | 8.84 | 70 | 13 | 14.0 | 57 |
+
+With dome300 the lifetime changes the reach by a large factor. At τ = 4.9 ps the days to 3σ fall from 267 to 32, a
+factor 8. The signal in the E_sum window (13–19 MeV) increases by a factor 2.6. This is much more than the 20 % gain in
+acceptance, because the window sits on the upper tail of the prompt E_sum distribution. The X17 that decay beyond the Cu
+keep their energy and land in the window, and their sharp angle helps the fit further. With ogAl the gain is modest
+(32 to 23 days at 4.9 ps), since the ogive's pairs already keep most of their energy.
+
+This means that the proposal's numbers (prompt decay) are conservative if the ATOMKI lifetime is right. It also means
+that the built hemisphere loses most of its disadvantage against the Al ogive: the ratio of the days is 8 for a prompt
+decay and 1.4 at 4.9 ps. A limit in units of R(ATOMKI) scales roughly as the square root of the days, so at 4.9 ps the
+limit of a fixed beam time with dome300 would be about √(267/32) ≈ 2.9 times lower than the prompt number
+(**ESTIMATE**: the limit was not refitted).
+
+Three checks were made on the dome300 numbers. First, the τ = 0 fit without the cache gives 267 days again. Second,
+the two random halves of the 4.9 ps X17 sample give 29.6 and 31.7 days, against 31.8 days for the full sample, so the
+X17 template statistics are not the limit. Third, without the L19 external conversions the gain is the same factor
+(205 to 24.8 days).
+
+The E_sum window stays the one of the prompt reference (13–19 MeV) at every τ. A window optimised for 4.9 ps could do
+somewhat better. The R12 cells (TAU2) are not fitted yet. `cell_nd.py` needs R12's own background tables in `sel_r12`,
+and R12 is still running (12,763 of 13,721 jobs on 10 Dec, 15:30). Table 3 already shows the X17 side. The cells gain the same
+20 % in acceptance at 4.9 ps as the as-built arms, and their angle sharpens more (18.6° to 15.1°).
+
 ## 7. Can LNL measure the lifetime?
 
 This is the exciting part. If the X17 exists in ⁸Be, the lifetime changes how its peak looks in our data. We can
@@ -182,6 +254,40 @@ therefore test the ATOMKI lifetime with the same set-up. There are four ways to 
 4. **The vertex from the Micromegas.** A test of a 0.6 mm decay length needs a vertex resolution well below 1 mm.
    After the scattering in the Cu, this is probably out of reach for our chambers. TAU1 will give the distance of
    closest approach to check it.
+
+### 7.1 First answer: the shape of the peak (10 December 2026)
+
+We tested method 1 with an Asimov calculation (`lifetime/tau_measure.py`). The data are the prompt backgrounds of the
+reference fit plus the X17 at R(ATOMKI) with a true lifetime τ_true. The model is the same background plus the X17
+template of another lifetime τ_test, with the X17 rate free. The rate is free because we do not know it, so only the
+shape of the peak in (E_sum, θ) can separate the two lifetimes. The background is fixed. We count the live days for
+the likelihood ratio to exclude τ_test at 3σ.
+
+The X17 templates are binned Monte Carlo, and the binned MC noise can look like a difference between two lifetimes.
+For this reason the X17 of the data come from one half of the MC and the X17 of the model from the other half, and the
+value for two equal lifetimes (the noise floor) is subtracted. With bins of 1–2 MeV × 5–10° the days agree within
+about 20 %. With 2.5° bins the result is unstable: the 2° peak of the X17 that decay beyond the Cu falls on background
+bins with no MC. The numbers below use 2 MeV × 5°. The MC noise floor corresponds to roughly 150–200 days, so longer
+times mean "not separable with these samples".
+
+Table 5. Live days to exclude τ_test at 3σ if τ_true is right (horizontal pair, LNL calibrated, MM 15° + TOF).
+
+| τ_true → τ_test | dome300 | ogAl |
+|---|---|---|
+| 4.9 ps → prompt | 82 (69 with 1 MeV bins) | 440 |
+| 4.9 ps → 26 ps | 190 | 250 |
+| 4.9 ps → 2 or 10 ps | not separable | not separable |
+| prompt → 4.9 ps | 150 | 650 |
+| 26 ps → prompt | 13 | 83 |
+
+With the built hemisphere, if τ = 4.9 ps, the prompt decay is excluded at 3σ in about 80 live days. That is about
+2.5 times the 32 days needed to see the X17 itself at 3σ with the same lifetime. The Al ogive is a poor lifetime meter,
+because its prompt peak is already sharp and the lifetime changes it little. The 300 µm Cu wall seen edge-on is
+therefore what makes the lifetime visible. This also supports method 2: a second backing changes exactly the fraction
+of X17 that decay beyond the wall. Separating 4.9 ps from 2 or 10 ps needs much more than a slot-1 run.
+
+Limits of this estimate: the background normalisations are fixed (free ones would cost some sensitivity), the E_sum
+window and binning were not optimised for the lifetime, and only the horizontal pair is used.
 
 None of this is needed before the X17 is seen. However, the target holder for the beam run is being designed now
 (Pierfrancesco), and a second backing thickness costs little if it is planned early. The decision belongs to slot 1;

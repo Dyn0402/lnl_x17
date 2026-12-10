@@ -1,5 +1,37 @@
 # Handoff
 
+## X17 lifetime: TAU1/TAU2 finished, reach vs τ and a first lifetime measurement — 2026-12-10 16:30 (dylan-MS-7C84)
+
+**Resume:** read `lifetime/X17_LIFETIME_PLAN.md` §6.1 and §7.1. The cell fits (TAU2) wait for R12: when R12's tables
+are in `sel_r12`, rerun `bash lifetime/run_tau_fits.sh` (it skips what is done) with `CELL_WIN` from R12's scan.
+
+**Done:**
+- Runs TAU1 + TAU2: 850/850 jobs exit 0, no hold, eviction or retry (`001` = `005` in every `condor.log`); all 25 samples
+  merged (6M X17 per τ as-built, 7.8M per τ per cell). Ops card lnl/TAU1 updated.
+- Fits (`lifetime/run_tau_fits.sh` → `lifetime/out/tau_reach.csv`), reference row, days to 3σ at τ = 0/2/4.9/10/26 ps:
+  dome300 267/134/32/14/6.3, ogAl 32/28/23/17/13. Checks: τ = 0 without cache 267 d; two halves of the 4.9 ps X17
+  29.6/31.7 d (full 31.8); without L19 205 → 24.8 d.
+- Why dome300 gains ×8: the arms see the 300 µm Cu wall edge-on (beam along the hemisphere's axis), so prompt leptons
+  cross up to ~5 mm of Cu. The selected X17 that decay beyond the Cu have Δθ ≈ 2° and E1 + E2 ≈ 13.5 MeV, against
+  14–16° and 11 MeV (`lifetime/tau_shape.py` → `lifetime/out/tau_shape.csv`, `tau_shape.png`). The 13–19 MeV window
+  signal grows ×2.6. The R12 cells' X17 side: +20 % acceptance at 4.9 ps, Δθ 18.6° → 15.1°.
+- R18 method 1 (`lifetime/tau_measure.py`, Asimov, rate free, background fixed, split-half MC with noise floor
+  subtracted, 2 MeV × 5° bins): dome300, if τ = 4.9 ps, prompt excluded at 3σ in ~82 live days (69 with 1 MeV bins),
+  26 ps in ~190 d, 2/10 ps not separable; ogAl ~440 d (cannot).
+- plan.py R17 (still active: cells) and R18 (active) updated; LNL page rebuilt and redeployed; x17_facility_search
+  FACILITY.md, lnl/README read-first, dashboard LOG (2e7827d on main), site redeployed.
+
+**Next steps:**
+1. TAU2 cell fits when R12 is combined (R12 HANDOFF entry below).
+2. Not done: the limit in R(ATOMKI) vs τ (only a √days ESTIMATE, ×2.9 lower at 4.9 ps); an E_sum window optimised
+   for τ; free background normalisations in `tau_measure.py`; 2.5° bins need more background MC (unstable now).
+3. R18 method 2 (two backings): needs a thick-Cu (~1 mm) dome sample at a few τ. Talk to Pierfrancesco before the holder
+   is final.
+4. PAC talk: say the prompt numbers are conservative, quote 32 d at 4.9 ps next to 267 d prompt.
+5. `condor_budget size --all` on the TAU1 logs was started detached on lxplus (slow; output in
+   `/afs/cern.ch/work/d/dneff/git/x17_lnl/analysis/tau/budget_size.log`). Deleting the test outputs `TAU1s`, `TAU1t`,
+   `TAU1test` (EOS and ~/condor) was left for Dylan to confirm.
+
 ## n_TOF mechanics from the CAD in all the models — 2026-12-10 13:30 (dylan-MS-7C84)
 
 Dylan: update the LNL plan, the facility planning and the Geant4 simulation with the real n_TOF mechanics. Answers:
