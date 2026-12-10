@@ -1,5 +1,32 @@
 # Handoff
 
+## The n_TOF frame as it is, in the stand and the 3D model — 2026-12-10 evening (dylan-MS-7C84)
+
+Dylan's working assumptions (10 Dec): the n_TOF frame comes to LNL as it is, still assembled with its four SiPM wall
+planes; all of Stephan's Bosch order (OC26-0450) comes too; all the frame's profiles were joined with L brackets at the
+corners (so the frame has its own end squares, which the CAD lacks).
+
+**Done:**
+- `mechanics/ntof_frame.py`: the frame's own end squares on the post ends (55 mm profile, a guess), L brackets, the long
+  end **downstream** (posts −31 to +47.5 cm; the long end's square would hit the line's pumping branch upstream),
+  trestles at −34.3 and +50.2 cm on 30 mm Al saddle blocks (`SADDLE`), no more extensions or new squares.
+- `planning/model3d.py`: frame with end squares and L brackets; the two spare wall planes with their boards
+  (`walls_spare`, roll frame); the wall summing boards moved just outside the end square (photo of 10 Jul).
+  Clearances (page and `$CLAUDE_JOB_DIR`-style AABB check): plastics clear everywhere (upstream trestle 12 cm from the
+  bottom arm in the cosmic position); 2-bar liquid housing 6 mm; **3-bar liquid housing (a guess) 4 mm into the upstream
+  trestle**, its acrylic 16 mm clear. Bottom wall's boards 2.9 cm from the pumping branch, frame 7 cm (photo ±20 %).
+- `mechanics/stand_reuse.py` rerun: BOM CHF ~1,210 (trestles only; was ~1,750), STEP and figures. `STAND_REUSE.md`
+  rewritten (§4, §6, top). Item list: stand €1.3k (was €1.85k), plastic mounts from the stock €50 (was €300): needed
+  €14.8k with plastics (was €15.6k), €21.8k with 2 liquid bars. plan.py stand, questions, R3. Inventory (x17_facility_search).
+- Page rebuilt and deployed (site 31e561c); checked in Chrome: no overlap with the plastics.
+
+**Open / next:**
+1. Questions for Dylan (asked in the session): read out the 2 spare walls (cosmic veto on the beam days)? Does the
+   liquid cell of CELL_DESIGN.md (PMTs along the beam, ±51 cm) replace the bars in the model? Turn the frame with the
+   liquid filled?
+2. Ask PF: end-square profile, frame mass with 4 walls, a measure of the line upstream of the target.
+3. Geant4 `--mechanics` table is still in the n_TOF orientation (long end upstream) and lacks the end squares (R3).
+
 ## X17 lifetime: TAU1/TAU2 analysed, reach vs τ, first lifetime measurement — updated 2026-12-10 (dylan-MS-7C84)
 
 **Resume:** read `lifetime/X17_LIFETIME_PLAN.md` §6.1 and §7.1. The cell fits (TAU2) wait for R12: when R12's tables

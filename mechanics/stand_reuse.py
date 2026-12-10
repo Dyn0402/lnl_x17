@@ -3,10 +3,11 @@
 What it does (Dylan, 7 Dec 2026: reuse the n_TOF mechanics instead of a new rolling stand):
   1. builds the two arms from the real MX17 module CAD (CEA v1.3 STEP) plus boxes for the SiPM wall and the
      liquid bars with their PMTs (sizes from planning/model3d.py, which cites their sources);
-  2. builds the n_TOF cube (from the CAD of the arms since 10 Dec 2026, mechanics/ntof_frame.py: 55 mm corner posts
-     679 mm over, 783 mm long, the long end upstream; the end squares are not in the CAD, so we close the frame with new
-     squares on extensions of the posts at -575 and +475 mm, clear of the wall and the line's pumping branch), a base that puts the beam
-     at 1.2 m, and a 30 x 30 profile holder per liquid arm (the same profile as the n_TOF liquid-cell holders);
+  2. builds the n_TOF cube as it comes (working assumption, Dylan 10 Dec 2026: still assembled with its SiPM wall planes;
+     mechanics/ntof_frame.py: 55 mm corner posts 679 mm over, 783 mm long, from the CAD of the arms; its own end squares on
+     the ends of the posts, joined with L brackets (Dylan, 10 Dec; not in the CAD, profile a guess); the long end
+     downstream, clear of the line's pumping branch), a base that puts the beam at 1.2 m, and a 30 x 30 profile holder per
+     liquid arm (the same profile as the n_TOF liquid-cell holders, from Stephan's stock, which comes too);
   3. checks for clashes between the cube and the arm parts (and, for comparison, with the photo estimate of an 800 mm
      cube of 40 mm profile that we used before the CAD);
   4. writes a bill of materials priced with the unit prices of New Ingenia offer OC26-0450 (22 Jun 2026, CERN conditions);
@@ -120,23 +121,20 @@ def arm_parts(liq_r0, lw=LW):
 
 
 def cube(S=CUBE_S, P=CUBE_P, L=CUBE_L, z0=CUBE_Z0):
-    """The n_TOF frame on its side: the 4 corner posts of the CAD along the beam (their middle at z0), extended at both
-    ends by stubs of 45 x 45 profile to a new end square (ntof_frame.EXTENSIONS: -575 and +475 mm). The CAD has no end
-    squares; why the new ones sit where they do is in ntof_frame.py. Returns members as (name, shape, length, profile)."""
-    m, h, EP = [], S / 2 - P / 2, NF.EXT_P
+    """The n_TOF frame on its side, as it comes: the 4 corner posts of the CAD along the beam (their middle at z0, the long
+    end downstream) and the frame's own end squares on the ends of the posts (ntof_frame.END_SQUARES; not in the CAD, all
+    profiles joined with L brackets: Dylan, 10 Dec 2026). All of it is reused. Returns members as (name, shape, length,
+    profile)."""
+    m, h, EP = [], S / 2 - P / 2, NF.END_P
     for sx in (-1, 1):
         for sy in (-1, 1):
             m.append(("cube post", box(sx * h, sy * h, z0, P, P, L), L, P))
-    for zp, ze in NF.EXTENSIONS:
-        ls = abs(ze - zp)
-        for sx in (-1, 1):
-            for sy in (-1, 1):
-                m.append(("extension stub", box(sx * h, sy * h, (zp + ze) / 2, EP, EP, ls), ls, EP))
-        z = ze - math.copysign(EP / 2, ze)
+    for zi, zo in NF.END_SQUARES:
+        z = (zi + zo) / 2
         for sy in (-1, 1):
-            m.append(("extension end bar", box(0, sy * h, z, S - 2 * P, EP, EP), S - 2 * P, EP))
+            m.append(("cube end bar", box(0, sy * h, z, S - 2 * P, EP, EP), S - 2 * P, EP))
         for sx in (-1, 1):
-            m.append(("extension end bar", box(sx * h, 0, z, EP, S - 2 * P, EP), S - 2 * P, EP))
+            m.append(("cube end bar", box(sx * h, 0, z, EP, S - 2 * P, EP), S - 2 * P, EP))
     return m
 
 
@@ -147,9 +145,9 @@ def base(S=CUBE_S, L=CUBE_L):
     bottom arm (out to |x| ~ 0.5 m) pass inside the legs. The beam axis ends at BEAM_H."""
     P, m = 45.0, []
     W = NF.BASE_W
-    y_top = -S / 2 - P / 2                    # the top rails carry the cube's end bars
+    y_top = -S / 2 - NF.SADDLE - P / 2        # the top rails carry the cube's end squares on two saddle blocks each
     y_floor = -BEAM_H + 40 + P / 2            # 40 mm levelling feet
-    zts = NF.SUPPORT_Z                        # under the two new end squares
+    zts = NF.SUPPORT_Z                        # under the cube's two end squares
     Lleg = y_top - y_floor - P
     ym = (y_top + y_floor) / 2
     for zt in zts:
@@ -303,7 +301,7 @@ def main():
         print(f"  {c[0]:18s} {c[1]:12s} {c[2]:12.0f}")
 
     # ---- 4. bill of materials (beam position: two liquid arms)
-    ext_m = [m for m in cube_m if m[0].startswith("extension")]   # the short-end extension is new; the cube is reused
+    ext_m = []                                            # the cube, with its own end squares, is reused (10 Dec 2026)
     members = base_m + ext_m + hold_m + hold_m           # one holder per arm
     stock = from_stock(hold_m + hold_m)
     n_joints_30 = 2 * len(hold_m)                         # two angle brackets per 30 x 30 member end
@@ -320,7 +318,7 @@ def main():
         dict(item="fixing brackets M6 (sets of 4), holders to cube", profile="", n=4, length_m="",
              chf=0 if stock else round(4 * CHF["fix4"]), src=S0),
         dict(item="levelling feet", profile="", n=4, length_m="", chf=round(4 * GUESS["foot"]), src="guess"),
-        dict(item="Al plates: cube to base, arm-slot adapters", profile="", n=6, length_m="", chf=round(6 * GUESS["plate"]), src="guess"),
+        dict(item="Al plates: saddle blocks cube to base (4), arm-slot adapters (2)", profile="", n=6, length_m="", chf=round(6 * GUESS["plate"]), src="guess"),
         dict(item="packing and delivery", profile="", n=1, length_m="", chf=67, src="OC26-0450"),
     ]
     rows += extra

@@ -73,7 +73,7 @@ from it:
   87 × 77 mm angle, 800 mm long, that wraps round the outside of that corner. The other two corners have nothing. So the
   frame's posts sit **inside** the box's corners (within 345 mm of the beam), and not at 400 mm as our photo estimate
   assumed. Dylan (10 Dec): the corners were square. So we take the square post at all four corners and leave the angle
-  piece out. The end squares and cross members of the frame are not in the file (ask).
+  piece out. The end squares and cross members of the frame are not in the file. Dylan (10 Dec, afternoon): all the profiles were joined with L brackets at the corners, and the frame has its own end squares (their profile size: ask).
 - **The passive mechanics as one table (10 Dec 2026).** `ntof_mechanics.py` reads the mesh dump and writes
   `ntof_mechanics.json`: 248 boxes in the Geant4 frame (wall plates, bar frames, corner brackets, the four posts), each
   with its fill fraction and mass (40.6 kg of aluminium, (ask) whether some parts are steel), made symmetric where the

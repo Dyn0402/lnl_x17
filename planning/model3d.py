@@ -251,8 +251,9 @@ grp("walls", "SiPM wall", "walls", ["walls"], "arm", wall, src="geant", layer=1,
 # the photos (+-30 %).
 B_W, B_H, B_Z = 120.0, 80.0, W_V / 2 + 44          # board across the bars (t), along them (z), centre just past the enclosure's end
 B_T = (-70.0, 70.0)                                 # board centres across the bars
-B_R = W0 + WD - 12                                  # the boards' face: board, plate and Ts stay within the wall's depth (r 314-349),
-                                                    # which the n_TOF frame clears (as the old box model of the boards did)
+B_R = NF.CUBE_S / 2 + 2 + 4 + 1.5                   # the boards' middle: on a 4 mm plate 2 mm outside the frame's end square
+                                                    # (photo of 10 Jul 2026, the frame's short end seen from above: the boards sit
+                                                    # on plates outside the square's profile). Before 10 Dec: within the wall's depth.
 OUT_DT = (-35.0, -5.0, 25.0)                        # OUT1-OUT3 along the board's far edge
 tw, tees_w, T_OUT = [], [], []          # T_OUT: the two outputs of each T (for the detail view)
 for sz in (-1, 1):
@@ -266,7 +267,7 @@ for sz in (-1, 1):
             tees_w += [cyl((B_R + 6, tc + dt, zc), 3.5, 10, 2, m="steel"), cyl((B_R + 6, tc + dt, zc + sz * 7), 3.5, 20, 1, m="steel")]
             T_OUT.append(((B_R + 6, tc + dt - 10, zc + sz * 7), (B_R + 6, tc + dt + 10, zc + sz * 7)))
 grp("wall_boards", "Wall summing boards (2 at each end of the bars)", "walls", ["wall_boards", "wall_support"], "arm", tw, src="photo",
-    layer=1, clash=True, dims="2 boards ~12 × 8 cm on an aluminium plate past each end of the bars, facing out of the arm (photos of 17 Jul 2026, ±30 %)",
+    layer=1, clash=True, dims="2 boards ~12 × 8 cm on an aluminium plate past each end of the bars, facing out of the arm, just outside the frame's end square (photos of 10 and 17 Jul 2026, ±30 %)",
     note="INFN Milano \"SiPM gamma-flash recovery\" boards, as at n_TOF: each sums 12 bar ends into 3 LEMO outputs of 4 bars. With 2 boards at "
          "each end all 20 bars are read: 5 outputs per end, 10 per wall. The blue micro-coax from the SiPMs come in on the edge towards the bars.")
 grp("wall_tees", "LEMO Ts on the wall's board outputs", "cab", ["lemo_t"], "arm", tees_w, src="photo", layer=1, clash=False, sys=["det", "racks"],
@@ -401,43 +402,74 @@ grp("pmts_plast", "2″ PMTs with bases", "calo", ["pmt2", "hv_pmt"], "arm", pp,
 
 # ------------------------------------------------------------------------------------------------- the stand
 # The n_TOF arm frame on its side, on two new trestles (Dylan, 7 Dec 2026; mechanics/STAND_REUSE.md, mechanics/stand_reuse.py).
-# The frame is an aluminium profile box with four arm slots around the beam; its size is in mechanics/ntof_frame.py,
-# from the CAD of the arms (10 Dec 2026): four 55 mm corner posts 679 mm over, 783 mm long, the long end upstream. The
-# CAD has no end squares. Our plan closes the frame with new 45 x 45 squares on stubs of the posts at -575 and +475 mm,
-# past the wall planes and their boards downstream and past the line's pumping branch upstream (ntof_frame.EXTENSIONS). Between the beam days and the cosmic nights the whole
-# frame turns by 90 degrees about the beam with the arms in it (Dylan, budget notes of 8 Dec 2026): its cross-section is
-# square, so it sits on the trestles the same way after a quarter turn.
+# Working assumption (Dylan, 10 Dec 2026): the frame comes to LNL as it is, still assembled with its four SiPM wall planes,
+# and all of Stephan's Bosch order (OC26-0450) comes too. Its size is in mechanics/ntof_frame.py, from the CAD of the arms
+# (10 Dec 2026): four 55 mm corner posts 679 mm over, 783 mm long. The CAD has no end squares, but the frame has them:
+# all its profiles were joined with L brackets at the corners (Dylan, 10 Dec; photos of 10 and 22 Jul 2026). The squares
+# sit on the ends of the posts; their profile is a guess (the posts' 55 mm). The long end points downstream, so that the
+# short end's square clears the line's pumping branch upstream (ntof_frame.py). Between the beam days and the cosmic nights
+# the whole frame turns by 90 degrees about the beam with the arms in it (Dylan, budget notes of 8 Dec 2026): its
+# cross-section is square, so it sits on the trestles the same way after a quarter turn.
 S, P, L, Z0 = NF.CUBE_S, NF.CUBE_P, NF.CUBE_L, NF.CUBE_Z0
-EP = NF.EXT_P
+EP = NF.END_P
 h = S / 2 - P / 2
 cube = [box((sx * h, sy * h, Z0), (P, P, L), m="profile") for sx in (-1, 1) for sy in (-1, 1)]
-for zp, ze in NF.EXTENSIONS:    # stubs of 45 x 45 profile from each end of the posts to a new end square
-    cube += [box((sx * h, sy * h, (zp + ze) / 2), (EP, EP, abs(ze - zp)), m="profile") for sx in (-1, 1) for sy in (-1, 1)]
-    z = ze - math.copysign(EP / 2, ze)
+LB = NF.L_BRACKET
+for zi, zo in NF.END_SQUARES:   # the frame's own end squares, on the ends of the posts, L brackets in their inner corners
+    z = (zi + zo) / 2
     cube += [box((0, sy * h, z), (S - 2 * P, EP, EP), m="profile") for sy in (-1, 1)]
     cube += [box((sx * h, 0, z), (EP, S - 2 * P, EP), m="profile") for sx in (-1, 1)]
+    cube += [box((sx * (S / 2 - P - LB / 2), sy * (S / 2 - P - LB / 2), z), (LB, LB, EP - 10), m="bracket")
+             for sx in (-1, 1) for sy in (-1, 1)]
+zs_in, zs_out = NF.END_SQUARES[0]
+zl_in, zl_out = NF.END_SQUARES[1]
 grp("stand_frame", "n_TOF arm frame, on its side", "mech", ["stand"], "roll", cube, src="photo" if not NF.MEASURED else "cad",
     clash=True, support=True,
     dims=f"{S / 10:.1f} × {S / 10:.1f} cm over the posts, {P:.0f} mm posts {L / 10:.1f} cm long (CAD of the arms, 10 Dec 2026), "
-         f"from {(Z0 - L / 2) / 10:.1f} to {(Z0 + L / 2) / 10:+.1f} cm along the beam; extended to {NF.EXT_UP / 10:.1f} and "
-         f"{NF.EXT_END / 10:+.1f} cm with {EP:.0f} mm profile and new end squares (our plan)",
-    note="The frame that held the four arms around the vertical n_TOF beam. On its side the beam is horizontal and its four "
-         "slots are left, right, above and below the target. The arms sit in two opposite slots. Between the beam days and "
-         "the cosmic nights the whole frame turns by 90° about the beam with the arms, cables and gas lines on it (Dylan, "
-         "8 Dec), so the arms are not unbolted. The square frame sits on the trestles the same way after a quarter turn. "
-         "How it is lifted and turned (a crane or hoist in the hall, or a turning jig) is still to ask (ask). The black "
-         "brackets hold each chamber and wall in its slot, as at n_TOF. The CAD has the four posts (one drawn, copied to "
-         "the other corners) but not the end squares. We close it with new squares on short extensions of the posts. "
-         "Downstream the posts stop at the end of the wall planes (31 cm), so the square goes to 47.5 cm, past the wall's "
-         "boards, and the trestle under it clears the bottom arm's liquid in the cosmic position. Upstream the line's pumping "
-         "branch hangs below the axis at 43–53 cm (photo), where the posts' long end is, so the square goes to 57.5 cm, past "
-         "it (ask LNL whether the line can change).", label="n_TOF frame", lpos=(0, S / 2 + 120, NF.EXT_UP))
+         f"from {(Z0 - L / 2) / 10:.1f} to {(Z0 + L / 2) / 10:+.1f} cm along the beam (long end downstream); its own end squares "
+         f"at {zs_in / 10:.1f} to {zs_out / 10:.1f} cm and {zl_in / 10:+.1f} to {zl_out / 10:+.1f} cm, joined with L brackets "
+         f"(the squares' {EP:.0f} mm profile is a guess)",
+    note="The frame that held the four arms around the vertical n_TOF beam, brought as it is, still assembled with its four "
+         "SiPM wall planes (working assumption, Dylan 10 Dec 2026). On its side the beam is horizontal and its four slots are "
+         "left, right, above and below the target. The arms sit in two opposite slots; the other two keep their wall planes. "
+         "Between the beam days and the cosmic nights the whole frame turns by 90° about the beam with the arms, cables and gas "
+         "lines on it (Dylan, 8 Dec), so the arms are not unbolted. The square frame sits on the trestles the same way after a "
+         "quarter turn. How it is lifted and turned (a crane or hoist in the hall, or a turning jig) is still to ask (ask). "
+         "The CAD has the four posts (one drawn, copied to the other corners) but not the end squares: all the profiles were "
+         "joined with L brackets at the corners (Dylan, 10 Dec), and the photos of 10 and 22 Jul show the square at the "
+         "short end. The long end points downstream: upstream, the line's pumping branch hangs below the axis 43–53 cm from "
+         "the target (photo), where a square at the long end would be; the short end's square, at 31–36.5 cm, clears it.",
+    label="n_TOF frame", lpos=(0, S / 2 + 120, zs_out))
+# The two wall planes in the slots without an arm: they stay in the frame (it comes assembled). As the arms' walls,
+# with their summing boards; they are drawn in the slots above and below the target in the beam position.
+
+
+def to_slot(sol, sg):
+    """An arm-frame solid (r, t, z) of arm B moved into the +y (sg = 1) or -y (sg = -1) slot of the frame (lab, beam position)."""
+    c = sol["c"]
+    q = dict(sol, c=[-sg * c[1], sg * c[0], c[2]])
+    if "s" in sol:
+        q["s"] = [sol["s"][1], sol["s"][0], sol["s"][2]]
+    if "ax" in sol:
+        q["ax"] = {0: 1, 1: 0, 2: 2}[sol["ax"]]
+    return q
+
+
+spare = [to_slot(x, sg) for sg in (-1, 1) for x in wall + tw]
+grp("walls_spare", "SiPM wall planes of the two empty slots (in the frame)", "walls", ["walls"], "roll", spare, src="geant", clash=True,
+    dims=f"as the arms' walls: {W_U / 10:.1f} × 62 × 3.5 cm, 20 bars, with their summing boards",
+    note="The frame comes still assembled with its four SiPM wall planes (working assumption, Dylan 10 Dec 2026), so the two "
+         "slots without an arm keep theirs: above and below the target in the beam position, left and right in the cosmic "
+         "position. Whether they are read out (a cosmic veto above and below the target on the beam days) is to decide; "
+         "the item list counts only the two walls of the arms.")
 BP, BW = NF.BASE_P, NF.BASE_W
-y_top, y_floor = -S / 2 - BP / 2, FLOOR + 40 + BP / 2
-Lleg, ym = (-S / 2 - BP) - (FLOOR + 40 + BP), ((-S / 2 - BP / 2) + (FLOOR + 40 + BP / 2)) / 2
+y_rail = -S / 2 - NF.SADDLE      # top face of the trestles' top rails: SADDLE below the frame, on two saddle blocks
+y_top, y_floor = y_rail - BP / 2, FLOOR + 40 + BP / 2
+Lleg, ym = (y_rail - BP) - (FLOOR + 40 + BP), (y_top + y_floor) / 2
 base = []
-for zt in NF.SUPPORT_Z:          # under the long end's square and the short end's new square
+for zt in NF.SUPPORT_Z:          # under the frame's two end squares
     base += [box((0, y_top, zt), (BW, BP, BP), m="profile"), box((0, y_floor, zt), (BW, BP, BP), m="profile")]
+    base += [box((sx * h, -S / 2 - NF.SADDLE / 2, zt), (P, NF.SADDLE, BP), m="metal") for sx in (-1, 1)]
     for sx in (-1, 1):
         base.append(box((sx * (BW / 2 - BP / 2), ym, zt), (BP, Lleg, BP), m="profile"))
         lb, ang = math.hypot(Lleg, BW / 2 - 2 * BP), math.degrees(math.atan2(BW / 2 - 2 * BP, Lleg))
@@ -449,10 +481,15 @@ for sx in (-1, 1):
     base.append(box((sx * (BW / 2 - BP / 2), ym, zm), (BP, math.hypot(Lleg, Lf), BP), m="profile",
                     rot=[math.degrees(math.atan2(Lf, Lleg)), 0, 0]))
 grp("stand_base", "Two trestles under the frame", "mech", ["stand", "survey"], "lab", base, src="guess", clash=True, support=True,
-    dims=f"two A-frames of {BP:.0f} × {BP:.0f} profile, {BW / 10:.0f} cm wide, under the frame's end squares; floor rails and a "
-         f"diagonal on each side; levelling feet; beam at {BEAM_H / 1000:.1f} m",
-    note="New, ~€1.3k with the fixings (mechanics/STAND_REUSE.md §4). The space under the frame stays open: in the cosmic "
-         "position the bottom arm hangs below the frame, between the trestles. A full rectangular base clashed with it.",
+    dims=f"two A-frames of {BP:.0f} × {BP:.0f} profile, {BW / 10:.0f} cm wide, under the frame's end squares at "
+         f"{NF.SUPPORT_Z[0] / 10:.1f} and {NF.SUPPORT_Z[1] / 10:+.1f} cm, the frame on two {NF.SADDLE:.0f} mm Al saddle blocks per trestle; "
+         f"floor rails and a diagonal on each side; levelling feet; "
+         f"beam at {BEAM_H / 1000:.1f} m",
+    note="New: the only new mechanics of the stand (mechanics/STAND_REUSE.md §4). The space under the frame stays open: in the "
+         "cosmic position the bottom arm hangs below the frame, between the trestles. A full rectangular base clashed with it. "
+         "The upstream trestle sits flush with the outer face of the frame's short-end square, as far from the bottom arm as "
+         "the pumping branch allows. The frame rests on Al saddle blocks under its two lower corners, so that the top rails "
+         "pass under the summing boards of the bottom wall, which sit just outside the short-end square.",
     label="Stand")
 
 # ------------------------------------------------------------------------------------------------- target and beam line
