@@ -17,9 +17,9 @@ and the page; it does not duplicate those studies.
 - **9 Dec: go for submission; Dylan submits.** Gigi Cosentino (INFN LNS) wrote that the INFN co-proponents decided to
   submit. Digitizers may come from INFN groups; PMTs, HV and cables "can be sourced somehow"; the DREAM loan agreement needs
   the LNL director's signature (none confirmed). Pierfrancesco is still ill, so Dylan submits by 10 Dec, 23:59 CET.
-  `correspondence/2026-12-09_cosentino_go_ahead.md`. The proposal (text of 3 Dec, Overleaf identical) still assumes the
-  2 cm liquid cells and the n_TOF trigger, while the plan's baseline is 4 small plastics per arm, no liquid, and a
-  wall-only pair trigger; checklist and possible wording in `proposal/SETUP_ASSUMED.md`.
+  `correspondence/2026-12-09_cosentino_go_ahead.md`. Since 9 Dec the proposal has the wall-only pair trigger and no liquid
+  cells (`proposal/TEXT_CHANGES_2026-12-09.md`). **10 Dec: final.** Mengoni's affiliation and wording applied, no marker
+  left; the deadline moved to **15 Dec**; upload `proposal/out/submit/` (`proposal/SUBMISSION_FORM.md`).
 - **8 Dec: Pierfrancesco ill; co-proponents' replies.** PF has a high fever and hands the 9 Dec meeting to Dylan. Answers to
   the budget questions: the JUNO liquid has its fluors, Ciro has the SiPM card design, a van is "in principle" fine,
   custom gas mixtures are expensive at LNL, the mechanics files will be resent. Massimi and Gervino approve the draft as is;
