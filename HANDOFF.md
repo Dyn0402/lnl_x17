@@ -1,56 +1,44 @@
 # Handoff
 
-## Photos vs the 3D model, the chambers' holders, spare walls, turning a full cell — 2026-12-10 late (dylan-MS-7C84)
+## LNL stand: the n_TOF frame as it is, in the stand and the 3D model — updated 2026-12-10 (dylan-MS-7C84)
 
-Dylan's answers (10 Dec): the spare walls are probably taken out, keeping their mechanics if possible (else left in and
-not read out); the liquid in the model is a placeholder (bars or cell not decided); he would like to turn the cells full;
-look through his photos and check the MM holders on the page.
+**Resume:** stand/model done from CAD + photos; next: put PF's answers (post length, end-square profile, mass) into ntof_frame.py.
 
-**Done:**
-- `planning/model3d.py`: the chambers' black printed holders (`mm_brackets`) are now the CAD's "Staffa5/6" corner plates
-  (16 L-shaped plates in the two end planes, 2.9 kg; roll frame, all 4 corners), mapped by `cad_box()` (x=X, y=Z, z=−Y).
-  They were drawn as blocks along the chamber edges before, which was wrong. They are 15 mm off the model's plate corners
-  across the arm (the CAD's chambers are 15 mm off the axis); overlap with the chambers ≤ 1.8 mm, none with M1 cards or
-  gas fittings. Spare slots (`walls_spare`): empty wall planes from the CAD (plates + bar frame, 9.7 kg), no bars or
-  boards. End-square L brackets drawn grey (die-cast). Liquid groups labelled PLACEHOLDER.
-- `mechanics/STAND_REUSE.md` §7 (new): the photos compared with the model. Biggest finding: **at EAR2 the frame is a
-  floor-standing tower of ~1.6–2 m with continuous-looking posts; the CAD's posts are 78 cm.** If they are one piece the
-  frame on its side reaches ~1.4 m downstream (over the γ-monitor stand). Asked PF in plan.py; the model keeps 78 cm.
-- `liquid/CELL_DESIGN.md` §7a (new): why an open-reservoir cell is not turned full, and a sealed cell with a bellows that
-  can be (window ≤ 2.5 kPa in any orientation). Summary item 8.
-- test_items (walls, liq2 config text), plan.py (stand, PF question). Totals unchanged. Page rebuilt, checked in Chrome.
+**Goal:** a believable two-arm stand at LNL from the n_TOF frame (on its side, turned 90° between beam days and cosmic
+nights), drawn in the item page's 3D model and priced in the item list.
 
-**Open / next:**
-1. PF: post length / is the part below the arms removable; end-square profile; frame mass; a measure of the line.
-2. Supplier of a LAB-compatible bellows or FEP bag (ask); test the bubble-free fill on the prototype cell.
-3. Geant4 `--mechanics` table still in the n_TOF orientation, without end squares (R3).
+**Done (10 Dec):**
+- Dylan's working assumptions: the frame comes as it is with its 4 wall planes; all of Stephan's Bosch stock comes;
+  all profiles joined with L brackets (so the frame has its own end squares, not in the CAD). Later the same day: the
+  2 spare walls probably lose their bars (mechanics kept; else left in, not read out); the liquid is a placeholder
+  (bars or cell undecided); he wants to turn the cells full.
+- `mechanics/ntof_frame.py`: end squares on the post ends (55 mm, a guess), long end **downstream** (posts −31 to
+  +47.5 cm; upstream the long end's square would hit the line's pumping branch), trestles at −34.3/+50.2 cm on 30 mm
+  saddle blocks. `stand_reuse.py`: BOM CHF ~1,210 (trestles only).
+- `planning/model3d.py`: frame with end squares and grey die-cast L brackets; chambers' holders (`mm_brackets`) from the
+  CAD's Staffa5/6 corner plates (16 L-plates in the 2 end planes, roll frame, `cad_box()`: x=X, y=Z, z=−Y). They were
+  drawn wrong as edge blocks before. Spare slots (`walls_spare`): empty wall planes from the CAD. Liquid = PLACEHOLDER.
+- `mechanics/STAND_REUSE.md` §7: Dylan's photos (~/Downloads, n_TOF 26 Jun–22 Jul) compared with the model.
+- `liquid/CELL_DESIGN.md` §7a: why an open-reservoir cell isn't turned full; a sealed cell + bellows can be (window
+  ≤ 2.5 kPa in any orientation). Recommended.
+- Item list: needed €14.8k (plastics), €21.8k (2 liquid bars). plan.py stand entry, PF question. Page deployed (site 36b0386).
 
-## The n_TOF frame as it is, in the stand and the 3D model — 2026-12-10 evening (dylan-MS-7C84)
+**Next steps:**
+1. Ask PF: **post length** (at EAR2 the frame is a ~1.6–2 m floor tower with continuous-looking posts; CAD posts 78 cm;
+   if one piece the frame reaches ~1.4 m downstream, over the γ-monitor stand); end-square profile; frame mass with
+   4 walls; how it was lifted; a measure of the line upstream of the target.
+2. Find a LAB-compatible bellows or FEP bag (ask); test the bubble-free fill on the prototype cell.
+3. Geant4 `--mechanics` table is still in the n_TOF orientation, without end squares (task R3).
 
-Dylan's working assumptions (10 Dec): the n_TOF frame comes to LNL as it is, still assembled with its four SiPM wall
-planes; all of Stephan's Bosch order (OC26-0450) comes too; all the frame's profiles were joined with L brackets at the
-corners (so the frame has its own end squares, which the CAD lacks).
+**Gotchas / decisions:**
+- The CAD's chambers sit 15 mm off the axis across the arm; the model's are centred, so the drawn holders are 15 mm off.
+- Clearances (AABB): 2-bar liquid housing 6 mm and 3-bar housing (a guess) −4 mm from the upstream trestle (cosmic).
+- The tape measure in the 17 Jul photo is in cm (upper scale) and rack units (lower), not inches.
 
-**Done:**
-- `mechanics/ntof_frame.py`: the frame's own end squares on the post ends (55 mm profile, a guess), L brackets, the long
-  end **downstream** (posts −31 to +47.5 cm; the long end's square would hit the line's pumping branch upstream),
-  trestles at −34.3 and +50.2 cm on 30 mm Al saddle blocks (`SADDLE`), no more extensions or new squares.
-- `planning/model3d.py`: frame with end squares and L brackets; the two spare wall planes with their boards
-  (`walls_spare`, roll frame); the wall summing boards moved just outside the end square (photo of 10 Jul).
-  Clearances (page and `$CLAUDE_JOB_DIR`-style AABB check): plastics clear everywhere (upstream trestle 12 cm from the
-  bottom arm in the cosmic position); 2-bar liquid housing 6 mm; **3-bar liquid housing (a guess) 4 mm into the upstream
-  trestle**, its acrylic 16 mm clear. Bottom wall's boards 2.9 cm from the pumping branch, frame 7 cm (photo ±20 %).
-- `mechanics/stand_reuse.py` rerun: BOM CHF ~1,210 (trestles only; was ~1,750), STEP and figures. `STAND_REUSE.md`
-  rewritten (§4, §6, top). Item list: stand €1.3k (was €1.85k), plastic mounts from the stock €50 (was €300): needed
-  €14.8k with plastics (was €15.6k), €21.8k with 2 liquid bars. plan.py stand, questions, R3. Inventory (x17_facility_search).
-- Page rebuilt and deployed (site 31e561c); checked in Chrome: no overlap with the plastics.
-
-**Open / next:**
-1. Questions for Dylan (asked in the session): read out the 2 spare walls (cosmic veto on the beam days)? Does the
-   liquid cell of CELL_DESIGN.md (PMTs along the beam, ±51 cm) replace the bars in the model? Turn the frame with the
-   liquid filled?
-2. Ask PF: end-square profile, frame mass with 4 walls, a measure of the line upstream of the target.
-3. Geant4 `--mechanics` table is still in the n_TOF orientation (long end upstream) and lacks the end squares (R3).
+**Key files & commands:**
+- `mechanics/ntof_frame.py` (frame sizes), `planning/model3d.py` (3D model), `mechanics/STAND_REUSE.md`
+- `python3 planning/test_items.py && python3 planning/model3d.py && python3 site/build_page.py`, then
+  `bash ../dylan-cern-site/scripts/deploy-eos.sh`; `~/.venvs/cq/bin/python mechanics/stand_reuse.py` (CadQuery, 43 s)
 
 ## X17 lifetime: TAU1/TAU2 analysed, reach vs τ, first lifetime measurement — updated 2026-12-10 (dylan-MS-7C84)
 
