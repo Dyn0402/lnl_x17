@@ -12,3 +12,4 @@ sim2arm/out/parts/
 sim2arm/out/*.log
 sim2arm/out/test_deck.html
 sim2arm/__pycache__/
+mechanics/out/ntof_apparatus_3d.html

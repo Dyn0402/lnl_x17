@@ -8,9 +8,10 @@ below are ESTIMATES from the photos (mechanics/STAND_REUSE.md section 2). Replac
 then rerun planning/model3d.py and mechanics/stand_reuse.py.
 
 10 Dec 2026: Pierfrancesco's CAD of the four arms (CAD_INVENTORY.md section 2.1) gives the box of SiPM wall planes,
-650 mm along the beam and 690 x 690 mm across, but not the outer frame. Two checks on the estimates below: the frame's
-opening must be at least 690 mm, and the three loose frame pieces in the file have a 55 x 55 mm section. A 55 mm profile
-right outside the wall planes gives an outer size of ~800 mm, as assumed. The numbers are kept until the frame is measured.
+650 mm along the beam and 690 x 690 mm across, but not the outer frame. It does hold two loose corner posts (55 x 55 mm,
+~800 mm along the beam) INSIDE the corners of that box, 284-339 mm from the beam, not at CUBE_S / 2 = 400 mm. If the
+frame's posts are really there, the PMT clash of STAND_REUSE.md section 3 goes away. The numbers below are kept until
+the frame is measured (3D view: https://dylan-neff.web.cern.ch/notes/ntof-apparatus-3d.html).
 """
 import math
 

@@ -40,9 +40,11 @@ module CAD at the n_TOF position. Black: SiPM wall. Blue: liquid bars. Dark: PMT
 - **Length along the beam: ESTIMATE, taken equal to the width.**
 - **10 Dec 2026: the CAD of the four arms came, without the outer frame** (`CAD_INVENTORY.md` §2.1). It gives the box
   of SiPM wall planes: 650 mm along the beam and 690 × 690 mm across, with the walls at 306–345 mm from the beam and the
-  windows at 205 mm. The frame's opening must therefore be at least 690 mm. The three loose frame pieces in the file have
-  a 55 × 55 mm section, so the profile is probably 55 mm, not 40 mm. A 55 mm profile right outside the wall planes gives
-  an outer size of ~0.80 m, as assumed. The outer frame still has to be measured.
+  windows at 205 mm. The file also holds two loose corner posts of the frame (55 × 55 mm, ~0.8 m along the beam). They
+  sit **inside** the corners of the box, 284–339 mm from the beam, and not at ~400 mm as the 0.80 m estimate assumes. If
+  the frame's posts are really there, the liquid's PMTs, which start behind the SiPM walls (≥ 374 mm), pass outside them,
+  and the clash of §3 goes away. The legs and cross members are not in the file, so the frame still has to be measured.
+  3D view: <https://dylan-neff.web.cern.ch/notes/ntof-apparatus-3d.html>.
 
 ## 3. The one real problem: the PMTs of the liquid hit the corner posts
 

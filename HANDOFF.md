@@ -7,7 +7,11 @@ the laptop's Downloads to EOS `x17/cad/ntof_apparatus/` and `$WORK_DATA/lnl_x17/
 same on all three). It holds the four arms (SiPM wall planes, MX17 modules, brackets; box 650 × 690 × 690 mm, windows at
 205 mm) but **not the outer profile frame**, apart from three 55 mm pieces. Written up in `mechanics/CAD_INVENTORY.md`
 §2.1 with `figures/cad_ntof_apparatus.png` (`mechanics/ntof_apparatus_cad.py`). `ntof_frame.py` numbers unchanged
-(still ESTIMATE). Next: ask Pierfrancesco whether the outer frame is in another file, or measure it at EAR2.
+(still ESTIMATE). Later the same day: interactive 3D page https://dylan-neff.web.cern.ch/notes/ntof-apparatus-3d.html
+(`mechanics/ntof_apparatus_mesh.py` → `ntof_apparatus_viewer.py`). It shows the loose pieces are two corner posts
+*inside* the box's corners (284–339 mm from the beam): if the frame's posts are there, the PMT clash of STAND_REUSE §3
+goes away. One wall plane is incomplete in the file (8 bars, a plate, a bar empty). Next: ask Pierfrancesco whether the
+outer frame is in another file, or measure it at EAR2.
 
 ## X17 lifetime: Geant4 runs TAU1/TAU2 on condor — updated 2026-12-09 23:40 (dylan-MS-7C84)
 

@@ -67,9 +67,16 @@ from it:
 - Each wall plane carries one MX17 module ("detecteur X17 x1_Modificato") on corner brackets ("Staffa5", "Staffa6").
   The Mylar window of every module is at 205 mm from the beam axis. This agrees with the 204 mm of the Geant4 placement.
 - The outer aluminium profile frame of the photos (the tall frame that carries the wall planes at EAR2) is **not** in
-  the file. The only part of it is an unnamed loose body of three solids along one edge of the box: an 800 × 102 ×
-  112 mm piece and two bars of 55 × 55 mm section, 618 mm and 170 mm long. These look like pieces of the frame, so the
-  frame's profile is probably 55 mm, not the 40 mm we guessed. However, the size of the whole frame is still unknown.
+  the file. The only part of it is an unnamed loose body of three solids, which form two corner posts. The first post
+  has a 55 × 55 mm section, in two pieces 618 mm and 170 mm long. It sits in the gap between two wall planes, 284 to
+  339 mm from the beam on both axes, and runs 783 mm along the beam. The second post, at the next corner, is 800 mm
+  long and has a foot at its lower end. The other two corners have no post. So the frame's posts appear to sit
+  **inside** the box's corners (within 345 mm of the beam), and not at 400 mm as our photo estimate assumes. However,
+  the legs and cross members of the frame are not in the file, and the size of the whole frame is still unknown.
+- Interactive 3D view of the file, with the missing posts and our estimate drawn as dashed outlines, and the EAR2 photos:
+  <https://dylan-neff.web.cern.ch/notes/ntof-apparatus-3d.html> (`ntof_apparatus_mesh.py` → `ntof_apparatus_viewer.py`).
+- One wall plane (+X in the viewer) is incomplete in the file: one plate, one frame bar and 8 of its 20 scintillator
+  bars are empty shapes, probably an export problem.
 - The file is the design of October 2025. It does not show what was changed at EAR2 in 2026 (the liquid-cell holders,
   the clamps of the cans).
 
