@@ -13,7 +13,7 @@
 
 ## LNL PAC proposal SUBMITTED: Indico abstract #34 — updated 2026-12-10 (dylan-Yoga)
 
-**Resume:** done. Left: keep the Indico confirmation e-mail; tell the co-proponents it is in (#34, final PDFs).
+**Resume:** done. The Indico confirmation e-mail arrived (CERN inbox). Co-proponents not told (Dylan, 10 Dec).
 
 - Submitted 10 Dec from the laptop's Chrome, on Dylan's instruction in the session ("submit the LNL proposal and make
   a note that Pierfrancesco could not"). Record and screenshot: `correspondence/2026-12-10_indico_submission.md`.
