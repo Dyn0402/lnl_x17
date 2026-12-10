@@ -8,7 +8,8 @@ fit's 'big plastics' tables (cell_nd.py reads them through shapes_nd.files with 
         -> $WORK_DATA/x17_facility_search/sel_r12/<variant>/R12_<sample>_<target>_bigP_sel.npz
            + R12_cosmicdisk_any_c*_sel.npz (copied) + R12epc_gam_8Be_<target>_bigP_sel.npz (copied)
 
-variant = lab5, lab8 (the LAB cell, front 5 cm and all 8 cm of one run), pvt5, pvt8 (the bare PVT plate).
+variant = lab5, lab8 (the LAB cell, front 5 cm and all 8 cm of one run), thin5, thin8 (2 mm window, 14 ribs),
+pvt5, pvt8 (the bare PVT plate).
 (lnl_x17 liquid/CELL_DESIGN.md section 11, 2026-12-09)
 """
 from __future__ import annotations
