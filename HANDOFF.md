@@ -1,5 +1,22 @@
 # Handoff
 
+## Submit the LNL PAC proposal on Indico — updated 2026-12-10 (dylan-MS-7C84)
+
+**Resume:** on the laptop's Chrome, log in to agenda.infn.it (INFN-AAI, Dylan clicks LOGIN himself), open event 50487,
+"Submit new abstract", fill it from `proposal/SUBMISSION_FORM.md` §2, and stop before the final Submit for Dylan's OK.
+
+- Nothing was typed or submitted on the desktop (its Chrome was not logged in; stopped at the INFN-AAI page).
+- Authors: all 15 with affiliations, as on the abstract page (`pdftotext -l 1 proposal/out/submit/MX17_LNL_Abstract.pdf -`).
+- Uploads: `proposal/out/submit/MX17_LNL_Abstract.pdf` (1 p) and `MX17_LNL_Proposal.pdf` (5 p). These include the
+  10 Dec lifetime addition, which the co-proponents have not seen; `out/submit/without_lifetime/` has the versions
+  without it. Ask Dylan which pair before uploading.
+- Comments / Additional notes: the note that Pierfrancesco could not submit (SUBMISSION_FORM.md §3, approved 9 Dec):
+  "This proposal is submitted by D. Neff on behalf of the spokesperson and GLIMOS, P. Mastinu (INFN LNL), who is ill
+  and cannot submit it himself. P. Mastinu remains the spokesperson and the GLIMOS of the experiment, as stated on the
+  abstract page."
+- Deadline 15 Dec, 23:59 CET. After submitting: keep the confirmation e-mail, record it in `correspondence/`, mark the
+  task done in `planning/plan.py`, rebuild and redeploy the page, push the final text to Overleaf (SETUP_ASSUMED.md §6).
+
 ## LNL stand: the n_TOF frame as it is, in the stand and the 3D model — updated 2026-12-10 (dylan-MS-7C84)
 
 **Resume:** stand/model done from CAD + photos; next: put PF's answers (post length, end-square profile, mass) into ntof_frame.py.
