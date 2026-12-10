@@ -54,7 +54,7 @@ LNL targets now.
 splits jobs into 25k sub-runs. `merge_chunks.sh` expects one part per job and does not work on sub-run parts; use
 `merge_tau.sh`. The R12 session removed the local `MX17_Full_Geant_lnlcell` worktree.
 
-## Liquid cell for four arms: mechanics done, Geant4 run R12 on condor — updated 2026-12-09 (dylan-MS-7C84)
+## Liquid cell for four arms: mechanics done, Geant4 run R12 on condor — updated 2026-12-10 (dylan-MS-7C84)
 
 **Resume:** read `liquid/CELL_DESIGN.md` §0 and §4b, then check the campaign: `ssh lxplus 'condor_q dneff -nobatch | grep -c run_job_r12; condor_q dneff -hold | tail -3'`.
 
@@ -93,6 +93,14 @@ pvt8 343/400 and thin8 282/400. Our running share fell from ~730 slots at 22:00 
 max_materialize), about 270 jobs/h, so the end is expected late on 10 Dec. The thin8 clusters are submitted last and
 start last. Second backfill 10 Dec 09:56: cluster 4835563, 3 jobs, 426 tables (jobs that ended 21:51–22:30 with the
 old script), logs `…/condor/lnl/R12/backfill_1210_0956/logs/`.
+
+**Correction and cap raise, 10 Dec 12:10:** the slowdown was not a busy pool. Every job the `max_materialize` caps
+allowed was running (~334 cores), because the caps were set per cluster for the start of the run and the signal clusters
+had finished. With Dylan's OK the caps were raised (`condor_qedit <cluster> JobMaterializeLimit N`) in proportion to the
+work left: epc lab8 102→310, cosmic pvt8 17→64, cosmic thin8 17→82, epc thin8 74→139, gam thin8 13→16 (the other
+three unchanged). That is ~720 R12 cores, ~960 with n_TOF pass 2, under the 1,000 cap. At 12:15, 353 jobs ran and 293
+were idle waiting for slots. About 2,200 job-hours were left, so the end should be the evening of 10 Dec if the pool
+gives the slots (it was 15:00 on 11 Dec before). Noted on R12's ops card.
 
 **Next steps:**
 1. When a geometry is done: `ssh lxplus 'bash …/analysis/r12/backfill_sel_r12.sh R12 200'` (tables of the early jobs), then
