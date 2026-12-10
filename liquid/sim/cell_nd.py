@@ -59,19 +59,87 @@ _LOAD_T = T.load_cos
 RECO_MIN = float(os.environ.get('CELL_RECO_MIN', '50'))
 
 
+#: memory: R12 table columns no fit reads (bookkeeping and debugging; checked 10 Dec: the lab5 'all' result is
+#: bit-identical without them).  CELL_KEEP_COLS=1 keeps every column.
+DROP_COLS = () if os.environ.get('CELL_KEEP_COLS') else (
+    'seg_e', 'E_all', 'V', 'legs', 'ndom1', 'ndom2', 'fdom1', 'fdom2', 'reco_first', 'event_type', 't_plast1',
+    't_plast2', 'truth_arms', 'nok')
+
+
 def _rows(z):
-    """z without the rows of reco_c < RECO_MIN (per-row arrays only; cnt_* and the singles sg_* keep their length)."""
+    """z without the rows of reco_c < RECO_MIN (per-row arrays only; cnt_* and the singles sg_* keep their length)
+    and without DROP_COLS."""
     if 'reco_c' not in z:
         return z
     m = np.asarray(z['reco_c']) >= RECO_MIN
     n = len(m)
     return {k: (v[m] if isinstance(v, np.ndarray) and v.ndim >= 1 and len(v) == n and not k.startswith('cnt_') else v)
-            for k, v in z.items()}
+            for k, v in z.items() if k not in DROP_COLS}
 
 
 def combine_cell(zs):
     """two_arm_nd.combine_pair with the RECO_MIN row cut applied to each table first."""
     return T.combine_common([_rows(T.cut(z, T.PAIR)) for z in zs])
+
+
+#: memory: the exact prune of _prune applied to each table before lnl_nd.collect builds the event list (its peak was
+#: ~30 GB on lab5 'all', tables + event list).  CELL_PREFILTER=0 turns it off.
+PREFILTER = os.environ.get('CELL_PREFILTER', '1') != '0'
+
+
+def _region_rows(z, er):
+    """True for the table rows that land in the fit range er in at least one of lnl_nd.collect's variable sets:
+    the same functions on the same (responded) table, so the rows kept are the rows _prune keeps."""
+    S = N.S
+    th0 = N.kvary(z, 0)
+    es = z['Esum'].astype(float)
+
+    def inr(th, e):
+        return (th > N.LO['th']) & (e > er[0]) & (e < er[1])
+    keep = inr(th0, es)
+    for k in (N.K_STEP, -N.K_STEP):
+        keep |= inr(N.kvary(z, k), es)
+    for e in (N.E_STEP, -N.E_STEP):
+        keep |= inr(th0, es * (1 + e))
+    for j in range(4):
+        for g in (N.G_STEP, -N.G_STEP):
+            keep |= inr(th0, S.gain_var(z, j, g)['Esum'])
+    return keep
+
+
+def _region_table(z):
+    """z cut to _region_rows.  The level's random draws (MM smearing, TOF: lnl_geant.select, cached per table name)
+    are drawn on the full table first and cut with it, and the response was applied before, so every kept row has
+    the draws it has without the cut: the event list is _prune's, row for row (only the row indices differ)."""
+    er = _STATE.get('er')
+    if not PREFILTER or er is None or z is None or '_region' in z or len(z['reco_c']) == 0:
+        return z
+    level = N.S.LEVEL
+    G.select(z, level, (-1e9, 1e9))
+    key = (z['name'], level, 11)
+    keep = _region_rows(z, er)
+    n = len(keep)
+    zf = {k: (v[keep] if isinstance(v, np.ndarray) and v.ndim >= 1 and len(v) == n and not k.startswith('cnt_') else v)
+          for k, v in z.items()}
+    zf['_region'] = True
+    G._SEG[key] = G._SEG[key][keep]
+    return zf
+
+
+_TABLE0 = SN.table
+
+
+def table_cell(cfg, kind, det, resp):
+    """shapes_nd.table with _region_table (the cached table is replaced by the cut one)."""
+    z = _TABLE0(cfg, kind, det, resp)
+    if z is None or '_region' in z:
+        return z
+    zf = _region_table(z)
+    if zf is not z:
+        for k, v in list(SN._TAB.items()):
+            if v is z:
+                SN._TAB[k] = zf
+    return zf
 
 
 def files_cell(cfg, kind, det):
@@ -111,13 +179,14 @@ def load_cell(run, sample, hw):
         name = T.C._STATE['resp']
         if name != 'ideal':
             z = T.C.respond(z, hw, name, seed=12)
-        return z
+        return _region_table(z)
     return _LOAD_T(run, sample, hw)
 
 
 def setup(variant, pair):
     T.set_pair(pair)
     G._combine = combine_cell
+    SN.table = table_cell
     _STATE['variant'] = variant
     SN.RUN_DIR['R12'] = W / variant
     for mc in ('dome300', 'ogAl300cu12r8m4'):
@@ -130,11 +199,81 @@ def setup(variant, pair):
     SN._TAB.clear()
 
 
+def _prune(ev, er):
+    """memory, exact: drop the event-list rows that no histogram of any window in er = (lo_min - 4, hi_max) can hold.
+    lnl_nd.Binner keeps a row of one variable set only for E_sum inside the analysis range and theta above the KDE
+    grid's start (lnl_nd.LO['th'] = 70 deg); a row outside in every variable set (v0, k+-, e+-, gain, y+-) adds zero
+    to every template, to mode_numbers, raw_counts, counting and mu_floor_of (all binned on v0)."""
+    n = len(ev['w'])
+    sets = [v for v in ev.values() if isinstance(v, dict) and 'th' in v and 'E' in v]
+    keep = np.zeros(n, bool)
+    for v in sets:
+        keep |= (v['th'] > N.LO['th']) & (v['E'] > er[0]) & (v['E'] < er[1])
+    out = {}
+    for k, v in ev.items():
+        if isinstance(v, np.ndarray) and v.ndim >= 1 and len(v) == n:
+            out[k] = v[keep]
+        elif isinstance(v, dict) and 'th' in v and 'E' in v:
+            out[k] = {kk: (a[keep] if isinstance(a, np.ndarray) and len(a) == n else a) for kk, a in v.items()}
+        else:
+            out[k] = v
+    return out, int(keep.sum())
+
+
+def _wbar_all(ev):
+    """shapes_nd.mu_floor_of's fallback weight (bins with no background event): the weight average over every
+    background MC event of the whole event list, so it is taken before _prune."""
+    bk = ev['grp'] != 'sig'
+    _, inv = np.unique(ev['uid'][bk], return_inverse=True)
+    wsum = np.bincount(inv.ravel(), weights=ev['w'][bk])
+    return float(np.average(wsum, weights=wsum)) if len(wsum) else 0.0
+
+
+def mu_floor_of(ev, an, neq_min):
+    """shapes_nd.mu_floor_of, with the fallback weight of the unpruned event list (ev['_wbar_all'])."""
+    bk = ev['grp'] != 'sig'
+    u, first, inv = np.unique(ev['uid'][bk], return_index=True, return_inverse=True)
+    wsum = np.bincount(inv.ravel(), weights=ev['w'][bk])
+    v = {k: ev['v0'][k][bk][first] for k in ('th', 'y', 'm', 'E')}
+    b = N.Binner(an, v, True)
+    hw, hk2 = b.apply(wsum), b.apply(wsum ** 2)
+    wbar = np.where(hw > 0, hk2 / np.maximum(hw, 1e-300), 0.0)
+    w_all = ev['_wbar_all'] if '_wbar_all' in ev else (np.average(wsum, weights=wsum) if len(wsum) else 0.0)
+    _STATE['n_fallback'] = int((wbar <= 0).sum())       # bins that take the fallback weight (diagnostic)
+    wbar = np.where(wbar > 0, wbar, w_all)
+    return neq_min * wbar
+
+
+SN.mu_floor_of = mu_floor_of
+
+
+def _modes32(ev, chunk=1_000_000):
+    """memory: the per-event structure-mode values of the reference structure (S_theta 2 % + S_theta-y 1 %: 17 + 143
+    modes), filled into ev's '_sw' cache as float32, computed lnl_nd.struct_weights on blocks of rows (elementwise,
+    so each block is the slice of the full result).  float64 would be 160 x 8 B per event (27 GB on lab5 'all');
+    shapes_nd._shrink keeps them as float32 too ("they only weight histograms")."""
+    v0 = ev['v0']
+    n = len(v0['th'])
+    for st in N.STRUCTS[SN.REF_STRUCT]:
+        kind, delta, ls = (tuple(st) + (1.0,))[:3]
+        ck = ('_sw', kind, delta, ls)
+        if ck in ev:
+            continue
+        out = None
+        for a in range(0, n, chunk):
+            w = N.struct_weights(kind, {k: x[a:a + chunk] for k, x in v0.items()}, delta, ls)
+            if out is None:
+                out = np.empty((len(w), n), np.float32)
+            out[:, a:a + chunk] = w
+        ev[ck] = out
+
+
 def _window_row(ev, an, ec, base):
     """the fit and the counts of one E_sum window ec on the event list ev."""
     _, _, names, out = SN.templates(ev, an, SN.REF_STRUCT)
     d_raw = SN.days_from(out, names)
     d_fl = SN.days_from(out, names, mu_floor=SN.mu_floor_of(ev, an, SN.FLOOR))
+    n_fb = _STATE.get('n_fallback', -1)
     mn = SN.mode_numbers(ev, ec)
     rc = SN.raw_counts(ev, an)
     try:
@@ -150,10 +289,13 @@ def _window_row(ev, an, ec, base):
         comp[f'win_{c}'] = float(ev['w'][m].sum())
         comp[f'nmc_{c}'] = int(len(np.unique(ev['uid'][m])))
     if _STATE['halves']:      # MC statistics: two random halves of the MC (signal and background), as shapes_nd mcstat
-        half = np.random.default_rng(5).random(ev['uid'].max() + 1)[ev['uid']] < 0.5
+        half = ev['_half'] if '_half' in ev else np.random.default_rng(5).random(ev['uid'].max() + 1)[ev['uid']] < 0.5
         for lab, m in (('half_a', half), ('half_b', ~half)):
-            comp[lab + '_floor1'] = SN.days_floor(SN.reweighted(ev, np.where(m, 2.0, 0.0)), an, SN.REF_STRUCT, SN.FLOOR)
-    return dict(base, ecut=f'{ec[0]:g}-{ec[1]:g}', days_floor1=d_fl, days_raw=d_raw, S_fitout=out['S'],
+            e2 = SN.reweighted(ev, np.where(m, 2.0, 0.0))
+            if ('_wbar_' + lab) in ev:
+                e2['_wbar_all'] = ev['_wbar_' + lab]
+            comp[lab + '_floor1'] = SN.days_floor(e2, an, SN.REF_STRUCT, SN.FLOOR)
+    return dict(base, ecut=f'{ec[0]:g}-{ec[1]:g}', days_floor1=d_fl, days_raw=d_raw, n_fallback_bins=n_fb, S_fitout=out['S'],
                 B_fitout=out['B'], **mn, **rc, **{f'cnt_{k}': v_ for k, v_ in cnt.items()}, **comp,
                 g0_per_day=ev['meta']['g0_per_day'])
 
@@ -170,8 +312,20 @@ def task(args):
         setup(variant, pair)
         SN.register_levels()
         er = (min(SN.ERANGE[0], min(w[0] for w in wins) - 4.0), max(SN.ERANGE[1], max(w[1] for w in wins)))
+        _STATE['er'] = er
         ev = SN.collect(cfg, 'bigP', 1100.0, resp, level=level, I_uA=T.I_UA, live=SN.LIVE_S2, erange=er, li_ug=T.LI_UG)
-        print(f'{variant} {pair} {resp}: event list {len(ev["w"]):,} rows, erange {er}, {time.time() - t0:.0f}s', flush=True)
+        SN._drop_tables()                 # memory: the windows read only the event list
+        n0 = len(ev['w'])
+        wbar = {'_wbar_all': _wbar_all(ev)}
+        if _STATE['halves']:      # the MC halves (shapes_nd mcstat's split) and their fallback weights, before pruning
+            ev['_half'] = np.random.default_rng(5).random(ev['uid'].max() + 1)[ev['uid']] < 0.5
+            for lab, m in (('half_a', ev['_half']), ('half_b', ~ev['_half'])):
+                wbar['_wbar_' + lab] = _wbar_all(SN.reweighted(ev, np.where(m, 2.0, 0.0)))
+        ev, n1 = _prune(ev, er)
+        ev.update(wbar)
+        _modes32(ev)
+        print(f'{variant} {pair} {resp}: event list {n0:,} rows, {n1:,} in a fit range {er}, {time.time() - t0:.0f}s',
+              flush=True)
     except Exception as e:     # noqa: BLE001
         import traceback
         traceback.print_exc()
