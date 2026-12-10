@@ -64,3 +64,11 @@ abstract PDF rebuilt; only A. Mengoni [?] is still open. In the Indico Authors f
 10 Dec (afternoon): Mengoni's e-mail gives 8,9 (same as Massimi) and "More recently" for "In addition" in the abstract.
 Both applied, the abstract PDF rebuilt with `\draftfalse` (1 page; the body PDF is unchanged, 5 pages). **No marker is
 open: the two PDFs in `out/submit/` are the ones to upload.**
+10 Dec (evening): Dylan asked to add the new ATOMKI X17 lifetime (τ = 4.9 ± 1.2 ps, arXiv:2612.11335), framed as a new
+result that makes the test more interesting. Added: two sentences at the end of the abstract's first paragraph, three at
+the end of the motivation's first paragraph, and the reference Kra26 [9]. Numbers from `lifetime/X17_LIFETIME_PLAN.md`
+Tables 1 and 2 (0.6 mm at 18.15 MeV; 18 % of the X17 decay beyond the Cu in Geant4, dome300). To fit the page limits,
+the abstract lost the sentence "The goal of this beam time is to commission the setup at LNL and validate the simulation
+expectations" (it repeated "The aim of this run …"), and the title block's two 0.4 cm gaps became 0.25 cm. Abstract 1 page,
+body 5 pages. **The co-proponents have not seen this addition.** The PDFs without it are kept in
+`out/submit/without_lifetime/`.
