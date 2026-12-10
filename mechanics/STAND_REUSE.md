@@ -45,6 +45,11 @@ module CAD at the n_TOF position. Black: SiPM wall. Blue: liquid bars. Dark: PMT
   the frame's posts are really there, the liquid's PMTs, which start behind the SiPM walls (≥ 374 mm), pass outside them,
   and the clash of §3 goes away. The legs and cross members are not in the file, so the frame still has to be measured.
   3D view: <https://dylan-neff.web.cern.ch/notes/ntof-apparatus-3d.html>.
+- **10 Dec 2026: the mounting stock we already have.** Stephan's Bosch order of June 2026 (New Ingenia OC26-0450) holds
+  23.2 m of 30 × 30 profile in 42 cut pieces (8 × 800, 16 × 600, 16 × 200, 2 × 2000 mm), 150 brackets and 10 sets of 4
+  fixing brackets. It was built into the n_TOF holders of the liquid cans and plastics, with no drawing. It can be
+  taken apart and recut for the LNL base and holders, which would cut the ~€1.6k of new parts in this concept. How much of
+  it is free is (ask Stephan). Details: `correspondence/2026-06-22_aune_bosch_order.md`.
 
 ## 3. The one real problem: the PMTs of the liquid hit the corner posts
 
