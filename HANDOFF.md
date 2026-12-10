@@ -102,32 +102,28 @@ old script), logs `…/condor/lnl/R12/backfill_1210_0956/logs/`.
 **Key files:** `liquid/CELL_DESIGN.md`, `liquid/mech/`, `liquid/sim/cell_nd.py`, `liquid/sim/combine_r12.py`,
 `liquid/sim/lxplus/` (`submit_r12.sh`, `campaign_r12.sh`, `run_job_r12.sh`, `combine_r12_all.sh`, `combine_sel.py`).
 
-## LNL proposal: final text, ready to submit (deadline 10 Dec, 23:59 CET) — updated 2026-12-09 (dylan-Yoga)
+## LNL proposal: final text, ready to submit (Indico deadline 15 Dec, 23:59 CET) — updated 2026-12-10 (dylan-MS-7C84)
 
-**Resume:** submit on 10 Dec from the laptop's Chrome: Indico 50487 → "Submit new abstract", fill it from `proposal/SUBMISSION_FORM.md`.
+**Resume:** submit from the laptop's Chrome: Indico 50487 → "Submit new abstract", fill it from `proposal/SUBMISSION_FORM.md` (15 authors).
 
 **Goal:** submit the slot-1 proposal to the January 2027 LNL PAC. The INFN co-proponents decided to submit (Gigi
 Cosentino, 9 Dec 12:24); Pierfrancesco is ill, so Dylan submits. Spokesperson and GLIMOS stay P. Mastinu on the abstract page.
 
-**Done (9 Dec):**
-- Text frozen as on Overleaf b723456 (= repo): authors and affiliations, changes A, A′, B, D, G of
-  `proposal/TEXT_CHANGES_2026-12-09.md`. Dylan's e-mail with the PDF went to all co-proponents at 17:22.
-- Dry run of the Indico form (laptop, evening): logged in as D. Neff through INFN-AAI, the form opens. Nothing was typed,
-  uploaded or submitted. There is no separate Beam Time Request or Targets form any more: beam, target and days are
-  questions in the Indico form. Every field and Dylan's answers: `proposal/SUBMISSION_FORM.md`.
-- Answers (Dylan): title ends "(MX17)"; category nuclear physics; CN; self service "group is ready"; beams p and H2+
-  ("different beam during data taking period"); energy change yes; target from the LNL Target Service yes; other
-  services none; 0 preparation days; 9 beam days.
-- Two PDFs for the upload, built from the Overleaf clone with `\draftfalse` (Overleaf keeps one document and `\drafttrue`):
-  `proposal/out/submit/MX17_LNL_Abstract.pdf` (1 page) and `proposal/out/submit/MX17_LNL_Proposal.pdf` (5 pages).
+**Done:**
+- 9 Dec: text frozen; Dylan's e-mail with the PDF to all co-proponents at 17:22. Dry run of the Indico form (laptop):
+  every field and Dylan's answers in `proposal/SUBMISSION_FORM.md`. Nothing typed or submitted yet.
+- 10 Dec: author list from the replies (`correspondence/2026-12-10_author_list_replies.md`): Manna → CERN; Mastinu adds
+  Monetti (INFN LNL), Steiger, Walter, Kowalewicz (TUM), Böhles (JGU Mainz) and confirms his own. 15 authors, 11
+  affiliations; affiliations in `\footnotesize` so the abstract stays one page. Dylan approved the list.
+- 10 Dec: `proposal/out/submit/MX17_LNL_Abstract.pdf` rebuilt (`\draftfalse`, 1 page); `MX17_LNL_Proposal.pdf` (5 pages)
+  unchanged. Overleaf pushed (9b0ce19 = repo `proposal/latex/`). Site page redeployed.
 
-**Next steps (10 Dec):**
-1. Read new replies in the "Draft proposal" thread (CERN mail). If a name or affiliation changes (Manna and Mengoni
-   still carry `\todo{?}`), fix `proposal/latex/abstract_content.tex` and rebuild the two PDFs
-   (`proposal/SUBMISSION_FORM.md` §4).
-2. Fill the form from `proposal/SUBMISSION_FORM.md` §2; put the note of §3 (Dylan submits for Pierfrancesco, who is ill)
-   in Comments or Additional notes; attach the two PDFs. Dylan checks and clicks Submit himself.
-3. Keep the confirmation e-mail. Then mark plan.py P8/P9 done, rebuild and redeploy the page; push any text change to Overleaf.
+**Next steps:**
+1. If Mengoni answers, fix his affiliation (still a guess, INFN Sezione di Bologna, `\todo{?}`), rebuild the abstract
+   PDF (`proposal/SUBMISSION_FORM.md` §4) and push to Overleaf.
+2. Fill the form from `proposal/SUBMISSION_FORM.md` §2, with all 15 authors; put the note of §3 (Dylan submits for
+   Pierfrancesco, who is ill) in Comments or Additional notes; attach the two PDFs. Dylan checks and clicks Submit himself.
+3. Keep the confirmation e-mail. Then mark plan.py P8/P9 done, rebuild and redeploy the page.
 
 **Gotchas:**
 - The form says the submitter is the spokesperson and the GLIMOS ("Authors" line of the instructions; the GLIMOS menu
