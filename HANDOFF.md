@@ -1,21 +1,15 @@
 # Handoff
 
-## Submit the LNL PAC proposal on Indico — updated 2026-12-10 (dylan-MS-7C84)
+## LNL PAC proposal SUBMITTED: Indico abstract #34 — updated 2026-12-10 (dylan-Yoga)
 
-**Resume:** on the laptop's Chrome, log in to agenda.infn.it (INFN-AAI, Dylan clicks LOGIN himself), open event 50487,
-"Submit new abstract", fill it from `proposal/SUBMISSION_FORM.md` §2, and stop before the final Submit for Dylan's OK.
+**Resume:** done. Left: keep the Indico confirmation e-mail; tell the co-proponents it is in (#34, final PDFs).
 
-- Nothing was typed or submitted on the desktop (its Chrome was not logged in; stopped at the INFN-AAI page).
-- Authors: all 15 with affiliations, as on the abstract page (`pdftotext -l 1 proposal/out/submit/MX17_LNL_Abstract.pdf -`).
-- Uploads: `proposal/out/submit/MX17_LNL_Abstract.pdf` (1 p) and `MX17_LNL_Proposal.pdf` (5 p). These include the
-  10 Dec lifetime addition, which the co-proponents have not seen; `out/submit/without_lifetime/` has the versions
-  without it. Ask Dylan which pair before uploading.
-- Comments / Additional notes: the note that Pierfrancesco could not submit (SUBMISSION_FORM.md §3, approved 9 Dec):
-  "This proposal is submitted by D. Neff on behalf of the spokesperson and GLIMOS, P. Mastinu (INFN LNL), who is ill
-  and cannot submit it himself. P. Mastinu remains the spokesperson and the GLIMOS of the experiment, as stated on the
-  abstract page."
-- Deadline 15 Dec, 23:59 CET. After submitting: keep the confirmation e-mail, record it in `correspondence/`, mark the
-  task done in `planning/plan.py`, rebuild and redeploy the page, push the final text to Overleaf (SETUP_ASSUMED.md §6).
+- Submitted 10 Dec from the laptop's Chrome, on Dylan's instruction in the session ("submit the LNL proposal and make
+  a note that Pierfrancesco could not"). Record and screenshot: `correspondence/2026-12-10_indico_submission.md`.
+- Uploaded the pair **with** the 10 Dec lifetime sentences (`proposal/out/submit/`), which the co-proponents have not
+  seen; the pair without it stays in `out/submit/without_lifetime/`.
+- 15 authors with affiliations; the note that Dylan submits for Pierfrancesco (ill) is in Comments and Additional notes.
+- plan.py P8/P9 done; LNL page and facilities dashboard rebuilt and deployed; x17_facility_search FACILITY, README, LOG.
 
 ## LNL stand: the n_TOF frame as it is, in the stand and the 3D model — updated 2026-12-10 (dylan-MS-7C84)
 
@@ -256,9 +250,10 @@ gives the slots (it was 15:00 on 11 Dec before). Noted on R12's ops card.
 **Key files:** `liquid/CELL_DESIGN.md`, `liquid/mech/`, `liquid/sim/cell_nd.py`, `liquid/sim/combine_r12.py`,
 `liquid/sim/lxplus/` (`submit_r12.sh`, `campaign_r12.sh`, `run_job_r12.sh`, `combine_r12_all.sh`, `combine_sel.py`).
 
-## LNL proposal: final text, ready to submit (Indico deadline 15 Dec, 23:59 CET) — updated 2026-12-10 (dylan-MS-7C84)
+## LNL proposal: SUBMITTED, Indico abstract #34 — updated 2026-12-10 (dylan-Yoga)
 
-**Resume:** text is final; submission is the section "Submit the LNL PAC proposal on Indico" at the top of this file.
+**Resume:** submitted 10 Dec from the laptop (`correspondence/2026-12-10_indico_submission.md`). Left: keep the
+confirmation e-mail; tell the co-proponents (number #34, final PDFs, the lifetime sentences they have not seen).
 
 **Goal:** submit the slot-1 proposal to the January 2027 LNL PAC. The INFN co-proponents decided to submit (Gigi
 Cosentino, 9 Dec 12:24); Pierfrancesco is ill, so Dylan submits. Spokesperson and GLIMOS stay P. Mastinu.
@@ -281,8 +276,7 @@ Cosentino, 9 Dec 12:24); Pierfrancesco is ill, so Dylan submits. Spokesperson an
   deployed**: `scripts/deploy-eos.sh` failed (lxplus connection closed, new login needs 2FA).
 
 **Next steps:**
-1. Dylan chooses which PDF pair to upload, then the top section's submission steps.
-2. Deploy the site page once lxplus is logged in: `cd ~/PycharmProjects/dylan-cern-site && scripts/deploy-eos.sh`.
+1. Submitted 10 Dec (Indico #34, the pair with the lifetime). Site page deployed the same evening.
 3. Optional: the TAU1 fits (commit 722a064, another session) give dome300 267 → 32 d at 4.9 ps. If Dylan wants it in the
    text, it needs room (the body is exactly 5 pages) and a check first.
 

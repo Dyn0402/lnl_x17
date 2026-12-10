@@ -14,6 +14,9 @@ and the page; it does not duplicate those studies.
 
 ## Read this first (2026-11-18, reach updated 2026-11-19)
 
+- **10 Dec: submitted.** Dylan submitted the proposal on Indico (event 50487), abstract **#34**, with the 15 authors,
+  both PDFs of `proposal/out/submit/` and a note that he submits for Pierfrancesco, who is ill and could not
+  (`correspondence/2026-12-10_indico_submission.md`).
 - **9 Dec: go for submission; Dylan submits.** Gigi Cosentino (INFN LNS) wrote that the INFN co-proponents decided to
   submit. Digitizers may come from INFN groups; PMTs, HV and cables "can be sourced somehow"; the DREAM loan agreement needs
   the LNL director's signature (none confirmed). Pierfrancesco is still ill, so Dylan submits by 10 Dec, 23:59 CET.

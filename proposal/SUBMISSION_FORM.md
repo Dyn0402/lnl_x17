@@ -72,3 +72,8 @@ the abstract lost the sentence "The goal of this beam time is to commission the 
 expectations" (it repeated "The aim of this run …"), and the title block's two 0.4 cm gaps became 0.25 cm. Abstract 1 page,
 body 5 pages. **The co-proponents have not seen this addition.** The PDFs without it are kept in
 `out/submit/without_lifetime/`.
+
+## 5. Submitted (10 Dec 2026)
+
+Submitted from the laptop's Chrome as filled in §2, with the 15 authors and the note of §3 in both Comments and
+Additional notes. Indico abstract **#34**. Record: `correspondence/2026-12-10_indico_submission.md`.
