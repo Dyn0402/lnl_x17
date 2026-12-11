@@ -1,5 +1,25 @@
 # Handoff
 
+## Carlo's DAQ/front-end suggestions: APV25 + MPD vs DREAM, V2495 trigger — updated 2026-12-11 (dylan-MS-7C84)
+
+**Resume:** done; next is Dylan's reply to Carlo (answers and questions below; no e-mail drafted).
+
+- Carlo Gustavino's thread "Some number" (10–11 Dec) and Dylan's reply recorded in
+  `correspondence/2026-12-11_gustavino_daq_fee.md`, with his two figures (V2495 trigger scheme, APV25 waveforms).
+- **The module to borrow: CAEN V2495 from LNGS** (VME FPGA logic, 160 inputs with 3 × A395A, 32 outputs), fed by an
+  LNGS FEE card. Recorded in plan.py (N1081B line fallback, question for Carlo).
+- Investigation: `daq/APV25_VS_DREAM.md`; LNL page has a new tab **MM readout** (deployed, site b62043b).
+  - APV25 window 27 × 25 ns ≈ 0.7 µs against a 1.8 µs drift for 93/5/2 (1.0 µs for the fastest gas): loses the
+    segment angle and the v calibration. 25 ns sampling: no help.
+  - Full cash: APV25 + MPD ≈ €16k (€10–28k, most lines guesses) + 2–4 person-months; DREAM loan ≈ €1.8k (€0.4–4.3k).
+  - The €14k difference buys the liquid calorimeter (203 → 40 beam days to 3σ, scaling estimate).
+  - Trigger: keep the N1081B plan (PAIR-W is already Carlo's "two clusters"); the V2495 is the fallback for the N1081B
+    rental (it needs discriminators in front and our own firmware).
+- x17_facility_search `daq_trigger/PLAN.md` §11 contingencies updated (56b1d07).
+- Questions for Carlo (plan.py QUESTIONS): who at LNGS holds the V2495 and for when; does the FEE card come and take
+  analog inputs; a starting firmware; the max APV25 samples per trigger. Answers to give him: 10 ch per wall yes
+  (8 PMTs, 12 with 3 liquid bars), 25 ns sampling no.
+
 ## Gas study published as an interactive site note — updated 2026-12-11 (dylan-MS-7C84)
 
 **Resume:** done; nothing to do. Dylan asked for the Magboltz gas study (drift velocity vs field for different gases, etc.)
