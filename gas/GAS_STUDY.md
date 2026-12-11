@@ -3,6 +3,10 @@
 Started 2026-11-25, Magboltz study 2026-11-25/26 (dylan-MS-7C84). Status: **study done, choice not made yet** (§8 lists
 what decides it). Scripts and outputs are in this folder (§9).
 
+Interactive version (every curve explorable, 28 gases, water slider): <https://dylan-neff.web.cern.ch/notes/lnl-gas-study.html>,
+built by `make_gas_note.py` (template in `note/`). Rebuild: `python3 gas/make_gas_note.py OUT.html`, then `add-note.py OUT.html --slug lnl-gas-study --force`
+in dylan-cern-site (rsync only `notes/lnl-gas-study.html`, `notes/index.html`, `hub/index.html`, `sw.js` if another session has builds pending).
+
 ## 1. The question and the constraints
 
 At n_TOF we chose the gas to survive the gamma flash. At LNL there is no flash. The beam is 1.10 MeV protons, below the

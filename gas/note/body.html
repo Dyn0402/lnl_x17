@@ -1,0 +1,282 @@
+<body>
+<header class="hero"><div class="wrap">
+<button id="theme" title="Light or dark">◐ Theme</button>
+<p class="eyebrow">LNL X17 · slot 1 feasibility · gas study</p>
+<h1>Which gas for the Micromegas?</h1>
+<p class="sub">Magboltz calculations of how fast electrons drift and how much they spread, for 28 argon mixtures, with and without water. Every curve on this page can be explored.</p>
+<div class="pills"><span class="pill">Study 25–27 Nov 2026</span><span class="pill">Cost decision 8 Dec 2026</span><span class="pill">Published 11 Dec 2026</span>
+<span class="pill"><a href="lnl-gas-cost.html">Companion note: gas cost →</a></span></div>
+</div></header>
+
+<nav class="tabs"><div class="wrap" role="tablist" id="tabs">
+<span id="ind"></span>
+</div></nav>
+
+<main class="wrap">
+
+<!-- ============ OVERVIEW ============ -->
+<section class="panel" id="overview" data-title="Overview">
+<h2>Overview</h2>
+<p class="lead">At n_TOF we chose the gas to survive the gamma flash. At LNL there is no flash, because the 1.10 MeV protons are below the ⁷Li(p,n) threshold of 1.88 MeV. We therefore choose the gas for tracking and for convenience. This note shows what Magboltz says about the candidates.</p>
+
+<div class="decision"><div class="t">Decision, 8 Dec 2026</div>
+<p><b>The NSW gas Ar/CO₂/iC₄H₁₀ 93/5/2 stays the baseline. Ar/CO₂ 93/7 (or the store's 92/8) is the cheaper backup</b>, and the bench test M5 tests the backup next to the baseline.</p>
+<p>This study adds a warning. Inside the 700 V design limit of our drift cathodes, the 93/5/2 gas is slow (15 µm/ns at 0.75 % water) and its drift velocity depends strongly on the water. It becomes usable at 1000–1200 V on the drift, if the gas is dry. The <a href="#decision" data-go="decision">Decision tab</a> gives the details.</p></div>
+
+<div class="grid g4">
+<div class="card stat"><div class="big">28</div><div class="lab">argon mixtures: candidates, CERN store premixes, and flammable and CF₄ references</div></div>
+<div class="card stat"><div class="big">249</div><div class="lab">Magboltz tables, 40–600 V/cm, 760 Torr and 20 °C, with 0 to 1.5 % water</div></div>
+<div class="card stat"><div class="big">224 V/cm</div><div class="lab">the highest drift field chamber B allows at the 700 V design limit (gap 31.3 mm)</div></div>
+<div class="card stat"><div class="big">&lt; 0.5 %</div><div class="lab">water we need to stay below. This matters more than the choice of gas</div></div>
+</div>
+
+<h3>What we found</h3>
+<div class="grid g3">
+<div class="card find"><div class="k">1 · Water</div><h4>Water moves the velocity peak, not its height</h4><p>Water cools the electrons, so the same velocity needs a higher field. Near the peak, v hardly depends on field, temperature or water. On the rising side it changes almost in proportion to E/N.</p></div>
+<div class="card find"><div class="k">2 · Stability</div><h4>Low-quencher gases are about 5× steadier</h4><p>With 0.1–0.5 % water, Ar/iC₄H₁₀ 98.2/1.8 and Ar/CH₄ 96/4 change v by 7–8 %. The NSW gas changes it by 39 %.</p></div>
+<div class="card find"><div class="k">3 · Diffusion</div><h4>The price is diffusion</h4><p>Their D<sub>T</sub> is 520–570 µm/√cm, against 244 for the NSW gas. Over the 3 cm gap this is a spread of 0.9 mm against 0.42 mm. The strip pitch is 0.78 mm.</p></div>
+<div class="card find"><div class="k">4 · Drift voltage</div><h4>More drift voltage helps every gas</h4><p>At 1000–1200 V the spread of the 3–5 % quencher gases falls from 25–40 % to 2–15 % (0.1–0.5 % water). The chambers have held 1200 V before.</p></div>
+<div class="card find"><div class="k">5 · Wet gas</div><h4>No gas is steady at 0.5–1 % water</h4><p>Every spread is 32 % or more within 256 V/cm. At n_TOF water levels, any of these gases would be a calibration problem.</p></div>
+<div class="card find"><div class="k">6 · Ionisation</div><h4>Primary ionisation does not decide</h4><p>HEED gives <!--HEED--> for every candidate, so every argon mixture is within about ±10 % of the others.</p></div>
+</div>
+
+<h3>The four constraints</h3>
+<div class="grid g2">
+<div class="card"><b>1 · Drift voltage.</b> Chamber A sparked at 800 V at n_TOF (17 July 2026), and chamber B needs a drift repair. We design for at most <b>700 V</b>. The mesh is at ground, so the field is the voltage divided by the gap: 28.1 mm for A and 31.3 mm for B. B sets the limit, <b>224 V/cm</b> at 700 V and 256 V/cm at 800 V.</div>
+<div class="card"><b>2 · Water.</b> There will be water in the gas. The SPS fit found 1.5–1.8 % and n_TOF had about as much. We hope to stay below 1 %, ideally near 0.1 %. We look at three bands: dry (0–0.1 %), target (0.1–0.5 %) and as at n_TOF (0.5–1.0 %).</div>
+<div class="card"><b>3 · Figures of merit.</b> We want a drift velocity that stays stable and a small transverse diffusion D<sub>T</sub>. The slowest drift must cross B's gap within 1.9 µs (32 DREAM samples of 60 ns), so v ≥ 16.5 µm/ns.</div>
+<div class="card"><b>4 · Convenience.</b> A non-flammable premix avoids the flammable-gas safety file at LNL and the ADR rules for shipping. CF₄ has a global warming potential of about 7,400, and CERN is phasing it out, so we keep the CF₄ mixtures as references.</div>
+</div>
+
+<h3>Words used on this page</h3>
+<div class="grid g2">
+<div class="card"><b>Drift velocity v</b> (µm/ns). How fast the electrons from the track drift towards the mesh. The drift time is the gap divided by v.<br><br><b>Transverse diffusion D<sub>T</sub></b> (µm/√cm). After a drift of L cm, the electron cloud has a width D<sub>T</sub>·√L. A larger D<sub>T</sub> spreads the track over more strips.</div>
+<div class="card"><b>Spread.</b> (v<sub>max</sub> − v<sub>min</sub>) / v<sub>mean</sub>, taken over a water band at a fixed field. A small spread means the gas calibrates well when the water moves.<br><br><b>Quencher.</b> The part of the gas that is not argon. It absorbs UV photons and keeps the gain stable, but it also slows the electrons and changes the peak.</div>
+</div>
+</section>
+
+<!-- ============ EXPLORER ============ -->
+<section class="panel" id="explorer" data-title="Explorer">
+<h2>Explorer</h2>
+<p class="lead">Drift velocity and diffusion for any of the 28 mixtures, at any of the 8 water levels. Hover the chart to read values. The green and orange bands show what the drift cathodes allow.</p>
+<div class="card">
+<div class="controls">
+<div class="ctl"><label class="t">Compare</label><div class="seg" id="ex-mode"><button data-v="gases" aria-pressed="true">Gases at one water level</button><button data-v="water" aria-pressed="false">One gas at all water levels</button></div></div>
+<div class="ctl"><label class="t">Quantity</label><div class="seg" id="ex-metric"><button data-v="v" aria-pressed="true">v</button><button data-v="dt" aria-pressed="false">D<sub>T</sub></button><button data-v="dl" aria-pressed="false">D<sub>L</sub></button><button data-v="t" aria-pressed="false">Drift time</button></div></div>
+<div class="ctl"><label class="t">Horizontal axis</label><div class="seg" id="ex-axis"><button data-v="E" aria-pressed="true">Field E</button><button data-v="V" aria-pressed="false">Drift voltage</button></div></div>
+<div class="ctl" id="ex-gapbox" style="display:none"><label class="t">Gap (E = V / gap)</label><select id="ex-gap"><option value="28.1">A: 28.1 mm</option><option value="29.6" selected>middle: 29.6 mm</option><option value="31.3">B: 31.3 mm</option></select></div>
+</div>
+<div class="controls">
+<div class="ctl" id="ex-wbox"><label class="t">Water in the gas <span class="wval" id="ex-wval"></span></label><input type="range" id="ex-w" min="0" max="7" step="1" value="4"><div class="note" id="ex-wnote"></div></div>
+<div class="ctl" id="ex-onebox" style="display:none"><label class="t">Gas</label><select id="ex-one"></select></div>
+<div class="ctl"><label class="t">Overlays</label><div class="seg"><button id="ex-lim" aria-pressed="true">Voltage limits</button><button id="ex-peak" aria-pressed="true">Mark the peak</button></div></div>
+</div>
+<div class="exgrid"><div class="side" id="ex-side"><div id="ex-picker"></div></div>
+<div><div class="chartbox"><div class="chart" id="ex-chart"></div><div class="tip" id="ex-tip"></div></div>
+<div class="legend" id="ex-legend"></div>
+<p class="note" id="ex-foot"></p></div></div>
+</div>
+<p class="note" style="margin-top:12px">Magboltz at 760 Torr and 20 °C, 5×10⁷ collisions per point. Water and oxygen displace argon. At another water level than a gas was simulated at, the curve is interpolated between its neighbouring levels (marked <em>interpolated</em>).</p>
+<details class="fig"><summary>Static figures from the analysis (click to enlarge)</summary><!--FIGURES--></details>
+</section>
+
+<!-- ============ WATER ============ -->
+<section class="panel" id="water" data-title="Water & peak">
+<h2>Water moves the velocity peak</h2>
+<p class="lead">This is the main finding. Water hardly changes the height of the velocity peak, but it moves the peak to a higher field. Water is a strong inelastic scatterer at low electron energy. It cools the electrons, so the same velocity needs a higher field.</p>
+<div class="grid g2">
+<div class="card"><b>Why this decides the choice.</b> Near the peak, v does not depend on the field to first order. The drift velocity is then also stable against temperature, pressure and small changes in water. On the rising side, below the peak, v changes almost in proportion to E/N and changes strongly with water.</div>
+<div class="card"><b>What we can reach.</b> With 700 V on chamber B the field is at most 224 V/cm, and with 800 V at most 256 V/cm. A gas is stable for us only if its peak sits inside this window for the water we will have.</div>
+</div>
+<h3>The field of the velocity peak against water</h3>
+<div class="card">
+<div id="pk-picker"></div>
+<div class="chartbox"><div class="chart" id="pk-chart"></div><div class="tip" id="pk-tip"></div></div>
+<div class="legend" id="pk-legend"></div>
+<p class="note">Computed from the Magboltz tables on their field grid (steps of about 5 %). An open marker means that v is still rising at 600 V/cm, the end of the tables, so the peak is above that.</p>
+</div>
+<h3>The table from the study</h3>
+<!--TABLE_PEAK-->
+<ul class="pl">
+<li><b>Only gases with very little quencher keep the peak inside our window when wet.</b> These are Ar/iC₄H₁₀ 98.2/1.8 and Ar/CH₄ 96/4. Dry, they peak at 70–100 V/cm. With 0.25–0.5 % water they peak at 170–240 V/cm, which is within the 700 V range of B.</li>
+<li><b>The NSW gas never reaches its peak in our window.</b> In 93/5/2 the peak is above 450 V/cm even dry. At 222 V/cm it sits on the steep side: S ≈ 1.1, which means about 0.4 % of v per kelvin and about 10 % of v per 0.1 % of water. The NSW chambers run at 600 V/cm over a 5 mm gap. Our gap is 30 mm and our limit is 700–800 V, so this gas does not suit our chambers at the design limit.</li>
+<li><b>Gases with an intermediate quencher</b> (Ar/CO₂ 97/3, 96.5/2/1.5, Ar/CH₄/CO₂ 94/4/2 and the flammable 95/5) peak inside the window only when the gas is dry.</li>
+</ul>
+</section>
+
+<!-- ============ DIFFUSION ============ -->
+<section class="panel" id="diffusion" data-title="Diffusion">
+<h2>Stability against diffusion</h2>
+<p class="lead">For each gas and each water band we choose the field, between 100 V/cm and the limit, where v changes least across the band. The chart then compares how steady the gas is with how much it spreads the electron cloud. The best corner is at the bottom left, and it is empty: a steadier gas diffuses more.</p>
+<div class="card">
+<div class="controls">
+<div class="ctl"><label class="t">Water band</label><div class="seg" id="td-band"><button data-v="dry" aria-pressed="false">Dry 0–0.1 %</button><button data-v="target" aria-pressed="true">Target 0.1–0.5 %</button><button data-v="ntof" aria-pressed="false">As at n_TOF 0.5–1 %</button></div></div>
+<div class="ctl"><label class="t">Drift voltage limit on B</label><div class="seg" id="td-lim"><button data-v="700" aria-pressed="true">700 V</button><button data-v="800" aria-pressed="false">800 V stretch</button></div></div>
+</div>
+<div class="chartbox"><div class="chart" id="td-chart"></div><div class="tip" id="td-tip"></div></div>
+<div class="legend" id="td-legend"></div>
+<p class="note">Dashed: the strip pitch of 0.78 mm corresponds to D<sub>T</sub> = 450 µm/√cm after a 3 cm drift (D<sub>T</sub> × 1.73 = 0.78 mm). Hover a point for the operating field and the voltage on B.</p>
+</div>
+<h3>The full table</h3>
+<!--TABLE_RESULTS-->
+<p class="note">D<sub>T</sub> in µm/√cm. Over the full 3 cm gap the transverse spread is D<sub>T</sub> × 1.73, for example 0.9 mm for 518 µm/√cm and 0.42 mm for 244 µm/√cm.</p>
+<h3>What the table shows</h3>
+<ol class="num">
+<li><b>With 0.1–0.5 % water, the two low-quencher gases are about 5× steadier than the NSW gas.</b> Both sit at about 175–180 V/cm, which is 550–570 V on B and well below the 700 V limit. In the middle of the band their v moves by only 0.6 % per 0.1 % of water, and by less than 0.04 % per kelvin.</li>
+<li><b>Their cost is diffusion.</b> D<sub>T</sub> is 520–570 µm/√cm, against 244 for 93/5/2 and 385 for 95/5. D<sub>L</sub> is about 300–310 µm/√cm, against 286 for 93/5/2, so the longitudinal diffusion is about the same.</li>
+<li><b>If the gas stays dry (≤ 0.1 %), the intermediate gases become the better choice.</b> 96.5/2/1.5, Ar/CH₄/CO₂ 94/4/2 and Ar/CO₂ 97/3 keep v within 2–4 % at 222 V/cm, with D<sub>T</sub> of 440–455. However, a little water ruins them: at 0.1–0.5 % their spread is 28–32 %.</li>
+<li><b>No candidate is stable at 0.5–1 % water within 256 V/cm.</b> Every spread is 32 % or more. <b>Keeping the water below 0.5 % matters more than the choice of gas.</b></li>
+<li><b>The 800 V stretch helps only the intermediate gases</b> (28 → 17 % for 96.5/2/1.5). It does nothing for the low-quencher gases, which do not need it, and little for 93/5/2.</li>
+<li><b>The drift time</b> at the target field is 0.9–1.0 µs for the low-quencher gases, within n_TOF's 20 samples × 60 ns (1.2 µs). For 93/5/2 it is 1.8 µs, which needs 32 samples.</li>
+</ol>
+</section>
+
+<!-- ============ VOLTAGE ============ -->
+<section class="panel" id="voltage" data-title="Drift voltage">
+<h2>The drift voltage</h2>
+<p class="lead">The wet gas wants a higher field, so the natural question is how much drift voltage our chambers can hold. This tab looks at the quenched, non-flammable, fluorine-free gases with at least 3 % quencher, against the drift voltage instead of the field.</p>
+<h3>What the chambers have held</h3>
+<div class="grid g3">
+<div class="card stat"><div class="big">1200 V</div><div class="lab">held by A on the bench (26 June, 4.2 h, Ar/iC₄H₁₀ 95/5), and by A and C at n_TOF (3 July, 1.9 h, Ar/CO₂ 70/30)</div></div>
+<div class="card stat"><div class="big">1000 V</div><div class="lab">A ran about 20 h and B 13 h with almost no discharges</div></div>
+<div class="card stat"><div class="big">800 V</div><div class="lab">A sparked at 800 V on 17 July, and B needs a drift repair</div></div>
+</div>
+<p>The source is 14,923 chamber sub-runs from the CAEN monitor logs. At n_TOF, with 800 V on the drift, the drift current spiked above 2 µA only in Ar/iC₄H₁₀ 95/5: 0.39 per hour on A and 2.2 per hour on D. There were none in 88/10/2 CF₄, 80/20 or 90/10. <b>Therefore, in the n_TOF beam, the least quenched gas we ran was the one that made the drift discharge.</b> This supports keeping at least about 5 % quencher, or testing the drift to 1200 V on the bench in every candidate gas (task M5).</p>
+<h3>Steadiness against drift voltage</h3>
+<div class="card">
+<div class="controls">
+<div class="ctl"><label class="t">Water band</label><div class="seg" id="vs-band"><button data-v="lo" aria-pressed="true">0.1 → 0.5 %</button><button data-v="hi" aria-pressed="false">0.5 → 1 %</button></div></div>
+<div class="ctl"><label class="t">Gap used for E = V / gap</label><select id="vs-gap"><option value="28.1">A: 28.1 mm</option><option value="29.6" selected>middle: 29.6 mm</option><option value="31.3">B: 31.3 mm</option></select></div>
+</div>
+<div id="vs-picker"></div>
+<div class="grid g2" style="margin-top:6px">
+<div><div class="note"><b>Spread of v over the water band</b> (lower is steadier)</div><div class="chartbox"><div class="chart" id="vs-chart"></div><div class="tip" id="vs-tip"></div></div></div>
+<div><div class="note"><b>Transverse diffusion D<sub>T</sub> at 0.75 % water</b> (lower is sharper)</div><div class="chartbox"><div class="chart" id="vd-chart"></div><div class="tip" id="vd-tip"></div></div></div>
+</div>
+<div class="legend" id="vs-legend"></div>
+<p class="note">Green: design limit (≤ 700 V). Orange: 700–800 V. Purple: 800–1200 V, which assumes that A's July problem and B's drift can be repaired.</p>
+</div>
+<h3>The table from the study</h3>
+<p class="note">v (µm/ns) and D<sub>T</sub> (µm/√cm) at 0.75 % water, and the spread of v over each water band, at the middle gap.</p>
+<!--TABLE_VOLT-->
+<h3>What the table shows</h3>
+<ol class="num">
+<li><b>A higher drift voltage helps every gas, and the lightly quenched ones most.</b> From 700 to 1000–1200 V, the gases with 3–5 % quencher come close to their peak at 0.1–0.5 % water, and their spread falls from 25–40 % to 2–15 %.</li>
+<li><b>At 0.5–1 % water no gas is steady, even at 1200 V.</b> The best, with the least quencher, are at 8–11 %. The gases with 2 % isobutane or more stay at 24–29 %.</li>
+<li><b>The trade-off with diffusion stays.</b> At 1200 V and 0.75 % water the steadiest gases have D<sub>T</sub> of 355–380 µm/√cm, against 250–275 for 93/5/2 and 94/4/2, and 175–195 for the gases with 8–10 % CO₂.</li>
+<li><b>The store's Ar/CH₄/CO₂ 93/5/2 behaves like a low-quencher gas.</b> Methane is a weak quencher. This premix is fast (38–42 µm/ns at 1000–1200 V) and steady at 0.1–0.5 % water (4–5 %), with D<sub>T</sub> near 340–370. It is in stock and non-flammable.</li>
+<li><b>Ethane behaves like isobutane.</b> Ar/CO₂/C₂H₆ 93/5/2 is within 1–2 µm/ns of Ar/CO₂/iC₄H₁₀ 93/5/2. No ethane premix is in the CERN store.</li>
+<li><b>The NSW gas (93/5/2, in stock) becomes usable at 1000–1200 V if the gas is dry.</b> At 0.1–0.5 % water its spread is 15–24 %, with the smallest diffusion of the fast gases (229–252 µm/√cm). Within the 700 V limit it is too slow.</li>
+</ol>
+<div class="callout good"><p>If the drift cathodes can be brought back to 1000–1200 V, the two premixes in stock bracket the choice. Ar/CH₄/CO₂ 93/5/2 is the steady choice, and Ar/CO₂/iC₄H₁₀ 93/5/2 has more quencher and less diffusion. Both need the water below 0.5 %.</p></div>
+</section>
+
+<!-- ============ SAFETY ============ -->
+<section class="panel" id="safety" data-title="Safety & premixes">
+<h2>Flammability and the premixes we can order</h2>
+<p class="lead">A non-flammable premix avoids the flammable-gas safety file at LNL. ISO 10156:2017 gives a rule to check this. Argon is a weak inert gas, so the limits are tight.</p>
+<div class="grid g2">
+<div class="card">
+<b>ISO 10156 calculator</b>
+<p class="note" style="margin-top:2px">By formula (3), a mixture is not flammable in air if Σ A<sub>i</sub>(100/T<sub>ci</sub> − 1) ≤ Σ B<sub>k</sub>K<sub>k</sub>. Argon takes the remainder. Water is left out, which is conservative.</p>
+<div class="presets" id="fl-presets"><span>Try:</span></div>
+<div id="fl-sliders"></div>
+<div class="gauge"><div class="f" id="fl-gauge"></div></div>
+<div class="big-verdict" id="fl-verdict"></div>
+<div class="note" id="fl-math"></div>
+</div>
+<div class="card">
+<b>The limits that follow</b>
+<ul class="pl" style="margin-top:6px">
+<li><b>Ar/iC₄H₁₀ holds at most 1.9 % isobutane.</b> Ar/iC₄H₁₀ 98/2 is therefore flammable, by a small margin. 95/5 and 90/10 are clearly flammable.</li>
+<li><b>The NSW gas 93/5/2 is non-flammable, but only just</b> (56.8 ≤ 58.7). The 5 % of CO₂ makes it pass. At 2 % isobutane, about 3 % of CO₂ is the least that is needed.</li>
+<li><b>Ar/CH₄ holds at most about 5 % methane.</b> P10 (Ar/CH₄ 90/10) is flammable.</li>
+</ul>
+<p class="note">T<sub>ci</sub>: isobutane 3.4 %, methane 8.7 % (Table 2). K: argon 0.55, CO₂ 1.5, CF₄ 2 (Table 1). The ethane T<sub>ci</sub> of 7.6 % is recalled, not read from the standard <b>(check ISO 10156 Table 2)</b>. LNL's safety office makes the final classification <b>(ask)</b>.</p>
+</div>
+</div>
+<h3>Margin of every candidate</h3>
+<div class="card"><div class="bars" id="fl-bars"></div><p class="note">Margin = right side minus left side of the formula, in percent. Positive: not flammable in air. Bars are cut at ±70.</p></div>
+<h3>Which premixes can be ordered</h3>
+<p>The CERN store lists argon premixes with a code (SCEM), a price and a lead time. These come from the store catalogue scrape of 29 September 2026 (CHF). The prices were checked again on 8 Dec in the cost note.</p>
+<!--TABLE_PREMIX-->
+<ul class="pl">
+<li><b>The non-flammable gases with a hydrocarbon that are in stock are Ar/CO₂/iC₄H₁₀ 93/5/2 and Ar/CH₄/CO₂ 93/5/2.</b> Every other hydrocarbon mixture studied here (96.5/2/1.5, 95.5/3/1.5, 94/4/2, Ar/CH₄/CO₂ 94/4/2, Ar/iC₄H₁₀ 98.2/1.8, Ar/CH₄ 96/4) would be a custom order.</li>
+<li>Outside CERN, the public catalogues list only P10 and P5 as standard detector gases. A custom mixture is a quote request to SIAD, Sapio or Air Liquide <b>(ask)</b>. A premix with 1.8 % isobutane needs a supplier who certifies it below the 1.9 % limit.</li>
+<li>For the budget we assume the NSW gas 93/5/2 at CHF 547 (≈ €585) for 5.5 m³. The methane premix costs about half as much per m³. The <a href="lnl-gas-cost.html">cost note</a> compares every option.</li>
+</ul>
+</section>
+
+<!-- ============ AIR ============ -->
+<section class="panel" id="air" data-title="Oxygen & temperature">
+<h2>Water, oxygen and temperature</h2>
+<p class="lead">Three things change the drift velocity or the number of electrons without being part of the gas bottle. At n_TOF the drift velocity followed both the humidity and the hall temperature.</p>
+<h3>Oxygen: how many electrons survive the drift</h3>
+<p>With 200 ppm O₂ and 0.5 % water, between 38 % and 78 % of the electrons from the cathode survive the 3 cm drift. Water alone attaches nothing. The n_TOF and SPS fits found 130–400 ppm of oxygen.</p>
+<div class="card"><div class="bars" id="o2-bars"></div><p class="note">Fraction of the electrons from the cathode that reach the mesh after 3 cm, at the operating field of the target band, with 0.5 % water and 200 ppm O₂. Every gas loses a significant fraction. Oxygen also has to be kept low: tight joints, metal lines and enough flow.</p></div>
+<h3>Temperature acts through the water</h3>
+<div class="grid g2">
+<div class="card"><b>What we saw at n_TOF.</b> The outdoor water vapour alone correlates with chamber C's v at r = −0.84 (−1.9 % per hPa). A hall thermometer adds −0.8 %/K on A, −2.4 %/K on C and −2.2 %/K on D, with a response time of about 2 hours. The gas mixer is not the cause: its log shows 9.999 % isobutane and a constant flow.</div>
+<div class="card"><b>The direct effect has the opposite sign.</b> A warmer gas is less dense, so E/N rises. In Ar/iC₄H₁₀ 90/10 at about 230 V/cm this makes v faster by about +0.4 %/K. The measured slope is about six times larger and negative. For gases near their velocity peak the direct effect is only 0.02–0.1 %/K.</div>
+</div>
+<ol class="num">
+<li><b>The slopes scale along the gas chain like the water swings</b> (A 1, C 3.0, D 2.9). A gas-density effect would be the same in every chamber. Water that enters at each chamber and adds up down the line gives this pattern.</li>
+<li><b>The size is reasonable.</b> At n_TOF 0.1 % of water changes v by about 9 %, so −2.4 %/K on C is about +0.025 % of water per kelvin. Water diffusing through polymers and leaving surfaces has an activation energy that gives a few percent per kelvin (from memory, not checked).</li>
+</ol>
+<p>Condensation inside the chamber is unlikely: with 0.5 % of water the dew point is near −2 °C, and the chambers were at 20–25 °C. The likely mechanisms are permeation through the 60 µm Mylar window or the tubing, and water released by the chamber materials as they warm. The data cannot tell these apart, and we had no hygrometer in the hall.</p>
+<div class="callout"><p><b>What this means for LNL.</b> Choosing a gas at its velocity peak removes the direct temperature effect, but not the effect through the water. Keeping the water low (metal lines, parallel feeds, an aluminised or double window) also makes it swing less. A hygrometer at the inlet and outlet, and a thermometer and hygrometer in the hall, would separate the mechanisms. The bench test M5 should log them through a day–night cycle.</p></div>
+</section>
+
+<!-- ============ DECISION ============ -->
+<section class="panel" id="decision" data-title="Decision">
+<h2>Decision and next steps</h2>
+<div class="decision"><div class="t">Decision (Dylan, 8 Dec 2026)</div>
+<p><b>Baseline: Ar/CO₂/iC₄H₁₀ 93/5/2 (the NSW gas, in the CERN store). Cheaper backup: Ar/CO₂ 93/7, or the store's 92/8.</b> The budget is unchanged: 3 bottles of 93/5/2. The bench test M5 tests the backup next to the baseline.</p></div>
+<div class="grid g2">
+<div class="card"><b>What the physics alone recommended (study of 27 Nov)</b>
+<p style="margin:6px 0 0">Ar/iC₄H₁₀ 98.2/1.8 or Ar/CH₄ 96/4 at about 175–180 V/cm (550–570 V on B). They are non-flammable, they are within the 700 V limit with margin, and they are the most stable from 0.1 to 0.5 % water. If the gas stays below 0.1 % water, Ar/CO₂/iC₄H₁₀ 96.5/2/1.5 or Ar/CH₄/CO₂ 94/4/2 at about 220 V/cm have less diffusion and more quencher.</p></div>
+<div class="card"><b>Why the decision differs</b>
+<p style="margin:6px 0 0">Magboltz does not compute gain stability or sparks. The two low-quencher leaders have very little quencher (1.8 % isobutane, or 4 % of the weak quencher methane), and we have never run so little in these chambers. The 93/5/2 gas is the one ATLAS runs its Micromegas on, and it costs more but is in stock. The cost note shows Ar/CO₂ 93/7 drifts almost like it at a quarter of the price.</p></div>
+</div>
+<div class="callout warn"><p><b>The catch.</b> With the NSW gas the drift cathodes must be taken to 1000–1200 V. At 700 V on B its field is 224 V/cm, far below its velocity peak (above 450 V/cm), and v changes about 10 % per 0.1 % of water. The chambers have held 1200 V, but A sparked at 800 V in July and B needs a repair.</p></div>
+<h3>Next steps</h3>
+<div class="steps">
+<div class="step"><div><p><b>Fix the gas system first, whichever gas we choose.</b></p><p class="note">Metal or low-permeation lines, parallel feeds, a dryer and a water sensor at the inlet and outlet. The low-permeation lines (€0.4k) move to the critical tier.</p></div></div>
+<div class="step"><div><p><b>Bench test M5 at CEA, chamber A on cosmics.</b></p><p class="note">Gain and spark scan in the baseline 93/5/2 and in Ar/CO₂ 93/7. A drift-voltage scan up to 1200 V in each gas, with the water measured. Compare the angle resolution and the efficiency with the June 95/5 runs. About 2 bottles and 1 week <b>(ask CEA: can the bench run a premix of ours?)</b>.</p></div></div>
+<div class="step"><div><p><b>Repair the drift on chamber B and understand A's July sparking.</b></p><p class="note">The whole case for 93/5/2 rests on holding 1000–1200 V.</p></div></div>
+<div class="step"><div><p><b>Simulation follow-up.</b></p><p class="note">The effect of D<sub>T</sub> 250 against 550 µm/√cm on the angle resolution, in the MX17 response simulation.</p></div></div>
+<div class="step"><div><p><b>Questions for LNL.</b></p><p class="note">The flammability classification of the chosen mixture, and whether LNL stocks argon premixes.</p></div></div>
+</div>
+</section>
+
+<!-- ============ METHOD ============ -->
+<section class="panel" id="method" data-title="Method">
+<h2>Method, limits and files</h2>
+<div class="grid g2">
+<div class="card"><b>Magboltz</b> through Garfield++ computes v, D<sub>T</sub>, D<sub>L</sub> and the attachment coefficient η. Each table covers 40–600 V/cm (16 field points, 5×10⁷ collisions per point, interpolated to 60 points here) at 760 Torr and 20 °C. Legnaro is about 10 m above sea level.</div>
+<div class="card"><b>Mixtures and water.</b> 28 mixtures. Water displaces argon at 0, 0.25, 0.5, 1.0 and 1.5 %; for the most interesting gases also at 0.1, 0.375 and 0.75 %. We also ran 200 ppm O₂ at 0.5 % water. The desktop ran all the tables (about 60 core-hours for the first 141), and none failed.</div>
+<div class="card"><b>Temperature check.</b> Three gases were also run at 303 K. Their v agrees with the 293 K table read at E × 303/293 to 0.1 %, so v depends only on E/N. The slope S = d ln v / d ln E then gives the sensitivity: 1 K changes v by S × 0.34 %, and 1 hPa changes it by −S × 0.10 %.</div>
+<div class="card"><b>Primary ionisation.</b> HEED gives <!--HEED--> for an 8 MeV electron in every candidate. Over 3 cm this is 90–110 clusters, within about ±10 % between gases, so we dropped this criterion.</div>
+</div>
+<h3>What Magboltz does not tell us</h3>
+<ul class="pl">
+<li><b>Gain and spark stability.</b> Gases with less than 2 % quencher can have photon feedback, a steep gain curve and sparks. We never ran so little in these chambers. A Garfield study puts Ar/iC₄H₁₀ 98/2 about 65 V below 95/5 for the same gain, with a similar slope. That is a simulation of the gain, not of the stability. A bench test on cosmics decides this.</li>
+<li><b>What the extra diffusion does to the angle resolution.</b> A larger D<sub>T</sub> gives more strips per track, but the strips are more correlated and the per-strip timing is noisier. We have not simulated this. The SPS runs 53 (93/5/2) and 63 (CF₄ 88/10/2) give one data point, but they also differ in water and field.</li>
+<li><b>The water we will actually have.</b> The study gives v for a given water fraction. The fraction depends on the gas lines, the outgassing of the chambers and the flow.</li>
+<li><b>Cross-section accuracy.</b> The Magboltz cross-sections for water and isobutane carry a few percent of uncertainty on v. The trends across mixtures are more reliable than the absolute values.</li>
+</ul>
+<h3>Files</h3>
+<div class="tablewrap"><table><thead><tr><th>path (in <code>lnl_x17/gas/</code>)</th><th>what</th></tr></thead><tbody>
+<tr><td><code>GAS_STUDY.md</code></td><td>the full written study this page is built from</td></tr>
+<tr><td><code>COST_STUDY.md</code></td><td>cost per m³ of every option against its performance (<a href="lnl-gas-cost.html">site note</a>)</td></tr>
+<tr><td><code>magboltz/mixtures.py</code></td><td>the 28 candidates, the water and O₂ grid, the ISO 10156 calculation</td></tr>
+<tr><td><code>magboltz/drift_one.py</code>, <code>run_local.sh</code></td><td>one Magboltz table, and the runner for the desktop</td></tr>
+<tr><td><code>analyze.py</code>, <code>voltage_plots.py</code>, <code>compare_gases.py</code></td><td>metrics, operating fields, ranking and the static figures</td></tr>
+<tr><td><code>out/ranking.csv</code>, <code>out/metrics.csv</code>, <code>out/vdrift_table.csv</code></td><td>every gas's numbers per band and voltage limit</td></tr>
+<tr><td><code>make_gas_note.py</code>, <code>note/</code></td><td>builds this page from the tables</td></tr>
+</tbody></table></div>
+</section>
+
+</main>
+<footer><div class="wrap">LNL X17 gas study · Magboltz via Garfield++ · built from <code>lnl_x17/gas/</code> · unlisted page, not private: anyone with the link can read it.</div></footer>
+<div id="lb"><img alt=""></div>

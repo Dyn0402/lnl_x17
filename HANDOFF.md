@@ -1,5 +1,21 @@
 # Handoff
 
+## Gas study published as an interactive site note — updated 2026-12-11 (dylan-MS-7C84)
+
+**Resume:** done; nothing to do. Dylan asked for the Magboltz gas study (drift velocity vs field for different gases, etc.)
+on the CERN site; the site only had the cost note.
+
+- Live: <https://dylan-neff.web.cern.ch/notes/lnl-gas-study.html> (9 tabs: overview, explorer, water & peak, diffusion,
+  drift voltage, safety & premixes, oxygen & temperature, decision, method). The explorer draws v, D_T, D_L and drift time
+  from all 249 Magboltz tables (28 gases, 8 water levels, field or drift-voltage axis). Spreads checked against
+  `GAS_STUDY.md` §12 (47/22/8 % for 96.5/2/1.5: identical).
+- Build: `gas/make_gas_note.py` + `gas/note/{head.html,body.html,app.js}`. The cost note now links to it
+  (`make_cost_note.py`). Deployed by rsync of own paths only; site repo commit `facc554` on master.
+- Decision text follows GAS_STUDY §10 (8 Dec: NSW 93/5/2 baseline, Ar/CO₂ 93/7 backup) and shows the physics-only
+  recommendation next to it.
+- The site repo's `git stash` holds another session's older generated LNL page build (superseded by upstream
+  "Build: LNL page"); left in place, not dropped.
+
 ## Timing RPC idea: ruled out — updated 2026-12-11 (dylan-MS-7C84)
 
 **Resume:** done; nothing to do. A timing RPC per arm was considered and dropped (Dylan, 11 Dec).
