@@ -1,12 +1,13 @@
 # Handoff
 
-## Trigger tab on the item page, for Carlo — updated 2026-12-11 (dylan-MS-7C84)
+## Trigger tab on the item page, for Carlo — updated 2026-12-11 (dylan-Yoga)
 
-**Resume:** first version live; Dylan will iterate on it, then send it to Carlo for feedback.
+**Resume:** live and approved ("looks very good", 11 Dec); next: Dylan sends the link to Carlo for feedback, then iterate.
 
 - <https://dylan-neff.web.cern.ch/facilities/lnl-test-items.html#trigger> (`?ev=cosmic` etc. opens an event).
   Source: `site/trigger_pane.html` + `site/trigger.js`, inlined by `site/build_page.py` (placeholders in
-  `items_template.html`; `setTab` calls `TG.show/hide`).
+  `items_template.html`; `setTab` calls `TG.show/hide`). Deployed 11 Dec (site a9e74e7) by rsync of
+  `facilities/lnl-test-items.html` only.
 - Sections: 3D event viewer (own SVG projection, drag to turn; 8 events: pair, wall-only pair, γ-conversion single,
   478 keV Compton, lone lepton, cosmic with the arms turned vertical, clock, accidental wall pair; plastics/liquid
   toggle) with the logic evaluated from the hits; SINGLE/PAIR/PAIR-W cards; rate and live-time calculator; logic
@@ -21,9 +22,9 @@
   for 16/20 bars.
 
 
-## Carlo's DAQ/front-end suggestions: APV25 + MPD vs DREAM, V2495 trigger — updated 2026-12-11 (dylan-MS-7C84)
+## Carlo's DAQ/front-end suggestions: APV25 + MPD vs DREAM, V2495 trigger — updated 2026-12-11 (dylan-Yoga)
 
-**Resume:** done; next is Dylan's reply to Carlo (answers and questions below; no e-mail drafted).
+**Resume:** Dylan replied 11 Dec 19:25 (keep DREAM; trigger page to follow); still to ask Carlo the V2495 questions below.
 
 - Carlo Gustavino's thread "Some number" (10–11 Dec) and Dylan's reply recorded in
   `correspondence/2026-12-11_gustavino_daq_fee.md`, with his two figures (V2495 trigger scheme, APV25 waveforms).
