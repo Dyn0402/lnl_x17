@@ -11,7 +11,8 @@ source /cvmfs/sft.cern.ch/lcg/views/LCG_106/x86_64-el9-gcc13-opt/setup.sh > /dev
 T=$(mktemp -d /tmp/dneff_cb.XXXX)
 for CAL in front full; do
   B=${GEOM%n}; SUF=${GEOM#$B}           # lab8n -> lab8 + n
-  [ $CAL = front ] && V=${B%8}5$SUF || V=${B%8}8$SUF
+  FV=5; [ $GEOM = lab8n ] && FV=45       # R12n's LAB cell is scored at 4.5 cm: variant lab45n
+  [ $CAL = front ] && V=${B%8}$FV$SUF || V=${B%8}8$SUF
   O=$E/target/$SEL/$V; mkdir -p $O
   while read -r SMP NJ CH DN PF; do
     D=$E/$RUN/${DN}_${GEOM}/sel_$CAL
@@ -33,4 +34,4 @@ epc        ${NEPC:-2100} 0 epc_$TN R12epc_gam_8Be_$TN
 LIST
 done
 rm -rf $T
-B=${GEOM%n}; ls $E/target/$SEL/${B%8}5${GEOM#$B} | wc -l
+ls $E/target/$SEL/$V | wc -l

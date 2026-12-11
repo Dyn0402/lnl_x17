@@ -380,9 +380,15 @@ flash point (about 143 °C), but it softens some plastics and rubbers, so it mus
 **Correction, 11 Dec 2026 (evening): R12 placed every calorimeter too close to the SiPM wall.** Its front is 2.5 cm
 behind the back of the SiPM container, about 37.4 cm from the beam. At n_TOF the small plastics were measured 6.1 to
 6.5 cm behind the container, about 41.4 cm from the beam (MX17_Full_Geant `SimConfig.hh`, `gap_sipm_to_plastic_cm`).
-Dylan asked that the calorimeter be placed at the n_TOF distance, with the face grown to 64 cm so that it covers the
-same angle as the 58 cm face of R12. Run R12n repeats R12 for the LAB cell (4 mm window, 6 ribs) and the bare PVT plate
-in this geometry. Until R12n is fitted, the days of this section are those of the closer, 58 cm geometry.
+Dylan asked that the calorimeter be placed at the n_TOF distance. Run R12n repeats R12 for the LAB cell (4 mm window,
+6 ribs) and the bare PVT plate in this geometry, with three more changes that Dylan asked for:
+- The face is 64 cm across (u), so that it covers the same angle as the 58 cm face of R12.
+- The face is 58 cm along the beam (v). It mirrors the Micromegas, whose active area is 39.9 cm across and 36.0 cm
+  along the beam, because a passivated band of about 19 mm sits at each end of the strip plane along the beam
+  (`SimConfig.hh`, measured Aug 2026). Therefore 64 × 36.0 / 39.9 = 58 cm.
+- The LAB is 4.5 cm deep, the most that the 70 L allow with this face. Four cells of 64 × 58 × 4.5 cm hold 66.8 L, or
+  about 68.6 L with the reservoirs and lines. The PVT plate stays at 5 cm.
+Until R12n is fitted, the days of this section are those of the closer, 58 × 58 cm geometry.
 
 **Status on 11 Dec 2026: the run is finished and fitted.** All 13,721 jobs ended with exit code 0, and the reach fits
 of the six calorimeters are in `liquid/out/cell_nd_reach_v1.csv`. Section 11b gives the result, and section 11c the

@@ -5,7 +5,8 @@
 #   geom  lab8: LAB 58 x 58 x 8 cm in cast acrylic, 4 mm window, 8 mm back, 10 mm walls, 5 ribs of 4 mm
 #         pvt8: a bare PVT plate 58 x 58 x 8 cm
 #         thin8: the LAB cell with a 2 mm window on 14 ribs of 2 mm (CELL_DESIGN section 4b)
-#         lab8n, pvt8n (run R12n): 64 x 64 x 8 cm at the n_TOF plastics' distance (6.1-6.5 cm behind the SiPM container)
+#         lab8n, pvt8n (run R12n): 64 x 58 x 8 cm at the n_TOF plastics' distance (6.1-6.5 cm behind the SiPM container),
+#         LAB scored at 4.5 cm, PVT at 5 cm
 #         the R12 geometries are 2.5 cm behind the SiPM container and scored in two parts (front 5 cm, rear 3 cm): one run gives 5 and 8 cm
 #   target dome300: the built Cu hemisphere (as L18, R11);  ogAl: the Al ogive + Cu liner (ogAl300cu12r8m4, as L12)
 #   sample X17_m16.8 | M1_18.15 E1_18.15 M1_15.1 E1_15.1 | gam_8Be | epc (gam_8Be, mode sel: per-job pair tables) | cosmicdisk
@@ -28,10 +29,12 @@ case $GEOM in
   thin8) DET="--no-ls --sipm-readout 20 0 --cal-cell 58 58 8 --cal-walls 2 8 10 --cal-ribs 14 2 --cal-split 5 --plastic-gap 2.5" ;;
   pvt8) DET="--no-ls --sipm-readout 20 0 --big-plastic 58 58 8 --cal-split 5 --plastic-gap 2.5" ;;
   # R12n (11 Dec, Dylan): at the n_TOF plastics' distance (the measured per-arm gaps of SimConfig, 6.1-6.5 cm behind the
-  # SiPM container; no --plastic-gap) with the face grown to 64 cm to keep R12's angle (58 cm at 2.5 cm); 6 ribs keep
-  # the rib spacing of the 58 cm cell (9.1 cm against 9.7 cm)
-  lab8n) DET="--no-ls --sipm-readout 20 0 --cal-cell 64 64 8 --cal-walls 4 8 10 --cal-ribs 6 4 --cal-split 5" ;;
-  pvt8n) DET="--no-ls --sipm-readout 20 0 --big-plastic 64 64 8 --cal-split 5" ;;
+  # SiPM container; no --plastic-gap).  Face 64 (u) x 58 (v, along the beam) cm: 64 cm keeps R12's angle across, and the
+  # v side mirrors the Micromegas' active area (39.9 x 36.0 cm, the passivated bands are along v): 64 x 36.0/39.9 = 58.
+  # LAB scored front 4.5 cm (four cells of 64 x 58 x 4.5 = 66.8 L fit the 70 L) + rear 3.5 cm; PVT front 5 + rear 3.
+  # 6 ribs keep the rib spacing of the 58 cm cell (9.1 cm against 9.7 cm).
+  lab8n) DET="--no-ls --sipm-readout 20 0 --cal-cell 64 58 8 --cal-walls 4 8 10 --cal-ribs 6 4 --cal-split 4.5" ;;
+  pvt8n) DET="--no-ls --sipm-readout 20 0 --big-plastic 64 58 8 --cal-split 5" ;;
   *) echo "unknown geom $GEOM"; exit 1 ;;
 esac
 MODE=parts

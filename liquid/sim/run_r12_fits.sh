@@ -10,7 +10,7 @@
 #   systemd-run --user --unit=r12fits -p MemoryMax=30G -p MemorySwapMax=0 -E HOME -E PATH -E SSH_AUTH_SOCK -E WORK_DATA \
 #       bash -c 'bash ~/PycharmProjects/lnl_x17/liquid/sim/run_r12_fits.sh > $WORK_DATA/lnl_x17/r12_fits.log 2>&1'
 #   journalctl --user -u r12fits; systemctl --user status r12fits.  The fits are cached: rerunning resumes.
-# R12n (n_TOF distance, 64 cm): ALLVARS='lab5 lab8 thin5 thin8 pvt5 pvt8 lab5n lab8n pvt5n pvt8n' bash run_r12_fits.sh lab5n lab8n pvt5n pvt8n
+# R12n (n_TOF distance, 64 cm): ALLVARS='lab5 lab8 thin5 thin8 pvt5 pvt8 lab45n lab8n pvt5n pvt8n' bash run_r12_fits.sh lab45n lab8n pvt5n pvt8n
 # Takes ~1 h per variant.  KEEP=1 keeps the merged tables.
 set -e
 cd "$(dirname "$0")/../.."

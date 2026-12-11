@@ -8,7 +8,7 @@ Variants (one Geant4 run per slab, scored in a front 5 cm and a rear 3 cm part):
     lab5, lab8   LAB in the cast-acrylic cell of CELL_DESIGN Table 1 (4 mm window, 5 ribs), 5 and 8 cm deep
     thin5, thin8 the same cell with a 2 mm window on 14 ribs (CELL_DESIGN Table 3b)
     pvt5, pvt8   a bare PVT plate of the same face, 5 and 8 cm
-    lab5n ... pvt8n  run R12n: the same at the n_TOF plastics' distance with 64 cm faces (LAB cell with 6 ribs)
+    lab45n, lab8n, pvt5n, pvt8n  run R12n: at the n_TOF plastics' distance, 64 x 58 cm faces (LAB 4.5 cm, 6 ribs)
 
 The tables are read as the fit's 'big plastics' hardware (det 'bigP': arm energy = SiPM wall + slab, responses
 'LNL calibrated' a = 0.20 sqrt(MeV), c = 5 % and 'big plates, poor' a = 0.35, c = 15 %).  The E_sum window is scanned,
@@ -42,8 +42,9 @@ SN, G, N = T.SN, T.G, T.N
 W = Path(os.environ.get('R12_SEL', Path(os.environ['WORK_DATA']) / 'x17_facility_search' / 'sel_r12'))
 OUT = HERE.parent / 'out'
 VARIANTS = ['lab5', 'lab8', 'thin5', 'thin8', 'pvt5', 'pvt8']
-#: R12n (11 Dec): the LAB cell (6 ribs) and the PVT plate, 64 cm faces, at the n_TOF plastics' distance
-VARIANTS_N = ['lab5n', 'lab8n', 'pvt5n', 'pvt8n']
+#: R12n (11 Dec): the LAB cell (6 ribs; 4.5 and 8 cm) and the PVT plate (5 and 8 cm), 64 x 58 cm faces, at the n_TOF
+#: plastics' distance
+VARIANTS_N = ['lab45n', 'lab8n', 'pvt5n', 'pvt8n']
 RESPS = ['LNL calibrated', 'big plates, poor']
 LEVEL = 'MM 15° + TOF'
 WINDOWS = [(lo, hi) for lo in (9, 10, 11, 12, 13, 14) for hi in (16, 17, 18, 19, 20, 22) if hi - lo >= 4]
