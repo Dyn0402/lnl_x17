@@ -36,6 +36,20 @@ The investigation of his suggestions is in `daq/APV25_VS_DREAM.md` and on the LN
 4. **Carlo, 11 Dec 14:29.** A thesis figure of APV25 waveforms on adjacent strips, each fitted to get the start time
    and the peak amplitude (`2026-12-11_gustavino_apv25_waveforms.png`).
 
+5. **Dylan, 11 Dec 14:59 (reply, before the investigation).** Concrete options are welcome. He will look on the train.
+   10 SiPM channels per wall is fine for the test. He reads the V2495 offer as good news about a loan ("the digitizer
+   loan"). On cost, he thinks the largest gain in physics reach per euro at LNL comes from full-acceptance
+   calorimetry, but he will weigh and simulate the APV option.
+6. **Dylan, 11 Dec 19:25 (reply).**
+   - **APV25:** it looks difficult. It reads only ~30 samples per trigger at 25 ns, a ~700 ns window. The drift gap is
+     ~30 mm, so the full-gap drift time is 1 to 2 µs, depending on the gas, the drift field and the humidity in the
+     chamber (a problem he is working on). It might be made to work if we really wanted it (or if the specs are
+     wrong), but it seems better to focus on DREAM. He asks for Carlo's thoughts.
+   - **Trigger:** still working on it and on Carlo's ideas. The current plan is a single-arm and a double-arm trigger,
+     with the single-arm trigger prescaled as the rate requires. A page describing and visualizing the plan will
+     follow (the Trigger tab of the items page, `lnl-test-items.html#trigger`).
+   - He links the MM readout tab (`lnl-feasibility.html#mmro`) as an AI-written report to skim.
+
 ## 2. The module to borrow
 
 **CAEN V2495**, from **LNGS**, with the **LNGS FEE card** in front of it (named in Carlo's figure). Recorded in

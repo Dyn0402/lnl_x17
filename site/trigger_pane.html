@@ -1,0 +1,140 @@
+  <!-- TRIGGER tab: site/trigger_pane.html + site/trigger.js, inlined by site/build_page.py. Plan: x17_facility_search/daq_trigger/PLAN.md §3,
+       the sections and cables of planning/test_items.py (LOGIC, cable table), rates from sim2arm/PREDICTIONS.md and fresh_look/FRESH_LOOK.md §5.1.1. -->
+  <section class="pane" id="p-trigger">
+<style>
+.tg-grid { display: grid; grid-template-columns: minmax(0, 1fr) 330px; gap: 14px; align-items: start; }
+@media (max-width: 900px) { .tg-grid { grid-template-columns: 1fr; } }
+.tg-view { position: relative; background: radial-gradient(ellipse at 50% 40%, var(--panel), var(--surface) 75%); border: 1px solid var(--grid); border-radius: 12px; overflow: hidden; touch-action: none; user-select: none; }
+.tg-view svg { display: block; width: 100%; height: auto; cursor: grab; }
+.tg-view svg:active { cursor: grabbing; }
+.tg-hud { position: absolute; left: 10px; top: 8px; font-size: 12px; color: var(--muted); pointer-events: none; }
+.tg-hud b { color: var(--ink-2); }
+.tg-ctl { position: absolute; right: 8px; top: 8px; display: flex; gap: 6px; }
+.tg-evs { display: flex; flex-direction: column; gap: 6px; }
+.tg-ev { text-align: left; border: 1px solid var(--grid); background: var(--surface); border-radius: 10px; padding: 7px 10px; cursor: pointer; color: var(--ink); display: grid; grid-template-columns: 22px 1fr auto; gap: 8px; align-items: center; font-size: 13.5px; }
+.tg-ev:hover { border-color: var(--axis); }
+.tg-ev[aria-pressed="true"] { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent) inset; background: var(--accent-wash); }
+.tg-ev .ic { width: 22px; height: 22px; border-radius: 6px; display: grid; place-items: center; font-size: 12px; font-weight: 700; color: #fff; }
+.tg-ev .out { font-size: 11px; font-weight: 650; padding: 1px 7px; border-radius: 999px; white-space: nowrap; }
+.tg-out-pair { background: rgba(227,73,72,0.14); color: var(--critical-ink); }
+.tg-out-pairw { background: rgba(98,80,214,0.14); color: var(--s7); }
+.tg-out-single { background: rgba(42,120,214,0.12); color: var(--accent); }
+.tg-out-clock { background: var(--hover); color: var(--ink-2); }
+.tg-out-none { background: var(--hover); color: var(--muted); }
+.tg-desc { font-size: 13.5px; color: var(--ink-2); margin-top: 10px; min-height: 120px; }
+.tg-desc h3 { margin: 0 0 4px; font-size: 15px; color: var(--ink); }
+.tg-chips { display: flex; flex-wrap: wrap; gap: 4px; margin: 8px 0 2px; }
+.tg-chip { font-size: 11.5px; padding: 1px 7px; border-radius: 999px; border: 1px solid var(--grid); color: var(--muted); background: var(--surface); transition: all .25s; }
+.tg-chip.on { color: #fff; border-color: transparent; }
+.tg-chip.sub { color: var(--warn-ink); border-color: var(--warning); background: var(--warn-wash); }
+/* logic diagram */
+.tg-logic svg { width: 100%; height: auto; display: block; }
+.tg-logic .nd rect { fill: var(--panel); stroke: var(--axis); stroke-width: 1.2; transition: fill .25s, stroke .25s; }
+.tg-logic .nd text { fill: var(--ink); font-size: 12.5px; }
+.tg-logic .nd text.s { fill: var(--muted); font-size: 10.5px; }
+.tg-logic .nd text.f { fill: var(--ink-2); font-size: 10.5px; font-family: var(--f-mono); }
+.tg-logic .nd.on rect { stroke-width: 2.2; }
+.tg-logic .nd.dim rect { stroke: var(--warning); stroke-dasharray: 4 3; }
+.tg-logic .ed { fill: none; stroke: var(--axis); stroke-width: 1.6; transition: stroke .25s, stroke-width .25s; }
+.tg-logic .ed.on { stroke-width: 3; }
+.tg-logic .ed.busy { stroke-dasharray: 5 4; }
+.tg-logic .nd { cursor: pointer; }
+.tg-flow { stroke-dasharray: 6 10; animation: tgflow 0.8s linear infinite; }
+@keyframes tgflow { to { stroke-dashoffset: -16; } }
+.tg-sel { display: flex; flex-wrap: wrap; gap: 10px 16px; align-items: center; margin: 4px 0 10px; font-size: 13px; }
+.tg-sel .lab { color: var(--muted); font-size: 12px; text-transform: uppercase; letter-spacing: .03em; }
+.tg-bar { height: 22px; display: flex; border-radius: 6px; overflow: hidden; background: var(--hover); }
+.tg-bar i { display: block; height: 100%; }
+.tg-cmp { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+@media (max-width: 900px) { .tg-cmp { grid-template-columns: 1fr; } }
+.tg-cmp .card { border-top: 4px solid var(--c); }
+.tg-cmp h3 { margin: 0 0 2px; display: flex; gap: 8px; align-items: baseline; }
+.tg-cmp .def { font-family: var(--f-mono); font-size: 12.5px; color: var(--ink-2); background: var(--hover); border-radius: 6px; padding: 4px 8px; margin: 6px 0 8px; }
+.tg-cmp ul { margin: 0; padding-left: 18px; font-size: 13.5px; color: var(--ink-2); }
+.tg-hw svg, .tg-busy svg { width: 100%; height: auto; display: block; }
+.tg-hw .zone { fill: var(--hover); stroke: var(--grid); }
+.tg-hw .zt { fill: var(--muted); font-size: 12px; font-weight: 650; letter-spacing: .04em; text-transform: uppercase; }
+.tg-hw .bx rect { fill: var(--panel); stroke: var(--axis); stroke-width: 1.2; }
+.tg-hw .bx text { fill: var(--ink); font-size: 12.5px; }
+.tg-hw .bx text.s { fill: var(--muted); font-size: 10.5px; }
+.tg-hw .w { fill: none; stroke-width: 2.2; }
+.tg-hw .w:hover, .tg-hw .wl:hover + .w { stroke-width: 4; }
+.tg-hw .wl { fill: none; stroke: transparent; stroke-width: 12; cursor: help; }
+.tg-hw .lt { font-size: 10.5px; fill: var(--ink-2); paint-order: stroke; stroke: var(--surface); stroke-width: 3px; }
+.tg-legend { display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: 12.5px; color: var(--ink-2); margin: 8px 0 0; }
+.tg-legend i { display: inline-block; width: 18px; height: 3px; border-radius: 2px; vertical-align: middle; margin-right: 6px; }
+.tg-num { font-size: 26px; font-weight: 650; font-variant-numeric: tabular-nums; letter-spacing: -0.01em; }
+</style>
+    <p class="tagline" style="max-width:none">How the two-arm test decides which events to record. The Micromegas cannot trigger: DREAM has no trigger
+      output and the chambers are slow and noisy. The <b>scintillators</b> therefore make the trigger and send it to DREAM and to the scintillator
+      digitizer. There are two kinds of trigger. A <b>SINGLE</b> is one arm that fired, and we prescale it. A <b>PAIR</b> is both arms, and we keep every one.
+      Below, pick an event to see what it fires, then follow it through the logic and the hardware.</p>
+    <div class="tiles" id="tg-tiles"></div>
+
+    <h2>1. What fires the trigger</h2>
+    <div class="tg-grid">
+      <div>
+        <div class="tg-view" id="tg-view">
+          <div class="tg-hud" id="tg-hud">Drag to turn · double-click to reset</div>
+          <div class="tg-ctl"><button class="btn tiny" id="tg-replay" title="Play this event again">↻ Replay</button><button class="btn tiny" id="tg-auto" aria-pressed="false" title="Play every event in turn">▶ Play all</button></div>
+          <svg id="tg-svg" viewBox="0 0 900 560" role="img" aria-label="The two arms of the test seen in 3D, with the event chosen on the right"></svg>
+        </div>
+        <div class="tg-sel" style="margin-top:8px">
+          <span class="lab">Behind the wall</span>
+          <span class="seg" role="group" id="tg-calo"><button data-calo="plast" aria-pressed="true">4 small plastics</button><button data-calo="liq" aria-pressed="false">liquid, 2 bars</button></span>
+          <span class="small muted">The plastics or the liquid play the same role in the trigger: the energy behind the wall.</span>
+        </div>
+      </div>
+      <div>
+        <div class="tg-evs" id="tg-evs"></div>
+        <div class="tg-desc" id="tg-desc"></div>
+      </div>
+    </div>
+
+    <h2>2. Singles and pairs</h2>
+    <div class="tg-cmp" id="tg-cmp"></div>
+    <div class="card" style="margin-top:14px">
+      <h3 style="margin-top:0">Rate and live time</h3>
+      <p class="small muted" style="margin:0 0 6px">DREAM is busy for 298 µs after each trigger (20 samples, measured at n_TOF), so every trigger costs a little live time,
+        and the pairs pay for the singles only through it: live = 1 / (1 + f τ). The prescale P keeps one SINGLE in P. Choose a condition.</p>
+      <div class="tg-sel" id="tg-rsel"></div>
+      <div id="tg-rate"></div>
+    </div>
+
+    <h2>3. The trigger logic</h2>
+    <div class="card tg-logic">
+      <p class="small muted" style="margin:0 0 6px">Five rented N1081B units, as at n_TOF; each box is one section (board.section in grey). The diagram follows the event chosen above.
+        Click a box for its job. Coloured lines carry analog signals from the detectors, grey lines logic signals, red dashed lines the busy.</p>
+      <svg id="tg-logic" viewBox="0 0 1120 520" role="img" aria-label="Trigger logic: wall and plastic ORs per arm, legs, SINGLE with prescaler, PAIR, wall-only PAIR, clock, master OR with busy veto, outputs"></svg>
+      <div class="small" id="tg-ninfo" style="min-height:40px;color:var(--ink-2)"></div>
+    </div>
+
+    <h2>4. The system</h2>
+    <div class="card tg-hw">
+      <p class="small muted" style="margin:0 0 6px">Every box is a piece of hardware on the item list; hover a line for the cables it stands for (set-up with 4 small plastics per arm;
+        all counts are in the Cabling tab).</p>
+      <svg id="tg-hw" viewBox="0 0 1120 600" role="img" aria-label="Hardware block diagram: detectors on the stand, the electronics rack with FIFOs, N1081B logic, timer, digitizers, DREAM, and the DAQ PC"></svg>
+      <div class="tg-legend" id="tg-hwleg"></div>
+    </div>
+
+    <h2>5. One event list for two DAQs: the busy lock</h2>
+    <div class="card tg-busy">
+      <svg id="tg-busy" viewBox="0 0 1120 250" role="img" aria-label="Timeline: a trigger starts DREAM's 298 µs busy and a short hold gate; triggers offered during the busy are vetoed"></svg>
+      <p class="small" style="margin:6px 0 0;color:var(--ink-2)">The trigger goes to two DAQs: DREAM for the Micromegas and the digitizer for the scintillators. DREAM cannot take a
+        trigger while it reads out (298 µs). If the digitizer took that trigger anyway, the two event lists would drift apart, and at n_TOF re-matching them
+        took a clock fit on the bunch structure. A DC beam has no bunches. Therefore the master trigger is <b>vetoed by BUSY = DREAM's busy OR a short hold gate</b>
+        (the N93B, which covers the few µs before DREAM's busy rises). Event <i>k</i> in DREAM is then event <i>k</i> in the digitizer, and the scalers measure the
+        live time exactly (accepted / offered). DREAM's busy output has no connector yet: we solder a LEMO on the TCM before the run (bench test T2).</p>
+    </div>
+
+    <h2>6. A trigger on clusters of adjacent bars?</h2>
+    <div class="grid2">
+      <div class="card">
+        <svg id="tg-clu" viewBox="0 0 520 250" width="100%" role="img" aria-label="Cross-section of the SiPM wall: a lepton crosses one bar, a 478 keV Compton electron stays in one bar, a muon along the wall fires many"></svg>
+      </div>
+      <div class="card small" style="color:var(--ink-2)" id="tg-clutext"></div>
+    </div>
+
+    <h2>7. To check on the bench before LNL</h2>
+    <div class="card" style="padding:4px 6px"><div class="tscroll"><table id="tg-bench"></table></div></div>
+  </section>

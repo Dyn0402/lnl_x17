@@ -52,7 +52,9 @@ def main() -> None:
     ihtml = (S / "items_template.html").read_text(encoding="utf-8").replace(
         "/*__DATA__*/null", json.dumps(items, ensure_ascii=False).replace("</", "<\\/")).replace(
         "/*__MODEL__*/null", json.dumps(model, ensure_ascii=False).replace("</", "<\\/")).replace(
-        "/* MODEL_3D */", (S / "model3d.js").read_text(encoding="utf-8"))
+        "/* MODEL_3D */", (S / "model3d.js").read_text(encoding="utf-8")).replace(
+        "<!-- TRIGGER_PANE -->", (S / "trigger_pane.html").read_text(encoding="utf-8")).replace(
+        "/* TRIGGER_JS */", (S / "trigger.js").read_text(encoding="utf-8"))   # the Trigger tab (site/trigger_pane.html + trigger.js)
     (OUT / "lnl-test-items.html").write_text(ihtml, encoding="utf-8")
     print("wrote", OUT / "lnl-test-items.html")
     # Files the item page loads next to itself (lnl/...): the Micromegas CAD mesh of the 3D model (planning/mx17_cad_mesh.py)

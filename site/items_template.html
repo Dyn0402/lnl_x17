@@ -394,6 +394,7 @@ mark { background: var(--warn-wash); color: inherit; border-radius: 3px; }
     </div>
   </section>
 
+<!-- TRIGGER_PANE -->
   <section class="pane" id="p-items">
     <div class="toolbar" id="toolbar"></div>
     <div id="itemlist"></div>
@@ -568,13 +569,14 @@ function sums(items) {
 }
 
 // ---------------------------------------------------------------- render: tabs, header
-const TABS = [["overview", "Overview"], ["view", "Detector view"], ["model", "3D model"], ["items", "Items"], ["who", "Who brings what"], ["cables", "Cabling"], ["budget", "Budget"], ["cm", "Comments"]];
+const TABS = [["overview", "Overview"], ["view", "Detector view"], ["model", "3D model"], ["trigger", "Trigger"], ["items", "Items"], ["who", "Who brings what"], ["cables", "Cabling"], ["budget", "Budget"], ["cm", "Comments"]];
 function setTab(t, push) {
   tab = TABS.some(x => x[0] === t) ? t : "overview";
   document.querySelectorAll(".pane").forEach(p => p.classList.toggle("on", p.id === "p-" + tab));
   document.querySelectorAll(".tab").forEach(b => b.setAttribute("aria-selected", b.dataset.t === tab));
   if (push !== false) history.replaceState(null, "", "#" + tab);
   if (window.M3) tab === "model" ? M3.show() : M3.hide();
+  if (window.TG) tab === "trigger" ? TG.show() : TG.hide();
 }
 function renderTabs() {
   const n = { items: active().length, cm: COMMENTS.length || "" };
@@ -1130,6 +1132,10 @@ if ("scrollRestoration" in history) history.scrollRestoration = "manual";
 renderAll();
 if (h.startsWith("it-") && ITEM[h.slice(3)]) jump(h.slice(3)); else setTab(h || "overview", false);
 loadComments();
+</script>
+<script>
+/* TRIGGER_JS */
+if (location.hash === "#trigger" && window.TG) TG.show();
 </script>
 <script type="module">
 /* MODEL_3D */

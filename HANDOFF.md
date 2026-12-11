@@ -1,5 +1,26 @@
 # Handoff
 
+## Trigger tab on the item page, for Carlo — updated 2026-12-11 (dylan-MS-7C84)
+
+**Resume:** first version live; Dylan will iterate on it, then send it to Carlo for feedback.
+
+- <https://dylan-neff.web.cern.ch/facilities/lnl-test-items.html#trigger> (`?ev=cosmic` etc. opens an event).
+  Source: `site/trigger_pane.html` + `site/trigger.js`, inlined by `site/build_page.py` (placeholders in
+  `items_template.html`; `setTab` calls `TG.show/hide`).
+- Sections: 3D event viewer (own SVG projection, drag to turn; 8 events: pair, wall-only pair, γ-conversion single,
+  478 keV Compton, lone lepton, cosmic with the arms turned vertical, clock, accidental wall pair; plastics/liquid
+  toggle) with the logic evaluated from the hits; SINGLE/PAIR/PAIR-W cards; rate and live-time calculator; logic
+  diagram (the 17 N1081B sections of test_items.py LOGIC, lit in step); hardware block diagram; busy-lock timeline;
+  "clusters of adjacent bars?" (Carlo's idea: a lepton and a 478 keV Compton both fire 1 bar, so cluster size does not
+  separate them; threshold + plastic + second arm do); bench tests.
+- Numbers: Geant4 legs/pairs (sim2arm/PREDICTIONS.md, 2 plastics per arm), ×2 / ×2.5 area scaling for 4 plastics /
+  liquid (estimate), PAIR-W = 5 × pairs (toy) + randoms (FRESH_LOOK Table 6). Live 92 % at 1.10 MeV, 1 µA, P = 1 with
+  4 plastics (estimate), 96 % with 2 (plan).
+- Dylan's replies to Carlo (11 Dec 14:59 and 19:25) recorded in `correspondence/2026-12-11_gustavino_daq_fee.md`.
+- Ideas not built: show the hit pattern per segment in the logic diagram; Δt between the walls for cosmics; a toggle
+  for 16/20 bars.
+
+
 ## Carlo's DAQ/front-end suggestions: APV25 + MPD vs DREAM, V2495 trigger — updated 2026-12-11 (dylan-MS-7C84)
 
 **Resume:** done; next is Dylan's reply to Carlo (answers and questions below; no e-mail drafted).
