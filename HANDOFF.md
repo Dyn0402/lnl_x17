@@ -1,5 +1,28 @@
 # Handoff
 
+## Calorimeter baseline from Geant4 R12: 5 cm LAB cell or 5 cm PVT plate — updated 2026-12-11 (dylan-MS-7C84)
+
+**Resume:** read `liquid/CELL_DESIGN.md` §11b–c. Next: the item list and budget (S15), once the TNE quote decides.
+
+**Done:**
+- R12 fits finished overnight for all six variants (`liquid/out/cell_nd_reach_v1.csv`, `cell_nd_scan_v1.csv`).
+  Four arms, days to 3σ at 1 µA, calibrated response: pvt5 19.1, pvt8 19.2, thin8 27.5, lab8 30.7, thin5 36.6,
+  lab5 37.8. The window costs ×1.4–2; the toy's "LAB = PVT within 7 %" is wrong. MC halves 3–15 % lower (calibrated),
+  up to 40 % (poor).
+- Dylan, 11 Dec: baseline = one 58 × 58 × 5 cm calorimeter per arm, A = LAB cell from the 70 L (4 mm window, 5 ribs;
+  €9k four arms) or B = PVT plate (€15k, €28k at TNE's price). TNE quote decides; B preferred unless that quote is high.
+- Written up: `liquid/CELL_DESIGN.md` §0 point 9, §11 (Table 11, Figure 6 `liquid/out/fig6_r12_reach.png` from
+  `liquid/sim/r12_summary.py`, §11c baseline), §12 limits; `LIQUID_PLAN.md` §9f; x17_facility_search
+  `trigger_scint/SCINT_OPTIONS.md` update box (point 5 and the recommendation superseded).
+- `plan.py`: S9 and S13 rewritten, S14 done, new S15 (choose A/B), `ls` hardware line, Gervino TNE question, PF
+  question, risk. Page rebuilt and deployed (site 7e9f05d).
+
+**Next steps:**
+1. When the TNE quote comes: decide A/B (S15), then replace the liq2/liq3 configs of `planning/test_items.py` with one
+   cell or plate per arm (4 × 2″ PMTs for two arms) and move `DEFAULT_CONFIG` off the small plastics if Dylan agrees.
+2. Optional: check why 5 cm LAB lets vertical cosmics into the E_sum window (lab5 960 vs lab8 38 events).
+3. HANDOFF step 4 of the R12 entry (delete plumbing-test data) is still open.
+
 ## Trigger tab on the item page, for Carlo — updated 2026-12-11 (dylan-Yoga)
 
 **Resume:** live and approved ("looks very good", 11 Dec); next: Dylan sends the link to Carlo for feedback, then iterate.

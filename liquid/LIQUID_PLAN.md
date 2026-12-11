@@ -2,7 +2,8 @@
 
 Written 2026-12-04 at Dylan's request ("a deep study on the liquid and how best to utilize it"). Everything below except
 §1 is a **scaling estimate**: a photon ray-trace, a fit of the n_TOF cosmic data, and the fresh-look pair toy. No Geant4
-run has tested the design proposed here. The proposal is unchanged.
+run has tested the design proposed here. The proposal is unchanged. **11 Dec: Geant4 run R12 has now tested it, and the
+baseline changed to a 5 cm LAB cell or a 5 cm PVT plate per arm (§9f).**
 
 ## 0. Summary
 
@@ -414,6 +415,15 @@ of the window on ribs, the expansion volume, the closed filling loop with dry PM
 running on 9 Dec). The first Geant4 look contradicts one statement of §9d: the acrylic window is not a few-percent
 effect on the energy, since 4 mm of window and the ribs take about 2.7 MeV of the 11.3 MeV that a bare PVT plate
 measures. The cost in beam days is not known until the fit is done.
+
+## 9f. Update 2026-12-11: Geant4 run R12 and the baseline
+
+The Geant4 run R12 is finished and fitted (`CELL_DESIGN.md` §11). For four arms, a bare 5 cm PVT plate needs 19 beam
+days to 3σ at 1 µA, an 8 cm LAB cell 27.5 to 31 days, and a 5 cm LAB cell about 37 days. The acrylic window and its
+ribs take about 2.7 MeV of the pair's energy, so the window costs far more than the toys of this note assumed. **The
+baseline (Dylan, 11 Dec) is one 58 × 58 × 5 cm calorimeter per arm: a LAB cell from the 70 L (option A) or a PVT plate
+(option B).** The TNE raw-plate quote decides (`CELL_DESIGN.md` §11c). The bars of §5 and the 8 cm depth are no longer
+the plan.
 
 ## 10. Limits of this study
 

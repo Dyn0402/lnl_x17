@@ -7,7 +7,8 @@ one liquid cell per arm behind the SiPM wall. Dylan asked for three follow-ups:
 2. do the mechanical calculations, to make sure that the cell can work without breaking;
 3. make sure that the cell can be filled, and the PMTs mounted, without losing any liquid.
 
-He also asked for a Geant4 run to replace the scaling estimate. Section 11 holds that run.
+He also asked for a Geant4 run to replace the scaling estimate. Section 11 holds that run (finished and fitted on
+11 Dec), and the baseline chosen from it: a 5 cm LAB cell or a 5 cm PVT plate per arm (§11c).
 
 **Status.** Sections 2 to 8 are calculations and a design proposal. Nothing has been built or tested, and no
 engineer has checked the numbers. The plate calculation is a linear finite-difference model that we validated against
@@ -39,6 +40,11 @@ textbook cases. The material limits are taken from the literature. Code: `liquid
    Four cells of 8 cm need 104 L.
 8. **A full cell can be turned with the frame if it holds no gas and has a sealed bellows instead of an open reservoir**
    (section 7a, added 10 Dec). The window then carries at most 2.5 kPa in any orientation and during the turn.
+9. **Geant4 (run R12, 11 Dec): a bare PVT plate beats every LAB cell** (section 11). Four arms need 19 days to 3σ with
+   a 5 cm PVT plate, 27.5 to 31 days with an 8 cm LAB cell and about 37 days with a 5 cm LAB cell. The window takes
+   about 2.7 MeV of the pair's energy. **The baseline (Dylan, 11 Dec) is one 58 × 58 × 5 cm calorimeter per arm: either
+   this LAB cell (option A, ~€9k for four arms, from the 70 L) or a PVT plate (option B, ~€15k, €28k at TNE's price).**
+   The TNE raw-plate quote decides (§11c).
 
 Figure 5 shows the cell, its three orientations and the filling loop.
 
@@ -371,7 +377,9 @@ flash point (about 143 °C), but it softens some plastics and rubbers, so it mus
 
 ## 11. Geant4 check (run R12)
 
-**Status on 9 Dec, 22:00: the run is on condor and about a quarter done. No reach number exists yet.**
+**Status on 11 Dec 2026: the run is finished and fitted.** All 13,721 jobs ended with exit code 0, and the reach fits
+of the six calorimeters are in `liquid/out/cell_nd_reach_v1.csv`. Section 11b gives the result, and section 11c the
+baseline that Dylan chose from it.
 
 The run simulates three calorimeters behind the SiPM wall, each for four arms, all 20 SiPM bars and the wall-only
 PAIR trigger, on the built Cu hemisphere target:
@@ -386,7 +394,9 @@ Each calorimeter is 8 cm deep and is scored in a front part of 5 cm and a rear p
 the 5 cm and the 8 cm depth. The samples are the X17, the four IPC samples, the ⁸Be γ lines (twice: a standard run with
 the singles, and a high-statistics run for the external conversions) and cosmic muons.
 
-**First look (200,000 X17 events per calorimeter, sizing test).** We call E_sum the energy of the two arms of a pair,
+### 11a. First look (200,000 X17 events per calorimeter, sizing test, 9 Dec)
+
+We call E_sum the energy of the two arms of a pair,
 summed over the SiPM wall and the calorimeter. The median E_sum of the X17 pairs is 8.7 MeV in `lab8` and 11.3 MeV in
 `pvt8`. The acrylic window and the ribs therefore take about 2.7 MeV of the pair's energy. A lepton loses about
 0.9 MeV in 4 mm of acrylic at normal incidence, and the leptons cross the window at an angle. The rear 3 cm holds only
@@ -396,11 +406,94 @@ This first look says that the window is not a small effect. It does not yet say 
 That number needs the fit with all backgrounds, with the E_sum window re-optimised for each calorimeter
 (`liquid/sim/cell_nd.py`).
 
-*To be filled in: the reach for the three calorimeters at 5 and 8 cm, for four arms and for the horizontal and the
-vertical pair; the cosmic and γ rates; the subsample test of the MC statistics.*
+### 11b. The reach (fits of 11 Dec)
+
+The fit (`liquid/sim/cell_nd.py`) uses the X17, the four IPC samples, the ⁸Be γ lines and the cosmic muons. It
+includes the Micromegas pointing cut at 15° and the time of flight. The window on E_sum is scanned for each
+calorimeter, and the best window is kept. We give the beam days to 3σ at 1 µA on the Li target of the proposal, for
+four arms and all pairs together. We fit with two energy responses. The "calibrated" response has a stochastic term
+of 0.20 √MeV and a constant term of 5 %. The "poor" response has 0.35 √MeV and 15 %.
+
+*Table 11. Beam days to 3σ, four arms, all pairs. In brackets: the two random halves of the MC.*
+
+| calorimeter | E_sum window (MeV) | calibrated | poor |
+|---|---|---|---|
+| `pvt5`: PVT plate, 5 cm | 9–16 | **19.1** (18.0, 18.6) | 57.4 (48.8, 47.0) |
+| `pvt8`: PVT plate, 8 cm | 11–16 | **19.2** (17.4, 18.5) | 43.8 (34.5, 40.3) |
+| `thin8`: LAB 8 cm, 2 mm window, 14 ribs | 11–16 | 27.5 (24.7, 24.0) | 53.2 (41.8, 44.4) |
+| `lab8`: LAB 8 cm, 4 mm window, 5 ribs | 11–16 | 30.7 (26.8, 26.7) | 61.5 (42.7, 52.3) |
+| `thin5`: LAB 5 cm, 2 mm window, 14 ribs | 11–16 | 36.6 (34.9, 31.0) | 89.7 (75.1, 69.0) |
+| `lab5`: LAB 5 cm, 4 mm window, 5 ribs | 11–16 | 37.8 (33.6, 32.2) | 77.0 (61.9, 56.1) |
+
+The window is that of the calibrated fit. The horizontal and the vertical pair alone are in the CSV file. Figure 6
+(left) shows the same table.
+
+![R12 reach](out/fig6_r12_reach.png)
+
+*Figure 6. Left: the beam days to 3σ of the six calorimeters, for the two energy responses. The black ticks are the two
+halves of the MC. Right: the two baseline options of section 11c, days against the cost of four arms (square: central
+value, line: range, tick: the PVT plates at TNE's raw-plate price). Code: `liquid/sim/r12_summary.py`.*
+
+What the table shows:
+
+1. **The acrylic window costs a lot of reach.** The PVT plate, which has no window, needs 19 days. The best LAB cell
+   (`thin8`) needs 27.5 days, which is ×1.4 more. The 4 mm cell (`lab8`) needs 31 days, which is ×1.6 more. The options
+   study said that LAB and PVT are within 7 % (`SCINT_OPTIONS.md` §0, point 5). That toy took the energy lost in the
+   window at normal incidence, about 0.9 MeV per lepton. Geant4 shows that the pair loses about 2.7 MeV in the window
+   and the ribs (section 11a), because the leptons cross the window at an angle. Geant4 therefore replaces the toy here.
+2. **5 cm of PVT is enough.** The 5 cm and the 8 cm plate give the same days (19.1 and 19.2).
+3. **5 cm of LAB is not enough to remove the cosmic muons by energy.** In the E_sum window the 5 cm LAB cell keeps 960
+   cosmic events of the simulated exposure, against 38 for the 8 cm cell and 58 for the 5 cm PVT plate. Nearly all of
+   them are in the vertical pair. For this reason `lab5` needs 81 days with the vertical pair alone and 62 days with
+   the horizontal pair alone. A likely reason is that a muon crossing two 5 cm layers of LAB leaves a sum close to the
+   top of the window, because LAB has a lower density than PVT. We have not checked this reason.
+4. **The thin window does not help at 5 cm.** `thin5` and `lab5` give 36.6 and 37.8 days, which agree within the MC
+   statistics. At 8 cm the thin window gains about 10 % (27.5 against 30.7 days).
+5. **The energy response matters as much as the calorimeter.** The poor response needs ×2 to ×3 the days of the
+   calibrated response, for every calorimeter. The light yield and the calibration of whichever calorimeter we build
+   are therefore worth as much care as the choice itself.
+
+**The MC statistics.** The fit was repeated on two random halves of the MC (signal and background). With the calibrated
+response the halves give 3 % to 15 % fewer days than the full sample. A fit on fewer MC events is more optimistic,
+so the full-sample days are probably also a little optimistic, by up to about 10 %. With the poor response the halves
+are up to 40 % lower, and those numbers are less reliable. In every half the ranking of the six calorimeters is the
+same.
+
+### 11c. The baseline (Dylan, 11 Dec 2026)
+
+Dylan chose two options as the baseline, one calorimeter per arm. Both use 5 cm, so the same cell or plate serves two
+arms in slot 1 and four arms in slot 2.
+
+*Table 12. The two baseline options. Costs: the stack behind the wall (cell or plate, wrapping, housing, light guides,
+liquid handling), k€, central value (range), from `SCINT_OPTIONS.md` Table 1; neither has a quote.*
+
+| option, per arm | days to 3σ, four arms | cost, 2 arms | cost, 4 arms | cost, 4 arms, plates at TNE's price |
+|---|---|---|---|---|
+| **A. LAB cell 58 × 58 × 5 cm**, 4 mm window on 5 ribs, one 2″ PMT per end | 37.8 | 5 (2–12) | 9 (4–21) | 9 |
+| **B. PVT plate 58 × 58 × 5 cm**, one PMT per end | 19.1 | 8 (4–29) | 15 (9–58) | 28 |
+
+- **Option A uses the liquid we have.** Four cells take about 67 L of the 70 L (section 10). It is the cheaper option, and
+  it needs about twice the beam days of option B. We keep the 4 mm window on 5 ribs (Table 1), since the 2 mm window
+  on 14 ribs gains nothing at 5 cm (point 4 above) and needs 14 ribs instead of 5.
+- **Option B gives the best reach of all six calorimeters.** It needs no window, no filling, no expansion volume and
+  no leak protection, and it can be turned in any orientation. Its cost depends on the price of the raw plates. Four
+  plates of 58 × 58 × 5 cm hold 67 L of plastic. At Pierfrancesco's €0.064 per cm³ the raw plates cost about €4.3k, and
+  at TNE's €0.26 per cm³ about €17.5k. Published Eljen prices are closer to TNE's level.
+- **What decides between them.** Option B saves about 19 beam days at 1 µA for €6k (Pierfrancesco's plate price) to
+  €19k (TNE's price) more, so each beam day saved costs €300 to €1,000. The TNE raw-plate quote (asked by Gervino)
+  therefore decides. Our preference is option B, unless that quote comes in near the top of its range.
+- **Not chosen.** The 8 cm LAB cells (27.5 to 31 days) need about 34 L more LAB for four arms, at no price yet. In slot
+  1 alone the 70 L would fill two 8 cm cells, but those cells could not serve four arms in slot 2.
 
 ## 12. Limits and open points
 
+- **R12, the 5 cm variants.** `lab5`, `thin5` and `pvt5` are the front 5 cm of the 8 cm volume. The rear 3 cm is
+  present in the simulation but is not read. A real 5 cm cell has its acrylic back plate there instead. The effect on
+  the leptons should be small (the rear 3 cm holds about 2 % of the energy), but we have not simulated a true 5 cm cell.
+- **R12, the cosmic muons in the 5 cm LAB cell** (section 11b, point 3): the reason they fall in the E_sum window is a
+  guess, not checked.
+- **R12, the energy response** is put in by hand (calibrated or poor), not from a light simulation. The prototype
+  measures the real one.
 - The plate model is linear and treats the ribs as rigid supports of zero stretch. It has no stress concentration at
   the glue fillets, at the ports or at the corners. A finite-element check by the workshop or an engineer should
   come before the drawing is released.
@@ -422,5 +515,8 @@ vertical pair; the cosmic and γ rates; the subsample test of the MC statistics.
 | `liquid/out/cell_mech_design.csv`, `cell_mech_checks.csv` | the numbers of the chosen design and its variants |
 | `liquid/out/fig4_cell_mech.png` (+ `.csv`), `fig5_cell_layout.png` (+ `.csv`) | the figures |
 | `liquid/sim/lxplus/` | the R12 job, submit and merge scripts (copies of lxplus `…/x17_lnl/analysis/r12/`) |
+| `liquid/sim/cell_nd.py`, `liquid/sim/run_r12_fits.sh` | the R12 reach fits (E_sum window scan, reach, MC halves) |
+| `liquid/out/cell_nd_scan_v1.csv`, `cell_nd_reach_v1.csv` | the window scan and the reach of the six calorimeters |
+| `liquid/sim/r12_summary.py`, `liquid/out/fig6_r12_reach.png` (+ `.csv`) | Figure 6 and Table 11 |
 
 Run with `~/PycharmProjects/nTof_x17/.venv/bin/python liquid/mech/cell_mech.py` (needs scipy and pandas).
