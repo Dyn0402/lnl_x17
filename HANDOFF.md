@@ -11,6 +11,11 @@ on the CERN site; the site only had the cost note.
   `GAS_STUDY.md` §12 (47/22/8 % for 96.5/2/1.5: identical).
 - Build: `gas/make_gas_note.py` + `gas/note/{head.html,body.html,app.js}`. The cost note now links to it
   (`make_cost_note.py`). Deployed by rsync of own paths only; site repo commit `facc554` on master.
+- Compare tab added (stacked panels v / D_T / D_L / spread / drift time on a shared drift-voltage axis, water-range bands,
+  linked crosshair + readout). 10 tabs now. Dylan: "looks very nice". Ideas not built: spread heat-map over V and water;
+  "stability zone" overlay for a spread threshold.
+- Rebuild: `python3 gas/make_gas_note.py OUT.html`, then `add-note.py OUT.html --slug lnl-gas-study --force --date 2026-12-11
+  --tags "x17, lnl, gas, micromegas, magboltz"` (without the tags the note falls into Unfiled); rsync own paths only.
 - Decision text follows GAS_STUDY §10 (8 Dec: NSW 93/5/2 baseline, Ar/CO₂ 93/7 backup) and shows the physics-only
   recommendation next to it.
 - The site repo's `git stash` holds another session's older generated LNL page build (superseded by upstream
