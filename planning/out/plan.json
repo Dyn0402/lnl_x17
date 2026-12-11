@@ -663,7 +663,7 @@
    "due": "2027-01-31",
    "who": "Gervino / Dylan",
    "status": "todo",
-   "t": "Choose between the two baseline calorimeters (Dylan, 11 Dec; liquid/CELL_DESIGN.md §11c): A = LAB cell 58 × 58 × 5 cm from the 70 L (~37 days to 3σ, four arms; €5k two arms, €9k four), B = PVT plate 58 × 58 × 5 cm (~19 days; €8k two arms, €15k four, €28k at TNE's €0.26/cm³). The TNE raw-plate quote decides: B is preferred unless that quote is near the top of its range. Then update the item list (planning/test_items.py: one cell or plate per arm in place of the bars) and the budget baseline"
+   "t": "Choose between the two baseline calorimeters (Dylan, 11 Dec; liquid/CELL_DESIGN.md §11c): A = LAB cell 58 × 58 × 5 cm from the 70 L (~37 days to 3σ, four arms; €5k two arms, €9k four), B = PVT plate 58 × 58 × 5 cm (~19 days; €8k two arms, €15k four, €28k at TNE's €0.26/cm³). The TNE raw-plate quote decides: B is preferred unless that quote is near the top of its range. Then update the item list (planning/test_items.py: one cell or plate per arm in place of the bars) and the budget baseline. 11 Dec (evening): R12 put the calorimeters 2.5 cm behind the SiPM wall, ~4 cm closer than the n_TOF plastics; at Dylan's request run R12n repeats it at the n_TOF distance with 64 cm faces (same angle), so the days and the sizes here will change (four 64 × 64 × 5 cm LAB cells hold ~82 L, more than the 70 L)"
   },
   {
    "id": "T1",
@@ -1335,7 +1335,7 @@
     "S14",
     "S15"
    ],
-   "note": "Baseline since 11 Dec (Dylan), after Geant4 run R12 (liquid/CELL_DESIGN.md §11): one 58 × 58 × 5 cm calorimeter per arm, the same unit for two and four arms. A = LAB cell from the 70 L: ~37 days to 3σ (four arms), €5k (2 arms) / €9k (4 arms). B = PVT plate: ~19 days, €8k / €15k (€14k / €28k at TNE's raw-plate price). The TNE quote decides (S15); B is preferred unless that quote is high. The item list and the budget still price the small plastics, with the old liquid bars as the alternative: to update once S15 is decided.",
+   "note": "Baseline since 11 Dec (Dylan), after Geant4 run R12 (liquid/CELL_DESIGN.md §11): one 58 × 58 × 5 cm calorimeter per arm, the same unit for two and four arms. A = LAB cell from the 70 L: ~37 days to 3σ (four arms), €5k (2 arms) / €9k (4 arms). B = PVT plate: ~19 days, €8k / €15k (€14k / €28k at TNE's raw-plate price). The TNE quote decides (S15); B is preferred unless that quote is high. 11 Dec (evening): these days are from R12, 2.5 cm behind the SiPM wall; R12n re-runs both at the n_TOF plastics' distance (6.1–6.5 cm) with 64 cm faces. The item list and the budget still price the small plastics, with the old liquid bars as the alternative: to update once S15 is decided.",
    "detail": "R12 (four arms, 1 µA, calibrated energy response): PVT 5 cm 19.1 d, PVT 8 cm 19.2 d, LAB 8 cm 27.5 d (2 mm window) / 30.7 d (4 mm), LAB 5 cm 36.6 d (2 mm) / 37.8 d (4 mm). The acrylic window and ribs take ~2.7 MeV of the pair's energy. 5 cm of LAB lets vertical cosmics into the E_sum window (the reason is not checked). Option A: cast-acrylic cell, 4 mm window on 5 ribs (1.9–2.2 MPa, limit 5 MPa), PMTs dry on the end walls, closed gravity fill loop, four cells use ~67 L of the 70 L (CELL_DESIGN.md §2–10). Option B needs no window, filling or leak protection and turns in any orientation. Before (4 Dec): 2–3 acrylic bars per arm, 8 cm deep.",
    "cash": 0,
    "fallback": 0,

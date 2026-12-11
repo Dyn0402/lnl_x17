@@ -4,16 +4,17 @@
 # ($E/target/<out dir>/<variant>/, variant = lab5 / lab8 from geom lab8, and so on).  Light (I/O only): interactive
 # lxplus, niced.  Safe to rerun while the campaign runs (it takes what exists): use another out dir for a partial look.
 set -e
-GEOM=$1; TN=$2; SEL=${3:-sel_r12}
+GEOM=$1; TN=$2; SEL=${3:-sel_r12}; RUN=${RUN:-R12}   # RUN=R12n for lab8n / pvt8n (variants lab5n, lab8n, ...)
 E=/eos/experiment/ntof/data/x17/lnl
 A=/afs/cern.ch/work/d/dneff/git/x17_lnl/analysis/r12
 source /cvmfs/sft.cern.ch/lcg/views/LCG_106/x86_64-el9-gcc13-opt/setup.sh > /dev/null 2>&1
 T=$(mktemp -d /tmp/dneff_cb.XXXX)
 for CAL in front full; do
-  [ $CAL = front ] && V=${GEOM%8}5 || V=${GEOM%8}8
+  B=${GEOM%n}; SUF=${GEOM#$B}           # lab8n -> lab8 + n
+  [ $CAL = front ] && V=${B%8}5$SUF || V=${B%8}8$SUF
   O=$E/target/$SEL/$V; mkdir -p $O
   while read -r SMP NJ CH DN PF; do
-    D=$E/R12/${DN}_${GEOM}/sel_$CAL
+    D=$E/$RUN/${DN}_${GEOM}/sel_$CAL
     [ -d $D ] || { echo "$D: not there yet"; continue; }
     rm -f $T/*.npz
     if [ $CH = 0 ]; then nice -n 19 python3 $A/combine_sel.py $D -o $T/$PF --expect $NJ
@@ -32,4 +33,4 @@ epc        ${NEPC:-2100} 0 epc_$TN R12epc_gam_8Be_$TN
 LIST
 done
 rm -rf $T
-ls $E/target/$SEL/${GEOM%8}5 | wc -l
+B=${GEOM%n}; ls $E/target/$SEL/${B%8}5${GEOM#$B} | wc -l

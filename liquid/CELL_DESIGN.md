@@ -377,6 +377,13 @@ flash point (about 143 °C), but it softens some plastics and rubbers, so it mus
 
 ## 11. Geant4 check (run R12)
 
+**Correction, 11 Dec 2026 (evening): R12 placed every calorimeter too close to the SiPM wall.** Its front is 2.5 cm
+behind the back of the SiPM container, about 37.4 cm from the beam. At n_TOF the small plastics were measured 6.1 to
+6.5 cm behind the container, about 41.4 cm from the beam (MX17_Full_Geant `SimConfig.hh`, `gap_sipm_to_plastic_cm`).
+Dylan asked that the calorimeter be placed at the n_TOF distance, with the face grown to 64 cm so that it covers the
+same angle as the 58 cm face of R12. Run R12n repeats R12 for the LAB cell (4 mm window, 6 ribs) and the bare PVT plate
+in this geometry. Until R12n is fitted, the days of this section are those of the closer, 58 cm geometry.
+
 **Status on 11 Dec 2026: the run is finished and fitted.** All 13,721 jobs ended with exit code 0, and the reach fits
 of the six calorimeters are in `liquid/out/cell_nd_reach_v1.csv`. Section 11b gives the result, and section 11c the
 baseline that Dylan chose from it.

@@ -10,6 +10,7 @@
 #   systemd-run --user --unit=r12fits -p MemoryMax=30G -p MemorySwapMax=0 -E HOME -E PATH -E SSH_AUTH_SOCK -E WORK_DATA \
 #       bash -c 'bash ~/PycharmProjects/lnl_x17/liquid/sim/run_r12_fits.sh > $WORK_DATA/lnl_x17/r12_fits.log 2>&1'
 #   journalctl --user -u r12fits; systemctl --user status r12fits.  The fits are cached: rerunning resumes.
+# R12n (n_TOF distance, 64 cm): ALLVARS='lab5 lab8 thin5 thin8 pvt5 pvt8 lab5n lab8n pvt5n pvt8n' bash run_r12_fits.sh lab5n lab8n pvt5n pvt8n
 # Takes ~1 h per variant.  KEEP=1 keeps the merged tables.
 set -e
 cd "$(dirname "$0")/../.."
@@ -31,6 +32,6 @@ for V in $VARS; do
   [ -n "$KEEP" ] || rm -rf $W/sel_r12/$V
 done
 # the full tables from the cache (no fit is rerun when every variant above is done)
-$PY liquid/sim/cell_nd.py scan --variants lab5 lab8 thin5 thin8 pvt5 pvt8 --pairs all --coarse --tag _v1 -j 1
-$PY liquid/sim/cell_nd.py reach --variants lab5 lab8 thin5 thin8 pvt5 pvt8 --halves --tag _v1 -j 1
+$PY liquid/sim/cell_nd.py scan --variants ${ALLVARS:-lab5 lab8 thin5 thin8 pvt5 pvt8} --pairs all --coarse --tag _v1 -j 1
+$PY liquid/sim/cell_nd.py reach --variants ${ALLVARS:-lab5 lab8 thin5 thin8 pvt5 pvt8} --halves --tag _v1 -j 1
 echo "ALLDONE $(date)"

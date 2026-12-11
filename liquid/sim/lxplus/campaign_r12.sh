@@ -7,6 +7,7 @@
 # Sub-run sizes are those of the sizing test R12s2 (peak memory 2.6 GB at 1 CPU, in a cosmic job; the cosmic sub-runs
 # are therefore cut from the tested 60 k to 40 k muons).  Slow nodes take twice the median time: X17 and epc use workday.
 set -e
+# RUN=<name> (default R12) sets the run directory (R12n: the n_TOF-distance geometries lab8n, pvt8n)
 GEOM=$1; TGT=$2; CORES=${3:-240}; NEPC=${4:-2100}
 S=/afs/cern.ch/work/d/dneff/git/x17_lnl/analysis/r12
 mm() { echo $(( CORES * $1 / 100 > 2 ? CORES * $1 / 100 : 2 )); }
@@ -15,7 +16,7 @@ while read -r SMP NJ NEV NSUB FL SH; do
   [ "$SMP" = cosmicdisk ] && [ "${COSMIC:-1}" = 0 ] && continue
   [ "$SMP" = epc ] && NJ=$NEPC
   [ "$NJ" -gt 0 ] || continue
-  bash $S/submit_r12.sh R12 $SMP $NJ $NEV $NSUB $GEOM $TGT $FL $(mm $SH)
+  bash $S/submit_r12.sh ${RUN:-R12} $SMP $NJ $NEV $NSUB $GEOM $TGT $FL $(mm $SH)
 done <<LIST
 X17_m16.8   20   15000 13 workday   2
 M1_18.15   600   15000 13 longlunch 15
