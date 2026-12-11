@@ -558,6 +558,32 @@ the same pairs.
 
 - **A cosmic veto from borrowed paddles.** We found no free stock of large scintillators in INFN (OPERA went to JUNO,
   MACRO to Daya Bay). The track veto and the time of flight stay our tools.
+- **A timing RPC in each arm (added 11 Dec, estimate).** RPCs give large areas and 50–100 ps timing, so we asked
+  whether one is worth adding. It is not, for three reasons.
+  1. *Material.* A standard multigap timing RPC (the EEE type) holds about 9–10 mm of glass, two circuit boards
+     and honeycomb panels. This is roughly 2.5–3 g/cm², or about 10 % of a radiation length. An 8 MeV electron
+     loses about 2 MeV per g/cm², so it loses about 5–6 MeV in the chamber. Our leptons have 5.6 to 12.5 MeV
+     (section 1.1). Therefore such a chamber in front of the plastic or the liquid would remove half or more of each
+     lepton's energy and ruin the energy measurement. A low-mass RPC built for us (0.5–1 g/cm²) would cost 1–2 MeV
+     with a spread of a few hundred keV. This is tolerable, but it is still more material than the 3 mm SiPM wall
+     (about 0.6 MeV) that it would replace. Behind the calorimeter an RPC sees only cosmic muons, since a 10 MeV
+     electron stops in about 5 cm of plastic.
+  2. *Timing is not our limit.* The SiPM walls already give σ_t ≈ 0.5–0.6 ns per arm (n_TOF beam-off
+     cosmics, `planning/plan.py`, the task on timing with the LNL readout). In the fit region there are 72 cosmic pairs per day against 825 beam
+     pairs (run L19, `planning/plan.py`, the task on the A–C wall coincidences). The beam pairs (internal pairs and external conversions) are prompt and
+     come from the target, so no timing separates them from the X17. Even a perfect time-of-flight cut would remove
+     at most about 9 % of the background, roughly 5–10 % on the days to 3σ. The 478 keV randoms of the wall-only
+     trigger are already below 1 Hz (section 5.1.1).
+  3. *Area does not help.* The acceptance is set by the Micromegas (about 50 × 50 cm), and the walls already cover
+     it. Area beyond the tracker adds nothing, since the opening angle needs the track.
+
+  The cost would be about 20–40 k€ plus several person-months to build and commission four arms (about 1 m²): 3–5 k€
+  of glass, boards and HV, 10–25 k€ of fast front-end and TDCs for about 160 strip channels, and a R134a/SF₆ gas
+  system, which is expensive at LNL (`correspondence/2026-12-08_mastinu_budget_answers.md`). Borrowed chambers (EEE
+  or ALICE TOF groups, Bologna) would bring this to about 10–15 k€, but the material problem stays. These costs are
+  rough estimates from typical values, not quotes. The only use we see is a large cosmic veto above the whole
+  set-up, away from the leptons' path, and cosmics are a small part of the background. The money is better spent on
+  the energy measurement (the liquid's light yield and depth, section 5.4.1) and on reading all 20 wall bars.
 - **Lead glass as a calorimeter.** The OPAL blocks have about 1 photoelectron per MeV, which is useless at 8 MeV.
 - **The liquid scintillator cells.** They are already covered in `slot1_feasibility/LIQUID_CELLS.md`.
 - **Target holder and backing.** They are covered in `sim2arm/R10_AL_OGIVE.md` and task R13. The survey confirms

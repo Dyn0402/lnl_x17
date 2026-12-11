@@ -1,5 +1,14 @@
 # Handoff
 
+## Timing RPC idea: ruled out — updated 2026-12-11 (dylan-MS-7C84)
+
+**Resume:** done; nothing to do. A timing RPC per arm was considered and dropped (Dylan, 11 Dec).
+
+- Reasons, numbers and cost estimate: `fresh_look/FRESH_LOOK.md` §5.8 (first bullet after the cosmic veto). A standard
+  MRPC (~2.5–3 g/cm²) costs a 5.6–12.5 MeV lepton ~5–6 MeV before the calorimeter; timing is not our limit (walls
+  already σ_t ≈ 0.5–0.6 ns; cosmics are 72 of 825 pairs/day in the fit region); area beyond the Micromegas adds nothing.
+- Cost estimate (typical values, not quotes): ~20–40 k€ + person-months for four arms, ~10–15 k€ if chambers are borrowed.
+
 ## LNL proposal: Dylan is now spokesperson and GLIMOS (Indico #34 edited) — updated 2026-12-10 (dylan-Yoga)
 
 **Resume:** done. Site page deployed. Dylan decided not to tell the co-proponents (10 Dec); no dashboard log line.
