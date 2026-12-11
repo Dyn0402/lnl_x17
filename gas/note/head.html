@@ -29,7 +29,7 @@ h1{font-size:clamp(26px,4.2vw,40px);line-height:1.12;margin:0 0 10px;letter-spac
 nav.tabs{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
 nav.tabs .wrap{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none;position:relative}
 nav.tabs .wrap::-webkit-scrollbar{display:none}
-.tab{appearance:none;border:0;background:none;color:var(--ink2);font:inherit;font-size:14.5px;font-weight:550;padding:14px 14px 13px;cursor:pointer;white-space:nowrap;border-radius:8px 8px 0 0}
+.tab{appearance:none;border:0;background:none;color:var(--ink2);font:inherit;font-size:14.5px;font-weight:550;padding:14px 11px 13px;cursor:pointer;white-space:nowrap;border-radius:8px 8px 0 0}
 .tab:hover{color:var(--ink)}
 .tab[aria-selected=true]{color:var(--acc)}
 .tab .n{display:inline-block;font-size:11px;color:var(--muted);margin-right:6px;font-weight:600}
@@ -113,6 +113,10 @@ input[type=range]{width:min(320px,70vw);accent-color:var(--acc)}
 .legend em{font-style:normal;color:var(--muted);font-size:11.5px}
 .legend b.v{margin-left:auto;font-variant-numeric:tabular-nums;color:var(--ink)}
 .note{font-size:13px;color:var(--muted)}
+.stack .chartbox+.chartbox{margin-top:2px}
+.readout{margin-top:6px;min-height:60px}.readout .h2{font-weight:700;margin:4px 0}
+table.rd td i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:7px}
+table.rd td,table.rd th{white-space:nowrap}
 ol.num,ul.pl{padding-left:22px}
 ol.num li,ul.pl li{margin:7px 0}
 /* bars */

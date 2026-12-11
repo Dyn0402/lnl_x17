@@ -58,7 +58,7 @@
 <!-- ============ EXPLORER ============ -->
 <section class="panel" id="explorer" data-title="Explorer">
 <h2>Explorer</h2>
-<p class="lead">Drift velocity and diffusion for any of the 28 mixtures, at any of the 8 water levels. Hover the chart to read values. The green and orange bands show what the drift cathodes allow.</p>
+<p class="lead">Drift velocity and diffusion for any of the 28 mixtures, at any of the 8 water levels. Hover the chart to read values. To see several properties and the water sensitivity together, use the <a href="#compare" data-go="compare">Compare tab</a>. The green and orange bands show what the drift cathodes allow.</p>
 <div class="card">
 <div class="controls">
 <div class="ctl"><label class="t">Compare</label><div class="seg" id="ex-mode"><button data-v="gases" aria-pressed="true">Gases at one water level</button><button data-v="water" aria-pressed="false">One gas at all water levels</button></div></div>
@@ -78,6 +78,27 @@
 </div>
 <p class="note" style="margin-top:12px">Magboltz at 760 Torr and 20 °C, 5×10⁷ collisions per point. Water and oxygen displace argon. At another water level than a gas was simulated at, the curve is interpolated between its neighbouring levels (marked <em>interpolated</em>).</p>
 <details class="fig"><summary>Static figures from the analysis (click to enlarge)</summary><!--FIGURES--></details>
+</section>
+
+<!-- ============ COMPARE ============ -->
+<section class="panel" id="compare" data-title="Compare">
+<h2>Compare gases: all properties on one drift-voltage axis</h2>
+<p class="lead">Each panel shows one property, and all panels share the horizontal axis, so you can read straight down. The line is the mean over the water range you choose. The shaded band is how far the property moves when the water moves within that range, so a narrow band means a gas that does not care about the water.</p>
+<div class="card">
+<div class="controls">
+<div class="ctl"><label class="t">Water range for the bands</label><div style="display:flex;gap:6px;align-items:center"><select id="cp-lo"></select> → <select id="cp-hi"></select></div></div>
+<div class="ctl"><label class="t">Presets</label><div class="presets" id="cp-presets" style="margin:0"><button class="pbtn" data-lo="0" data-hi="0.1">Dry 0–0.1</button><button class="pbtn" data-lo="0.1" data-hi="0.5">Target 0.1–0.5</button><button class="pbtn" data-lo="0.5" data-hi="1">As at n_TOF 0.5–1</button><button class="pbtn" data-lo="0" data-hi="1.5">Wide 0–1.5</button></div></div>
+</div>
+<div class="controls">
+<div class="ctl"><label class="t">Horizontal axis</label><div class="seg" id="cp-axis"><button data-v="V" aria-pressed="true">Drift voltage</button><button data-v="E" aria-pressed="false">Field E</button></div></div>
+<div class="ctl" id="cp-gapbox"><label class="t">Gap (E = V / gap)</label><select id="cp-gap"><option value="28.1">A: 28.1 mm</option><option value="29.6" selected>middle: 29.6 mm</option><option value="31.3">B: 31.3 mm</option></select></div>
+<div class="ctl"><label class="t">Panels</label><div class="seg" id="cp-panels"><button data-k="v" aria-pressed="true">v</button><button data-k="dt" aria-pressed="true">D<sub>T</sub></button><button data-k="dl" aria-pressed="false">D<sub>L</sub></button><button data-k="sp" aria-pressed="true">Spread</button><button data-k="t" aria-pressed="true">Drift time</button></div></div>
+<div class="ctl"><label class="t">Overlay</label><div class="seg"><button id="cp-lim" aria-pressed="true">Voltage limits</button></div></div>
+</div>
+<div class="exgrid"><div class="side"><div id="cp-picker"></div></div>
+<div><div id="cp-stack" class="stack"></div><p class="note" id="cp-note"></p><div id="cp-read" class="readout"></div></div></div>
+</div>
+<p class="note" style="margin-top:12px">Up to 6 gases. Green: ≤ 700 V design limit; orange: 700–800 V; purple: 800–1200 V. The spread is (v<sub>max</sub> − v<sub>min</sub>) / v<sub>mean</sub> over the water range. Dashed lines: v = 16.5 µm/ns (the slowest drift that crosses B's gap within 1.9 µs), the 1.9 µs drift-time limit, and a 10 % spread.</p>
 </section>
 
 <!-- ============ WATER ============ -->

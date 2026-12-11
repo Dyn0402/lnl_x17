@@ -37,15 +37,15 @@ const fmt=(x,d=1)=>x==null?'–':(Math.abs(x)>=100?x.toFixed(0):x.toFixed(d));
 
 /* ---------- chart ---------- */
 class Chart{
-  constructor(el,{aspect=.55,minH=300,maxH=500,tip,onHover}={}){
-    this.el=el; this.aspect=aspect; this.minH=minH; this.maxH=maxH; this.tip=tip; this.onHover=onHover; this.spec=null;
+  constructor(el,{aspect=.55,minH=300,maxH=500,tip,onHover,height,group}={}){
+    this.el=el; this.height=height; this.group=group; if(group) group.push(this); this.aspect=aspect; this.minH=minH; this.maxH=maxH; this.tip=tip; this.onHover=onHover; this.spec=null;
     new ResizeObserver(()=>this.draw()).observe(el);
     el.addEventListener('pointermove',e=>this.move(e)); el.addEventListener('pointerleave',()=>this.leave());
   }
   set(spec){this.spec=spec; this.draw();}
   draw(){
     const sp=this.spec, W=this.el.clientWidth; if(!sp||W<60) return;
-    const H=clamp(W*this.aspect,this.minH,this.maxH), m={l:56,r:16,t:12,b:46}, iw=W-m.l-m.r, ih=H-m.t-m.b;
+    const H=this.height?this.height+(sp.hideX?0:42):clamp(W*this.aspect,this.minH,this.maxH), m={l:56,r:16,t:12,b:sp.hideX?6:46}, iw=W-m.l-m.r, ih=H-m.t-m.b;
     const [x0,x1]=sp.xlim,[y0,y1]=sp.ylim, X=x=>m.l+(x-x0)/(x1-x0)*iw, Y=y=>m.t+(1-(y-y0)/(y1-y0))*ih;
     this.sc={X,Y,m,iw,ih,W,H,x0,x1,y0,y1};
     const id='c'+Math.random().toString(36).slice(2,7); let s=`<svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}"><defs><clipPath id="${id}"><rect x="${m.l}" y="${m.t}" width="${iw}" height="${ih}"/></clipPath></defs>`;
@@ -53,11 +53,12 @@ class Chart{
       if(b.label) s+=`<text class="bl" x="${X(a)+5}" y="${m.t+13+(b.row||0)*12}">${b.label}</text>`;});
     const xt=sp.xticks||niceTicks(x0,x1,Math.max(3,Math.round(iw/90))), yt=sp.yticks||niceTicks(y0,y1,Math.max(3,Math.round(ih/55)));
     yt.forEach(v=>{s+=`<line x1="${m.l}" x2="${m.l+iw}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--chart-grid)"/><text x="${m.l-8}" y="${Y(v)+4}" text-anchor="end">${+v.toFixed(6)}</text>`});
-    xt.forEach(v=>{s+=`<line x1="${X(v)}" x2="${X(v)}" y1="${m.t}" y2="${m.t+ih}" stroke="var(--chart-grid)"/><text x="${X(v)}" y="${m.t+ih+17}" text-anchor="middle">${+v.toFixed(6)}</text>`});
+    xt.forEach(v=>{s+=`<line x1="${X(v)}" x2="${X(v)}" y1="${m.t}" y2="${m.t+ih}" stroke="var(--chart-grid)"/>`+(sp.hideX?'':`<text x="${X(v)}" y="${m.t+ih+17}" text-anchor="middle">${+v.toFixed(6)}</text>`)});
     s+=`<line x1="${m.l}" x2="${m.l+iw}" y1="${m.t+ih}" y2="${m.t+ih}" stroke="var(--muted)"/><line x1="${m.l}" x2="${m.l}" y1="${m.t}" y2="${m.t+ih}" stroke="var(--muted)"/>`;
     (sp.hlines||[]).forEach(h=>{if(h.y<y0||h.y>y1) return; s+=`<line x1="${m.l}" x2="${m.l+iw}" y1="${Y(h.y)}" y2="${Y(h.y)}" stroke="var(--muted)" stroke-dasharray="5 4"/><text class="bl" x="${m.l+iw-4}" y="${Y(h.y)-4}" text-anchor="end">${h.label}</text>`});
     (sp.vlines||[]).forEach(h=>{if(h.x<x0||h.x>x1) return; s+=`<line x1="${X(h.x)}" x2="${X(h.x)}" y1="${m.t}" y2="${m.t+ih}" stroke="var(--muted)" stroke-dasharray="5 4"/><text class="bl" x="${X(h.x)+4}" y="${m.t+ih-6}">${h.label}</text>`});
     s+=`<g clip-path="url(#${id})">`;
+    (sp.areas||[]).forEach(a=>{const lo=a.lo.filter(p=>p[1]!=null), hi=a.hi.filter(p=>p[1]!=null); if(lo.length<2) return; s+=`<path d="${lo.map((p,i)=>(i?'L':'M')+X(p[0]).toFixed(1)+' '+Y(p[1]).toFixed(1)).join('')}${hi.slice().reverse().map(p=>'L'+X(p[0]).toFixed(1)+' '+Y(p[1]).toFixed(1)).join('')}Z" fill="${a.color}" fill-opacity="${a.op??.2}" stroke="${a.color}" stroke-opacity=".35" stroke-width="1"/>`;});
     (sp.series||[]).forEach(se=>{
       const pts=se.pts.filter(p=>p[1]!=null&&isFinite(p[1]));
       if(pts.length>1) s+=`<path d="${pts.map((p,i)=>(i?'L':'M')+X(p[0]).toFixed(1)+' '+Y(p[1]).toFixed(1)).join('')}" fill="none" stroke="${se.color}" stroke-width="${se.w||2.4}" stroke-linejoin="round" stroke-linecap="round"${se.dash?` stroke-dasharray="${se.dash}"`:''}/>`;
@@ -86,11 +87,15 @@ class Chart{
       const yf=sp.yfmt||(v=>fmt(v));
       tip=`<div class="h">${(sp.xfmt||(v=>fmt(v)))(xv)}</div>`+rows.map(r=>`<div class="r"><i style="background:${r.color}"></i>${r.label}<span>${yf(r.y)}</span></div>`).join('');
       if(this.onHover) this.onHover(xv,rows);
+      if(this.group) this.group.forEach(c=>{if(c!==this) c.cross(xv)});
     }
     hv.innerHTML=html;
     if(this.tip){const t=this.tip; t.innerHTML=tip; t.style.display='block'; const tw=t.offsetWidth; let left=px+16; if(left+tw>r.width-4) left=px-tw-16; t.style.left=Math.max(4,left)+'px'; t.style.top=Math.max(4,Math.min(py-10,r.height-t.offsetHeight-4))+'px';}
   }
-  leave(){const hv=$('.hv',this.el); if(hv) hv.innerHTML=''; if(this.tip) this.tip.style.display='none'; if(this.onHover) this.onHover(null,[]);}
+  leave(){const hv=$('.hv',this.el); if(hv) hv.innerHTML=''; if(this.tip) this.tip.style.display='none'; if(this.onHover) this.onHover(null,[]); if(this.group) this.group.forEach(c=>{if(c!==this) c.clearCross()});}
+  clearCross(){const hv=$('.hv',this.el); if(hv) hv.innerHTML='';}
+  cross(xv){const sp=this.spec,sc=this.sc; if(!sp||!sc||xv<sc.x0||xv>sc.x1){this.clearCross();return;} const px=sc.X(xv); let h=`<line x1="${px}" x2="${px}" y1="${sc.m.t}" y2="${sc.m.t+sc.ih}" stroke="var(--muted)"/>`;
+    (sp.series||[]).forEach(se=>{const pts=se.pts.filter(p=>p[1]!=null); const y=lerpAt(pts.map(p=>p[0]),pts.map(p=>p[1]),xv); if(y!=null&&y>=sc.y0&&y<=sc.y1) h+=`<circle cx="${px}" cy="${sc.Y(y)}" r="4" fill="${se.color}" stroke="var(--panel)" stroke-width="1.5"/>`;}); const hv=$('.hv',this.el); if(hv) hv.innerHTML=h;}
 }
 
 /* ---------- gas picker ---------- */
@@ -275,7 +280,7 @@ function initTabs(){
     if(push) history.replaceState(null,'','#'+id);
     const navTop=$('nav.tabs').offsetTop; if(push&&window.scrollY>navTop) window.scrollTo({top:navTop,behavior:'instant'});
     requestAnimationFrame(()=>window.dispatchEvent(new Event('resize')));
-    if(!inited[id]){inited[id]=1; ({explorer:initExplorer,water:initPeak,diffusion:initTd,voltage:initVs,safety:initFl,air:initO2})[id]?.();}
+    if(!inited[id]){inited[id]=1; ({explorer:initExplorer,compare:initCompare,water:initPeak,diffusion:initTd,voltage:initVs,safety:initFl,air:initO2})[id]?.();}
   }
   host.addEventListener('click',e=>{const b=e.target.closest('.tab'); if(b) show(b.dataset.id,true)});
   host.addEventListener('keydown',e=>{const t=$$('.tab',host), i=t.findIndex(b=>b===document.activeElement); if(i<0) return; let j=null; if(e.key==='ArrowRight') j=(i+1)%t.length; if(e.key==='ArrowLeft') j=(i-1+t.length)%t.length; if(j!=null){e.preventDefault(); t[j].focus(); show(t[j].dataset.id,true);}});
@@ -293,5 +298,70 @@ function initLb(){
   const lb=$('#lb'), im=$('img',lb); document.addEventListener('click',e=>{const f=e.target.closest('figure img'); if(f){im.src=f.src; lb.style.display='flex';} else if(e.target.closest('#lb')) lb.style.display='none';});
   document.addEventListener('keydown',e=>{if(e.key==='Escape') lb.style.display='none'});
 }
+
+/* ---------- Compare: stacked panels, shared drift-voltage axis, water band ---------- */
+const CP={axis:'V',gap:29.6,lo:0.1,hi:0.5,lim:true,panels:{v:true,dt:true,dl:false,sp:true,t:true}}; let cpPick, cpCharts=[], cpGroup=[], cpData=null;
+const CPDEF={v:{lab:'v (µm/ns)',name:'Drift velocity v',unit:'µm/ns',dec:1},dt:{lab:'D_T (µm/√cm)',name:'D_T',unit:'µm/√cm',dec:0},dl:{lab:'D_L (µm/√cm)',name:'D_L',unit:'µm/√cm',dec:0},
+  sp:{lab:'Spread of v (%)',name:'Spread of v',unit:'%',dec:1},t:{lab:'Drift time (µs)',name:'Drift time over B',unit:'µs',dec:2}};
+function cpSamples(g){const ws=WALL.filter(w=>w>=CP.lo-1e-9&&w<=CP.hi+1e-9); return ws.length?ws:[CP.lo];}
+function cpCompute(g){ // per E index: lo, hi, mean of v, dt, dl over the water samples; spread; drift-time band
+  const ws=cpSamples(g), cs=[0,1,2].map(m=>ws.map(w=>curve(g,w,m).y)), out={v:[],dt:[],dl:[],sp:[],t:[]};
+  for(let j=0;j<NE;j++){
+    [['v',0],['dt',1],['dl',2]].forEach(([k,m])=>{const a=cs[m].map(c=>c[j]); out[k].push([Math.min(...a),Math.max(...a),a.reduce((x,y)=>x+y,0)/a.length]);});
+    const v=out.v[j]; out.sp.push(v[2]>0?100*(v[1]-v[0])/v[2]:null);
+    out.t.push([GAPB/v[1],GAPB/v[0],GAPB/v[2]]);
+  }
+  return out;
+}
+function cpX(e){return CP.axis==='V'?e*CP.gap/10:e;}
+function cpRender(){
+  cpGroup.length=0; const host=$('#cp-stack'); host.innerHTML=''; cpCharts=[];
+  const keys=Object.keys(CPDEF).filter(k=>CP.panels[k]); const xr=CP.axis==='V'?[400,1200]:[100,450];
+  const data=cpPick.sel.map(k=>({k,g:G[k],d:cpCompute(G[k]),color:cpPick.color[k]})); cpData=data;
+  const bands=[]; if(CP.lim){ if(CP.axis==='V') bands.push({x0:0,x1:700,fill:'#12a06b',op:.09},{x0:700,x1:800,fill:'#e8a21a',op:.15},{x0:800,x1:1200,fill:'#8250df',op:.05}); else bands.push({x0:0,x1:224,fill:'#12a06b',op:.09},{x0:224,x1:256,fill:'#e8a21a',op:.15}); }
+  keys.forEach((pk,pi)=>{
+    const last=pi===keys.length-1; const div=document.createElement('div'); div.className='chartbox'; div.innerHTML='<div class="chart"></div>'; host.appendChild(div);
+    const ch=new Chart($('.chart',div),{height:pk==='sp'?150:190,group:cpGroup,onHover:cpReadout}); cpCharts.push(ch);
+    const inR=p=>p[0]>=xr[0]&&p[0]<=xr[1]; let areas=[],series=[],hl=[];
+    data.forEach(o=>{
+      const col=o.color; const idx={v:'v',dt:'dt',dl:'dl',t:'t'}[pk];
+      if(pk==='sp'){ series.push({label:o.g.label,color:col,pts:E.map((e,j)=>[cpX(e),o.d.sp[j]])}); }
+      else { areas.push({color:col,lo:E.map((e,j)=>[cpX(e),o.d[idx][j][0]]),hi:E.map((e,j)=>[cpX(e),o.d[idx][j][1]])});
+             series.push({label:o.g.label,color:col,pts:E.map((e,j)=>[cpX(e),o.d[idx][j][2]])}); }
+    });
+    let ymax=0; (pk==='sp'?series.map(s=>s.pts):areas.map(a=>a.hi)).forEach(a=>a.forEach(p=>{if(p[1]!=null&&inR(p)) ymax=Math.max(ymax,p[1])}));
+    let yl=pk==='sp'?Math.min(60,Math.max(15,ymax*1.1)):pk==='t'?3:Math.max(ymax*1.08,1);
+    if(pk==='v') hl.push({y:16.5,label:'16.5 µm/ns'}); if(pk==='t') hl.push({y:1.9,label:'1.9 µs'}); if(pk==='sp') hl.push({y:10,label:'10 %'});
+    ch.set({xlim:xr,ylim:[0,yl],series,areas,bands,hlines:hl,hideX:!last,xlabel:last?(CP.axis==='V'?`Drift voltage (V), E = V / ${CP.gap} mm`:'Drift field E (V/cm)'):'',ylabel:CPDEF[pk].lab});
+  });
+  $('#cp-note').textContent=`Shaded band: the range of each quantity when the water moves between ${CP.lo} and ${CP.hi} %. Line: the mean over that range.`+(CP.lo>=CP.hi?' Choose a wider range to see a band.':'');
+  cpReadout(null);
+}
+function cpReadout(xv){
+  const host=$('#cp-read'); if(!cpData) return;
+  const keys=Object.keys(CPDEF).filter(k=>CP.panels[k]);
+  if(xv==null){host.innerHTML='<p class="note">Hover any panel to read every quantity for every gas at that drift '+(CP.axis==='V'?'voltage':'field')+'.</p>'; return;}
+  const eAt=CP.axis==='V'?xv*10/CP.gap:xv;
+  const head=`<div class="h2">${CP.axis==='V'?fmt(xv,0)+' V  (E = '+fmt(eAt,0)+' V/cm)':fmt(xv,0)+' V/cm  ('+fmt(eAt*GAPB/10,0)+' V on B)'}</div>`;
+  const f=(arr,dec)=>arr==null?'–':(Math.abs(arr[1]-arr[0])<.5*Math.pow(10,-dec)?fmt(arr[2],dec):fmt(arr[0],dec)+'–'+fmt(arr[1],dec));
+  const rows=cpData.map(o=>{const at=a=>{const lo=lerpAt(E,a.map(p=>p[0]),eAt),hi=lerpAt(E,a.map(p=>p[1]),eAt),mn=lerpAt(E,a.map(p=>p[2]),eAt); return lo==null?null:[lo,hi,mn];};
+    const sp=lerpAt(E,o.d.sp.map(x=>x??0),eAt);
+    return `<tr><td><i style="background:${o.color}"></i>${o.g.label}</td>`+keys.map(k=>`<td>${k==='sp'?(sp==null?'–':fmt(sp,1)+' %'):f(at(o.d[k]),CPDEF[k].dec)}</td>`).join('')+'</tr>';}).join('');
+  host.innerHTML=head+`<div class="tablewrap"><table class="rd"><thead><tr><th>gas</th>`+keys.map(k=>`<th>${CPDEF[k].name} (${CPDEF[k].unit})</th>`).join('')+`</tr></thead><tbody>${rows}</tbody></table></div>`;
+}
+function initCompare(){
+  const wsel=['#cp-lo','#cp-hi']; wsel.forEach((id,i)=>{$(id).innerHTML=WALL.map(w=>`<option value="${w}">${w} %</option>`).join(''); $(id).value=i?CP.hi:CP.lo;});
+  const upd=()=>{CP.lo=+$('#cp-lo').value; CP.hi=+$('#cp-hi').value; if(CP.hi<CP.lo){[CP.lo,CP.hi]=[CP.hi,CP.lo]; $('#cp-lo').value=CP.lo; $('#cp-hi').value=CP.hi;} cpRender();};
+  $('#cp-lo').onchange=upd; $('#cp-hi').onchange=upd;
+  $('#cp-presets').addEventListener('click',e=>{const b=e.target.closest('button'); if(!b) return; $('#cp-lo').value=b.dataset.lo; $('#cp-hi').value=b.dataset.hi; upd();});
+  $('#cp-gap').onchange=e=>{CP.gap=+e.target.value;cpRender()};
+  seg($('#cp-axis'),v=>{CP.axis=v; $('#cp-gapbox').style.display=v==='V'?'':'none'; cpRender()});
+  $('#cp-lim').onclick=e=>{CP.lim=!CP.lim;e.target.setAttribute('aria-pressed',CP.lim);cpRender()};
+  $('#cp-panels').addEventListener('click',e=>{const b=e.target.closest('button'); if(!b) return; const k=b.dataset.k; if(CP.panels[k]&&Object.values(CP.panels).filter(Boolean).length===1) return; CP.panels[k]=!CP.panels[k]; b.setAttribute('aria-pressed',CP.panels[k]); cpRender();});
+  const presets=[{name:'Baseline vs backup',keys:[NSW,ARCO2]},{name:'Both store premixes',keys:[NSW,'ArCH4CO2_93_5_2']},{name:'Low quencher',keys:['ArIso_98.2_1.8','ArCH4_96_4','ArCO2Iso_96.5_2_1.5']},{name:'More CO₂',keys:[NSW,'ArCO2Iso_90_8_2','ArCO2_93_7','ArCO2_90_10']}];
+  cpPick=Picker($('#cp-picker'),{keys:ALLK,sel:[NSW,ARCO2,'ArCH4CO2_93_5_2'],max:6,presets,onChange:cpRender});
+  cpRender();
+}
+
 initTheme(); initLb(); initTabs();
 })();
