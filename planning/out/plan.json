@@ -1137,7 +1137,7 @@
    "tasks": [
     "M2"
    ],
-   "note": "Half the n_TOF system. The TCM and the DREAM rack with its NIM bin, network card, LV and network cables are at CEA for us (the 10 GbE PC card is Dylan's own, 8 Dec); the FEUs and cables went back into CEA's common pool, so they must be asked for (25 Nov). Solder a LEMO on the TCM busy output before the run (daq_trigger/PLAN.md §4.2). 9 Dec (Gigi Cosentino): the loan agreement needs the LNL director's signature; Gigi believes and hopes he will sign, but does not know whether Pierfrancesco has asked him yet (correspondence/2026-12-09_cosentino_go_ahead.md).",
+   "note": "Half the n_TOF system. The TCM and the DREAM rack with its NIM bin, network card, LV and network cables are at CEA for us (the 10 GbE PC card is Dylan's own, 8 Dec); the FEUs and cables went back into CEA's common pool, so they must be asked for (25 Nov). Solder a LEMO on the TCM busy output before the run (daq_trigger/PLAN.md §4.2). 11 Dec: Carlo Gustavino proposed the JLab APV25 + MPD readout instead (~€16k cash + months of integration, and a 0.7 µs window against our 1.8 µs drift); we keep DREAM (daq/APV25_VS_DREAM.md, the MM readout tab). 9 Dec (Gigi Cosentino): the loan agreement needs the LNL director's signature; Gigi believes and hopes he will sign, but does not know whether Pierfrancesco has asked him yet (correspondence/2026-12-09_cosentino_go_ahead.md).",
    "detail": "A loan with a liability (the full 8-FEU system was valued at €72k in the budget). DREAM is busy 298 µs per event: with every single-arm trigger at 1 µA it is 96 % live at 1.10 MeV and 88 % on the 441 keV day (a SINGLE prescale is kept ready, daq_trigger/PLAN.md).",
    "cash": 0,
    "fallback": 0,
@@ -1423,7 +1423,7 @@
     "S4"
    ],
    "note": "The n_TOF trigger for two arms: legs per arm in 20 ns coincidence, PAIR never prescaled, the wall-only PAIR, SINGLE ÷P, 1 Hz clock, busy veto, trigger word, scalers. Audit of 6 Dec: these need 17 sections, one function per section (6 inputs, 4 outputs), so 5 units and not 2 (4 at the minimum); n_TOF ran 6 for four arms. The pool had 5 in stock on 25 Nov.",
-   "detail": "Pierfrancesco suggested a CAEN test loan. Our n_TOF tooling (trigger_mode.py, poll_modules) runs on N1081Bs, the reason to stay with them. CERN pool: CEP-0594, 70.30 CHF/month each, SPECIAL category, 5 in stock (epool, 25 Nov 2026).",
+   "detail": "Second fallback before buying: a CAEN V2495 (VME FPGA logic, 160 inputs with mezzanines) that Carlo Gustavino says LNGS can lend (11 Dec); it needs discriminators in front and our own firmware (daq/APV25_VS_DREAM.md §3). Pierfrancesco suggested a CAEN test loan. Our n_TOF tooling (trigger_mode.py, poll_modules) runs on N1081Bs, the reason to stay with them. CERN pool: CEP-0594, 70.30 CHF/month each, SPECIAL category, 5 in stock (epool, 25 Nov 2026).",
    "cash": 0,
    "fallback": 34900,
    "tier": "loan",
@@ -2575,6 +2575,10 @@
   {
    "who": "CEA (Stephan, DREAM)",
    "q": "Can 4 FEUs + 32 cables (with their TCM links) come out of the common pool for Mar–Jul 2027? Does the DREAM rack's NIM supply give 7.5 A at 12 V for 5 N1081Bs?"
+  },
+  {
+   "who": "Carlo Gustavino",
+   "q": "V2495 from LNGS (his e-mail of 11 Dec, correspondence/2026-12-11_gustavino_daq_fee.md; our view: daq/APV25_VS_DREAM.md, the MM readout tab): who at LNGS holds it, and can it come to LNL from April to July 2027 as the fallback for the N1081B rental? Does the LNGS FEE card come with it and take analog inputs (our summed walls, the PMTs), or which discriminators would feed it? A firmware to start from? For the record: the most APV25 samples per trigger in the JLab system. Answer him too: 10 channels per wall, yes (8 PMTs, 12 with 3 liquid bars per arm); 25 ns sampling, no (the APV25 window ~0.7 µs is shorter than our 1–1.8 µs drift), so we keep DREAM."
   },
   {
    "who": "CAEN",
