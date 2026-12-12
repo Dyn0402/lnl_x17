@@ -1,27 +1,53 @@
 # Handoff
 
-## Calorimeter baseline from Geant4 R12: 5 cm LAB cell or 5 cm PVT plate — updated 2026-12-11 (dylan-MS-7C84)
+## Calorimeter baseline + R12n re-run at the n_TOF distance — updated 2026-12-12 (dylan-MS-7C84)
 
-**Resume:** read `liquid/CELL_DESIGN.md` §11b–c. Next: the item list and budget (S15), once the TNE quote decides.
+**Resume:** R12n on condor (ETA ~12 Dec 21:00): combine on lxplus, fit lab45n lab8n pvt5n pvt8n, rewrite CELL_DESIGN §11.
+
+**Goal:** choose the calorimeter behind each SiPM wall (Dylan, 11 Dec: baseline = a LAB cell from the 70 L or a PVT
+plate, one per arm, same unit for 2 and 4 arms), with Geant4 numbers in the real geometry.
 
 **Done:**
-- R12 fits finished overnight for all six variants (`liquid/out/cell_nd_reach_v1.csv`, `cell_nd_scan_v1.csv`).
-  Four arms, days to 3σ at 1 µA, calibrated response: pvt5 19.1, pvt8 19.2, thin8 27.5, lab8 30.7, thin5 36.6,
-  lab5 37.8. The window costs ×1.4–2; the toy's "LAB = PVT within 7 %" is wrong. MC halves 3–15 % lower (calibrated),
-  up to 40 % (poor).
-- Dylan, 11 Dec: baseline = one 58 × 58 × 5 cm calorimeter per arm, A = LAB cell from the 70 L (4 mm window, 5 ribs;
-  €9k four arms) or B = PVT plate (€15k, €28k at TNE's price). TNE quote decides; B preferred unless that quote is high.
-- Written up: `liquid/CELL_DESIGN.md` §0 point 9, §11 (Table 11, Figure 6 `liquid/out/fig6_r12_reach.png` from
-  `liquid/sim/r12_summary.py`, §11c baseline), §12 limits; `LIQUID_PLAN.md` §9f; x17_facility_search
-  `trigger_scint/SCINT_OPTIONS.md` update box (point 5 and the recommendation superseded).
-- `plan.py`: S9 and S13 rewritten, S14 done, new S15 (choose A/B), `ls` hardware line, Gervino TNE question, PF
-  question, risk. Page rebuilt and deployed (site 7e9f05d).
+- R12 fitted (four arms, 1 µA, calibrated): pvt5 19.1 d, pvt8 19.2, thin8 27.5, lab8 30.7, thin5 36.6, lab5 37.8.
+  Written up in `liquid/CELL_DESIGN.md` §0.9, §11 (Table 11, Fig. 6 `liquid/out/fig6_r12_reach.png`, §11c baseline),
+  `LIQUID_PLAN.md` §9f, x17_facility_search `trigger_scint/SCINT_OPTIONS.md` (update box), plan.py S9/S13/S14/S15,
+  `ls` line, Gervino TNE question. Page deployed (site 2ef6851).
+- **R12 was at the wrong distance:** calorimeter 2.5 cm behind the SiPM container (37.4 cm from the beam); the n_TOF
+  small plastics were 6.1–6.5 cm (SimConfig `gap_sipm_to_plastic_cm`, ~41.4 cm). §11 opens with this correction.
+- **R12n (Dylan's choices, 11 Dec):** at the measured n_TOF gaps; face 64 (u) × 58 (v, along the beam) cm: 64 keeps
+  R12's angle, 58 mirrors the MM active area 39.9 × 36.0 cm (passivated bands along v); LAB scored at 4.5 cm (four
+  64 × 58 × 4.5 cells = 66.8 L, ~68.6 L with lines: the most the 70 L allow), PVT at 5 cm. Geometries `lab8n`
+  (`--cal-cell 64 58 8 --cal-walls 4 8 10 --cal-ribs 6 4 --cal-split 4.5`) and `pvt8n` (`--big-plastic 64 58 8
+  --cal-split 5`), no overlaps.
+- Sizing test R12ns: 15/15 exit 0, 96 % CPU, peak 2.2 GB, max 97 min, verdict OK (test ran 64 × 64, slightly larger).
+- Campaign submitted 12 Dec 01:20: lab8n clusters 4851998–4852005 (2,100 epc), pvt8n 4852006–4852013 (1,050 epc),
+  9,490 jobs, ~8k core-h est. At 12:30: 7,412 done, 0 failed, 2 evictions restarted, ETA ~21:00 (lxops).
+- Dylan chose "R12n first": n_TOF pass-2 feeder was paused 11 Dec 23:40 – 12 Dec 11:37 (`feed_d.stop`, now moved to
+  `~/condor/lnl/feed_d.stop.r12n_done`). Feeder runs again from acrontab and takes R12n's cores as they free.
 
 **Next steps:**
-1. When the TNE quote comes: decide A/B (S15), then replace the liq2/liq3 configs of `planning/test_items.py` with one
-   cell or plate per arm (4 × 2″ PMTs for two arms) and move `DEFAULT_CONFIG` off the small plastics if Dylan agrees.
-2. Optional: check why 5 cm LAB lets vertical cosmics into the E_sum window (lab5 960 vs lab8 38 events).
-3. HANDOFF step 4 of the R12 entry (delete plumbing-test data) is still open.
+1. When R12n ends: compare `001`/`005` per `~/condor/lnl/R12n/*/logs/condor.log`, read any failure; then
+   `ssh lxplus 'RUN=R12n bash /afs/cern.ch/work/d/dneff/git/x17_lnl/analysis/r12/combine_r12_all.sh lab8n dome300'`
+   and `RUN=R12n NEPC=1050 … pvt8n dome300` (writes `target/sel_r12/{lab45n,lab8n,pvt5n,pvt8n}`).
+   No backfill needed (per-job tables were fixed before R12n).
+2. Fits on the desktop, as a capped user service (see the header of `liquid/sim/run_r12_fits.sh`):
+   `ALLVARS='lab5 lab8 thin5 thin8 pvt5 pvt8 lab45n lab8n pvt5n pvt8n' bash liquid/sim/run_r12_fits.sh lab45n lab8n pvt5n pvt8n`
+   (~1 h per variant; check `n = 41` chunk tables per variant still holds).
+3. Rewrite CELL_DESIGN §11b/c and Fig. 6 (`liquid/sim/r12_summary.py`: add the n-variants) with the R12n days; new
+   costs: PVT plate 64 × 58 × 5 = 18.6 L each; LAB cell 64 × 58 × 4.5. Then plan.py S15/`ls`, SCINT_OPTIONS box,
+   rebuild + deploy the page. `condor_budget size` on the full R12n logs; lxops tasks on lnl/R12n.
+4. Still open: item list/budget for the chosen option (S15, after the TNE quote); why 5 cm LAB let vertical cosmics
+   into the E_sum window in R12 (lab5 960 vs lab8 38).
+
+**Gotchas / decisions:**
+- The 4.5/5 cm variants are the front of an 8 cm volume (rear present, not read); R12 rear 3 cm held ~2 % of the energy.
+- `~/condor/lnl/r12n_ramp.sh` (lxplus, not in a repo): its "resume at 700" trigger never fired because finished
+  clusters drop out of the cap sum; ~300 cores sat idle overnight. Don't reuse it as is.
+- `pkill -f <pattern>` from the Bash tool kills the tool's own shell if the pattern is in the command line.
+
+**Key files:** `liquid/CELL_DESIGN.md`, `liquid/sim/lxplus/{submit_r12.sh,campaign_r12.sh,combine_r12_all.sh}`
+(copies of lxplus `…/x17_lnl/analysis/r12/`), `liquid/sim/cell_nd.py` (`VARIANTS_N`), `liquid/sim/run_r12_fits.sh`,
+`liquid/sim/r12_summary.py`, `~/condor/lnl/submit_r12ns.sh` (lxplus).
 
 ## Trigger tab on the item page, for Carlo — updated 2026-12-11 (dylan-Yoga)
 
