@@ -1,0 +1,10 @@
+option,what,overlap_cm2
+side ends,+x guide x -y guide,25.0
+side ends,+x guide x +y guide,25.0
+side ends,-x guide x +y guide,25.0
+side ends,-x guide x -y guide,25.0
+both,gap between a plate corner and the neighbouring plate front (cm),6.8
+beam ends,one guide per end: half-width of the guide at the pipe (cm); pipe r = 2,13.2
+beam ends,"two guides per end: gap between the guides at the pipe (cm, each side)",6.7
+beam ends,outer reach of guide + PMT from the target along the beam (cm),77.0
+side ends,outer reach of guide + PMT from the beam axis (cm),80.0

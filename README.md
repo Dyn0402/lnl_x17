@@ -14,6 +14,12 @@ and the page; it does not duplicate those studies.
 
 ## Read this first (2026-11-18, reach updated 2026-11-19)
 
+- **13 Dec: the thick PVT plate, its size, light and PMTs** (`thick_plastics/PLATE_SIZE.md`). Growing the 64 × 58 × 5 cm
+  plate gains at most ~14 % in beam days, most of it by 70 × 64 cm (toy; Geant4 run R12z with an oversized plate cut
+  to 14 faces is on lxplus). Ray tracer: no light fall-off from end to end, ~140 pe/MeV with one 2″ tube per end
+  (65 pessimistic), ~10 % spread across the face. PMTs on the beam ends (upstream/downstream): on the side ends the
+  guides of neighbouring arms collide; the bottom arm's upstream guide must pass the line's pump pipe. Fish-tails of
+  5 cm UVT acrylic: in-house or glued by the vendor (ask TNE).
 - **10 Dec: submitted.** Dylan submitted the proposal on Indico (event 50487), abstract **#34**, with the 15 authors,
   both PDFs of `proposal/out/submit/` and a note that he submits for Pierfrancesco, who is ill and could not
   (`correspondence/2026-12-10_indico_submission.md`).

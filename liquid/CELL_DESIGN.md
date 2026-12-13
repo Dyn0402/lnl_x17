@@ -511,6 +511,9 @@ is a scaling estimate. Neither option has a quote.*
   49 L more than we have, at no price yet. The 8 cm PVT plate needs 20.8 days, only 8 % fewer than the 5 cm plate,
   for 60 % more plastic.
 
+**Follow-up (13 Dec 2026):** the size, light collection, PMT ends and light guides of the option-B plate are in
+`thick_plastics/PLATE_SIZE.md` (toy size scan, Geant4 run R12z, ray tracer, layout).
+
 ### 11d. Run R12n: the calorimeter at the n_TOF distance (fits of 13 Dec)
 
 R12n repeats R12 for the LAB cell (4 mm window on ribs) and the bare PVT plate, in the geometry described at the top
