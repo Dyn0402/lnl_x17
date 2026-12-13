@@ -1,4 +1,4 @@
-"""Figure 6 of CELL_DESIGN.md: the beam days to 3 sigma of run R12, for the six calorimeters, and the two baseline options
+"""Figure 6 of CELL_DESIGN.md: the beam days to 3 sigma of runs R12n (13 Dec) and R12, for the ten calorimeters, and the two baseline options
 against their cost.
 
     python3 liquid/sim/r12_summary.py     # reads liquid/out/cell_nd_reach_v1.csv, writes liquid/out/fig6_r12_reach.{png,csv}
@@ -14,9 +14,14 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 
 OUT = Path(__file__).resolve().parents[1] / "out"
-ORDER = [("pvt5", "PVT plate 5 cm"), ("pvt8", "PVT plate 8 cm"), ("thin8", "LAB 8 cm, 2 mm window"),
-         ("lab8", "LAB 8 cm, 4 mm window"), ("thin5", "LAB 5 cm, 2 mm window"), ("lab5", "LAB 5 cm, 4 mm window")]
-COST4 = {"lab5": (9, 4, 21, None), "pvt5": (15, 9, 58, 28)}   # four arms: central, low, high, central at TNE's price
+ORDER = [("pvt5n", "R12n: PVT plate 5 cm"), ("pvt8n", "R12n: PVT plate 8 cm"), ("lab8n", "R12n: LAB 8 cm, 4 mm window"),
+         ("lab45n", "R12n: LAB 4.5 cm, 4 mm window"),
+         ("pvt5", "R12: PVT plate 5 cm"), ("pvt8", "R12: PVT plate 8 cm"), ("thin8", "R12: LAB 8 cm, 2 mm window"),
+         ("lab8", "R12: LAB 8 cm, 4 mm window"), ("thin5", "R12: LAB 5 cm, 2 mm window"), ("lab5", "R12: LAB 5 cm, 4 mm window")]
+COST4 = {"lab45n": (9, 4, 21, None), "pvt5n": (16, 9, 62, 30)}   # four arms: central, low, high, central at TNE's price
+# R12n (13 Dec): the 64 x 58 cm plate holds 10 % more PVT than 58 x 58; only the raw-plate part of the cost is scaled
+# (+0.5 k EUR at Pierfrancesco's price, +1.8 k EUR at TNE's).  The LAB cell keeps its cost (same liquid, a little more
+# acrylic).  Scaling estimates, not quotes.
 
 rows = list(csv.DictReader(open(OUT / "cell_nd_reach_v1.csv")))
 get = {(r["variant"], r["pair"], r["resp"]): r for r in rows}
@@ -34,7 +39,7 @@ with open(OUT / "fig6_r12_reach.csv", "w", newline="") as f:
     w.writeheader()
     w.writerows(table)
 
-fig, (a, b) = plt.subplots(1, 2, figsize=(12, 4.6), gridspec_kw=dict(width_ratios=[1.5, 1]))
+fig, (a, b) = plt.subplots(1, 2, figsize=(13, 6), gridspec_kw=dict(width_ratios=[1.5, 1]))
 y = range(len(ORDER))
 for k, (resp, col, lab) in enumerate((("LNL calibrated", "#2a6fb0", "calibrated (0.20 √MeV, 5 %)"),
                                       ("big plates, poor", "#d08a2b", "poor (0.35 √MeV, 15 %)"))):
@@ -48,12 +53,14 @@ a.set_yticks(list(y))
 a.set_yticklabels([n for _, n in ORDER])
 a.invert_yaxis()
 a.set_xlabel("beam days to 3σ at 1 µA (four arms, all pairs)")
-a.set_title("Run R12: the six calorimeters")
+a.set_title("R12n (n_TOF distance, 64 × 58 cm) and R12 (closer, 58 × 58 cm)")
+a.axhline(3.5, color="0.6", lw=0.8)
 a.plot([], [], "k|", ms=9, label="the two MC halves")
-a.set_xlim(0, 105)
+a.set_xlim(0, max(t["days"] for t in table) * 1.15)
 a.legend(loc="upper right", fontsize=8, title="energy response", title_fontsize=8)
 
-for v, name, col in (("lab5", "LAB cell 5 cm (fits the 70 L)", "#2a6fb0"), ("pvt5", "PVT plate 5 cm", "#b03a2e")):
+for v, name, col in (("lab45n", "LAB cell 64 × 58 × 4.5 cm (fits the 70 L)", "#2a6fb0"),
+                      ("pvt5n", "PVT plate 64 × 58 × 5 cm", "#b03a2e")):
     c, lo, hi, tne = COST4[v]
     d = next(t for t in table if t["variant"] == v and t["resp"] == "LNL calibrated")["days"]
     b.errorbar([c], [d], xerr=[[c - lo], [hi - c]], fmt="s", color=col, capsize=4, label=name)
@@ -62,9 +69,9 @@ for v, name, col in (("lab5", "LAB cell 5 cm (fits the 70 L)", "#2a6fb0"), ("pvt
         b.annotate("at TNE's\nplate price", (tne, d), xytext=(tne + 1, d + 3), fontsize=8, color=col)
 b.set_xlabel("cost of the calorimeters, four arms (k€)")
 b.set_ylabel("beam days to 3σ (calibrated)")
-b.set_xlim(0, 62)
-b.set_ylim(0, 50)
-b.set_title("The two baseline options")
+b.set_xlim(0, 66)
+b.set_ylim(0, 60)
+b.set_title("The two baseline options (R12n)")
 b.legend(loc="lower right", fontsize=8)
 fig.tight_layout()
 fig.savefig(OUT / "fig6_r12_reach.png", dpi=130)

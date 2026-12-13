@@ -1,53 +1,34 @@
 # Handoff
 
-## Calorimeter baseline + R12n re-run at the n_TOF distance — updated 2026-12-12 (dylan-MS-7C84)
+## Calorimeter baseline: R12n fitted (n_TOF distance) — updated 2026-12-13 (dylan-MS-7C84)
 
-**Resume:** R12n on condor (ETA ~12 Dec 21:00): combine on lxplus, fit lab45n lab8n pvt5n pvt8n, rewrite CELL_DESIGN §11.
+**Resume:** R12n done and written up; next: the TNE plate quote (S15), the mechanics of the 64 × 58 × 4.5 cm cell if
+option A stays alive, and a check of the cosmic muons in the thin LAB cell.
 
-**Goal:** choose the calorimeter behind each SiPM wall (Dylan, 11 Dec: baseline = a LAB cell from the 70 L or a PVT
-plate, one per arm, same unit for 2 and 4 arms), with Geant4 numbers in the real geometry.
+**Result (four arms, 1 µA, calibrated, all pairs; `liquid/CELL_DESIGN.md` §11c–d, Table 11n, Fig. 6):**
+pvt5n 22.5 d (R12: 19.1), pvt8n 20.8 (19.2), lab8n 32.3 (30.7), lab45n 47.9 (lab5: 37.8). The 4.5 cm LAB cell keeps
+~2,630 cosmic events in the E_sum window (8 cm: 36); a dE/dx estimate (two 4.5 cm LAB layers ≈ 15 MeV, inside 11–16)
+supports the reason, not yet checked on the simulated muons. Option B (PVT 64 × 58 × 5) saves ~25 days for €7–21k
+more (€280–830 per day). PVT costs scaled +10 % on the raw-plate part (estimate).
 
-**Done:**
-- R12 fitted (four arms, 1 µA, calibrated): pvt5 19.1 d, pvt8 19.2, thin8 27.5, lab8 30.7, thin5 36.6, lab5 37.8.
-  Written up in `liquid/CELL_DESIGN.md` §0.9, §11 (Table 11, Fig. 6 `liquid/out/fig6_r12_reach.png`, §11c baseline),
-  `LIQUID_PLAN.md` §9f, x17_facility_search `trigger_scint/SCINT_OPTIONS.md` (update box), plan.py S9/S13/S14/S15,
-  `ls` line, Gervino TNE question. Page deployed (site 2ef6851).
-- **R12 was at the wrong distance:** calorimeter 2.5 cm behind the SiPM container (37.4 cm from the beam); the n_TOF
-  small plastics were 6.1–6.5 cm (SimConfig `gap_sipm_to_plastic_cm`, ~41.4 cm). §11 opens with this correction.
-- **R12n (Dylan's choices, 11 Dec):** at the measured n_TOF gaps; face 64 (u) × 58 (v, along the beam) cm: 64 keeps
-  R12's angle, 58 mirrors the MM active area 39.9 × 36.0 cm (passivated bands along v); LAB scored at 4.5 cm (four
-  64 × 58 × 4.5 cells = 66.8 L, ~68.6 L with lines: the most the 70 L allow), PVT at 5 cm. Geometries `lab8n`
-  (`--cal-cell 64 58 8 --cal-walls 4 8 10 --cal-ribs 6 4 --cal-split 4.5`) and `pvt8n` (`--big-plastic 64 58 8
-  --cal-split 5`), no overlaps.
-- Sizing test R12ns: 15/15 exit 0, 96 % CPU, peak 2.2 GB, max 97 min, verdict OK (test ran 64 × 64, slightly larger).
-- Campaign submitted 12 Dec 01:20: lab8n clusters 4851998–4852005 (2,100 epc), pvt8n 4852006–4852013 (1,050 epc),
-  9,490 jobs, ~8k core-h est. At 12:30: 7,412 done, 0 failed, 2 evictions restarted, ETA ~21:00 (lxops).
-- Dylan chose "R12n first": n_TOF pass-2 feeder was paused 11 Dec 23:40 – 12 Dec 11:37 (`feed_d.stop`, now moved to
-  `~/condor/lnl/feed_d.stop.r12n_done`). Feeder runs again from acrontab and takes R12n's cores as they free.
+**Done 13 Dec:** 9,490 jobs exit 0 (0 held, 2 evictions restarted); `condor_budget size` OK (97 % CPU, 2.3 GB peak,
+max 60 min). Combine on lxplus (41 tables per variant, `~/condor/lnl/comb_{lab8n,pvt8n}.log`). Fits as user service
+`r12nfits` (script `$WORK_DATA/lnl_x17/r12n_fits.sh`, log `r12n_fits.log`), 01:36–03:49. Updated: CELL_DESIGN §0.10,
+§11c (Table 12 in R12n sizes), new §11d, §12 (mechanics still for 58 × 58 × 5, cosmic reason), Fig. 6
+(`liquid/sim/r12_summary.py` now shows R12n and R12); `LIQUID_PLAN.md` §9f; x17_facility_search `SCINT_OPTIONS.md`
+update box; plan.py S14, S15, `ls` note/detail, Gervino question (plates 64 × 58 × 5, ~74 L). Page deployed (site a277797).
 
 **Next steps:**
-1. When R12n ends: compare `001`/`005` per `~/condor/lnl/R12n/*/logs/condor.log`, read any failure; then
-   `ssh lxplus 'RUN=R12n bash /afs/cern.ch/work/d/dneff/git/x17_lnl/analysis/r12/combine_r12_all.sh lab8n dome300'`
-   and `RUN=R12n NEPC=1050 … pvt8n dome300` (writes `target/sel_r12/{lab45n,lab8n,pvt5n,pvt8n}`).
-   No backfill needed (per-job tables were fixed before R12n).
-2. Fits on the desktop, as a capped user service (see the header of `liquid/sim/run_r12_fits.sh`):
-   `ALLVARS='lab5 lab8 thin5 thin8 pvt5 pvt8 lab45n lab8n pvt5n pvt8n' bash liquid/sim/run_r12_fits.sh lab45n lab8n pvt5n pvt8n`
-   (~1 h per variant; check `n = 41` chunk tables per variant still holds).
-3. Rewrite CELL_DESIGN §11b/c and Fig. 6 (`liquid/sim/r12_summary.py`: add the n-variants) with the R12n days; new
-   costs: PVT plate 64 × 58 × 5 = 18.6 L each; LAB cell 64 × 58 × 4.5. Then plan.py S15/`ls`, SCINT_OPTIONS box,
-   rebuild + deploy the page. `condor_budget size` on the full R12n logs; lxops tasks on lnl/R12n.
-4. Still open: item list/budget for the chosen option (S15, after the TNE quote); why 5 cm LAB let vertical cosmics
-   into the E_sum window in R12 (lab5 960 vs lab8 38).
+1. TNE raw-plate quote (Gervino) → decide S15; then the item list (`planning/test_items.py`) and the budget.
+2. If option A stays: redo the mechanics (`liquid/mech/cell_mech.py`) for 64 × 58 × 4.5 cm.
+3. Cosmics in thin LAB: look at the simulated muon E_sum per arm; try an arm-balance cut (could rescue lab45n).
 
-**Gotchas / decisions:**
-- The 4.5/5 cm variants are the front of an 8 cm volume (rear present, not read); R12 rear 3 cm held ~2 % of the energy.
-- `~/condor/lnl/r12n_ramp.sh` (lxplus, not in a repo): its "resume at 700" trigger never fired because finished
-  clusters drop out of the cap sum; ~300 cores sat idle overnight. Don't reuse it as is.
-- `pkill -f <pattern>` from the Bash tool kills the tool's own shell if the pattern is in the command line.
-
-**Key files:** `liquid/CELL_DESIGN.md`, `liquid/sim/lxplus/{submit_r12.sh,campaign_r12.sh,combine_r12_all.sh}`
-(copies of lxplus `…/x17_lnl/analysis/r12/`), `liquid/sim/cell_nd.py` (`VARIANTS_N`), `liquid/sim/run_r12_fits.sh`,
-`liquid/sim/r12_summary.py`, `~/condor/lnl/submit_r12ns.sh` (lxplus).
+**Gotchas:**
+- The AFS token of the shared lxplus connection lapses while the Kerberos ticket stays valid: `ssh lxplus aklog` fixes it.
+- `run_r12_fits.sh` without `ALLVARS` rewrites `cell_nd_reach_v1.csv` with the R12 variants only; the fits are cached
+  in `liquid/out/parts/`, so rerun the last step with the full `ALLVARS` list.
+- ucla disk at 89 % (113 GB free): over the 85 % guideline; the sel_r12 tables were deleted after each fit.
+- `~/condor/lnl/r12n_ramp.sh` (lxplus): its "resume at 700" trigger never fired; don't reuse as is.
 
 ## Trigger tab on the item page, for Carlo — updated 2026-12-11 (dylan-Yoga)
 

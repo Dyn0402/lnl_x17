@@ -655,7 +655,7 @@
    "due": "2026-12-11",
    "who": "Dylan",
    "status": "done",
-   "t": "Geant4 of the calorimeter behind the SiPM wall, run R12 (liquid/CELL_DESIGN.md §11; 13,721 jobs, fitted 11 Dec): four arms, days to 3σ at 1 µA: PVT plate 5 or 8 cm 19 d; LAB cell 8 cm 27.5 d (2 mm window) or 31 d (4 mm); LAB cell 5 cm ~37 d. The window and ribs take ~2.7 MeV of the pair's energy, so the toy's 'LAB = PVT within 7 %' does not hold. Baseline chosen from it (Dylan, 11 Dec): a 5 cm LAB cell or a 5 cm PVT plate per arm (S15)"
+   "t": "Geant4 of the calorimeter behind the SiPM wall, run R12 (liquid/CELL_DESIGN.md §11; 13,721 jobs, fitted 11 Dec): four arms, days to 3σ at 1 µA: PVT plate 5 or 8 cm 19 d; LAB cell 8 cm 27.5 d (2 mm window) or 31 d (4 mm); LAB cell 5 cm ~37 d. The window and ribs take ~2.7 MeV of the pair's energy, so the toy's 'LAB = PVT within 7 %' does not hold. Baseline chosen from it (Dylan, 11 Dec): a 5 cm LAB cell or a 5 cm PVT plate per arm (S15). 13 Dec: run R12n repeats it at the n_TOF distance (6.1–6.5 cm behind the SiPM container, 64 × 58 cm faces; 9,490 jobs, 0 failed; CELL_DESIGN.md §11d): PVT 5 cm 22.5 d, PVT 8 cm 20.8 d, LAB 8 cm 32.3 d, LAB 4.5 cm 47.9 d (cosmic muons in the E_sum window: ~2,600 against 36 for 8 cm)"
   },
   {
    "id": "S15",
@@ -663,7 +663,7 @@
    "due": "2027-01-31",
    "who": "Gervino / Dylan",
    "status": "todo",
-   "t": "Choose between the two baseline calorimeters (Dylan, 11 Dec; liquid/CELL_DESIGN.md §11c): A = LAB cell 58 × 58 × 5 cm from the 70 L (~37 days to 3σ, four arms; €5k two arms, €9k four), B = PVT plate 58 × 58 × 5 cm (~19 days in R12; €8k two arms, €15k four, €28k at TNE's €0.26/cm³). The TNE raw-plate quote decides: B is preferred unless that quote is near the top of its range. Then update the item list (planning/test_items.py: one cell or plate per arm in place of the bars) and the budget baseline. 11 Dec (evening): R12 put the calorimeters 2.5 cm behind the SiPM wall, ~4 cm closer than the n_TOF plastics; at Dylan's request run R12n repeats it at the n_TOF distance with 64 cm faces (same angle), with 64 × 58 cm faces (58 cm along the beam mirrors the Micromegas' passivated direction) and the LAB 4.5 cm deep (four cells = 66.8 L, within the 70 L); the PVT plate stays 5 cm. The days and the sizes here will change"
+   "t": "Choose between the two baseline calorimeters (Dylan, 11 Dec; liquid/CELL_DESIGN.md §11c): A = LAB cell 64 × 58 × 4.5 cm from the 70 L (47.9 days to 3σ, four arms, R12n; €5k two arms, €9k four), B = PVT plate 64 × 58 × 5 cm (22.5 days, R12n; €8k two arms, €16k four, €30k at TNE's €0.26/cm³; scaled from 58 × 58). The TNE raw-plate quote decides: B is preferred unless that quote is near the top of its range. Then update the item list (planning/test_items.py: one cell or plate per arm in place of the bars) and the budget baseline. B saves ~25 beam days for €7k–21k more (€280–830 per day). Days and sizes from run R12n (13 Dec, CELL_DESIGN.md §11c–d): the calorimeter at the n_TOF distance, 64 × 58 cm faces (58 cm along the beam mirrors the Micromegas' passivated direction), LAB 4.5 cm deep (four cells = 66.8 L, within the 70 L). Option A's mechanics (CELL_DESIGN §2–8) are still for 58 × 58 × 5 cm"
   },
   {
    "id": "T1",
@@ -1335,8 +1335,8 @@
     "S14",
     "S15"
    ],
-   "note": "Baseline since 11 Dec (Dylan), after Geant4 run R12 (liquid/CELL_DESIGN.md §11): one 58 × 58 × 5 cm calorimeter per arm, the same unit for two and four arms. A = LAB cell from the 70 L: ~37 days to 3σ (four arms), €5k (2 arms) / €9k (4 arms). B = PVT plate: ~19 days, €8k / €15k (€14k / €28k at TNE's raw-plate price). The TNE quote decides (S15); B is preferred unless that quote is high. 11 Dec (evening): these days are from R12, 2.5 cm behind the SiPM wall; R12n re-runs both at the n_TOF plastics' distance (6.1–6.5 cm), 64 × 58 cm faces, LAB 4.5 cm. The item list and the budget still price the small plastics, with the old liquid bars as the alternative: to update once S15 is decided.",
-   "detail": "R12 (four arms, 1 µA, calibrated energy response): PVT 5 cm 19.1 d, PVT 8 cm 19.2 d, LAB 8 cm 27.5 d (2 mm window) / 30.7 d (4 mm), LAB 5 cm 36.6 d (2 mm) / 37.8 d (4 mm). The acrylic window and ribs take ~2.7 MeV of the pair's energy. 5 cm of LAB lets vertical cosmics into the E_sum window (the reason is not checked). Option A: cast-acrylic cell, 4 mm window on 5 ribs (1.9–2.2 MPa, limit 5 MPa), PMTs dry on the end walls, closed gravity fill loop, four cells use ~67 L of the 70 L (CELL_DESIGN.md §2–10). Option B needs no window, filling or leak protection and turns in any orientation. Before (4 Dec): 2–3 acrylic bars per arm, 8 cm deep.",
+   "note": "Baseline since 11 Dec (Dylan), after Geant4 runs R12 and R12n (liquid/CELL_DESIGN.md §11): one calorimeter per arm with a 64 × 58 cm face, at the n_TOF plastics' distance, the same unit for two and four arms. A = LAB cell 4.5 cm deep from the 70 L: 47.9 days to 3σ (four arms, R12n), €5k (2 arms) / €9k (4 arms). B = PVT plate 5 cm: 22.5 days, €8k / €16k (€15k / €30k at TNE's raw-plate price). The TNE quote decides (S15); B is preferred unless that quote is high. The item list and the budget still price the small plastics, with the old liquid bars as the alternative: to update once S15 is decided.",
+   "detail": "R12n (13 Dec; n_TOF distance, 64 × 58 cm; four arms, 1 µA, calibrated): PVT 5 cm 22.5 d, PVT 8 cm 20.8 d, LAB 8 cm 32.3 d, LAB 4.5 cm 47.9 d; the thin LAB cell keeps ~2,600 cosmic muons in the E_sum window (two 4.5 cm layers ≈ 15 MeV, inside 11–16 MeV; estimate). R12 (closer, 58 × 58 cm): PVT 5 cm 19.1 d, PVT 8 cm 19.2 d, LAB 8 cm 27.5 d (2 mm window) / 30.7 d (4 mm), LAB 5 cm 36.6 d (2 mm) / 37.8 d (4 mm). The acrylic window and ribs take ~2.7 MeV of the pair's energy. 5 cm of LAB lets vertical cosmics into the E_sum window (the reason is not checked). Option A: cast-acrylic cell, 4 mm window on 5 ribs (1.9–2.2 MPa, limit 5 MPa), PMTs dry on the end walls, closed gravity fill loop, four cells use ~67 L of the 70 L (CELL_DESIGN.md §2–10). Option B needs no window, filling or leak protection and turns in any orientation. Before (4 Dec): 2–3 acrylic bars per arm, 8 cm deep.",
    "cash": 0,
    "fallback": 0,
    "tier": "need",
@@ -2508,7 +2508,7 @@
   },
   {
    "who": "Gervino",
-   "q": "Raw PVT plates (11 Dec): the TNE quote you asked for decides the calorimeter (S15, liquid/CELL_DESIGN.md §11c). We need 2 (slot 1) and later 4 plates of 58 × 58 × 5 cm (EJ-200 class or equivalent), polished edges for a PMT at each end; four plates are ~67 L of plastic. Price per plate, delivery time, and whether they can be cut from 60 × 203 × 5 cm cast sheet (three plates per sheet)? Our planning price: €0.064/cm³ (Pierfrancesco) to €0.26/cm³ (TNE milled EJ-200)."
+   "q": "Raw PVT plates (11 Dec): the TNE quote you asked for decides the calorimeter (S15, liquid/CELL_DESIGN.md §11c). We need 2 (slot 1) and later 4 plates of 64 × 58 × 5 cm (EJ-200 class or equivalent; size from run R12n, 13 Dec), polished edges for a PMT at each end; four plates are ~74 L of plastic. Price per plate, delivery time, and whether they can be cut from 60 × 203 × 5 cm cast sheet (three plates per sheet)? Our planning price: €0.064/cm³ (Pierfrancesco) to €0.26/cm³ (TNE milled EJ-200)."
   },
   {
    "who": "Pierfrancesco",

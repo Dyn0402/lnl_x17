@@ -425,6 +425,10 @@ baseline (Dylan, 11 Dec) is one 58 × 58 × 5 cm calorimeter per arm: a LAB cell
 (option B).** The TNE raw-plate quote decides (`CELL_DESIGN.md` §11c). The bars of §5 and the 8 cm depth are no longer
 the plan.
 
+**Update 13 Dec 2026: run R12n.** At the n_TOF distance and with a 64 × 58 cm face, the LAB cell is 4.5 cm deep (the
+most that the 70 L allow) and needs 47.9 beam days. The 5 cm PVT plate needs 22.5 days (`CELL_DESIGN.md` §11d). The thin
+LAB cell loses reach mainly to cosmic muons that fall in the E_sum window.
+
 ## 10. Limits of this study
 
 - Every number after §1 is a toy. The ray-trace has no Fresnel losses, no wavelength dependence and a simple wrap. Its
