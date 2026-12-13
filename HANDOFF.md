@@ -22,6 +22,16 @@ update box; plan.py S14, S15, `ls` note/detail, Gervino question (plates 64 × 5
 1. TNE raw-plate quote (Gervino) → decide S15; then the item list (`planning/test_items.py`) and the budget.
 2. If option A stays: redo the mechanics (`liquid/mech/cell_mech.py`) for 64 × 58 × 4.5 cm.
 3. Cosmics in thin LAB: look at the simulated muon E_sum per arm; try an arm-balance cut (could rescue lab45n).
+4. R12/R12n use prompt X17. The built hemisphere gains ~×8 at τ = 4.9 ps in the TAU1/TAU2 reference row, so these
+   days are probably conservative: refit the R12n calorimeters with the lifetime (TAU2 open item).
+5. Optional: R12n's calorimeter on the Al ogive + Cu liner holder, for a like-for-like number to the proposal's road.
+
+**Why R12n says ~20–50 days and the proposal road said ~1–2 (Dylan asked, 13 Dec):** they are different set-ups.
+The road's ~1.4 d (Fig. 4; reach-vs-cost tab J+Al 1.0 d) was four arms + the **Al ogive + Cu liner** holder + large
+plastics, a scaling estimate. R12/R12n are on the **built Cu hemisphere** (dome300), ×~10 worse than the Al holder in
+Geant4 (two arms 195 d against 21 d, `sim2arm/R10_AL_OGIVE.md`). For the hemisphere, four arms went 531 d (small
+plastics) and 204 d (2 cm liquid) to 22.5 d (R12n PVT plate): the reach improved. `SCINT_OPTIONS.md` Table 1 "days"
+are relative to the 8 cm LAB cell, not beam days.
 
 **Gotchas:**
 - The AFS token of the shared lxplus connection lapses while the Kerberos ticket stays valid: `ssh lxplus aklog` fixes it.
