@@ -151,6 +151,12 @@ def main(out):
     t6 = md_tables("## 6.")[0]
     t10 = md_tables("## 10.")[0]
     t12 = md_tables("## 12.")[0]
+    t14 = md_tables("## 14.")
+    gfig = {"gain_ladder": "The mesh voltage each gas needs in our chambers for the n_TOF working gain. Bars: the 95/5 working point (460–490 V) plus the simulated shift; the NSW bar includes the Penning band r = 0.19–0.23. Black lines: what the chambers ran at n_TOF.",
+            "gain_vs_V": "Left: simulated gain against mesh voltage, 150 µm gap. Right: the calibration of the NSW gas, the simulated voltage difference to Ar/CO₂ 93/7 at 128 µm against the Penning transfer r, with the ATLAS 55 ± 10 V."}
+    gain_figs = "".join(
+        f'<figure class="zoomable"><img alt="{n}" src="data:image/png;base64,{figure_b64(n, colors=256)}">'
+        f"<figcaption><b>{n}.png</b> {c}</figcaption></figure>" for n, c in gfig.items())
     figs = "".join(
         f'<figure class="zoomable"><img alt="{n}" src="data:image/png;base64,{figure_b64(n)}">'
         f"<figcaption><b>{n}.png</b> {c}</figcaption></figure>" for n, c in FIGS.items())
@@ -161,6 +167,9 @@ def main(out):
         "<!--TABLE_PREMIX-->": table_html(t10, flam_col=len(t10[0]) - 1),
         "<!--TABLE_VOLT-->": table_html(t12, spread_cols=(4, 5)),
         "<!--FIGURES-->": figs,
+        "<!--GAIN_FIGS-->": gain_figs,
+        "<!--TABLE_GAIN-->": table_html(t14[0]),
+        "<!--TABLE_GAINCHECK-->": table_html(t14[1]),
         "<!--HEED-->": "29–37 clusters/cm and 84–97 electrons/cm",
     }
     note = HERE / "note"

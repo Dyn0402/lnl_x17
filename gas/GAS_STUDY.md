@@ -161,6 +161,8 @@ What the table shows:
   but never < 2 % quencher in these chambers. Garfield (nTof_x17 `garfield_sim/results/HV_EQUIVALENCE.md`) puts
   Ar/iC₄H₁₀ 98/2 about 65 V below 95/5 for the same gain, with a similar slope. That is only a simulation of the gain,
   not of the stability. **A bench test on cosmics decides this (§8).**
+  **§14 (13 Dec) adds the gain of the NSW gas and of Ar/CO₂:** at the n_TOF working gain our chambers need about
+  560–590 V in 93/5/2 and 625–655 V in Ar/CO₂ 93/7. The gain is reachable in both. The discharge rate is still open.
 - **What the extra diffusion does to the angle resolution.** A larger D_T spreads each cluster over more strips. That
   gives more strips per track, but the strips are also more correlated and the per-strip timing is noisier. We have not
   simulated this. The MX17 response simulation (MX17_Geant `design/RESPONSE_SIM_PLAN.md`) with D_T and D_L as inputs could answer it. The
@@ -357,3 +359,127 @@ What this means for LNL: choosing a gas at its velocity peak removes the direct 
 effect through the water. Keeping the water low (metal lines, parallel feeds, an aluminised or double window) also
 makes it swing less. A hygrometer at the inlet and outlet, and a thermometer and hygrometer in the hall, would separate
 the mechanisms. The bench test M5 should log them through a day–night cycle.
+
+## 14. The gain in the amplification gap: the NSW gas against Ar/CO₂ (added 2026-12-13)
+
+Dylan asked whether the gases differ in gain, in particular the NSW gas Ar/CO₂/iC₄H₁₀ 93/5/2 (the baseline) and a pure
+Ar/CO₂ mixture (the cheaper backup). The worry is that Ar/CO₂ has less gain without the isobutane. The Magboltz tables
+of §3 cannot answer this. They stop at 600 V/cm, and the amplification gap runs at about 30–45 kV/cm. Their Townsend
+coefficient is therefore zero everywhere. We ran a new simulation for this question.
+
+### 14.1 Method
+
+- **Avalanche simulation.** Garfield++ (pin 927e5c21) tracks single electrons through the gap with
+  `AvalancheMicroscopic`, in a uniform field over a 150 µm parallel-plate gap at 746 Torr and 20 °C. This is the setup of
+  the existing nTof_x17 gain scans (`garfield_sim/`, Ar/iC₄H₁₀ 95/5, 90/10, 98/2, 80/20, Ar/CO₂ 70/30, 93/5/2), so the
+  new curves sit next to them. Each point is the mean gain of 200–300 electrons (5 % statistical uncertainty or better),
+  every 10 V. The gases are dry. We fit ln G with a parabola in V and read the voltage at a given gain.
+- **New gases.** Ar/CO₂ 97/3, 95/5, 93/7, 90/10 and 80/20, with Garfield's built-in Penning transfer for Ar/CO₂. That
+  parameterisation was fitted to measured gain curves (Şahin et al.). It gives r = 0.27 at 3 % CO₂ and 0.38 at 7 %.
+- **The NSW gas needs a calibration.** Garfield has no Penning value for the ternary. The old nTof scan assumed
+  r = 0.40 for all argon levels. However, the simulated voltage depends strongly on r: at 150 µm, G = 10⁴ needs 614 V
+  at r = 0.1, 545 V at r = 0.2, 488 V at r = 0.3 and 442 V at r = 0.4. We therefore fix r with the one measurement we
+  have. ATLAS measured equal gains at 570 V in Ar/CO₂ 93/7 and at 515 V in 93/5/2, on the NSW Micromegas (128 µm gap,
+  ramp-up scans under AmBe neutrons; F. Vogel, PoS(EPS-HEP2021)757). We simulated both gases at 128 µm. The simulated
+  difference is −12, 50, 103 and 146 V for r = 0.1, 0.2, 0.3 and 0.4. The measured 55 V gives **r = 0.21**, and ±10 V
+  on the measurement gives r = 0.19–0.23.
+- **The anchor in our chambers.** At n_TOF (July 2026) chambers A–C ran Ar/iC₄H₁₀ 95/5 with the mesh at 460–490 V
+  (run_config.json of runs 14–28 and 43–51, D 10–30 V lower). We take this as the working gain. The voltage another gas needs is
+  this range plus the simulated difference at equal gain.
+
+### 14.2 Result
+
+Figure `figures/gain_vs_V.png` shows the simulated gain against the mesh voltage (left), and the calibration of the NSW
+gas (right). Figure `figures/gain_ladder.png` shows the mesh voltage each gas needs in our chambers. The table gives
+the numbers (150 µm, G = 10⁴, `out/gain/gain_summary.json`).
+
+| gas | V at G = 10⁴ (sim) | voltage per doubling of the gain | shift from 95/5 at equal gain | mesh voltage in our chambers (n_TOF gain) |
+|---|---|---|---|---|
+| Ar/iC₄H₁₀ 95/5 (n_TOF) | 442 V | 22 V | 0 | 460–490 V (measured) |
+| **Ar/CO₂/iC₄H₁₀ 93/5/2 (NSW), r = 0.21** | **540 V** (529–551) | 26 V | **+98 to +101 V** | **~560–590 V** (550–600 with the r band) |
+| 93/5/2 at the old r = 0.40 | 442 V | 23 V | 0 | 460–490 V (not supported by ATLAS) |
+| Ar/CO₂ 97/3 | 594 V | 28 V | +152 V | ~620–650 V |
+| Ar/CO₂ 95/5 | 597 V | 27 V | +154 V | ~620–650 V |
+| **Ar/CO₂ 93/7** | **602 V** | 27 V | **+160 to +164 V** | **~625–655 V** |
+| Ar/CO₂ 90/10 | 615 V | 28 V | +173 V | ~640–670 V |
+| Ar/CO₂ 80/20 | 674 V | 28 V | +232 V | ~700–730 V |
+| Ar/CO₂ 70/30 | 736 V | 28 V | +293 V | ~755–785 V |
+
+What this shows:
+
+1. **The worry is right in one sense.** At the same voltage, Ar/CO₂ 93/7 gives less gain than the NSW gas. Over the
+   whole range it needs about 62 V more for the same gain (ATLAS: 55 V at 128 µm). With 26–27 V per doubling, this is a
+   factor of about 5 in gain at a fixed voltage.
+2. **However, the missing gain is recovered by raising the mesh voltage by about 60 V.** The NSW gas needs about
+   560–590 V in our chambers and Ar/CO₂ 93/7 about 625–655 V, both at the n_TOF working gain. The chambers held 680–790 V
+   in Ar/CO₂ 70/30 at n_TOF (runs 1–4, 17 hours with the mesh on), and the HV request in `plan.py` (resistive strips up
+   to ~0.8 kV) covers both. Therefore Ar/CO₂ can reach the gain. What limits it is the discharge rate, not the voltage.
+3. **The gain curves are not steeper without isobutane.** Ar/CO₂ needs 27–28 V per doubling of the gain, and the NSW gas
+   26 V. Both are flatter than Ar/iC₄H₁₀ 95/5 (22 V). A flatter curve means the gain moves less with the HV, the
+   pressure and the temperature.
+4. **Less CO₂ does not help.** Ar/CO₂ 97/3 needs only 8 V less than 93/7. With less CO₂ the Penning transfer also falls,
+   which almost cancels the weaker quenching. If we use Ar/CO₂, 93/7 is the right mixture. The store's 92/8 sits about
+   4 V above 93/7 (interpolated).
+5. **The NSW gas needs about 100 V more than 95/5, not the same voltage.** The old nTof scan (r = 0.40) put 93/5/2 at the
+   95/5 voltage. With r calibrated on ATLAS, it sits about 100 V higher. The SPS runs agree roughly: det4 ran 93/5/2 at
+   505–625 V with 99 % detection at 550–625 V (nTof_x17 `rerun/paper1_ops/README.md`). However, det4's gain barely
+   followed its HV at the SPS, so this is not a clean check.
+
+### 14.3 The check against our own chambers
+
+The simulation reproduces the voltage steps our chambers needed at n_TOF, with the same chambers and four gases. The
+predicted ranges below are the 95/5 working point plus the simulated shift. The measured ranges are the set values
+while running.
+
+| gas | predicted | measured at n_TOF |
+|---|---|---|
+| Ar/iC₄H₁₀ 90/10 | 536–566 V | 525–560 V (runs 32–162) |
+| Ar/iC₄H₁₀ 80/20 | 652–682 V | 650–700 V (run 30) |
+| Ar/CO₂ 70/30 | 753–783 V | 680–790 V (runs 1–4; scans from 790 V downwards) |
+
+The gains at n_TOF were not tuned to be equal in each gas, so this check is good to about ±20–30 V. It is still the
+main reason to trust the Ar/CO₂ numbers. The Ar/CO₂ Penning transfer is measured, and the 70/30 step from 95/5 agrees
+with our data. The NSW gas rests on one external number (the ATLAS 55 V), and we have not run it at n_TOF.
+
+### 14.4 What the simulation does not tell us: discharges
+
+The gain is not the problem. The open question is the discharge rate at the working gain.
+
+- **ATLAS changed gas because of discharges.** In 93/7 at 570 V, five sectors of an NSW layer under GIF++ irradiation
+  discharged. In 93/5/2 at 520 V they did not (Vogel, Fig. 3). ATLAS lists the gas change, with edge passivation, among
+  the measures against HV instabilities in the NSW (P. Iengo, MPGD in HEP, 24 Sep 2025, slide 20). Their chambers are
+  m²-size under a high background rate.
+- **LNL is gentler.** The gamma background is about 2 Hz/cm² per chamber (`slot1_feasibility/GAMMA_478_ESTIMATE.md`), and
+  there are no neutrons below the ⁷Li(p,n) threshold. Neutron-induced recoils are the main source of large charges in a
+  Micromegas, and LNL has none.
+- **Our HV logs cannot count mesh discharges.** We counted vmon dips of more than 4 V on the resistive-strip channels at
+  n_TOF, per gas (`hv_history/scan_mesh_dips.py`, `mesh_dips_subruns.csv`). We found none in Ar/CO₂ 70/30 (17 h, 610–790 V),
+  and almost none in any gas: 0–0.03 per hour. The 1 Hz log does not see the small, fast discharges of a resistive
+  Micromegas. For this reason the absence of dips is weak evidence. Discharges seen in the strip data (the spark veto of
+  `rerun/paper1_ops`) would be the right measure.
+- **Water lowers the gain a little in every gas.** We simulated dry gas. The shifts between gases should change much less
+  than the absolute voltages.
+
+### 14.5 What this changes
+
+- **The bench test M5 now has its HV ranges:** 93/5/2 from about 520 to 620 V, Ar/CO₂ 93/7 from about 580 to 680 V
+  (150 µm, CEA pressure), each with a gain and discharge scan. The decision between them is the discharge rate at equal
+  gain, measured on cosmics and, if possible, with a source that makes large charges (an alpha or an X-ray tube).
+- **The resistive-strip HV must reach about 700 V with margin** if Ar/CO₂ is kept as the backup. The current request (up
+  to ~0.8 kV) is enough.
+- **The proposal needs no change.** It names the gas but no mesh voltage (`proposal/latex/body_content.tex`).
+
+### 14.6 Files
+
+| path | what |
+|---|---|
+| `gain/gain_mixtures.py` | the gases, the gaps, the Penning settings, the pressure |
+| `gain/aval_scan.py` | the avalanche scans (`prescan`, and `scan PLAN.json` in 50-electron chunks, resumable) |
+| `gain/analyze_gain.py` | the fits, the voltage table, the NSW calibration, the n_TOF check and the two figures |
+| `out/gain/gain_summary.json`, `out/gain/analyze_stdout.txt` | every curve, the voltages at G = 5·10³–4·10⁴, the calibration |
+| `out/gain/frag/` | the raw avalanches (one JSON per 50 electrons) |
+| `out/gain/plan_*.json`, `out/gain/prescan_*.json` | the voltage plans and the 20-electron prescans |
+| `hv_history/scan_mesh_dips.py`, `mesh_dips_subruns.csv` | the mesh dips per gas at n_TOF (§14.4) |
+
+The desktop ran it in about 2 hours on 8–14 cores (13 Dec). `gain/gen_tables.py` (Magboltz tables at 5–60 kV/cm) was
+stopped unfinished, since the avalanches use the cross sections directly and do not need the tables.

@@ -4,7 +4,7 @@
 <p class="eyebrow">LNL X17 · slot 1 feasibility · gas study</p>
 <h1>Which gas for the Micromegas?</h1>
 <p class="sub">Magboltz calculations of how fast electrons drift and how much they spread, for 28 argon mixtures, with and without water. Every curve on this page can be explored.</p>
-<div class="pills"><span class="pill">Study 25–27 Nov 2026</span><span class="pill">Cost decision 8 Dec 2026</span><span class="pill">Published 11 Dec 2026</span>
+<div class="pills"><span class="pill">Study 25–27 Nov 2026</span><span class="pill">Cost decision 8 Dec 2026</span><span class="pill">Published 11 Dec 2026</span><span class="pill">Gain study 13 Dec 2026</span>
 <span class="pill"><a href="lnl-gas-cost.html">Companion note: gas cost →</a></span></div>
 </div></header>
 
@@ -37,6 +37,7 @@
 <div class="card find"><div class="k">3 · Diffusion</div><h4>The price is diffusion</h4><p>Their D<sub>T</sub> is 520–570 µm/√cm, against 244 for the NSW gas. Over the 3 cm gap this is a spread of 0.9 mm against 0.42 mm. The strip pitch is 0.78 mm.</p></div>
 <div class="card find"><div class="k">4 · Drift voltage</div><h4>More drift voltage helps every gas</h4><p>At 1000–1200 V the spread of the 3–5 % quencher gases falls from 25–40 % to 2–15 % (0.1–0.5 % water). The chambers have held 1200 V before.</p></div>
 <div class="card find"><div class="k">5 · Wet gas</div><h4>No gas is steady at 0.5–1 % water</h4><p>Every spread is 32 % or more within 256 V/cm. At n_TOF water levels, any of these gases would be a calibration problem.</p></div>
+<div class="card find"><div class="k">7 · Gain (13 Dec)</div><h4>Ar/CO₂ reaches the gain with ~60 V more on the mesh</h4><p>Our chambers need about 560–590 V in the NSW gas and 625–655 V in Ar/CO₂ 93/7 for the n_TOF gain. Both are within what they held. The open question is the discharge rate. <a href="#gain" data-go="gain">Gain tab</a>.</p></div>
 <div class="card find"><div class="k">6 · Ionisation</div><h4>Primary ionisation does not decide</h4><p>HEED gives <!--HEED--> for every candidate, so every argon mixture is within about ±10 % of the others.</p></div>
 </div>
 
@@ -248,6 +249,31 @@
 <div class="callout"><p><b>What this means for LNL.</b> Choosing a gas at its velocity peak removes the direct temperature effect, but not the effect through the water. Keeping the water low (metal lines, parallel feeds, an aluminised or double window) also makes it swing less. A hygrometer at the inlet and outlet, and a thermometer and hygrometer in the hall, would separate the mechanisms. The bench test M5 should log them through a day–night cycle.</p></div>
 </section>
 
+<!-- ============ GAIN ============ -->
+<section class="panel" id="gain" data-title="Gain">
+<h2>Gain in the amplification gap (added 13 Dec 2026)</h2>
+<p class="lead">The worry: without isobutane, Ar/CO₂ has less gain. The Magboltz tables stop at 600 V/cm, so they cannot answer this. We simulated the avalanche in the 150 µm gap with Garfield++ for the NSW gas, five Ar/CO₂ mixtures and the gases we ran at n_TOF.</p>
+<div class="grid g3">
+<div class="card find"><div class="k">1 · At equal voltage</div><h4>Ar/CO₂ 93/7 has about 5× less gain</h4><p>It needs about 62 V more than the NSW gas for the same gain. ATLAS measured 55 V on its 128 µm chambers.</p></div>
+<div class="card find"><div class="k">2 · At equal gain</div><h4>Raise the mesh by ~60 V</h4><p>The n_TOF gain needs about <b>560–590 V</b> in 93/5/2 and <b>625–655 V</b> in Ar/CO₂ 93/7. The chambers held 680–790 V in Ar/CO₂ 70/30 at n_TOF.</p></div>
+<div class="card find"><div class="k">3 · Slope</div><h4>Not steeper without isobutane</h4><p>Ar/CO₂ needs 27–28 V per doubling of the gain, the NSW gas 26 V, and Ar/iC₄H₁₀ 95/5 22 V. A flatter curve moves less with HV, pressure and temperature.</p></div>
+<div class="card find"><div class="k">4 · Less CO₂</div><h4>Going below 7 % CO₂ does not help</h4><p>Ar/CO₂ 97/3 needs only 8 V less than 93/7, because the Penning transfer falls with the CO₂. If we use Ar/CO₂, 93/7 (or the store's 92/8) is the right mixture.</p></div>
+<div class="card find"><div class="k">5 · The NSW gas</div><h4>About 100 V above 95/5</h4><p>Garfield has no Penning value for the ternary. We fitted it to the ATLAS 55 V and found r = 0.21. The old guess r = 0.40 put 93/5/2 at the 95/5 voltage.</p></div>
+<div class="card find"><div class="k">6 · Still open</div><h4>The discharge rate decides</h4><p>ATLAS changed to 93/5/2 because m² chambers discharged in 93/7 under irradiation. LNL has no neutrons and about 2 Hz/cm² of gammas. The bench test M5 measures it.</p></div>
+</div>
+<!--GAIN_FIGS-->
+<h3>Gain and mesh voltage per gas</h3>
+<p>150 µm gap, 746 Torr, dry gas, G = 10⁴ for the simulated voltage. The last column is the n_TOF 95/5 working point (460–490 V) plus the simulated shift at equal gain.</p>
+<!--TABLE_GAIN-->
+<h3>The check against our own chambers</h3>
+<p>The same method predicts the mesh voltages our chambers needed at n_TOF in three other gases. The gains there were not tuned to be equal, so the check is good to about ±20–30 V.</p>
+<!--TABLE_GAINCHECK-->
+<div class="grid g2">
+<div class="card"><b>Method.</b> Garfield++ <code>AvalancheMicroscopic</code>, single electrons in a uniform field over a parallel-plate gap, 200–300 electrons per point every 10 V, ln G fitted with a parabola. Ar/CO₂ uses Garfield's Penning parameterisation, which was fitted to measured gain curves. The NSW gas uses r = 0.21, fitted at 128 µm to the ATLAS measurement (equal gain at 570 V in 93/7 and 515 V in 93/5/2; F. Vogel, PoS(EPS-HEP2021)757). The simulated gain scale is higher than the real one, so we only use voltage differences.</div>
+<div class="card"><b>Limits.</b> No mesh geometry, no charging, no water (water lowers the gain a little in every gas). The NSW gas rests on one external number. Our 1 Hz HV logs show almost no mesh dips in any gas (none in 17 h of Ar/CO₂ 70/30), but they cannot see the small discharges of a resistive Micromegas, so this is weak evidence. Details: <code>GAS_STUDY.md</code> §14.</div>
+</div>
+</section>
+
 <!-- ============ DECISION ============ -->
 <section class="panel" id="decision" data-title="Decision">
 <h2>Decision and next steps</h2>
@@ -263,7 +289,7 @@
 <h3>Next steps</h3>
 <div class="steps">
 <div class="step"><div><p><b>Fix the gas system first, whichever gas we choose.</b></p><p class="note">Metal or low-permeation lines, parallel feeds, a dryer and a water sensor at the inlet and outlet. The low-permeation lines (€0.4k) move to the critical tier.</p></div></div>
-<div class="step"><div><p><b>Bench test M5 at CEA, chamber A on cosmics.</b></p><p class="note">Gain and spark scan in the baseline 93/5/2 and in Ar/CO₂ 93/7. A drift-voltage scan up to 1200 V in each gas, with the water measured. Compare the angle resolution and the efficiency with the June 95/5 runs. About 2 bottles and 1 week <b>(ask CEA: can the bench run a premix of ours?)</b>.</p></div></div>
+<div class="step"><div><p><b>Bench test M5 at CEA, chamber A on cosmics.</b></p><p class="note">Gain and spark scan in the baseline 93/5/2 (mesh about 520–620 V) and in Ar/CO₂ 93/7 (about 580–680 V; <a href="#gain" data-go="gain">Gain tab</a>). Both reach the n_TOF gain, so the discharge rate at equal gain decides. A drift-voltage scan up to 1200 V in each gas, with the water measured. Compare the angle resolution and the efficiency with the June 95/5 runs. About 2 bottles and 1 week <b>(ask CEA: can the bench run a premix of ours?)</b>.</p></div></div>
 <div class="step"><div><p><b>Repair the drift on chamber B and understand A's July sparking.</b></p><p class="note">The whole case for 93/5/2 rests on holding 1000–1200 V.</p></div></div>
 <div class="step"><div><p><b>Simulation follow-up.</b></p><p class="note">The effect of D<sub>T</sub> 250 against 550 µm/√cm on the angle resolution, in the MX17 response simulation.</p></div></div>
 <div class="step"><div><p><b>Questions for LNL.</b></p><p class="note">The flammability classification of the chosen mixture, and whether LNL stocks argon premixes.</p></div></div>
@@ -281,7 +307,7 @@
 </div>
 <h3>What Magboltz does not tell us</h3>
 <ul class="pl">
-<li><b>Gain and spark stability.</b> Gases with less than 2 % quencher can have photon feedback, a steep gain curve and sparks. We never ran so little in these chambers. A Garfield study puts Ar/iC₄H₁₀ 98/2 about 65 V below 95/5 for the same gain, with a similar slope. That is a simulation of the gain, not of the stability. A bench test on cosmics decides this.</li>
+<li><b>Gain and spark stability.</b> Gases with less than 2 % quencher can have photon feedback, a steep gain curve and sparks. We never ran so little in these chambers. A Garfield study puts Ar/iC₄H₁₀ 98/2 about 65 V below 95/5 for the same gain, with a similar slope. The <a href="#gain" data-go="gain">Gain tab</a> (13 Dec) adds the NSW gas and Ar/CO₂. These are simulations of the gain, not of the stability. A bench test on cosmics decides this.</li>
 <li><b>What the extra diffusion does to the angle resolution.</b> A larger D<sub>T</sub> gives more strips per track, but the strips are more correlated and the per-strip timing is noisier. We have not simulated this. The SPS runs 53 (93/5/2) and 63 (CF₄ 88/10/2) give one data point, but they also differ in water and field.</li>
 <li><b>The water we will actually have.</b> The study gives v for a given water fraction. The fraction depends on the gas lines, the outgassing of the chambers and the flow.</li>
 <li><b>Cross-section accuracy.</b> The Magboltz cross-sections for water and isobutane carry a few percent of uncertainty on v. The trends across mixtures are more reliable than the absolute values.</li>
@@ -294,6 +320,7 @@
 <tr><td><code>magboltz/drift_one.py</code>, <code>run_local.sh</code></td><td>one Magboltz table, and the runner for the desktop</td></tr>
 <tr><td><code>analyze.py</code>, <code>voltage_plots.py</code>, <code>compare_gases.py</code></td><td>metrics, operating fields, ranking and the static figures</td></tr>
 <tr><td><code>out/ranking.csv</code>, <code>out/metrics.csv</code>, <code>out/vdrift_table.csv</code></td><td>every gas's numbers per band and voltage limit</td></tr>
+<tr><td><code>gain/</code>, <code>out/gain/</code></td><td>the avalanche gain study (Gain tab, <code>GAS_STUDY.md</code> §14)</td></tr>
 <tr><td><code>make_gas_note.py</code>, <code>note/</code></td><td>builds this page from the tables</td></tr>
 </tbody></table></div>
 </section>

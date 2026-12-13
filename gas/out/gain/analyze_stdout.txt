@@ -1,0 +1,51 @@
+Ar_CO2_97_3                      V(G=1e4)=594.4  doubling 27.5 V  span 540-640  n_min=300
+Ar_CO2_95_5                      V(G=1e4)=596.6  doubling 26.9 V  span 540-640  n_min=300
+Ar_CO2_93_7                      V(G=1e4)=601.9  doubling 26.5 V  span 560-660  n_min=300
+Ar_CO2_90_10                     V(G=1e4)=614.8  doubling 27.5 V  span 560-660  n_min=300
+Ar_CO2_80_20                     V(G=1e4)=674.0  doubling 28.1 V  span 620-720  n_min=300
+Ar_CO2_iC4H10_93_5_2_rP005: only 0 points, skipped
+Ar_CO2_iC4H10_93_5_2_rP010       V(G=1e4)=613.8  doubling 28.8 V  span 570-650  n_min=200
+Ar_CO2_iC4H10_93_5_2_rP020       V(G=1e4)=545.2  doubling 25.9 V  span 500-580  n_min=200
+Ar_CO2_93_7_g128                 V(G=1e4)=568.0  doubling 26.3 V  span 510-590  n_min=200
+Ar_CO2_iC4H10_93_5_2_rP010_g128  V(G=1e4)=580.2  doubling 27.9 V  span 520-600  n_min=200
+Ar_CO2_iC4H10_93_5_2_rP020_g128  V(G=1e4)=517.7  doubling 26.3 V  span 470-550  n_min=200
+Ar_CO2_iC4H10_93_5_2_rP030_g128  V(G=1e4)=465.0  doubling 25.0 V  span 430-510  n_min=200
+Ar_CO2_iC4H10_93_5_2_rP040_g128  V(G=1e4)=421.6  doubling 21.4 V  span 390-450  n_min=200
+Ar_iC4H10_95_5                   V(G=1e4)=442.3  doubling 21.7 V  span 400-510  n_min=1200
+Ar_iC4H10_90_10                  V(G=1e4)=517.6  doubling 21.9 V  span 400-590  n_min=800
+Ar_iC4H10_98_2                   V(G=1e4)=385.4*  doubling 21.5 V  span 400-460  n_min=2400
+Ar_iC4H10_80_20                  V(G=1e4)=634.3*  doubling 21.6 V  span 400-600  n_min=8000
+Ar_CO2_70_30                     V(G=1e4)=735.6  doubling 27.5 V  span 400-740  n_min=1000
+Ar_CO2_iC4H10_93_5_2_rP030       V(G=1e4)=487.5  doubling 24.9 V  span 420-530  n_min=1800
+Ar_CO2_iC4H10_93_5_2_rP040       V(G=1e4)=441.7  doubling 22.7 V  span 420-530  n_min=2700
+Ar_CO2_iC4H10_93_5_2_rP050       V(G=1e4)=405.5*  doubling 20.4 V  span 420-500  n_min=1200
+
+Delta V to Ar/iC4H10 95/5 at equal gain:
+  Ar_CO2_97_3                      1e+04: +152.1   2e+04: +158.8   4e+04: +167.3*
+  Ar_CO2_95_5                      1e+04: +154.3   2e+04: +159.3   4e+04: +163.9*
+  Ar_CO2_93_7                      1e+04: +159.6   2e+04: +164.3   4e+04: +168.7 
+  Ar_CO2_90_10                     1e+04: +172.5   2e+04: +178.2   4e+04: +183.6*
+  Ar_CO2_80_20                     1e+04: +231.7   2e+04: +238.7   4e+04: +247.0*
+  Ar_CO2_iC4H10_93_5_2_rP010       1e+04: +171.5   2e+04: +180.5   4e+04: +194.5*
+  Ar_CO2_iC4H10_93_5_2_rP020       1e+04: +102.9   2e+04: +107.3   4e+04: +112.0*
+  Ar_CO2_93_7_g128                 1e+04: +125.7   2e+04: +129.6*  4e+04: +132.0*
+  Ar_CO2_iC4H10_93_5_2_rP010_g128  1e+04: +137.9   2e+04: +144.3*  4e+04: +151.1*
+  Ar_CO2_iC4H10_93_5_2_rP020_g128  1e+04:  +75.4   2e+04:  +80.9   4e+04:  +88.4*
+  Ar_CO2_iC4H10_93_5_2_rP030_g128  1e+04:  +22.7   2e+04:  +26.1   4e+04:  +29.6*
+  Ar_CO2_iC4H10_93_5_2_rP040_g128  1e+04:  -20.7   2e+04:  -20.3   4e+04:  -18.8*
+  Ar_iC4H10_95_5                   1e+04:   +0.0   2e+04:   +0.0   4e+04:   +0.0 
+  Ar_iC4H10_90_10                  1e+04:  +75.3   2e+04:  +75.5   4e+04:  +75.7 
+  Ar_iC4H10_98_2                   1e+04:  -56.9*  2e+04:  -56.8   4e+04:  -56.2 
+  Ar_iC4H10_80_20                  1e+04: +192.0*
+  Ar_CO2_70_30                     1e+04: +293.3   2e+04: +298.8*
+  Ar_CO2_iC4H10_93_5_2_rP030       1e+04:  +45.2   2e+04:  +48.6   4e+04:  +52.3*
+  Ar_CO2_iC4H10_93_5_2_rP040       1e+04:   -0.6   2e+04:   +0.5   4e+04:   +1.6 
+  Ar_CO2_iC4H10_93_5_2_rP050       1e+04:  -36.8*  2e+04:  -37.9   4e+04:  -38.9 
+NSW calibration G1e+04: dV128(r)={0.1: -12.2, 0.2: 50.3, 0.3: 103.0, 0.4: 146.4} -> r=0.209 [0.192,0.228]; 150 um: ternary 540 V, 93/7 602 V, 95/5 442 V
+NSW calibration G2e+04: dV128(r)={0.1: -14.7, 0.2: 48.7, 0.3: 103.5, 0.4: 149.9} -> r=0.211 [0.194,0.230]; 150 um: ternary 564 V, 93/7 628 V, 95/5 464 V
+n_TOF check Ar_iC4H10_95_5               measured 460-490 V (95/5: 460-490), sim dV vs 95/5: {'G1e+04': 0.0, 'G2e+04': 0.0}
+n_TOF check Ar_iC4H10_90_10              measured 525-560 V (95/5: 460-490), sim dV vs 95/5: {'G1e+04': 75.3, 'G2e+04': 75.5}
+n_TOF check Ar_iC4H10_80_20              measured 650-700 V (95/5: 460-490), sim dV vs 95/5: {'G1e+04': 192.0}
+n_TOF check Ar_CO2_70_30                 measured 680-790 V (95/5: 460-490), sim dV vs 95/5: {'G1e+04': 293.3, 'G2e+04': 298.8}
+wrote /home/dylan/PycharmProjects/lnl_x17/gas/gain/../figures/gain_vs_V.png
+wrote /home/dylan/PycharmProjects/lnl_x17/gas/gain/../figures/gain_ladder.png
