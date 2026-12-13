@@ -118,7 +118,7 @@ What the toy shows:
 
 ### 2.3 Geant4: run R12z (running)
 
-**Status on 13 Dec 2026: running on lxplus.** The toy leaves out the energy that leaks out of the plate's edge, the
+**Status on 13 Dec 2026: running on lxplus (4,240 jobs, submitted 15:50).** The toy leaves out the energy that leaks out of the plate's edge, the
 cosmic muons and the γ background, so Geant4 must confirm it. Run R12z repeats the R12n plate (`pvt8n`) with one
 change: each arm carries an oversized 76 × 76 × 8 cm PVT plate, the largest centred face that clears the neighbours,
 scored in a front 5 cm and a rear 3 cm. The reduction (`liquid/sim/lxplus/r12z/ill_pairs.py`) sums the plate energy of
@@ -342,7 +342,7 @@ the light map would have to correct over a large range. We therefore keep the fi
 
 **Next steps.**
 
-1. R12z: finish the campaign, combine, fit each face (`run_r12z_fits.sh`), and put the Geant4 days in Table 1 and
+1. R12z: the campaign runs (r12zpipe does the combine and the fits); fill (`run_r12z_fits.sh`), and put the Geant4 days in Table 1 and
    Figure 1. Then choose the face (likely 64 × 64 to 70 × 64 cm).
 2. A reach fit with the response of section 4 (stochastic 0.10–0.14 √MeV, constant 3 % after the map, and 10 %
    without it), to know how much the light map is worth.

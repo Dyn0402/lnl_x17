@@ -23,11 +23,13 @@ grows at fixed aspect ratio; how it is built; light propagation from one end to 
   (`liquid/sim/lxplus/r12z/`). Smoke test R12zt OK (76 × 76 face = whole plate, exact). Sizing test R12zs
   (clusters 4852445–51, 10 jobs) running since 13:48.
 
-**In progress / where it stopped:** R12zs running. Then `condor_budget size` on its logs, submit
-`RUN=R12z bash campaign_r12z.sh pvt8z dome300 <CORES> 1050` within the room under the 1,000-core cap (the n_TOF
-pass-2 feeder holds ~950; do not pause it), and start `thick_plastics/r12z_pipeline.sh` as the `r12zpipe` user
-service (ramp to 200 cores every 5 min, failure check, combine on lxplus, fits with TAU=1 HALVES=1, summary). lxops run
-`lnl/R12z`.
+**In progress / where it stopped:** R12zs passed (10/10 exit 0, 97 % CPU, peak 2.2 GB, longest 2.0 h, so every sample
+runs as workday). Campaign R12z submitted 13 Dec 15:50: clusters 4852469–4852477, 4,240 jobs, est. 4,200 core-h, each
+with max_materialize 1. The desktop service `r12zpipe` (`thick_plastics/r12z_pipeline.sh`, log
+`$WORK_DATA/lnl_x17/r12z_pipeline.log`) raises the R12z limits every 5 min toward 200 cores inside the room under the
+cap (the n_TOF pass-2 feeder is not paused), stops with `out/R12Z_FAILED` if a job does not end with exit 0, then
+combines on lxplus and fits on the desktop. Check: `systemctl --user status r12zpipe`, `tail` the log. If the desktop
+rebooted or the lxplus ssh master died, start the service again: every step resumes. lxops run `lnl/R12z`.
 
 **Next steps:** §2.3 from R12z; a reach fit with the ray-tracer response (0.10–0.14 √MeV, 3 % / 10 % constant); ask
 TNE for the plate with glued fish-tails next to the raw-plate quote; ask Pierfrancesco about the pump branch.
