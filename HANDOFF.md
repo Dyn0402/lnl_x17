@@ -1,5 +1,45 @@
 # Handoff
 
+## Thick PVT plate: size, light, PMT ends, guides — 2026-12-13 (dylan-MS-7C84)
+
+**Resume:** `thick_plastics/PLATE_SIZE.md` is written except §2.3 (Geant4 run R12z, on lxplus). When R12z is fitted:
+`python3 thick_plastics/r12z_summary.py && python3 thick_plastics/size_figs.py`, then put the Geant4 days in Table 1,
+§2.3, the summary point 1 and the README line.
+
+**Goal (Dylan, 13 Dec):** for the 64 × 58 × 5 cm PVT plate (CELL_DESIGN §11c option B): the reach gain when the plate
+grows at fixed aspect ratio; how it is built; light propagation from one end to the other; PMTs on the side ends
+(left/right) or the beam ends (top/bottom); build or order the light guides.
+
+**Done:**
+- Toy size scan (`plate_size_toy.py`, anchored to R12n 22.5 d): 70 × 64 −9 %, 76 × 69 −12 %, no edge −14 %; the
+  aspect-ratio and square families coincide per m²; 56 × 51 +34 %. The plate is short along the beam (5 % of the
+  accepted leptons beyond |v| = 29 cm).
+- Ray tracer (`optics.py`, 23 configs + pessimistic): ~138 pe/MeV with one 2″ per beam end on 30 cm fish-tails
+  (65 pessimistic), 10 % rms across the face, far/near 0.85–1.0 (the plate is a light box). Two 2″ per end: 199,
+  7 %. Direct coupling: more light but very uneven (max/min 4–9). The guide's acrylic attenuation matters most.
+- Layout (`layout.py`): side ends collide in all four corners; beam ends free, except the bottom arm upstream, where
+  the LNL pump down-pipe (photo, ±20 %) needs two half-width guides or a bent one.
+- Run R12z: oversized 76 × 76 × 8 PVT plate (`pvt8z`, tau binary `bcce414`), the reduction scores 14 faces
+  (`liquid/sim/lxplus/r12z/`). Smoke test R12zt OK (76 × 76 face = whole plate, exact). Sizing test R12zs
+  (clusters 4852445–51, 10 jobs) running since 13:48.
+
+**In progress / where it stopped:** R12zs running. Then `condor_budget size` on its logs, submit
+`RUN=R12z bash campaign_r12z.sh pvt8z dome300 <CORES> 1050` within the room under the 1,000-core cap (the n_TOF
+pass-2 feeder holds ~950; do not pause it), and start `thick_plastics/r12z_pipeline.sh` as the `r12zpipe` user
+service (ramp to 200 cores every 5 min, failure check, combine on lxplus, fits with TAU=1 HALVES=1, summary). lxops run
+`lnl/R12z`.
+
+**Next steps:** §2.3 from R12z; a reach fit with the ray-tracer response (0.10–0.14 √MeV, 3 % / 10 % constant); ask
+TNE for the plate with glued fish-tails next to the raw-plate quote; ask Pierfrancesco about the pump branch.
+
+**Gotchas:**
+- The R12z reduction pipes its output through `| tail -2`, so the "plate extent" print is not in the logs.
+- `run_r12z_fits.sh` expects 42 chunk tables per face and deletes them after the fit unless KEEP=1 (ucla at 89 %).
+- The ray tracer's centre dip is partly the perfect mirror symmetry; do not quote the pattern, only its size.
+
+**Key files:** `thick_plastics/PLATE_SIZE.md`, `thick_plastics/out/fig_{size,optics,layout}.png`,
+`liquid/sim/lxplus/r12z/`, `thick_plastics/r12z_pipeline.sh`.
+
 ## Calorimeter baseline: R12n fitted (n_TOF distance) — updated 2026-12-13 (dylan-MS-7C84)
 
 **Resume:** R12n done and written up; next: the TNE plate quote (S15), the mechanics of the 64 × 58 × 4.5 cm cell if
