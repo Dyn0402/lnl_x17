@@ -7,6 +7,8 @@ A SCALING ESTIMATE, not Geant4. It reuses the geometric leg toy of x17_facility_
 (FEASIBILITY_SIM.md §9: straight leptons from the spot, Highland kicks, a kinetic-energy threshold; both free numbers
 fitted to the Geant4 X17 pair-tags as built and with big plastics: T_MM = 0.03 X0, E_TH = 5.25 MeV, calib.csv).
 
+Note 2026-12-14: T_MM was fitted to Geant4 with the CAD's 1.70 mm readout board; the production board is 0.53 mm. Not refitted.
+
 A leg = a lepton through the MM active area AND a read-out SiPM bar AND one of the leg detectors of the layout.
 Only the horizontal pair (arms 0 + 1) is counted. Days to 3 sigma scale as B/S^2 with S = X17 and B = M1/E1 IPC
 in 125-155 deg (counting); the reach at fixed time as sqrt(days). Cosmics, the E_sum window, the energy response
