@@ -1,6 +1,6 @@
 # Handoff
 
-## Thick PVT plate: size, light, PMT ends, guides — 2026-12-13 (dylan-MS-7C84)
+## Thick PVT plate: size, light, PMT ends, guides — updated 2026-12-14 (dylan-MS-7C84)
 
 **Resume:** `thick_plastics/PLATE_SIZE.md` is written except §2.3 (Geant4 run R12z, on lxplus). When R12z is fitted:
 `python3 thick_plastics/r12z_summary.py && python3 thick_plastics/size_figs.py`, then put the Geant4 days in Table 1,
@@ -22,6 +22,13 @@ grows at fixed aspect ratio; how it is built; light propagation from one end to 
 - Run R12z: oversized 76 × 76 × 8 PVT plate (`pvt8z`, tau binary `bcce414`), the reduction scores 14 faces
   (`liquid/sim/lxplus/r12z/`). Smoke test R12zt OK (76 × 76 face = whole plate, exact). Sizing test R12zs
   (clusters 4852445–51, 10 jobs) running since 13:48.
+
+**Update 2026-12-14 11:45 (dylan-MS-7C84):** the `r12zpipe` service had died (log ends 00:46; desktop rebooted 11:26),
+so R12z sat at ~115 cores. The n_TOF pass-2 feeder is finished (all D jobs done 14 Dec), so the 200-core share is no longer
+needed: limits raised to all ~790 remaining jobs (`TARGET=1000 bash ~/condor/lnl/r12z_ramp.sh`) and the service restarted
+with `-E TARGET=1000` (old log `$WORK_DATA/lnl_x17/r12z_pipeline.log.1`). At 11:45: 3,450/4,240 exit 0, 0 failed, ~520
+running. The service then combines and fits by itself; wait for `PIPELINE_DONE` in the log, then §2.3. If the desktop
+reboots again, restart the service with the `systemd-run` line in the script header plus `-E TARGET=1000`.
 
 **In progress / where it stopped:** R12zs passed (10/10 exit 0, 97 % CPU, peak 2.2 GB, longest 2.0 h, so every sample
 runs as workday). Campaign R12z submitted 13 Dec 15:50: clusters 4852469–4852477, 4,240 jobs, est. 4,200 core-h, each
