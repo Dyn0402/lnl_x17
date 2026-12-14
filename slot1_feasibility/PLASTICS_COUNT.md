@@ -8,6 +8,13 @@ that changes anything significantly or if it roughly comes for free?" This is a 
 are 68 cm over, not 80 cm as we estimated from the photos. The PMTs of the turned plastics therefore clear the posts at
 the n_TOF depth, and the liquid keeps its planned 55 × 55 cm face. The numbers below are the new ones.*
 
+## Detector description changed on 2026-12-14: what this folder still carries
+
+- This is a toy estimate. It reuses `x17_facility_search/lnl/plastic_size.py` with `T_MM = 0.03 X0` and `E_TH = 5.25 MeV`, fitted to Geant4 runs with the 1.70 mm CAD board (`plastics_count.py`, line 37). The production board is 0.53 mm, so `T_MM` is probably too high. It is not refitted.
+- Estimates from `MX17_Geant/reports/board_2026-12-14/REPORT.md` for single electrons. Above about 4 MeV the fraction that reaches the counters changes by less than 0.01. For legs of 1.5 to 2 MeV it rises by 0.07 to 0.1. The scattering behind the production board is 0.67 to 0.72 times the old one (8 MeV: 7.6° against 11.3°). No estimate exists for this study itself, so the direction is an inference.
+- Still to do: refit `T_MM` in `plastic_size.py` and rerun `plastics_count.py`. The comparison between 2, 6 and 8 plastics is a ratio, so it is expected to change less than the absolute days. This is an inference.
+- Ledger: `/home/dylan/PycharmProjects/nTof_x17/docs/detector_spec/CHANGES_2026-12-14.md`.
+
 ## 1. What the plastics do now
 
 Since 4 December the PAIR trigger is the SiPM walls alone (`planning/plan.py` S10). The small plastics therefore no

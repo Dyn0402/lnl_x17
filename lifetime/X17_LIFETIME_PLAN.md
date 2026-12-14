@@ -3,6 +3,14 @@
 Dylan Neff, 9 December 2026. Status (10 Dec): generator done and validated (§5); runs TAU1/TAU2 finished, reach vs τ for
 the as-built four arms in §6.1 (the R12 cells wait for R12's own tables); first answer to "can LNL measure τ" in §7.1.
 
+## Detector description changed on 2026-12-14: what this folder still carries
+
+- The signal samples TAU1 and TAU2 (generator `--x17-tau`, branch `x17_tau`, binary `mx17_full_sim_tau_bcce414`, 9 December 2026) were made from lxplus on the 1.70 mm CAD board. The mesh is most likely the placeholder weave (0.0067 g/cm²). The lxplus copy that these runs build from (`/afs/cern.ch/work/d/dneff/git/x17_lnl/MX17_Geant`) still had the placeholder weave when it was read on 2026-12-14, in a module header dated 2026-10-08. The decay-length effect on the acceptance (about 20 % at 4.9 ps in §6) depends on the Cu and the gas, not on the board.
+- Estimates from `MX17_Geant/reports/board_2026-12-14/REPORT.md` for single electrons. Above about 4 MeV the fraction that reaches the counters changes by less than 0.01. For legs of 1.5 to 2 MeV it rises by 0.07 to 0.1. The scattering behind the production board is 0.67 to 0.72 times the old one (8 MeV: 7.6° against 11.3°). No estimate exists for this study itself, so the direction is an inference.
+- Still to do: nothing is required. Rerun TAU1 on the current build when the acceptance is next recomputed, and say which board each table used.
+- Not affected: the generator and its validation (§5).
+- Ledger: `/home/dylan/PycharmProjects/nTof_x17/docs/detector_spec/CHANGES_2026-12-14.md`.
+
 ## 1. Why this plan
 
 On 7 December 2026 the ATOMKI group posted a measurement of the X17 lifetime, τ = 4.9 ± 1.2 ps

@@ -19,6 +19,13 @@ arms; these are Dylan's left/right. We call the two ends of the 58 cm axis (v, a
 because they face upstream and downstream; these are Dylan's top/bottom. A **fish-tail** is a flat light guide that
 narrows from the plate's end face to the PMT window.
 
+## Detector description changed on 2026-12-14: what this folder still carries
+
+- The reach of 22.5 days comes from run R12n (and R12z, submitted 2026-12-13), made from lxplus with the 1.70 mm CAD board. The mesh is most likely the placeholder weave (0.0067 g/cm²). The lxplus copy that these runs build from (`/afs/cern.ch/work/d/dneff/git/x17_lnl/MX17_Geant`) still had the placeholder weave when it was read on 2026-12-14, in a module header dated 2026-10-08. The toy of this folder (`plate_size_toy.py`) uses `T_MM = 0.03 X0` and `E_TH = 5.25 MeV` from `x17_facility_search/lnl/plastic_size.py`. `T_MM` was fitted with the 1.70 mm board and is probably too high for the production board.
+- Estimates from `MX17_Geant/reports/board_2026-12-14/REPORT.md` for single electrons. Above about 4 MeV the fraction that reaches the counters changes by less than 0.01. For legs of 1.5 to 2 MeV it rises by 0.07 to 0.1. The scattering behind the production board is 0.67 to 0.72 times the old one (8 MeV: 7.6° against 11.3°). No estimate exists for this study itself, so the direction is an inference.
+- Still to do: refit `T_MM` in `x17_facility_search/lnl/plastic_size.py` first, then rerun `plate_size_toy.py`. The light and PMT results (`optics.py`) do not depend on the board.
+- Ledger: `/home/dylan/PycharmProjects/nTof_x17/docs/detector_spec/CHANGES_2026-12-14.md`.
+
 ## 0. Summary
 
 1. **Growing the plate gains at most about 14 % in beam days, and most of it by 70 × 64 cm** (section 2, toy; the
