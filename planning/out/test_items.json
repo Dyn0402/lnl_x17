@@ -1127,7 +1127,7 @@
    "id": "wall_boards",
    "sec": "walls",
    "name": "Wall summing boards (INFN Milano \"SiPM gamma-flash recovery\")",
-   "spec": "12 bar-end inputs (2 micro-coax each) summed in 3 groups of 4 bars: LEMO OUT1–OUT3, a 4th output and an ENABLE input (TTL); 2 boards at each end of the bars give the 5 segments × 2 ends = 10 LEMO outputs per wall",
+   "spec": "12 bar-end inputs (2 micro-coax each) summed in 3 groups of 4 bars: LEMO OUT1–OUT3, a LEMO input for the bias (70 V max, not an output) and an ENABLE input (TTL); needs +12 V; 2 boards at each end of the bars give the 5 segments × 2 ends = 10 LEMO outputs per wall",
    "unit": "boards",
    "calc": "2 boards per end × 2 ends × 2 walls. n_TOF had 12 on its 4 walls, so the 8 exist",
    "how": "borrow",
@@ -1142,8 +1142,8 @@
    "fb_basis": "",
    "need": "2027-04-01",
    "hw": "walls",
-   "note": "Read from Dylan's photos of 17 Jul 2026 at n_TOF and the n_TOF data. Each board sums 4 bar ends per output, 3 outputs per board. At n_TOF every wall gave 8 channels (4 segments of 4 bars, top and bottom: detn pairs (1,2)…(7,8), 32 channels for 4 walls, 16 bars per wall). Two walls had 2 boards at each end and two had 1; as Dylan recalls it, the second board of a 2-board wall also took one output of the neighbouring wall. A LEMO T sat on each output, on the board (Dylan, 8 Dec: the splitters go on the detectors). The ENABLE input blanked the SiPMs for 1 µs at the γ flash (an inverted TTL from N1081B M6.C); at LNL there is no flash.",
-   "ask": "What does the ENABLE input need to keep the SiPMs on with no γ flash (left open, or a constant TTL level)? What is the 4th output (a sum)? Do the boards need ±6 V as well as the bias?",
+   "note": "Read from Dylan's photos of 17 Jul 2026 at n_TOF and the n_TOF data. Each board sums 4 bar ends per output, 3 outputs per board. At n_TOF every wall gave 8 channels (4 segments of 4 bars, top and bottom: detn pairs (1,2)…(7,8), 32 channels for 4 walls, 16 bars per wall). Two walls had 2 boards at each end and two had 1; as Dylan recalls it, the second board of a 2-board wall also took one output of the neighbouring wall. A LEMO T sat on each output, on the board (Dylan, 8 Dec: the splitters go on the detectors). The ENABLE input blanked the SiPMs for 1 µs at the γ flash (an inverted TTL from N1081B M6.C); at LNL there is no flash, so ENABLE stays unplugged: open = on, 0 V or a 50 Ω terminator = blanked. Schematic from Ciro (15 Dec 2026), explained in MX17_Documentation/sipm_wall/summing_board/README.md.",
+   "ask": "The KiCad project or Gerber files, in case we need more boards? The SiPM model?",
    "only": "",
    "per": {
     "plast": {
@@ -1165,6 +1165,57 @@
     "liq3": {
      "qty": 8,
      "n": 8,
+     "eur": 0,
+     "lo": 0,
+     "hi": 0,
+     "fallback": 0
+    }
+   },
+   "links": [],
+   "img": null
+  },
+  {
+   "id": "wall_lv",
+   "sec": "walls",
+   "name": "+12 V supply for the wall summing boards",
+   "spec": "12 V (not above), 0.5 A",
+   "unit": "supply",
+   "calc": "8 boards × ~30 mA = ~0.25 A (estimate from the schematic); one supply, chained from board to board",
+   "how": "borrow",
+   "frm": "INFN, with the walls",
+   "org": "INFN, other groups",
+   "who": "Pierfrancesco",
+   "state": "to ask",
+   "conf": "",
+   "prio": "need",
+   "pconf": "none",
+   "basis": "",
+   "fb_basis": "",
+   "need": "2027-03-01",
+   "hw": "walls",
+   "note": "The boards need +12 V besides the bias, and no ±6 V (Ciro's schematic, 15 Dec 2026, MX17_Documentation/sipm_wall/summing_board/README.md).",
+   "ask": "Which supply fed the boards at n_TOF (the rented TTi TSX3510P?), and can it or a small bench supply come to LNL?",
+   "only": "",
+   "per": {
+    "plast": {
+     "qty": 1,
+     "n": 1,
+     "eur": 0,
+     "lo": 0,
+     "hi": 0,
+     "fallback": 0
+    },
+    "liq2": {
+     "qty": 1,
+     "n": 1,
+     "eur": 0,
+     "lo": 0,
+     "hi": 0,
+     "fallback": 0
+    },
+    "liq3": {
+     "qty": 1,
+     "n": 1,
      "eur": 0,
      "lo": 0,
      "hi": 0,

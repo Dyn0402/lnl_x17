@@ -1209,7 +1209,7 @@
      "where": "(ask)",
      "cond": "partial",
      "avail_l": "lent on request",
-     "note": "16 of 20 bars read per wall at n_TOF (ganged LEMO outputs, 4 bars each). Summing boards: INFN Milano 'SiPM gamma-flash recovery' Rev.01, 12 bar-end inputs, 3 group outputs (OUT1-3), a 4th output and a TTL ENABLE each; 12 at n_TOF (2 per bar end on two walls, 1 on the other two; Dylan's photos of 17 Jul 2026). Pierfrancesco: usable for the LNL run (18 Nov 2026)."
+     "note": "16 of 20 bars read per wall at n_TOF (ganged LEMO outputs, 4 bars each). Summing boards: INFN Milano 'SiPM gamma-flash recovery' Rev.01, 12 bar-end inputs, 3 group outputs (OUT1-3), a bias-input LEMO (70 V max; not an output) and a TTL ENABLE each (open or high = on), +12 V supply, no ±6 V (MX17_Documentation/sipm_wall/summing_board/README.md, 15 Dec 2026); 12 at n_TOF (2 per bar end on two walls, 1 on the other two; Dylan's photos of 17 Jul 2026). Pierfrancesco: usable for the LNL run (18 Nov 2026)."
     }
    ],
    "place": [
@@ -1218,7 +1218,7 @@
    "tasks": [
     "R4"
    ],
-   "note": "All 20 bars read (16 at n_TOF), ganged by 4 on INFN Milano's summing boards, 2 at each end of the bars: 10 channels per wall (Dylan, 8 Dec). Bias ~54 V, ~0.2 mA per wall.",
+   "note": "All 20 bars read (16 at n_TOF), ganged by 4 on INFN Milano's summing boards, 2 at each end of the bars: 10 channels per wall (Dylan, 8 Dec). Bias ~54 V, ~0.2 mA per wall; the boards also need +12 V, ~0.25 A for 8 (schematic, 15 Dec).",
    "detail": "EJ-212 bars, 3 × 26 × 500 mm. Pierfrancesco confirmed they can be used (18 Nov 2026).",
    "cash": 0,
    "fallback": 0,
@@ -2563,7 +2563,7 @@
   },
   {
    "who": "Ciro (SiPM wall cards)",
-   "q": "The design files (schematic + PCB layout) of the SiPM wall readout cards? PF does not have them (8 Dec) and says to ask Ciro directly."
+   "q": "Answered 15 Dec: he sent the schematic and the board drawing. 12 bar ends in, 3 outputs of 4 bar ends each, +12 V and the bias, ENABLE left unplugged at LNL (MX17_Documentation/sipm_wall/summing_board/README.md). Still to ask: the KiCad or Gerber files in case we need more boards, and the SiPM model."
   },
   {
    "who": "CERN electronics pool",

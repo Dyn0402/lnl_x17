@@ -178,7 +178,7 @@ item("walls", "walls", "SiPM walls", spec="20 EJ-212 bars 3 × 26 × 500 mm each
           "trigger, against 5 times with 16 bars (toy estimate, fresh_look/FRESH_LOOK.md §5.1).",
      ask="Working assumption (Dylan, 10 Dec 2026): the 4 walls are still in the n_TOF frame and come with it. Can the bars of the 2 spare walls be taken out without opening the box (the wall planes stay, they hold the posts and the chamber holders)? Do the 4 bars that were not read at n_TOF have their SiPM arrays and micro-coax connected?")
 item("wall_boards", "walls", "Wall summing boards (INFN Milano \"SiPM gamma-flash recovery\")",
-     spec="12 bar-end inputs (2 micro-coax each) summed in 3 groups of 4 bars: LEMO OUT1–OUT3, a 4th output and an ENABLE input (TTL); "
+     spec="12 bar-end inputs (2 micro-coax each) summed in 3 groups of 4 bars: LEMO OUT1–OUT3, a LEMO input for the bias (70 V max, not an output) and an ENABLE input (TTL); needs +12 V; "
           "2 boards at each end of the bars give the 5 segments × 2 ends = 10 LEMO outputs per wall",
      qty=8, unit="boards", how="borrow", org=INFN, frm="INFN, with the walls (n_TOF had 12)", who="Pierfrancesco", state="agreed", conf="agreed", need="2027-04-01",
      hw="walls", calc="2 boards per end × 2 ends × 2 walls. n_TOF had 12 on its 4 walls, so the 8 exist",
@@ -186,9 +186,13 @@ item("wall_boards", "walls", "Wall summing boards (INFN Milano \"SiPM gamma-flas
           "every wall gave 8 channels (4 segments of 4 bars, top and bottom: detn pairs (1,2)…(7,8), 32 channels for 4 walls, 16 bars per wall). Two walls "
           "had 2 boards at each end and two had 1; as Dylan recalls it, the second board of a 2-board wall also took one output of the neighbouring wall. A LEMO T "
           "sat on each output, on the board (Dylan, 8 Dec: the splitters go on the detectors). The ENABLE input blanked the SiPMs for 1 µs at the "
-          "γ flash (an inverted TTL from N1081B M6.C); at LNL there is no flash.",
-     ask="What does the ENABLE input need to keep the SiPMs on with no γ flash (left open, or a constant TTL level)? What is the 4th output (a sum)? "
-         "Do the boards need ±6 V as well as the bias?")
+          "γ flash (an inverted TTL from N1081B M6.C); at LNL there is no flash, so ENABLE stays unplugged: open = on, 0 V or a 50 Ω terminator = blanked. "
+          "Schematic from Ciro (15 Dec 2026), explained in MX17_Documentation/sipm_wall/summing_board/README.md.",
+     ask="The KiCad project or Gerber files, in case we need more boards? The SiPM model?")
+item("wall_lv", "walls", "+12 V supply for the wall summing boards", spec="12 V (not above), 0.5 A", qty=1, unit="supply", how="borrow", org=INFN, frm="INFN, with the walls",
+     who="Pierfrancesco", state="to ask", need="2027-03-01", hw="walls", calc="8 boards × ~30 mA = ~0.25 A (estimate from the schematic); one supply, chained from board to board",
+     note="The boards need +12 V besides the bias, and no ±6 V (Ciro's schematic, 15 Dec 2026, MX17_Documentation/sipm_wall/summing_board/README.md).",
+     ask="Which supply fed the boards at n_TOF (the rented TTi TSX3510P?), and can it or a small bench supply come to LNL?")
 item("wall_bias", "walls", "SiPM bias supply", spec="~54 V, ~0.2 mA per wall, stable", qty=1, unit="supply", how="borrow", org=INFN, frm="INFN Roma (lent it for n_TOF)",
      who="Pierfrancesco", state="to ask", conf="likely", need="2027-03-01", hw="walls", calc="one supply feeds both walls (2 × ~0.2 mA)",
      fb=750, fb_basis="EA-PS 3080-05 C, €700–1,000 (budget/items.py lvsipm)",

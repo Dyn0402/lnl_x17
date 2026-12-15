@@ -289,7 +289,7 @@ HARDWARE = [
     # --- Scintillators
     dict(id="walls", part="SiPM walls + summing boards", qty="2", grp="Scintillators", status="ready", org="INFN / LNL", src="INFN (n_TOF set-up)",
          who="Pierfrancesco", conf="agreed", state="agreed", need="2027-04-01", inv=["walls"], place=["walls"], tasks=["R4"],
-         note="All 20 bars read (16 at n_TOF), ganged by 4 on INFN Milano's summing boards, 2 at each end of the bars: 10 channels per wall (Dylan, 8 Dec). Bias ~54 V, ~0.2 mA per wall.",
+         note="All 20 bars read (16 at n_TOF), ganged by 4 on INFN Milano's summing boards, 2 at each end of the bars: 10 channels per wall (Dylan, 8 Dec). Bias ~54 V, ~0.2 mA per wall; the boards also need +12 V, ~0.25 A for 8 (schematic, 15 Dec).",
          detail="EJ-212 bars, 3 × 26 × 500 mm. Pierfrancesco confirmed they can be used (18 Nov 2026)."),
     dict(id="plast", part="Small plastic scintillators 20 × 30 × 2 cm", qty="8 (4 per arm; 2 per arm at n_TOF)", grp="Scintillators", status="ready", org="INFN / LNL", src="INFN",
          who="Pierfrancesco", conf="agreed", state="agreed", need="2027-04-01", inv=["plast_small"], place=["plast"], tasks=["S1"],
@@ -492,7 +492,7 @@ QUESTIONS = [
     dict(who="CEA (Stephan, DREAM)", q="Repair B's drift window in February 2027, as the proposal says (and 2 new windows, if cheap)? Lend 4 FEUs + TCM for Mar–Jul 2027?"),
     dict(who="CEA (Stephan, DREAM)", q="Can he come to LNL for the installation (13–18 June 2027) and the beam (4–17 July), flying both trips? Can the CEA shuttle take the DREAM rack and the chambers to CERN (Prévessin if possible) and back, and on which dates? (8 Dec, PF: with an INFN contract Dylan can in principle rent a van and drive it.)"),
     dict(who="Pierfrancesco", q="INFN pays Stephan's mission (~€3.6k, 20 days): which fund, documented costs or a daily allowance, and are there rooms in the LNL guest house in June–July?"),
-    dict(who="Ciro (SiPM wall cards)", q="The design files (schematic + PCB layout) of the SiPM wall readout cards? PF does not have them (8 Dec) and says to ask Ciro directly."),
+    dict(who="Ciro (SiPM wall cards)", q="Answered 15 Dec: he sent the schematic and the board drawing. 12 bar ends in, 3 outputs of 4 bar ends each, +12 V and the bias, ENABLE left unplugged at LNL (MX17_Documentation/sipm_wall/summing_board/README.md). Still to ask: the KiCad or Gerber files in case we need more boards, and the SiPM model."),
     dict(who="CERN electronics pool", q="Can rented modules go to LNL for ~2 months (mid-June to mid-August 2027): 2 × N1081B, the N93B, 3–4 linear FIFOs, and a NIM bin (and digitizers, if LNL has none)? Catalogue fees ~260 CHF/month for the set (epool, 25 Nov 2026)."),
     dict(who="n_TOF", q="Lend the LEMO cables (~60 × 16 ns, 60 × 5 ns, 20 × 2 ns, 20 × 1 ns) and ~30 LEMO Ts for Mar–Jul 2027, returned after the run?"),
     dict(who="CEA (Stephan, DREAM)", q="Can 4 FEUs + 32 cables (with their TCM links) come out of the common pool for Mar–Jul 2027? Does the DREAM rack's NIM supply give 7.5 A at 12 V for 5 N1081Bs?"),
