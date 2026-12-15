@@ -285,11 +285,11 @@ item("shv_pmt", "power", "SHV cables for the PMTs", spec="SHV–SHV, ~10 m", qty
      state="to ask", conf="likely", need="2027-04-01", hw="hv", calc=f"1 per PMT ({NPL}, 8 or 12) + 1 for the γ monitor + 1 spare. Counted in the Cabling tab (high voltage)", fb_each=64,
      fb_basis="SHV–SHV RG58 10 m, €64 (catalogue)",
      note="Pierfrancesco (21 Oct): 'the other [cables] can be found'. The PMT bases take SHV (Dylan, 8 Dec).")
-item("lv", "power", "Low-voltage supply for DREAM", spec="Delta Elektronika SM3545-D, 0–35 V / 45 A, run at 5.4 V", qty=1, unit="supply", how="rent", org=POOL,
-     frm="CERN electronics pool, CEP-0127", who="Dylan", state="to ask", conf="hopefully", need="2027-04-01", hw="lv", cash_hw="cernrent",
-     lump=(53, 53, 107), pconf="rental", basis="24.88 CHF/month × 2 months (4 months at the high end)", calc="4 FEUs × ~5 A + TCM ~5 A ≈ 25 A",
-     fb=1850, fb_basis="TDK-Lambda GEN6-100/LN, €1,850 (Datatec, 30 Oct 2026)", note="The same supply as at n_TOF, to keep the noise conditions we know.",
-     ask="May a rented supply leave CERN for LNL?")
+item("lv", "power", "Low-voltage supply for DREAM", spec="Delta Elektronika SM 15-100, 0–15 V / 100 A, run at 5.4 V", qty=1, unit="supply", how="have", org=MX17,
+     frm="Ours: found and tested by Dylan, 15 Dec 2026", who="Dylan", state="in hand", need="2027-04-01", hw="lv",
+     calc="4 FEUs × ~5 A + TCM ~5 A ≈ 25 A",
+     note="Same SM1500 family and ripple as the SM 35-45 rented at n_TOF. The 2-pin interlock CON A needs a wire link (plug to fit).",
+     ask="Pedestal noise on the crate, compared with n_TOF at 5.4 V.")
 item("lv_cab", "power", "DREAM low-voltage cables, supply to the FEUs and the TCM", spec="the LV leads on the DREAM rack, from the Delta supply to each FEU and to the TCM",
      qty=5, unit="cables", how="borrow", org=CEA, frm="CEA, on the DREAM rack (borrowed with the FEUs)", who="Stephan", state="to ask", need="2027-04-01", hw="lv",
      calc="4 FEUs + 1 TCM",
@@ -823,7 +823,7 @@ OPEN = [
     ("Pierfrancesco", "INFN pays Stephan's mission: which fund, documented costs or a daily allowance, and are there rooms in the LNL guest house?"),
     ("Stephan (CEA)", "The gas loan for June–July: the analog flow controller (which flowmeter, its range and gas) and the oil bubbler for the exhaust."),
     ("Pierfrancesco", "The gas at the line: two pressure regulators for the premix bottles (W21.8 LH valve), a table next to the bottles, and the exhaust point."),
-    ("CERN electronics pool", "May 5 N1081B, the N93B, 3 linear fan-in/fan-outs, 2 NIM bins and the Delta supply go to LNL for about two months?"),
+    ("CERN electronics pool", "May 5 N1081B, the N93B, 3 linear fan-in/fan-outs, and 2 NIM bins go to LNL for about two months?"),
     ("n_TOF", "A count of the LEMO cables by length, the Ts, terminators and adapters that can be lent; and whether n_TOF's own N1081B units can be lent."),
     ("CERN gas store", "Valve outlet and fill pressure of the two premix bottles; can they be shipped to Italy and to Saclay?"),
 ]
@@ -985,7 +985,7 @@ SHOP = {
     "fifo": dict(links=[("CAEN N625", "https://www.caen.it/products/n625/")]),
     "nimbin": dict(links=[("CAEN NIM8303 (to buy)", "https://www.caen.it/products/nim8303/")]),
     "gmon_daq": dict(links=[("CAEN DT5720", "https://www.caen.it/products/dt5720/")]),
-    "lv": dict(links=[("Delta Elektronika SM1500 series (SM35-45)", "https://www.deltaelektronika.com/en/products/sm1500-series"),
+    "lv": dict(links=[("Delta Elektronika SM1500 series (SM 15-100)", "https://www.deltaelektronika.com/en/products/sm1500-series"),
                       ("TDK-Lambda GEN6-100 (to buy)", "https://www.datatec.eu/de/en/tdk-lambda-gen6-100-ln")]),
     "dig": dict(links=[("CAEN V1742", "https://www.caen.it/products/v1742/"), ("CAEN DT5730", "https://www.caen.it/products/dt5730/")]),
     "vme": dict(links=[("CAEN VME8004B", "https://www.caen.it/products/vme8004b/"), ("CAEN A4818", "https://www.caen.it/products/a4818/")]),

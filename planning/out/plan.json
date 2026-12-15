@@ -557,7 +557,7 @@
    "due": "2027-02-15",
    "who": "Dylan",
    "status": "todo",
-   "t": "Borrow list (25 Nov, counts from the audit of 6 Dec): ~150 LEMO cables, 21 Ts, terminators and adapters from n_TOF (very likely, returned after the run); 5 N1081B, the N93B, 3–5 linear FIFOs, 1 NIM bin (the DREAM rack has the other) and the Delta SM3545-D LV rented from the CERN electronics pool and taken to LNL (hopefully); LEMO → MCX adapter cables bought. Every item, by lender: lnl-test-items.html"
+   "t": "Borrow list (25 Nov, counts from the audit of 6 Dec): ~150 LEMO cables, 21 Ts, terminators and adapters from n_TOF (very likely, returned after the run); 5 N1081B, the N93B, 3–5 linear FIFOs, 1 NIM bin (the DREAM rack has the other) (the DREAM LV supply is now our own Delta SM 15-100, 15 Dec); LEMO → MCX adapter cables bought. Every item, by lender: lnl-test-items.html"
   },
   {
    "id": "S4",
@@ -1729,24 +1729,23 @@
    "part": "LV supply 5 V / ~25 A (DREAM)",
    "qty": "1",
    "grp": "Power",
-   "status": "borrow",
-   "org": "CERN (n_TOF / pool)",
-   "src": "CERN electronics pool: the Delta Elektronika SM3545-D that powered DREAM at n_TOF (Dylan, 25 Nov 2026), rented again and taken to LNL; else LNL",
-   "conf": "hopefully",
+   "status": "ready",
+   "org": "MX17 (ours)",
+   "src": "Delta Elektronika SM 15-100, found and tested by Dylan (15 Dec 2026)",
    "who": "Dylan",
-   "state": "to ask",
+   "state": "in hand",
    "need": "2027-04-01",
-   "b": "If no LV rental: TDK-Lambda GEN6-100/LN",
+   "b": "",
    "inv": [
     {
      "id": "lv_dream",
-     "name": "Delta Elektronika SM3545-D LV supply, 0–35 V / 45 A (DREAM FEUs + TCM)",
+     "name": "Delta Elektronika SM 15-100 LV supply, 0–15 V / 100 A (DREAM FEUs + TCM)",
      "qty": "1",
-     "owner": "CERN electronics pool",
-     "where": "CERN pool",
+     "owner": "ours (Dylan, 15 Dec 2026); a 'FALSTAFF' label on top",
+     "where": "with Dylan",
      "cond": "good",
-     "avail_l": "returned, ask again",
-     "note": "The low-voltage supply that powered DREAM at n_TOF (Dylan, 25 Nov 2026): CEP-01270008, rented 25 Mar–13 Aug 2026 (CERN epool). To rent again and take to LNL with the NIM modules. Catalogue CEP-0127: 24.88 CHF/month, 3 in stock (epool, 25 Nov 2026). Not the Wiener PL512 assumed before."
+     "avail_l": "ours to take",
+     "note": "Found by Dylan and tested on 15 Dec 2026: output on and working. Same SM1500 family as the n_TOF supply, same CV ripple (2 mV rms vs 1.8 mV), finer setting at 5.4 V. Needs a wire link in the 2-pin interlock CON A (the plug was missing; fit a 3.81 mm plug with a bridge), and its keylock was on (hold DISPLAY SETTINGS + DISPLAY LIMITS 3 s). Replaces the rental of the n_TOF supply: a Delta SM3545-D, CERN pool CEP-01270008, rented 25 Mar–13 Aug 2026 and run at 5.4 V (catalogue CEP-0127, 24.88 CHF/month). Not the Wiener PL512 assumed before 25 Nov."
     }
    ],
    "place": [
@@ -1755,18 +1754,15 @@
    "tasks": [
     "M2"
    ],
-   "note": "4 FEUs at ~5 A + TCM ~5 A. The same supply as at n_TOF keeps the noise conditions we know.",
-   "detail": "Delta Elektronika SM3545-D (0–35 V, 45 A), CERN pool CEP-0127, 24.88 CHF/month, 3 in stock (epool, 25 Nov 2026). Dylan rented one (CEP-01270008) from 25 Mar to 13 Aug 2026 for DREAM at n_TOF. Fallback price: x17_facility_search budget item 'lvfeu' (Datatec, 30 Oct 2026).",
+   "note": "4 FEUs at ~5 A + TCM ~5 A, run at 5.4 V as at n_TOF. Same SM1500 family and CV ripple as the n_TOF supply; still to check: pedestal noise on the crate.",
+   "detail": "Delta Elektronika SM 15-100 (0–15 V, 100 A), in hand and working on 15 Dec 2026. CON A (2-pin interlock) needs a wire link; a 3.81 mm plug with a bridge is to fit. At n_TOF DREAM ran on a Delta SM3545-D rented from the CERN pool (CEP-01270008, 25 Mar–13 Aug 2026), so no rental is needed now.",
    "cash": 0,
-   "fallback": 1850,
-   "tier": "loan",
-   "lo": 1850,
-   "hi": 1850,
-   "basis": "item list (2026-12-10), 1 line: Low-voltage supply for DREAM. Before: items.py lvfeu: Datatec, 30 Oct 2026"
+   "fallback": 0,
+   "tier": ""
   },
   {
    "id": "cernrent",
-   "part": "CERN electronics-pool rental (NIM modules + LV)",
+   "part": "CERN electronics-pool rental (NIM modules)",
    "qty": "~2 months",
    "grp": "Power",
    "status": "buy",
@@ -1775,20 +1771,20 @@
    "who": "Dylan",
    "state": "to ask",
    "need": "2027-04-01",
-   "b": "CERN pool rental fee: 5 N1081B, N93B, FIFOs, a NIM bin, LV, γ-monitor digitizer",
+   "b": "CERN pool rental fee: 5 N1081B, N93B, FIFOs, a NIM bin, γ-monitor digitizer",
    "place": [],
    "tasks": [
     "S3"
    ],
    "note": "The rental itself: about 285 CHF/month for the set in the CERN epool catalogue (25 Nov 2026), so ~€0.6k for the ~2 months of the LNL run (Dylan, 25 Nov 2026; moved to the June–July run on 25 Nov: shipping in mid-June to the return after the beam in July). Whether rented modules may leave CERN for LNL is still to ask the pool. This covers the feasibility study only. The physics measurement (hoped for winter 2027) will need its own plan for the hardware. The N1081B is a SPECIAL support-category item (5 in stock).",
    "detail": "About mid-June to mid-August 2027. If the pool modules are also used in the full-chain cosmic test (17 May–11 Jun), the rental grows to ~3 months; with the bench tests from February, ~6 months (the high end of the budget line).",
-   "cash": 1145,
+   "cash": 1092,
    "fallback": 0,
    "tier": "need",
    "inv": [],
-   "lo": 1145,
-   "hi": 2291,
-   "basis": "item list (2026-12-10), 6 lines: Low-voltage supply for DREAM; CAEN N1081B programmable logic units; Dual timer; Linear fan-in/fan-outs; NIM bin with supply and fan tray, for the main rack; Self-triggered channel for the γ monitor. Before: CERN epool catalogue monthly fees (read 25 Nov 2026): 2 × N1081B 70.30 + N93B 14.96 + 4 × 428F 14.76 + NIM bin UEN01 12.18 + 300 W PS UEP22M 27.40 + fan tray 6.09 + Delta SM3545-D LV 24.88 = 285 CHF/month; × 2 months (the LNL run, Dylan 25 Nov) × 1.07 €/CHF. Low: 3 FIFOs; high: 2 bins and 4 months (also the June–July cosmic test). Whether the modules may go to LNL is still to ask"
+   "lo": 1092,
+   "hi": 2184,
+   "basis": "item list (2026-12-10), 5 lines: CAEN N1081B programmable logic units; Dual timer; Linear fan-in/fan-outs; NIM bin with supply and fan tray, for the main rack; Self-triggered channel for the γ monitor. Before: CERN epool catalogue monthly fees (read 25 Nov 2026): 2 × N1081B 70.30 + N93B 14.96 + 4 × 428F 14.76 + NIM bin UEN01 12.18 + 300 W PS UEP22M 27.40 + fan tray 6.09 = 260 CHF/month (the LV, 24.88, dropped 15 Dec: we have our own Delta SM 15-100); × 2 months (the LNL run, Dylan 25 Nov) × 1.07 €/CHF. Low: 3 FIFOs; high: 2 bins and 4 months (also the June–July cosmic test). Whether the modules may go to LNL is still to ask"
   },
   {
    "id": "hv",
@@ -2264,11 +2260,11 @@
    "tier": "low"
   },
   {
-   "item": "CERN pool rental fee: 5 N1081B, N93B, FIFOs, a NIM bin, LV, γ-monitor digitizer",
-   "c": 1145,
-   "lo": 1145,
-   "hi": 2291,
-   "basis": "item list (2026-12-10), 6 lines: Low-voltage supply for DREAM; CAEN N1081B programmable logic units; Dual timer; Linear fan-in/fan-outs; NIM bin with supply and fan tray, for the main rack; Self-triggered channel for the γ monitor. Before: CERN epool catalogue monthly fees (read 25 Nov 2026): 2 × N1081B 70.30 + N93B 14.96 + 4 × 428F 14.76 + NIM bin UEN01 12.18 + 300 W PS UEP22M 27.40 + fan tray 6.09 + Delta SM3545-D LV 24.88 = 285 CHF/month; × 2 months (the LNL run, Dylan 25 Nov) × 1.07 €/CHF. Low: 3 FIFOs; high: 2 bins and 4 months (also the June–July cosmic test). Whether the modules may go to LNL is still to ask",
+   "item": "CERN pool rental fee: 5 N1081B, N93B, FIFOs, a NIM bin, γ-monitor digitizer",
+   "c": 1092,
+   "lo": 1092,
+   "hi": 2184,
+   "basis": "item list (2026-12-10), 5 lines: CAEN N1081B programmable logic units; Dual timer; Linear fan-in/fan-outs; NIM bin with supply and fan tray, for the main rack; Self-triggered channel for the γ monitor. Before: CERN epool catalogue monthly fees (read 25 Nov 2026): 2 × N1081B 70.30 + N93B 14.96 + 4 × 428F 14.76 + NIM bin UEN01 12.18 + 300 W PS UEP22M 27.40 + fan tray 6.09 = 260 CHF/month (the LV, 24.88, dropped 15 Dec: we have our own Delta SM 15-100); × 2 months (the LNL run, Dylan 25 Nov) × 1.07 €/CHF. Low: 3 FIFOs; high: 2 bins and 4 months (also the June–July cosmic test). Whether the modules may go to LNL is still to ask",
    "tier": "need"
   },
   {
@@ -2399,15 +2395,6 @@
    "lo": 5110,
    "hi": 5110,
    "basis": "item list (2026-12-10), 1 line: NIM bin with supply and fan tray, for the main rack. Before: CAEN offer €5,110 (12 slots); GANIL tender €4,390",
-   "tier": "loan",
-   "conf": "hopefully"
-  },
-  {
-   "item": "If no LV rental: TDK-Lambda GEN6-100/LN",
-   "c": 1850,
-   "lo": 1850,
-   "hi": 1850,
-   "basis": "item list (2026-12-10), 1 line: Low-voltage supply for DREAM. Before: items.py lvfeu: Datatec, 30 Oct 2026",
    "tier": "loan",
    "conf": "hopefully"
   },
@@ -2580,7 +2567,7 @@
   },
   {
    "who": "CERN electronics pool",
-   "q": "Can rented modules go to LNL for ~2 months (mid-June to mid-August 2027): 2 × N1081B, the N93B, 3–4 linear FIFOs, a NIM bin and the Delta SM3545-D LV (and digitizers, if LNL has none)? Catalogue fees ~285 CHF/month for the set (epool, 25 Nov 2026)."
+   "q": "Can rented modules go to LNL for ~2 months (mid-June to mid-August 2027): 2 × N1081B, the N93B, 3–4 linear FIFOs, and a NIM bin (and digitizers, if LNL has none)? Catalogue fees ~260 CHF/month for the set (epool, 25 Nov 2026)."
   },
   {
    "who": "n_TOF",
@@ -3680,7 +3667,7 @@
     "cost": 0,
     "cost_lo": 0,
     "cost_hi": 143,
-    "total": 14706,
+    "total": 14653,
     "f_geo": 1.0,
     "f_e": 1.0,
     "k": 1.0,
@@ -3711,7 +3698,7 @@
     "cost": 50,
     "cost_lo": 0,
     "cost_hi": 300,
-    "total": 14756,
+    "total": 14703,
     "f_geo": 0.276,
     "f_e": 1.0,
     "k": 1.0,
@@ -3742,7 +3729,7 @@
     "cost": 2050,
     "cost_lo": 1000,
     "cost_hi": 4300,
-    "total": 16756,
+    "total": 16703,
     "f_geo": 0.276,
     "f_e": 1.0,
     "k": 1.0,
@@ -3773,7 +3760,7 @@
     "cost": 7075,
     "cost_lo": 2720,
     "cost_hi": 14370,
-    "total": 21781,
+    "total": 21728,
     "f_geo": 0.141,
     "f_e": 0.216,
     "k": 1.78,
@@ -3804,7 +3791,7 @@
     "cost": 9075,
     "cost_lo": 3720,
     "cost_hi": 18370,
-    "total": 23781,
+    "total": 23728,
     "f_geo": 0.141,
     "f_e": 0.216,
     "k": 1.0,
@@ -3835,7 +3822,7 @@
     "cost": 46220,
     "cost_lo": 30085,
     "cost_hi": 65300,
-    "total": 60926,
+    "total": 60873,
     "f_geo": 0.141,
     "f_e": 0.152,
     "k": 1.78,
@@ -3866,7 +3853,7 @@
     "cost": 48220,
     "cost_lo": 31085,
     "cost_hi": 69300,
-    "total": 62926,
+    "total": 62873,
     "f_geo": 0.141,
     "f_e": 0.152,
     "k": 1.0,
@@ -4156,7 +4143,7 @@
    {
     "arms": 2,
     "name": "Two arms: the feasibility test (slot 1)",
-    "common": 14706,
+    "common": 14653,
     "common_secs": [
      {
       "name": "Shipping, safety and consumables",
@@ -4204,7 +4191,7 @@
      },
      {
       "name": "High and low voltage",
-      "eur": 153
+      "eur": 100
      },
      {
       "name": "DREAM readout",

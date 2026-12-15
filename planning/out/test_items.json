@@ -2069,53 +2069,53 @@
    "id": "lv",
    "sec": "power",
    "name": "Low-voltage supply for DREAM",
-   "spec": "Delta Elektronika SM3545-D, 0–35 V / 45 A, run at 5.4 V",
+   "spec": "Delta Elektronika SM 15-100, 0–15 V / 100 A, run at 5.4 V",
    "unit": "supply",
    "calc": "4 FEUs × ~5 A + TCM ~5 A ≈ 25 A",
-   "how": "rent",
-   "frm": "CERN electronics pool, CEP-0127",
-   "org": "CERN electronics pool (rental)",
+   "how": "have",
+   "frm": "Ours: found and tested by Dylan, 15 Dec 2026",
+   "org": "MX17 collaboration (in hand)",
    "who": "Dylan",
-   "state": "to ask",
-   "conf": "hopefully",
+   "state": "in hand",
+   "conf": "",
    "prio": "need",
-   "pconf": "rental",
-   "basis": "24.88 CHF/month × 2 months (4 months at the high end)",
-   "fb_basis": "TDK-Lambda GEN6-100/LN, €1,850 (Datatec, 30 Oct 2026)",
+   "pconf": "none",
+   "basis": "",
+   "fb_basis": "",
    "need": "2027-04-01",
    "hw": "lv",
-   "note": "The same supply as at n_TOF, to keep the noise conditions we know.",
-   "ask": "May a rented supply leave CERN for LNL?",
+   "note": "Same SM1500 family and ripple as the SM 35-45 rented at n_TOF. The 2-pin interlock CON A needs a wire link (plug to fit).",
+   "ask": "Pedestal noise on the crate, compared with n_TOF at 5.4 V.",
    "only": "",
    "per": {
     "plast": {
      "qty": 1,
      "n": 1,
-     "eur": 53,
-     "lo": 53,
-     "hi": 107,
-     "fallback": 1850
+     "eur": 0,
+     "lo": 0,
+     "hi": 0,
+     "fallback": 0
     },
     "liq2": {
      "qty": 1,
      "n": 1,
-     "eur": 53,
-     "lo": 53,
-     "hi": 107,
-     "fallback": 1850
+     "eur": 0,
+     "lo": 0,
+     "hi": 0,
+     "fallback": 0
     },
     "liq3": {
      "qty": 1,
      "n": 1,
-     "eur": 53,
-     "lo": 53,
-     "hi": 107,
-     "fallback": 1850
+     "eur": 0,
+     "lo": 0,
+     "hi": 0,
+     "fallback": 0
     }
    },
    "links": [
     {
-     "t": "Delta Elektronika SM1500 series (SM35-45)",
+     "t": "Delta Elektronika SM1500 series (SM 15-100)",
      "u": "https://www.deltaelektronika.com/en/products/sm1500-series"
     },
     {
@@ -8793,7 +8793,7 @@
   },
   {
    "who": "CERN electronics pool",
-   "q": "May 5 N1081B, the N93B, 3 linear fan-in/fan-outs, 2 NIM bins and the Delta supply go to LNL for about two months?"
+   "q": "May 5 N1081B, the N93B, 3 linear fan-in/fan-outs, and 2 NIM bins go to LNL for about two months?"
   },
   {
    "who": "n_TOF",

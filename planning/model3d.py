@@ -684,7 +684,7 @@ du = cabinet("dream_rack", "DREAM rack (as at n_TOF)", "dream", [], DX, DZ, 20, 
                   "N1081Bs, the network card, the FEU crate. Whose cabinet it is and whether it travels to LNL is to be asked; "
                   "it is not in the item list.", label="DREAM rack")
 du("lv", "DREAM low-voltage supply", "power", ["lv", "lv_cab"], 0, 2, src="photo",
-   dims="Delta Elektronika SM3545-D, 0–35 V / 45 A at 5.4 V; ~2 U in the photo", m="module", panel="lvpanel", face=dict(t="lv", n="SM 35-45"))
+   dims="Delta Elektronika SM 15-100, 0–15 V / 100 A at 5.4 V; ~2 U (the n_TOF photo shows the rented SM 35-45)", m="module", panel="lvpanel", face=dict(t="lv", n="SM 15-100"))
 du("nim_psu", "NIM bin supply and fan tray", "trig", ["nimbin_dream"], 2.5, 2, src="photo", dims="~2 U, red front (photo)", panel="nimpsu", face=dict(t="nimpsu"),
    note="The power supply and fans under the NIM bin, as in the n_TOF photo.")
 
