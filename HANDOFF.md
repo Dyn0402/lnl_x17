@@ -1,12 +1,15 @@
 # Handoff
 
-## SiPM wall summing board: schematic from Ciro — 2026-12-15 (dylan-MS-7C84)
+## SiPM wall summing board: schematic from Ciro — updated 2026-12-16 (dylan-MS-7C84)
+
+**Resume:** ask Pierfrancesco which 12 V supply fed the boards at n_TOF, and Ciro for the Gerbers and the SiPM model.
 
 Ciro sent the schematic and the board drawing. The analysis is in `~/PycharmProjects/MX17_Documentation/sipm_wall/summing_board/README.md`
 (shared by n_TOF and the facility studies); the originals are on EOS, `/eos/experiment/ntof/data/x17/sipm_wall_board/`, not in
 git because the repos are public. For LNL: 4 boards per wall confirmed (12 bar ends in, 3 outputs each); the fourth LEMO is the
 bias input, not an output; the boards need +12 V (~0.25 A for 8, estimate), not ±6 V (new item `wall_lv`); leave ENABLE unplugged.
-**Next:** ask PF which 12 V supply was used; ask Ciro for the Gerbers and the SiPM model.
+LNL page and item list updated and deployed (15 Dec). The undershoot after the flash is an n_TOF matter (nTof_x17 HANDOFF); LNL has no flash.
+**Decision open (Dylan):** commit Ciro's files to the public repo, if he agrees?
 
 ## Thick PVT plate: size, light, PMT ends, guides — updated 2026-12-14 (dylan-MS-7C84)
 
