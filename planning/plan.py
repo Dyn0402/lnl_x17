@@ -220,7 +220,7 @@ TASKS = [
     dict(id="L1", ws="site", due="2027-03-31", who="Dylan", status="todo",
          t="LNL access: registration ≥ 15 d ahead, RP training certificate, dosimeters, responsibility declaration"),
     dict(id="L2", ws="site", due="2027-04-30", who="Pierfrancesco", status="todo",
-         t="Safety file: non-flammable argon premix bottles in the hall (ISO 10156; the 95/5 plan was flammable), gas table, exhaust, O₂-deficiency check (gas/GAS_STUDY.md §2)"),
+         t="Safety file: non-flammable argon premix bottles and a pure argon bottle (flushing) in the hall (ISO 10156; the 95/5 plan was flammable), gas table, exhaust, O₂-deficiency check (gas/GAS_STUDY.md §2)"),
     dict(id="L3", ws="site", due="2027-02-28", who="Pierfrancesco", status="todo",
          t="Floor plan of the line: ~1.5 × 1.5 m around the target, beam height, cable path to the control room, network"),
     # --- run
@@ -365,7 +365,7 @@ HARDWARE = [
          who="Pierfrancesco", state="to ask", need="2027-04-01", b="If no HV loan from LNL: DT1471ET (Micromegas) + 3 × N1470 (PMTs)", place=["hv"], tasks=[],
          note="Micromegas: 2 drift channels, negative, 1000–1200 V, and 2 resistive-strip channels, positive, up to ~0.8 kV; the mesh is at ground (n_TOF run config; audit of 6 Dec, was '≤ 600 V, drift + mesh'). PMTs: one negative channel each (4, 8 or 12) + 1 for the γ monitor. Driven by caen_hv_py.", detail="SiPM bias from the walls' own supplies. CERN pool fallback (epool, 25 Nov 2026): CAEN N1470, 4 channels up to 8 kV, CEP-0422, 43.26 CHF/month, 15 in stock; N470 37.16 (21 in stock)."),
     # --- Gas & slow control
-    dict(id="gas", part="Gas: non-flammable argon premix bottles (Ar/CO₂/iC₄H₁₀ 93/5/2, CERN store); regulators, flow controller, bubbler borrowed", qty="3 bottles", grp="Gas & slow control", status="buy", org="purchase", src="to order (via LNL)",
+    dict(id="gas", part="Gas: non-flammable argon premix bottles (Ar/CO₂/iC₄H₁₀ 93/5/2, CERN store) and a pure argon bottle for flushing (16 Dec); regulators, flow controller, bubbler borrowed", qty="3 premix + 1 argon bottles", grp="Gas & slow control", status="buy", org="purchase", src="to order (via LNL)",
          who="Dylan / LNL", state="to order", need="2027-04-01", b="Gas: premix bottles (run and bench test), relief bubbler, leak kit", place=["gas"], tasks=["L2"],
          note="The gas system of the test (Dylan, 7 Dec): bottle → regulator on the bottle (borrowed from LNL) → analog flow controller (borrowed from CEA Saclay) → gas sensor → relief bubbler on a tee (opens at ~13 hPa, protects the windows) → chamber A → gas sensor → chamber B → gas sensor → oil bubbler (borrowed from CEA) → exhaust. The chambers are fed in series (also a good test of the sensors, since B gets A's water), all lines in 6 mm low-permeation tube; the flow controller, the first sensor and the bubbler stand on a table. No dryer: most of the water comes in through the mylar windows. Gas (gas/GAS_STUDY.md §10–12, 26–27 Nov): the chambers have held 1200 V on the drift, so the two non-flammable premixes in the CERN store bracket the choice at 1000–1200 V: Ar/CO₂/iC₄H₁₀ 93/5/2 (more quencher, less diffusion; named in the proposal) and Ar/CH₄/CO₂ 93/5/2 (steady v). Both need the water below 0.5 %. The budget assumes 93/5/2, 2 bottles for the run and 1 at CEA Saclay (gas check + cosmic bench). Cost study (gas/COST_STUDY.md, 8 Dec; note dylan-neff.web.cern.ch/notes/lnl-gas-cost.html): 93/5/2 is €106/m³, Ar/CO₂ 93/7 €24/m³, 92/8 €6/m³. Decided (Dylan, 8 Dec): 93/5/2 stays the baseline, Ar/CO₂ 93/7 (or 92/8) is the cheaper backup, tested in M5; the methane premix is the last fallback. Final choice after the bench test (M5).",
          detail="Non-flammable (ISO 10156): no flammable-gas file, ADR class 2.2 shipping. Bottles in the hall still need the safety file (L2). Flow high enough to flush water; the water level matters more than the mixture (GAS_STUDY.md §6). Upgrades in the line 'gasup'."),
@@ -551,17 +551,17 @@ PROPOSAL = dict(
     ],
 )
 
-# Phase 2 (was "slot 2"): the four-arm physics experiment. Rewritten 16 Dec 2026 when the feasibility page was merged
+# Physics Run (was "slot 2"): the four-arm physics experiment. Rewritten 16 Dec 2026 when the feasibility page was merged
 # into the item page; numbers from liquid/CELL_DESIGN.md §11c-d (R12n), lifetime/X17_LIFETIME_PLAN.md §6.1, §7.1 (R17, R18),
 # sim2arm/R10_AL_OGIVE.md, thick_plastics/PLATE_SIZE.md, proposal Fig. 4 and x17_facility_search budget/README.md (25 Nov).
 SLOT2 = dict(
-    name="Phase 2: the four-arm X17 measurement at LNL",
-    aim="The physics run that the two-arm test prepares: a 3σ test of the ATOMKI ratio R(ATOMKI) in ⁸Be at 1.10 MeV, with four MX17 arms "
-        "and a calorimeter behind each wall. The two-arm test measures the inputs of its reach first.",
-    when="Proposal to the next LNL PAC (est. late 2027, task F2), with the results of the two-arm test; beam in 2028 (est.)",
+    name="Physics Run: the four-arm X17 measurement at LNL",
+    aim="The physics run that the Test Run prepares: a 3σ test of the ATOMKI ratio R(ATOMKI) in ⁸Be at 1.10 MeV, with four MX17 arms "
+        "and a calorimeter behind each wall. The Test Run measures the inputs of its reach first.",
+    when="Proposal to the next LNL PAC (est. late 2027, task F2), with the results of the Test Run; beam in 2028 (est.)",
     setup=[
-        "Four arms: A and B from the two-arm test, C and D re-bulked; new drift windows on all four",
-        "One calorimeter per arm behind the SiPM wall, the same unit as in the two-arm test (baseline of 11 Dec): a PVT plate 64 × 58 × 5 cm "
+        "Four arms: A and B from the Test Run, C and D re-bulked; new drift windows on all four",
+        "One calorimeter per arm behind the SiPM wall, the same unit as in the Test Run (baseline of 11 Dec): a PVT plate 64 × 58 × 5 cm "
         "(option B, preferred) or a LAB cell 64 × 58 × 4.5 cm from our 70 L of liquid (option A). The TNE plate quote decides (S15; liquid/CELL_DESIGN.md §11c)",
         "A lighter target holder if one can be made (Al ogive + Cu liner instead of the built Cu hemisphere; PF has asked for an engineering thesis, T1). "
         "Li films of 10–12 µm, thinner (5–10 µm) for the off-resonance points",
@@ -596,8 +596,8 @@ SLOT2 = dict(
     budget="Four-arm budget (x17_facility_search budget, update of 25 Nov): Lean €58.3k, Self-sufficient €223.3k, Upgrade €278.7k. "
            "The calorimeter adds €9k (LAB cells) to €16k (PVT plates; €30k at TNE's price) for four arms (CELL_DESIGN.md Table 12, no quote yet).",
     handover=[
-        ("441 keV internal pairs: angular resolution, acceptance, energy scale (if H₂⁺ works)", "the reach of the Phase 2 proposal, from data"),
-        ("opening-angle distributions at 1.10 MeV against Geant4, in shape and rate", "whether the simulation behind every number of Phase 2 can be trusted"),
+        ("441 keV internal pairs: angular resolution, acceptance, energy scale (if H₂⁺ works)", "the reach of the Physics Run proposal, from data"),
+        ("opening-angle distributions at 1.10 MeV against Geant4, in shape and rate", "whether the simulation behind every number of the Physics Run can be trusted"),
         ("external conversions (day 9, arms at 90°) and the same-arm pairs", "whether the lighter Al holder is needed"),
         ("cosmic rays in the window, with and without the track veto (vertical nights)", "shielding, and whether the TOF veto is needed"),
         ("arm-to-arm timing", "the TOF veto (Geant4: little gain with the horizontal pair)"),

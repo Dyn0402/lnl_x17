@@ -1,4 +1,4 @@
-"""The 3D model of the two-arm test at LNL: every physical part, its size, where the size comes from, and its items.
+"""The 3D model of the Test Run at LNL: every physical part, its size, where the size comes from, and its items.
 
     python3 planning/model3d.py     # needs planning/out/test_items.json (test_items.py); writes planning/out/model3d.json
 
@@ -798,10 +798,22 @@ for n in sorted(set(nbot.values())):
         only=[c for c in CFGS if nbot[c] == n], clash=True,
         dims=f"{n} × 50 L at 107.5 bar (5.5 m³ each), Ø 23 cm × 1.6 m with the valve",
         note="One in use and one to change to; a third only in the high estimate. Non-flammable.", label="Gas bottles")
+# The pure argon bottle (Dylan, 16 Dec 2026; test_items.py gas_ar): one more 50 L cylinder in the same stand, on the far side
+# from the table, with its own regulator. Grey body and a dark-green shoulder band (argon's colour code, EN 1089-3), so it
+# reads apart from the premix bottles.
+AR = (GX - 150, FLOOR + 1560, GZ - 610)
+grp("bottle_ar", "Pure argon bottle (flushing and utility)", "gas", ["gas_ar"], "lab", [
+    cyl((AR[0], FLOOR + 740, AR[2]), 115, 1480, 1, m="bottlear", f=dict(t="bottle")), cyl((AR[0], FLOOR + 1400, AR[2]), 117, 120, 1, m="argon"),
+    cyl((AR[0], FLOOR + 1530, AR[2]), 30, 100, 1, m="metal"), cyl((AR[0], FLOOR + 1560, AR[2] + 45), 14, 40, 2, m="brass"),
+    cyl((AR[0], AR[1], AR[2] + 110), 32, 70, 2, m="metal"), cyl((AR[0], AR[1] - 45, AR[2] + 110), 8, 40, 1, m="brass"),
+    cyl((AR[0] + 34, AR[1] + 40, AR[2] + 95), 22, 14, 0, m="gauge", f=dict(t="gauge", n="0–250 bar"))],
+    src="data", clash=True, dims="50 L at 200 bar (10.6 m³), Ø 23 cm × 1.6 m with the valve; its regulator on top (size a guess)",
+    note="To flush the chambers and the lines before the premix goes in, and for other uses at the line (Dylan, 16 Dec). "
+         "It connects in place of a premix bottle.", label="Argon")
 grp("gas_site", "Bottle stand and restraint", "gas", ["gas_site"], "lab", [
-    box((GX - 300, FLOOR + 800, GZ - 220), (30, 1600, 900), m="profile"),
-    box((GX - 150, FLOOR + 1200, GZ - 220), (330, 30, 880), m="chain"), box((GX - 150, FLOOR + 600, GZ - 220), (330, 30, 880), m="chain")],
-    src="guess", clash=True, dims="chain bracket for 2–3 bottles (place guess)")
+    box((GX - 300, FLOOR + 800, GZ - 350), (30, 1600, 1160), m="profile"),
+    box((GX - 150, FLOOR + 1200, GZ - 350), (330, 30, 1140), m="chain"), box((GX - 150, FLOOR + 600, GZ - 350), (330, 30, 1140), m="chain")],
+    src="guess", clash=True, dims="chain bracket for 3–4 bottles: the premix and the pure argon (place guess)")
 # the regulators sit on the bottle valves: a body, an outlet to 6 mm tube and the two dials (bottle and outlet pressure)
 reg = []
 for i in range(2):

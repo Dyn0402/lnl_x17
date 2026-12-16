@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
-<title>LNL X17 Run Plan: Two-Arm Test and Phase 2</title>
-<meta name="description" content="The MX17 X17 programme at INFN LNL: the two-arm test and calibration run on the CN (June–July 2027), its plan, beam days, reach and predictions, every item with who provides it and what it costs, the cabling, and the outlook for the four-arm experiment (Phase 2).">
+<title>LNL X17 Run Plan: Test Run and Physics Run</title>
+<meta name="description" content="The MX17 X17 programme at INFN LNL: the Test Run (a test and calibration run) on the CN (June–July 2027), its plan, beam days, reach and predictions, every item with who provides it and what it costs, the cabling, and the outlook for the four-arm experiment (Physics Run).">
 <script type="importmap">
 { "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
   "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/" } }
@@ -54,7 +54,8 @@ button, input, select, textarea { font: inherit; }
 h1 { font-size: 26px; line-height: 1.2; margin: 0 0 4px; letter-spacing: -0.01em; }
 h2 { font-size: 18px; margin: 26px 0 10px; }
 h3 { font-size: 15px; margin: 16px 0 6px; }
-.tagline { color: var(--ink-2); margin: 0 0 14px; font-size: 14.5px; max-width: 860px; }
+.tagline { color: var(--ink-2); margin: 0 0 14px; font-size: 14.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+@media (max-width: 760px) { .tagline { white-space: normal; } }
 .head { display: flex; gap: 16px; align-items: flex-start; justify-content: space-between; flex-wrap: wrap; }
 .headbtns { display: flex; gap: 6px; flex-wrap: wrap; }
 .btn { border: 1px solid var(--grid); background: var(--surface); color: var(--ink-2); border-radius: 8px; padding: 5px 11px; font-size: 13px; cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; }
@@ -368,10 +369,10 @@ mark { background: var(--warn-wash); color: inherit; border-radius: 3px; }
 </head>
 <body>
 <div class="wrap">
-  <p class="crumb"><a href="./">Facilities</a> › <a href="lnl.html">LNL</a> › Two-arm test and Phase 2 · <a href="lnl-beamline.html">beam line</a> · <a href="budget.html?preset=self">four-arm budget</a></p>
+  <p class="crumb"><a href="./">Facilities</a> › <a href="lnl.html">LNL</a> › Run plan · <a href="lnl-beamline.html">beam line</a> · <a href="budget.html?preset=self">four-arm budget</a></p>
   <div class="head">
     <div>
-      <h1>LNL X17 Run Plan: Two-Arm Test and Phase 2</h1>
+      <h1>LNL X17 Run Plan: Test Run and Physics Run</h1>
       <p class="tagline" id="tagline"></p>
     </div>
     <div class="headbtns">
@@ -413,8 +414,8 @@ mark { background: var(--warn-wash); color: inherit; border-radius: 3px; }
     <div class="card intro">
       <div>
         <p class="lead">Two arms of the MX17 apparatus, which ran at CERN n_TOF in 2026, on ⁷Li(p,e⁺e⁻)⁸Be at the CN accelerator of INFN Legnaro:
-          a <b>test and calibration run of 9 beam days</b> (18 h of beam each) in June or July 2027. We compare the measured opening-angle distributions with Geant4
-          before a four-arm physics run (<a href="#phase2" data-go="phase2">Phase 2</a>).</p>
+          a <b>Test Run</b>, a test and calibration run of 9 beam days (18 h of beam each) in June or July 2027. We compare the measured opening-angle distributions with Geant4
+          before the four-arm <a href="#phase2" data-go="phase2">Physics Run</a>.</p>
         <p class="small" style="margin:0 0 6px">The proposal was submitted on 10 Dec 2026 (Indico abstract #34, 15 authors; spokesperson and GLIMOS D. Neff).
           Its title: "Test and calibration of the MX17 spectrometer on ⁷Li(p,e⁺e⁻)⁸Be, in preparation for an X17 search at LNL".</p>
       </div>
@@ -624,7 +625,7 @@ const TAB_GROUPS = [
   ["Physics", [["reach", "Beam & reach"], ["predict", "Predictions"], ["cost", "Reach vs cost"]]],
   ["Apparatus", [["view", "Detector view"], ["model", "3D model"], ["trigger", "Trigger"], ["mmro", "MM readout"]]],
   ["Items & budget", [["items", "Items"], ["who", "Who brings what"], ["cables", "Cabling"], ["budget", "Budget"]]],
-  ["Next", [["phase2", "Phase 2"]]],
+  ["Next", [["phase2", "Physics Run"]]],
   ["", [["cm", "Comments"]]],
 ];
 const TABS = TAB_GROUPS.flatMap(g => g[1]);
@@ -1004,7 +1005,7 @@ function renderWho() {
 }
 function copyOrg(o) {
   const l = active().filter(it => it.org === o);
-  const txt = `${o}: items for the LNL two-arm test (${DATA.configs.find(c => c.id === cfg).name}, list of ${DATA.updated})\n` +
+  const txt = `${o}: items for the LNL Test Run (${DATA.configs.find(c => c.id === cfg).name}, list of ${DATA.updated})\n` +
     l.map(it => `- ${fmtQty(per(it))} ${it.unit || ""} × ${it.name}${it.spec ? " (" + it.spec + ")" : ""} [${it.state}]`).join("\n");
   navigator.clipboard && navigator.clipboard.writeText(txt);
 }

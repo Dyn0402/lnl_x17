@@ -1,6 +1,6 @@
 /* The plan tabs of the LNL page (site/plan.js, inlined by site/build_page.py into site/page_template.html).
    Data: planning/out/plan.json (planning/plan.py). Merged on 16 Dec 2026 from the old lnl-feasibility.html: the overview's
-   plan block, Timeline, Beam & reach, Reach vs cost, Predictions, Tasks, Risks & questions and Phase 2. Everything here
+   plan block, Timeline, Beam & reach, Reach vs cost, Predictions, Tasks, Risks & questions and Physics Run. Everything here
    lives in this function so that its names do not clash with the item page's script; window.PL is its interface. */
 (() => {
 const D = /*__PLAN__*/null;
@@ -55,7 +55,7 @@ const STEPS = [
   ["Bench", "2027-04-01", "2027-06-11", "Bench tests of the trigger, the gas and the chambers; both arms on cosmic rays with the full chain. Go/no-go on 14 May: both arms work on cosmics."],
   ["Install", "2027-06-12", "2027-07-04", "Ship to LNL and install at the CN line. A week of cosmic nights with the arms vertical (the veto test), then turn the frame to horizontal."],
   ["9 beam days", "2027-07-05", "2027-07-17", "Day 1 energy calibration · day 2 current scan, then 1.10 MeV · day 3 441 keV (H₂⁺) · days 4–8 1.10 MeV · day 9 arms at 90°. The call's allocation period ends on 30 Jul."],
-  ["Results", "2027-07-18", "2027-12-31", "Compare every distribution with Geant4, write the first results note, then the Phase 2 proposal for the next PAC."],
+  ["Results", "2027-07-18", "2027-12-31", "Compare every distribution with Geant4, write the first results note, then the Physics Run proposal for the next PAC."],
 ];
 let phSel = null;
 function phaseIdx() { const k = STEPS.findIndex(([, a, b]) => TODAY >= parse(a) && TODAY <= new Date(+parse(b) + DAY)); return k < 0 ? (TODAY < parse(STEPS[0][1]) ? 0 : STEPS.length - 1) : k; }
@@ -153,7 +153,7 @@ function gantt() {
   let y = PADT; rows.forEach(r => { r.y = y; y += r.g ? GH : RH; });
   const H = y + 8;
   const X = d => LW + (W - LW - 10) * (d - t0) / (t1 - t0);
-  const svg = h("svg:svg", { width: W, height: H, viewBox: `0 0 ${W} ${H}`, role: "img", "aria-label": "Timeline of the LNL two-arm test and the four-arm experiment" });
+  const svg = h("svg:svg", { width: W, height: H, viewBox: `0 0 ${W} ${H}`, role: "img", "aria-label": "Timeline of the LNL Test Run and the four-arm experiment" });
   const defs = h("svg:defs"); svg.append(defs);
   D.workstreams.forEach((w, i) => {
     const pat = h("svg:pattern", { id: "hat" + i, width: 6, height: 6, patternUnits: "userSpaceOnUse", patternTransform: "rotate(45)" });
@@ -342,7 +342,7 @@ function rcPanel(st, W, H, yr) {
   svg.append(h("svg:line", { x1: L, x2: L, y1: T, y2: H - B, stroke: "var(--axis)" }), h("svg:line", { x1: L, x2: W - R, y1: H - B, y2: H - B, stroke: "var(--axis)" }));
   /* reference lines */
   const refs = lim ? [[1, "ATOMKI", "6 4"], [RC.megii, "MEG II, 90 % CL", "2 3"]]
-    : [[RC.run_beam_days, `${RC.run_beam_days} beam days: the two-arm test at 1.10 MeV`, "6 4"]];
+    : [[RC.run_beam_days, `${RC.run_beam_days} beam days: the Test Run at 1.10 MeV`, "6 4"]];
   refs.forEach(([v, lab, da]) => {
     svg.append(h("svg:line", { x1: L, x2: W - R, y1: Y(v), y2: Y(v), stroke: "var(--ink-2)", "stroke-dasharray": da, "stroke-width": 1.2 }));
     svg.append(h("svg:text", { x: X(xmax * (lim && st.arms === 2 ? 0.78 : 0.6)), y: Y(v) - 5, "text-anchor": "middle", "font-size": 11, style: "paint-order:stroke;stroke:var(--surface);stroke-width:3px" }, lab));
@@ -399,7 +399,7 @@ function reachCost() {
    ["Al end piece on four arms (Geant4)", fac(by.q2, by.q2al), `${pm(by.q2al.cost - by.q2.cost)}: ${dd(by.q2, by.q2al)}`],
    ["Big plastics on four arms, Al holder (estimate)", fac(by.q2al, by.qbal), `${pm(by.qbal.cost - by.q2al.cost)}: ${dd(by.q2al, by.qbal)}`],
    ["Liquid, 5 cm, instead of big plastics (estimate)", fac(by.qbal, by.q5al), `${pm(by.q5al.cost - by.qbal.cost)}: ${dd(by.qbal, by.q5al)}`],
-   ["Two-arm test: liquid and Al end piece (estimate)", fac(by.p4, by.l2al), `${pm(by.l2al.cost - by.p4.cost)}: ${dd(by.p4, by.l2al)}`]].forEach(([k, v, s]) =>
+   ["Test Run: liquid and Al end piece (estimate)", fac(by.p4, by.l2al), `${pm(by.l2al.cost - by.p4.cost)}: ${dd(by.p4, by.l2al)}`]].forEach(([k, v, s]) =>
     tl.append(h("div", { class: "tile" }, h("div", { class: "k" }, k), h("div", { class: "v" }, v), h("div", { class: "s" }, s))));
 
   /* legend */
@@ -453,7 +453,7 @@ function reachCost() {
     tab(st4.spec[g].map(x => [x.name, rcE(x.eur)]), ["Sum", rcE(by[id].cost)])));
   cards.append(c4);
   cards.append(h("div", { class: "card" }, h("h3", { style: "margin-top:0" }, "Upgrades with no reach number"),
-    h("p", { class: "small muted", style: "margin:0 0 6px" }, "Optional items of the two-arm test. They make the run safer or easier to operate. No study gives them a gain in beam days, so they are not on the plot."),
+    h("p", { class: "small muted", style: "margin:0 0 6px" }, "Optional items of the Test Run. They make the run safer or easier to operate. No study gives them a gain in beam days, so they are not on the plot."),
     tab(RC.other_upgrades.slice().sort((a, b) => b.eur - a.eur).map(x => [x.name, rcE(x.eur)]), ["All of them", rcE(RC.other_total)])));
 }
 
@@ -537,7 +537,7 @@ function slot2() {
     h("b", {}, "Set-up"), ul(s.setup), h("b", {}, "Programme"), ul(s.programme),
     h("p", { class: "small", style: "margin:0" }, h("b", {}, "Budget. "), s.budget, " ", h("a", { href: "budget.html?preset=self" }, "Four-arm budget page →")));
   const t = $("#s2-hand"); t.innerHTML = "";
-  t.append(h("tr", {}, h("th", {}, "measured in the two-arm test"), h("th", {}, "decides for Phase 2")));
+  t.append(h("tr", {}, h("th", {}, "measured in the Test Run"), h("th", {}, "decides for the Physics Run")));
   s.handover.forEach(([a, c]) => t.append(h("tr", {}, h("td", {}, a), h("td", {}, c))));
   const r = $("#s2-reach"); r.innerHTML = "";
   const tb = h("table", { class: "small" }, h("tr", {}, h("th", {}, "set-up"), h("th", { class: "num" }, "beam days to 3σ"), h("th", { style: "width:26%" }, "log scale, 1 to 1000 days"), h("th", {}, "basis")));

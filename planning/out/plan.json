@@ -787,7 +787,7 @@
    "due": "2027-04-30",
    "who": "Pierfrancesco",
    "status": "todo",
-   "t": "Safety file: non-flammable argon premix bottles in the hall (ISO 10156; the 95/5 plan was flammable), gas table, exhaust, O₂-deficiency check (gas/GAS_STUDY.md §2)"
+   "t": "Safety file: non-flammable argon premix bottles and a pure argon bottle (flushing) in the hall (ISO 10156; the 95/5 plan was flammable), gas table, exhaust, O₂-deficiency check (gas/GAS_STUDY.md §2)"
   },
   {
    "id": "L3",
@@ -1817,8 +1817,8 @@
   },
   {
    "id": "gas",
-   "part": "Gas: non-flammable argon premix bottles (Ar/CO₂/iC₄H₁₀ 93/5/2, CERN store); regulators, flow controller, bubbler borrowed",
-   "qty": "3 bottles",
+   "part": "Gas: non-flammable argon premix bottles (Ar/CO₂/iC₄H₁₀ 93/5/2, CERN store) and a pure argon bottle for flushing (16 Dec); regulators, flow controller, bubbler borrowed",
+   "qty": "3 premix + 1 argon bottles",
    "grp": "Gas & slow control",
    "status": "buy",
    "org": "purchase",
@@ -1835,13 +1835,13 @@
    ],
    "note": "The gas system of the test (Dylan, 7 Dec): bottle → regulator on the bottle (borrowed from LNL) → analog flow controller (borrowed from CEA Saclay) → gas sensor → relief bubbler on a tee (opens at ~13 hPa, protects the windows) → chamber A → gas sensor → chamber B → gas sensor → oil bubbler (borrowed from CEA) → exhaust. The chambers are fed in series (also a good test of the sensors, since B gets A's water), all lines in 6 mm low-permeation tube; the flow controller, the first sensor and the bubbler stand on a table. No dryer: most of the water comes in through the mylar windows. Gas (gas/GAS_STUDY.md §10–12, 26–27 Nov): the chambers have held 1200 V on the drift, so the two non-flammable premixes in the CERN store bracket the choice at 1000–1200 V: Ar/CO₂/iC₄H₁₀ 93/5/2 (more quencher, less diffusion; named in the proposal) and Ar/CH₄/CO₂ 93/5/2 (steady v). Both need the water below 0.5 %. The budget assumes 93/5/2, 2 bottles for the run and 1 at CEA Saclay (gas check + cosmic bench). Cost study (gas/COST_STUDY.md, 8 Dec; note dylan-neff.web.cern.ch/notes/lnl-gas-cost.html): 93/5/2 is €106/m³, Ar/CO₂ 93/7 €24/m³, 92/8 €6/m³. Decided (Dylan, 8 Dec): 93/5/2 stays the baseline, Ar/CO₂ 93/7 (or 92/8) is the cheaper backup, tested in M5; the methane premix is the last fallback. Final choice after the bench test (M5).",
    "detail": "Non-flammable (ISO 10156): no flammable-gas file, ADR class 2.2 shipping. Bottles in the hall still need the safety file (L2). Flow high enough to flush water; the water level matters more than the mixture (GAS_STUDY.md §6). Upgrades in the line 'gasup'.",
-   "cash": 1876,
+   "cash": 1958,
    "fallback": 0,
    "tier": "need",
    "inv": [],
-   "lo": 1816,
-   "hi": 3117,
-   "basis": "item list (2026-12-16), 4 lines: Premix bottles for the LNL run; Relief bubbler on the inlet; Leak-test kit; Premix bottle for the CEA Saclay bench. Before: items.py gas"
+   "lo": 1898,
+   "hi": 3277,
+   "basis": "item list (2026-12-16), 5 lines: Premix bottles for the LNL run; Pure argon bottle (flushing and utility); Relief bubbler on the inlet; Leak-test kit; Premix bottle for the CEA Saclay bench. Before: items.py gas"
   },
   {
    "id": "gasup",
@@ -2229,11 +2229,11 @@
    "note": "Items of the detailed list that have no line of their own here: FEU ↔ M1 signal cables; TCM ↔ FEU links; DAQ PC (DREAM and run control); DREAM rack network cables; Desk, monitors, keyboard and chair for the DAQ PC; SiPM bias supply; Pressure regulators on the bottles; Analog flow controller; Oil bubbler on the exhaust; Fast-closing valve upstream of the target.",
    "detail": "planning/test_items.py",
    "cash": 0,
-   "fallback": 28587,
+   "fallback": 29151,
    "tier": "loan",
    "inv": [],
-   "lo": 28587,
-   "hi": 28587,
+   "lo": 29151,
+   "hi": 29151,
    "basis": "item list (2026-12-16), 10 lines: FEU ↔ M1 signal cables; TCM ↔ FEU links; DAQ PC (DREAM and run control); DREAM rack network cables; Desk, monitors, keyboard and chair for the DAQ PC; SiPM bias supply; Pressure regulators on the bottles; Analog flow controller; Oil bubbler on the exhaust; Fast-closing valve upstream of the target"
   }
  ],
@@ -2248,10 +2248,10 @@
   },
   {
    "item": "Gas: premix bottles (run and bench test), relief bubbler, leak kit",
-   "c": 1876,
-   "lo": 1816,
-   "hi": 3117,
-   "basis": "item list (2026-12-16), 4 lines: Premix bottles for the LNL run; Relief bubbler on the inlet; Leak-test kit; Premix bottle for the CEA Saclay bench. Before: items.py gas",
+   "c": 1958,
+   "lo": 1898,
+   "hi": 3277,
+   "basis": "item list (2026-12-16), 5 lines: Premix bottles for the LNL run; Pure argon bottle (flushing and utility); Relief bubbler on the inlet; Leak-test kit; Premix bottle for the CEA Saclay bench. Before: items.py gas",
    "tier": "need"
   },
   {
@@ -2454,9 +2454,9 @@
   {
    "item": "Loan fallbacks of the item list not in the lines above",
    "tier": "loan",
-   "c": 28587,
-   "lo": 28587,
-   "hi": 28587,
+   "c": 29151,
+   "lo": 29151,
+   "hi": 29151,
    "basis": "item list (2026-12-16), 10 lines: FEU ↔ M1 signal cables; TCM ↔ FEU links; DAQ PC (DREAM and run control); DREAM rack network cables; Desk, monitors, keyboard and chair for the DAQ PC; SiPM bias supply; Pressure regulators on the bottles; Analog flow controller; Oil bubbler on the exhaust; Fast-closing valve upstream of the target"
   }
  ],
@@ -2717,12 +2717,12 @@
   ]
  },
  "slot2": {
-  "name": "Phase 2: the four-arm X17 measurement at LNL",
-  "aim": "The physics run that the two-arm test prepares: a 3σ test of the ATOMKI ratio R(ATOMKI) in ⁸Be at 1.10 MeV, with four MX17 arms and a calorimeter behind each wall. The two-arm test measures the inputs of its reach first.",
-  "when": "Proposal to the next LNL PAC (est. late 2027, task F2), with the results of the two-arm test; beam in 2028 (est.)",
+  "name": "Physics Run: the four-arm X17 measurement at LNL",
+  "aim": "The physics run that the Test Run prepares: a 3σ test of the ATOMKI ratio R(ATOMKI) in ⁸Be at 1.10 MeV, with four MX17 arms and a calorimeter behind each wall. The Test Run measures the inputs of its reach first.",
+  "when": "Proposal to the next LNL PAC (est. late 2027, task F2), with the results of the Test Run; beam in 2028 (est.)",
   "setup": [
-   "Four arms: A and B from the two-arm test, C and D re-bulked; new drift windows on all four",
-   "One calorimeter per arm behind the SiPM wall, the same unit as in the two-arm test (baseline of 11 Dec): a PVT plate 64 × 58 × 5 cm (option B, preferred) or a LAB cell 64 × 58 × 4.5 cm from our 70 L of liquid (option A). The TNE plate quote decides (S15; liquid/CELL_DESIGN.md §11c)",
+   "Four arms: A and B from the Test Run, C and D re-bulked; new drift windows on all four",
+   "One calorimeter per arm behind the SiPM wall, the same unit as in the Test Run (baseline of 11 Dec): a PVT plate 64 × 58 × 5 cm (option B, preferred) or a LAB cell 64 × 58 × 4.5 cm from our 70 L of liquid (option A). The TNE plate quote decides (S15; liquid/CELL_DESIGN.md §11c)",
    "A lighter target holder if one can be made (Al ogive + Cu liner instead of the built Cu hemisphere; PF has asked for an engineering thesis, T1). Li films of 10–12 µm, thinner (5–10 µm) for the off-resonance points",
    "SiPM walls read per bar end (FERS, 160 channels) in the Upgrade budget, ganged by 4 in Self-sufficient; our own trigger and DAQ (x17_facility_search daq_trigger/PLAN.md); DREAM still on loan from CEA; new CERN M1 cards (price asked at CERN on 16 Dec)"
   ],
@@ -2783,11 +2783,11 @@
   "handover": [
    [
     "441 keV internal pairs: angular resolution, acceptance, energy scale (if H₂⁺ works)",
-    "the reach of the Phase 2 proposal, from data"
+    "the reach of the Physics Run proposal, from data"
    ],
    [
     "opening-angle distributions at 1.10 MeV against Geant4, in shape and rate",
-    "whether the simulation behind every number of Phase 2 can be trusted"
+    "whether the simulation behind every number of the Physics Run can be trusted"
    ],
    [
     "external conversions (day 9, arms at 90°) and the same-arm pairs",
@@ -3734,7 +3734,7 @@
     "cost": 0,
     "cost_lo": 0,
     "cost_hi": 143,
-    "total": 14653,
+    "total": 14735,
     "f_geo": 1.0,
     "f_e": 1.0,
     "k": 1.0,
@@ -3765,7 +3765,7 @@
     "cost": 50,
     "cost_lo": 0,
     "cost_hi": 300,
-    "total": 14703,
+    "total": 14785,
     "f_geo": 0.276,
     "f_e": 1.0,
     "k": 1.0,
@@ -3796,7 +3796,7 @@
     "cost": 2050,
     "cost_lo": 1000,
     "cost_hi": 4300,
-    "total": 16703,
+    "total": 16785,
     "f_geo": 0.276,
     "f_e": 1.0,
     "k": 1.0,
@@ -3827,7 +3827,7 @@
     "cost": 7075,
     "cost_lo": 2720,
     "cost_hi": 14370,
-    "total": 21728,
+    "total": 21810,
     "f_geo": 0.141,
     "f_e": 0.216,
     "k": 1.78,
@@ -3858,7 +3858,7 @@
     "cost": 9075,
     "cost_lo": 3720,
     "cost_hi": 18370,
-    "total": 23728,
+    "total": 23810,
     "f_geo": 0.141,
     "f_e": 0.216,
     "k": 1.0,
@@ -3889,7 +3889,7 @@
     "cost": 46220,
     "cost_lo": 30085,
     "cost_hi": 65300,
-    "total": 60873,
+    "total": 60955,
     "f_geo": 0.141,
     "f_e": 0.152,
     "k": 1.78,
@@ -3920,7 +3920,7 @@
     "cost": 48220,
     "cost_lo": 31085,
     "cost_hi": 69300,
-    "total": 62873,
+    "total": 62955,
     "f_geo": 0.141,
     "f_e": 0.152,
     "k": 1.0,
@@ -4210,7 +4210,7 @@
    {
     "arms": 2,
     "name": "Two arms: the feasibility test (slot 1)",
-    "common": 14653,
+    "common": 14735,
     "common_secs": [
      {
       "name": "Shipping, safety and consumables",
@@ -4218,7 +4218,7 @@
      },
      {
       "name": "Gas supply, table and lines",
-      "eur": 1761
+      "eur": 1843
      },
      {
       "name": "Slow control and sensors",

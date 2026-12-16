@@ -47,7 +47,7 @@ const LOOK = {
   floorzone: { c: "#2a78d6", o: 0.07 }, crystal: { c: "#eaf2ff", o: 0.7 }, rackside: { c: "#41464e", metal: 0.3 },
   module: { c: "#6b7078", metal: 0.3 }, panel: { c: "#3a3f46" }, shelf: { c: "#8a8f96" }, bin: { c: "#59606a", metal: 0.3 },
   binover: { c: "#e34948", o: 0.45 }, nim: { c: "#cfd2d6", metal: 0.3 }, nimhv: { c: "#e3c766", metal: 0.2 },
-  bottle: { c: "#5d8a68", metal: 0.3, rough: 0.4 }, chain: { c: "#7a7a7a" }, panelboard: { c: "#ddd6c4" }, gauge: { c: "#f2f2f2" },
+  bottle: { c: "#5d8a68", metal: 0.3, rough: 0.4 }, bottlear: { c: "#9a9ea3", metal: 0.3, rough: 0.4 }, argon: { c: "#1f5a3a", metal: 0.3, rough: 0.4 }, chain: { c: "#7a7a7a" }, panelboard: { c: "#ddd6c4" }, gauge: { c: "#f2f2f2" },
   sensor: { c: "#e87ba4" }, tray: { c: "#9aa0a6", o: 0.55 }, person: { c: "#8f8ca6", o: 0.28, rough: 0.8 },
   cable: { c: "#2b2d31" }, lvpanel: { c: "#c9cbcc", metal: 0.3 }, nimpsu: { c: "#c8322b", metal: 0.2 }, netpanel: { c: "#4b5563" },
   feu: { c: "#e9e2c6" }, blank: { c: "#b9bdc2", metal: 0.4 },

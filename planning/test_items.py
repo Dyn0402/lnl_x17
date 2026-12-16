@@ -323,12 +323,24 @@ item("gas_run", "gas", "Premix bottles for the LNL run", spec="Ar/CO₂/iC₄H�
      note="Gas fixed to Ar/CO₂/iC₄H₁₀ 93/5/2 for the budget (Dylan, 7 Dec 2026). The methane premix Ar/CH₄/CO₂ 93/5/2 holds 10 m³ for CHF 582 "
           "(half the price per m³). Cheaper backup (Dylan, 8 Dec; gas/COST_STUDY.md): Ar/CO₂ 93/7, CHF 169 for 7.5 m³ (€24/m³), or 92/8 at €6/m³; it drifts like 93/5/2 and lacks only the isobutane's quenching, so the bench test M5 tests it. The lead time is 35 working days: order by mid-April.",
      ask="May CERN-store bottles leave CERN, and is there a rental for the cylinder (the store page lists none)? Does LNL stock an argon premix?")
+# A bottle of pure argon next to the premix (Dylan, 16 Dec 2026): to flush the chambers and the lines, and for other uses at the line.
+item("gas_ar", "gas", "Pure argon bottle (flushing and utility)", spec="argon, 50 L at 200 bar, 10.6 m³; CERN store, CHF 77 (scrape of 29 Sep 2026)",
+     qty=1, unit="bottle", how="buy", org=STORE, frm="CERN gas store; or an Italian supplier through LNL (not in the van)", who="Dylan / LNL", state="to order",
+     need="2027-06-01", hw="gas", each=(82, 82, 160), pconf="catalogue",
+     basis="CERN store price for pure argon, 50 L, 10.6 m³, CHF 77 × 1.07 (x17_facility_search budget/items.py gas, scrape of 29 Sep 2026); "
+           "high: an Italian supplier with the cylinder rental (no quote)",
+     calc="1 bottle: flushing both chambers and the lines at ~30 L/h uses ~0.7 m³ a day, so 10.6 m³ covers every flush of the run with plenty to spare",
+     note="Added by Dylan on 16 Dec 2026, to flush the detectors and for other utility (purging lines, leak checks). "
+          "It connects in place of a premix bottle, on its own regulator. Argon is cheap and inert, so the chambers are flushed with it "
+          "before the premix goes in, which saves premix.",
+     ask="Does LNL keep pure argon at the CN line? Then we only need the hose and a regulator.")
 item("gas_reg", "gas", "Pressure regulators on the bottles", spec="two-stage, outlet ~1–2 bar to 6 mm tube; inlet W21.8 × 1/14″ left-hand (DIN 477 No. 1), as on the CERN-store premix bottle",
-     qty=2, unit="regulators", how="borrow", org=LNL, frm="LNL", who="Pierfrancesco", state="to ask", need="2027-06-01", hw="gas",
+     qty=3, unit="regulators", how="borrow", org=LNL, frm="LNL", who="Pierfrancesco", state="to ask", need="2027-06-01", hw="gas",
      fb_each=564, fb_basis="HPT601, £490 (budget/items.py gas); a price reference only, since its UK BS 341 inlet does not fit the bottle",
-     calc="1 on each bottle: when the bottle in use is empty, the line moves to the other bottle's regulator",
+     calc="1 on each premix bottle (when the bottle in use is empty, the line moves to the other bottle's regulator) + 1 on the pure argon bottle (16 Dec); "
+          "the argon valve may differ from the premix valve",
      note="Assumed borrowed from LNL (Dylan, 7 Dec 2026). A two-inlet change-over regulator is an upgrade (gas_chg).",
-     ask="Can LNL lend two regulators for this bottle valve (or for the valve of an Italian argon premix, if LNL supplies the gas)?")
+     ask="Can LNL lend three regulators: two for the premix bottle valve (or for the valve of an Italian argon premix, if LNL supplies the gas) and one for pure argon?")
 item("gas_chg", "gas", "Two-inlet change-over regulator", spec="manual or semi-automatic change-over for two inert-gas bottles: two inlets with high-pressure pigtails and check valves, one outlet at ~1–2 bar",
      qty=1, unit="regulator", how="buy", org=BUY, frm="to order", who="Dylan", state="to decide", prio="upgrade", need="2027-04-01", hw="gasup",
      lump=(1100, 700, 1800), pconf="estimate",
@@ -1060,8 +1072,7 @@ def data() -> dict:
         # as at n_TOF (x17_facility_search budget/items.py `dream`: liability €72k for the full 8-FEU system; Dylan, 7 Dec).
         dream_loan=dict(value=72000, basis="as at n_TOF: the full DREAM system (8 FEUs, TCM, cables) was lent with a liability of €72k "
                                            "(x17_facility_search budget/items.py). This test takes 4 FEUs + a spare, the TCM and 36 cables."),
-        tagline="Two MX17 arms on ⁷Li(p,e⁺e⁻)⁸Be at the CN accelerator of INFN Legnaro, June–July 2027: the plan, the beam days and what they can reach, "
-                "and every item the test needs, with who provides it, where it stands and what it costs. Then the four-arm experiment (Phase 2).",
+        tagline="Two MX17 arms on ⁷Li(p,e⁺e⁻)⁸Be at the LNL CN, June–July 2027: the plan, the items and their cost, then the Physics Run.",
         config_note="The submitted proposal (10 Dec) gives its rates for the plastics followed by a liquid calorimeter at its design response. "
                     "The baseline calorimeter since 11 Dec is one 5 cm unit per arm, a PVT plate 64 × 58 × 5 cm or a LAB cell 64 × 58 × 4.5 cm, chosen when the TNE plate quote "
                     "comes in (task S15). Until then the list prices the small plastics, and the liquid as bars (a placeholder).",
