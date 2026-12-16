@@ -1,0 +1,11 @@
+support,fwd_toy,any_toy,fwd_mm,any_mm
+"ring r_in=12, 1 mm wide, height of the stack (0.1-1.2 mm)",0.8975,13.6729,0.9402,13.9234
+"ring r_in=16, 1 mm wide, height of the stack",0.0107,9.4559,0.0109,9.6078
+"ring r_in=20, 1 mm wide, height of the stack",0.0,6.971,0.0,7.0609
+"ring r_in=20, 1 mm wide, 3 mm tall (-1..2 mm)",0.4203,14.4473,0.458,14.6298
+"ring r_in=30, 1 mm wide, 3 mm tall (-1..2 mm)",0.0,8.4496,0.0,8.5843
+"octagon corners beyond r=15 (a=15..21, 3-6 mm wide, stack height; plastic)",0.0036,1.23,0.0096,2.5642
+"brackets in diagonal gaps: 2 mm wide, a>=27 mm, z -1..2 mm",0.0,0.0183,0.0,0.4702
+"SiPM boards on the facets: 6 mm wide, a=21..27 mm, z -1..2 mm",0.0057,0.5822,0.0309,2.3123
+"SiPM boards moved out: 6 mm wide, a=32..38 mm, z -1..2 mm",0.0,0.0404,0.0,0.8302
+"whole diagonal wedge sector 30 mm wide, a>=15, z -1..2 mm (a flat holder arm)",2.8502,17.422,3.4641,18.0738

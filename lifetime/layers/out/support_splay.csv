@@ -1,0 +1,17 @@
+window,sample,support,percent_of_leptons
+toy,fwd,"lug splay 3 mm wide, a=21..40, z 0..4 (3 layers fan to 3.5 mm pitch: 3 layers span 0-7?)",0.6572
+toy,fwd,"SiPM boards for 3 layers, 6 mm wide, a=38..46, z 0..9",0.0469
+toy,fwd,"SiPM boards for 4 layers, 6 mm wide, a=38..46, z 0..12",0.0775
+toy,fwd,"brackets 2 mm wide, a=21..46, z -1..13",0.5539
+toy,any,"lug splay 3 mm wide, a=21..40, z 0..4 (3 layers fan to 3.5 mm pitch: 3 layers span 0-7?)",0.6938
+toy,any,"SiPM boards for 3 layers, 6 mm wide, a=38..46, z 0..9",0.0579
+toy,any,"SiPM boards for 4 layers, 6 mm wide, a=38..46, z 0..12",0.0767
+toy,any,"brackets 2 mm wide, a=21..46, z -1..13",0.6142
+mm,fwd,"lug splay 3 mm wide, a=21..40, z 0..4 (3 layers fan to 3.5 mm pitch: 3 layers span 0-7?)",5.4933
+mm,fwd,"SiPM boards for 3 layers, 6 mm wide, a=38..46, z 0..9",3.3115
+mm,fwd,"SiPM boards for 4 layers, 6 mm wide, a=38..46, z 0..12",4.9121
+mm,fwd,"brackets 2 mm wide, a=21..46, z -1..13",6.0691
+mm,any,"lug splay 3 mm wide, a=21..40, z 0..4 (3 layers fan to 3.5 mm pitch: 3 layers span 0-7?)",4.9549
+mm,any,"SiPM boards for 3 layers, 6 mm wide, a=38..46, z 0..9",3.3935
+mm,any,"SiPM boards for 4 layers, 6 mm wide, a=38..46, z 0..12",4.4153
+mm,any,"brackets 2 mm wide, a=21..46, z -1..13",5.4331
