@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-10",
+ "updated": "2026-12-16",
  "feedback_endpoint": "https://script.google.com/macros/s/AKfycby6urhEQy27p2JtRg2o4W60exJZgpk1ALF-YGcUrHJQE2rBKHbfvmI3SJwzo_kET3Gt/exec",
  "configs": [
   {
@@ -8792,7 +8792,7 @@
  "open": [
   {
    "who": "Dylan",
-   "q": "Which set-up is the baseline of the test: the small plastics as at n_TOF, or the liquid calorimeter in their place (plan of 4 Dec)?"
+   "q": "Which set-up is the baseline of the test: the small plastics as at n_TOF, or a 5 cm calorimeter per arm in their place (PVT plate or LAB cell, the baseline of 11 Dec; task S15)? The list still prices the liquid as bars."
   },
   {
    "who": "Dylan",
@@ -8859,8 +8859,8 @@
   "value": 72000,
   "basis": "as at n_TOF: the full DREAM system (8 FEUs, TCM, cables) was lent with a liability of €72k (x17_facility_search budget/items.py). This test takes 4 FEUs + a spare, the TCM and 36 cables."
  },
- "tagline": "Everything the two-arm feasibility test at the LNL CN accelerator (June–July 2027) needs: each item with its count, who provides it, where it stands and what it costs. Audit of 6 December 2026.",
- "config_note": "The proposal still describes the small plastics with thin liquid cells. Whether the liquid calorimeter replaces the plastics is not decided yet.",
+ "tagline": "Two MX17 arms on ⁷Li(p,e⁺e⁻)⁸Be at the CN accelerator of INFN Legnaro, June–July 2027: the plan, the beam days and what they can reach, and every item the test needs, with who provides it, where it stands and what it costs. Then the four-arm experiment (Phase 2).",
+ "config_note": "The submitted proposal (10 Dec) gives its rates for the plastics followed by a liquid calorimeter at its design response. The baseline calorimeter since 11 Dec is one 5 cm unit per arm, a PVT plate 64 × 58 × 5 cm or a LAB cell 64 × 58 × 4.5 cm, chosen when the TNE plate quote comes in (task S15). Until then the list prices the small plastics, and the liquid as bars (a placeholder).",
  "cable_note": "One row per group of identical cables, for two arms. Lengths are delays at about 5 ns per metre. The detector runs assume that the rack stands within about 3 m of the detectors: the LNL layout is not known yet, and no file gives the n_TOF lengths. The totals add 20 % spares, at least 2 of each.",
  "budget_note": "Cash is what must be paid if every loan and rental comes through. A borrowed item costs nothing here; what it would cost to buy or rent it instead is in the last table. Rentals from the CERN electronics pool are counted for 2 months (4 months at the high end). Prices are without VAT. A price marked 'guess' has no quote and no catalogue price behind it. Stephan's mission and the van are priced; the other travel and the insurance are not yet.",
  "foot": "The counts come from the n_TOF as-built configuration and the studies in x17_facility_search; the three audit reports are in lnl_x17/planning/audit_2026-12-06/."

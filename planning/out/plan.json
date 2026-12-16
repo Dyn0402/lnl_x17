@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-11",
+ "updated": "2026-12-16",
  "deadline": "2026-12-15T23:59:00+01:00",
  "pac": [
   "2027-01-25",
@@ -232,17 +232,20 @@
   {
    "date": "2026-11-27",
    "name": "Draft v1 complete",
-   "ws": "prop"
+   "ws": "prop",
+   "done": true
   },
   {
    "date": "2026-12-03",
    "name": "Draft to co-proponents",
-   "ws": "prop"
+   "ws": "prop",
+   "done": true
   },
   {
-   "date": "2026-12-09",
-   "name": "Submit (one day of margin)",
-   "ws": "prop"
+   "date": "2026-12-10",
+   "name": "Proposal submitted on Indico (abstract #34, 15 authors)",
+   "ws": "prop",
+   "done": true
   },
   {
    "date": "2026-12-15",
@@ -303,8 +306,8 @@
    "ws": "prop",
    "due": "2026-11-23",
    "who": "Dylan",
-   "status": "active",
-   "t": "Get the INFN-AAI account + 'Risorse IT' (needed to submit on Indico). Urgent since 9 Dec: Dylan submits, and LNL says the IT request can take days"
+   "status": "done",
+   "t": "Get the INFN-AAI account + 'Risorse IT' (needed to submit on Indico). Done: logged in to agenda.infn.it for the dry run (9 Dec) and the submission (10 Dec)"
   },
   {
    "id": "P3b",
@@ -319,8 +322,8 @@
    "ws": "prop",
    "due": "2026-11-24",
    "who": "Dylan",
-   "status": "todo",
-   "t": "Ask the co-proponents (Massimi, Mengoni, Gervino, Gustavino, Cosentino) to join; collect names + affiliations"
+   "status": "done",
+   "t": "Ask the co-proponents (Massimi, Mengoni, Gervino, Gustavino, Cosentino) to join; collect names + affiliations. Done: 15 authors on the submitted abstract (10 Dec)"
   },
   {
    "id": "P5",
@@ -380,10 +383,10 @@
   {
    "id": "P10",
    "ws": "prop",
-   "due": "2026-12-04",
+   "due": "2027-01-15",
    "who": "Dylan",
    "status": "todo",
-   "t": "Talk to the LNL ⁸Be spectrometer group (T. Marchi et al.) before submitting: how this complements their AN2000 data"
+   "t": "Talk to the LNL ⁸Be spectrometer group (T. Marchi et al.) before the PAC (was: before submitting): how this complements their AN2000 data"
   },
   {
    "id": "P11",
@@ -909,7 +912,7 @@
    "tier": "need",
    "lo": 0,
    "hi": 1000,
-   "basis": "item list (2026-12-10), 1 line: Repair of B's drift connection. Before: items.py driftfix (guess)"
+   "basis": "item list (2026-12-16), 1 line: Repair of B's drift connection. Before: items.py driftfix (guess)"
   },
   {
    "id": "win",
@@ -959,7 +962,7 @@
    "tier": "low",
    "lo": 500,
    "hi": 2500,
-   "basis": "item list (2026-12-10), 1 line: New aluminised-mylar drift windows. Before: items.py windows €2.5k for 4, × 2/4"
+   "basis": "item list (2026-12-16), 1 line: New aluminised-mylar drift windows. Before: items.py windows €2.5k for 4, × 2/4"
   },
   {
    "id": "mmCD",
@@ -1094,7 +1097,7 @@
    "tier": "high",
    "lo": 6000,
    "hi": 10000,
-   "basis": "item list (2026-12-10), 1 line: New CERN-design M1 cards for B. Before: items.py m1: 12 cards €24k → €2k/card"
+   "basis": "item list (2026-12-16), 1 line: New CERN-design M1 cards for B. Before: items.py m1: 12 cards €24k → €2k/card"
   },
   {
    "id": "dream",
@@ -1297,7 +1300,7 @@
    "tier": "loan",
    "lo": 17600,
    "hi": 17600,
-   "basis": "item list (2026-12-10), 1 line: 2″ PMTs with bases. Before: guess; Hamamatsu Italia scale"
+   "basis": "item list (2026-12-16), 1 line: 2″ PMTs with bases. Before: guess; Hamamatsu Italia scale"
   },
   {
    "id": "ls",
@@ -1370,7 +1373,7 @@
    "inv": [],
    "lo": 1331,
    "hi": 1331,
-   "basis": "item list (2026-12-10), 1 line: Digitizer channels for the scintillators. Before: epool CEP-0579, 124.38 CHF/month each, 5 in stock (25 Nov 2026); 2 months × 1.07 €/CHF; low 3 units (24 ch), high 4 months. If the pool cannot lend off site: V1742 €9,500 (CAEN offer 26OFC.01101)"
+   "basis": "item list (2026-12-16), 1 line: Digitizer channels for the scintillators. Before: epool CEP-0579, 124.38 CHF/month each, 5 in stock (25 Nov 2026); 2 months × 1.07 €/CHF; low 3 units (24 ch), high 4 months. If the pool cannot lend off site: V1742 €9,500 (CAEN offer 26OFC.01101)"
   },
   {
    "id": "vme",
@@ -1398,7 +1401,7 @@
    "inv": [],
    "lo": 250,
    "hi": 250,
-   "basis": "item list (2026-12-10), 1 line: VME crate and optical bridge. Before: epool (25 Nov 2026): Schroff 7-slot VME64x tower CEP-0542 32.45 + V3718 bridge CEP-0606 73.55 CHF/month, × 2–4 months; none needed with desktop digitizers. To buy: VME8004B + A4818 €4,760 (CAEN offer)"
+   "basis": "item list (2026-12-16), 1 line: VME crate and optical bridge. Before: epool (25 Nov 2026): Schroff 7-slot VME64x tower CEP-0542 32.45 + V3718 bridge CEP-0606 73.55 CHF/month, × 2–4 months; none needed with desktop digitizers. To buy: VME8004B + A4818 €4,760 (CAEN offer)"
   },
   {
    "id": "n1081",
@@ -1439,7 +1442,7 @@
    "tier": "loan",
    "lo": 34900,
    "hi": 34900,
-   "basis": "item list (2026-12-10), 1 line: CAEN N1081B programmable logic units. Before: CAEN offer, €6,980 each"
+   "basis": "item list (2026-12-16), 1 line: CAEN N1081B programmable logic units. Before: CAEN offer, €6,980 each"
   },
   {
    "id": "timer",
@@ -1479,7 +1482,7 @@
    "tier": "loan",
    "lo": 2720,
    "hi": 2720,
-   "basis": "item list (2026-12-10), 1 line: Dual timer. Before: CAEN offer"
+   "basis": "item list (2026-12-16), 1 line: Dual timer. Before: CAEN offer"
   },
   {
    "id": "fifo",
@@ -1519,7 +1522,7 @@
    "tier": "loan",
    "lo": 6870,
    "hi": 6870,
-   "basis": "item list (2026-12-10), 1 line: Linear fan-in/fan-outs. Before: CAEN offer, €2,290 each"
+   "basis": "item list (2026-12-16), 1 line: Linear fan-in/fan-outs. Before: CAEN offer, €2,290 each"
   },
   {
    "id": "nimbin",
@@ -1548,7 +1551,7 @@
    "inv": [],
    "lo": 5110,
    "hi": 5110,
-   "basis": "item list (2026-12-10), 1 line: NIM bin with supply and fan tray, for the main rack. Before: CAEN offer €5,110 (12 slots); GANIL tender €4,390"
+   "basis": "item list (2026-12-16), 1 line: NIM bin with supply and fan tray, for the main rack. Before: CAEN offer €5,110 (12 slots); GANIL tender €4,390"
   },
   {
    "id": "lemo",
@@ -1598,7 +1601,7 @@
    "tier": "loan",
    "lo": 7921,
    "hi": 7921,
-   "basis": "item list (2026-12-10), 8 lines: LEMO 00 cables, 16 ns; LEMO 00 cables, 5 ns; LEMO 00 cables, 2 ns; LEMO 00 cables, 1 ns; LEMO T connectors; LEMO 50 Ω terminators; BNC → LEMO adapters; BNC T connectors on the PMT bases. Before: items.py splitters: LEMO 00 cable €25–49 made up; T €12–30; LEMO↔BNC adapter €15–40"
+   "basis": "item list (2026-12-16), 8 lines: LEMO 00 cables, 16 ns; LEMO 00 cables, 5 ns; LEMO 00 cables, 2 ns; LEMO 00 cables, 1 ns; LEMO T connectors; LEMO 50 Ω terminators; BNC → LEMO adapters; BNC T connectors on the PMT bases. Before: items.py splitters: LEMO 00 cable €25–49 made up; T €12–30; LEMO↔BNC adapter €15–40"
   },
   {
    "id": "split",
@@ -1626,7 +1629,7 @@
    "inv": [],
    "lo": 200,
    "hi": 1700,
-   "basis": "item list (2026-12-10), 1 line: 50 Ω resistive splitters for the wall signals. Before: items.py splitters: 20 × €10–84; n_TOF's Ts do the job for the test"
+   "basis": "item list (2026-12-16), 1 line: 50 Ω resistive splitters for the wall signals. Before: items.py splitters: 20 × €10–84; n_TOF's Ts do the job for the test"
   },
   {
    "id": "pc",
@@ -1722,7 +1725,7 @@
    "inv": [],
    "lo": 580,
    "hi": 800,
-   "basis": "item list (2026-12-10), 1 line: Switched power distribution units. Before: items.py pdu"
+   "basis": "item list (2026-12-16), 1 line: Switched power distribution units. Before: items.py pdu"
   },
   {
    "id": "lv",
@@ -1784,7 +1787,7 @@
    "inv": [],
    "lo": 1092,
    "hi": 2184,
-   "basis": "item list (2026-12-10), 5 lines: CAEN N1081B programmable logic units; Dual timer; Linear fan-in/fan-outs; NIM bin with supply and fan tray, for the main rack; Self-triggered channel for the γ monitor. Before: CERN epool catalogue monthly fees (read 25 Nov 2026): 2 × N1081B 70.30 + N93B 14.96 + 4 × 428F 14.76 + NIM bin UEN01 12.18 + 300 W PS UEP22M 27.40 + fan tray 6.09 = 260 CHF/month (the LV, 24.88, dropped 15 Dec: we have our own Delta SM 15-100); × 2 months (the LNL run, Dylan 25 Nov) × 1.07 €/CHF. Low: 3 FIFOs; high: 2 bins and 4 months (also the June–July cosmic test). Whether the modules may go to LNL is still to ask"
+   "basis": "item list (2026-12-16), 5 lines: CAEN N1081B programmable logic units; Dual timer; Linear fan-in/fan-outs; NIM bin with supply and fan tray, for the main rack; Self-triggered channel for the γ monitor. Before: CERN epool catalogue monthly fees (read 25 Nov 2026): 2 × N1081B 70.30 + N93B 14.96 + 4 × 428F 14.76 + NIM bin UEN01 12.18 + 300 W PS UEP22M 27.40 + fan tray 6.09 = 260 CHF/month (the LV, 24.88, dropped 15 Dec: we have our own Delta SM 15-100); × 2 months (the LNL run, Dylan 25 Nov) × 1.07 €/CHF. Low: 3 FIFOs; high: 2 bins and 4 months (also the June–July cosmic test). Whether the modules may go to LNL is still to ask"
   },
   {
    "id": "hv",
@@ -1810,7 +1813,7 @@
    "inv": [],
    "lo": 21624,
    "hi": 21624,
-   "basis": "item list (2026-12-10), 4 lines: HV channels for the Micromegas; HV channels for the PMTs; SHV cables for the Micromegas; SHV cables for the PMTs. Before: CAEN offer"
+   "basis": "item list (2026-12-16), 4 lines: HV channels for the Micromegas; HV channels for the PMTs; SHV cables for the Micromegas; SHV cables for the PMTs. Before: CAEN offer"
   },
   {
    "id": "gas",
@@ -1838,7 +1841,7 @@
    "inv": [],
    "lo": 1816,
    "hi": 3117,
-   "basis": "item list (2026-12-10), 4 lines: Premix bottles for the LNL run; Relief bubbler on the inlet; Leak-test kit; Premix bottle for the CEA Saclay bench. Before: items.py gas"
+   "basis": "item list (2026-12-16), 4 lines: Premix bottles for the LNL run; Relief bubbler on the inlet; Leak-test kit; Premix bottle for the CEA Saclay bench. Before: items.py gas"
   },
   {
    "id": "gasup",
@@ -1864,7 +1867,7 @@
    "inv": [],
    "lo": 2030,
    "hi": 5020,
-   "basis": "item list (2026-12-10), 6 lines: Two-inlet change-over regulator; Logged bottle-pressure gauges; Electronic mass-flow controller; Supply and readout cable of the flow controller; Flushing bypass; Parallel feeds: needle valve and rotameter per chamber"
+   "basis": "item list (2026-12-16), 6 lines: Two-inlet change-over regulator; Logged bottle-pressure gauges; Electronic mass-flow controller; Supply and readout cable of the flow controller; Flushing bypass; Parallel feeds: needle valve and rotameter per chamber"
   },
   {
    "id": "gaslines",
@@ -1890,7 +1893,7 @@
    "inv": [],
    "lo": 345,
    "hi": 750,
-   "basis": "item list (2026-12-10), 2 lines: Low-permeation tube, 6 mm; Compression fittings, 6 mm. Before: items.py gaslines; critical since 26 Nov (gas/GAS_STUDY.md §8)"
+   "basis": "item list (2026-12-16), 2 lines: Low-permeation tube, 6 mm; Compression fittings, 6 mm. Before: items.py gaslines; critical since 26 Nov (gas/GAS_STUDY.md §8)"
   },
   {
    "id": "slow",
@@ -1919,7 +1922,7 @@
    "inv": [],
    "lo": 850,
    "hi": 1800,
-   "basis": "item list (2026-12-10), 2 lines: Sensor logger; Gas sensor modules. Before: items.py slowctl"
+   "basis": "item list (2026-12-16), 2 lines: Sensor logger; Gas sensor modules. Before: items.py slowctl"
   },
   {
    "id": "slowup",
@@ -1947,7 +1950,7 @@
    "inv": [],
    "lo": 1130,
    "hi": 1810,
-   "basis": "item list (2026-12-10), 4 lines: Hall temperature, humidity and pressure; Chamber temperature; Trace-oxygen cell; Water reference. Before: slow_control/SENSOR_OPTIONS.md"
+   "basis": "item list (2026-12-16), 4 lines: Hall temperature, humidity and pressure; Chamber temperature; Trace-oxygen cell; Water reference. Before: slow_control/SENSOR_OPTIONS.md"
   },
   {
    "id": "tgt",
@@ -2083,7 +2086,7 @@
    "tier": "need",
    "lo": 800,
    "hi": 3800,
-   "basis": "item list (2026-12-10), 2 lines: Two-arm stand: the n_TOF arm frame on its side, on a new base; Mounts for the small plastics. Before: items.py mech, frames"
+   "basis": "item list (2026-12-16), 2 lines: Two-arm stand: the n_TOF arm frame on its side, on a new base; Mounts for the small plastics. Before: items.py mech, frames"
   },
   {
    "id": "gmon",
@@ -2133,7 +2136,7 @@
    "inv": [],
    "lo": 1600,
    "hi": 3000,
-   "basis": "item list (2026-12-10), 1 line: Transport to LNL and back: CEA shuttle to CERN, then two van trips driven by Dylan. Before: guess"
+   "basis": "item list (2026-12-16), 1 line: Transport to LNL and back: CEA shuttle to CERN, then two van trips driven by Dylan. Before: guess"
   },
   {
    "id": "mission",
@@ -2159,7 +2162,7 @@
    "inv": [],
    "lo": 2600,
    "hi": 5600,
-   "basis": "item list (2026-12-10), 1 line: Stephan's mission to LNL, paid by INFN"
+   "basis": "item list (2026-12-16), 1 line: Stephan's mission to LNL, paid by INFN"
   },
   {
    "id": "other_need",
@@ -2183,7 +2186,7 @@
    "inv": [],
    "lo": 1255,
    "hi": 3990,
-   "basis": "item list (2026-12-10), 9 lines: LEMO connector on the TCM busy output; Support sheet under the bars; Mains distribution; Beam-pipe support moved upstream; Mount for the γ monitor; Grounding kit; Consumables; Network cables: from the DAQ PC, to the N1081Bs and the HV, and spares; LEMO → MCX adapter cables"
+   "basis": "item list (2026-12-16), 9 lines: LEMO connector on the TCM busy output; Support sheet under the bars; Mains distribution; Beam-pipe support moved upstream; Mount for the γ monitor; Grounding kit; Consumables; Network cables: from the DAQ PC, to the N1081Bs and the HV, and spares; LEMO → MCX adapter cables"
   },
   {
    "id": "other_low",
@@ -2207,7 +2210,7 @@
    "inv": [],
    "lo": 1500,
    "hi": 5000,
-   "basis": "item list (2026-12-10), 2 lines: Lighter Al end piece; Uninterruptible supply for the PC"
+   "basis": "item list (2026-12-16), 2 lines: Lighter Al end piece; Uninterruptible supply for the PC"
   },
   {
    "id": "other_loan",
@@ -2231,7 +2234,7 @@
    "inv": [],
    "lo": 28587,
    "hi": 28587,
-   "basis": "item list (2026-12-10), 10 lines: FEU ↔ M1 signal cables; TCM ↔ FEU links; DAQ PC (DREAM and run control); DREAM rack network cables; Desk, monitors, keyboard and chair for the DAQ PC; SiPM bias supply; Pressure regulators on the bottles; Analog flow controller; Oil bubbler on the exhaust; Fast-closing valve upstream of the target"
+   "basis": "item list (2026-12-16), 10 lines: FEU ↔ M1 signal cables; TCM ↔ FEU links; DAQ PC (DREAM and run control); DREAM rack network cables; Desk, monitors, keyboard and chair for the DAQ PC; SiPM bias supply; Pressure regulators on the bottles; Analog flow controller; Oil bubbler on the exhaust; Fast-closing valve upstream of the target"
   }
  ],
  "budget": [
@@ -2240,7 +2243,7 @@
    "c": 300,
    "lo": 0,
    "hi": 1000,
-   "basis": "item list (2026-12-10), 1 line: Repair of B's drift connection. Before: items.py driftfix (guess)",
+   "basis": "item list (2026-12-16), 1 line: Repair of B's drift connection. Before: items.py driftfix (guess)",
    "tier": "need"
   },
   {
@@ -2248,7 +2251,7 @@
    "c": 1876,
    "lo": 1816,
    "hi": 3117,
-   "basis": "item list (2026-12-10), 4 lines: Premix bottles for the LNL run; Relief bubbler on the inlet; Leak-test kit; Premix bottle for the CEA Saclay bench. Before: items.py gas",
+   "basis": "item list (2026-12-16), 4 lines: Premix bottles for the LNL run; Relief bubbler on the inlet; Leak-test kit; Premix bottle for the CEA Saclay bench. Before: items.py gas",
    "tier": "need"
   },
   {
@@ -2256,7 +2259,7 @@
    "c": 3238,
    "lo": 2030,
    "hi": 5020,
-   "basis": "item list (2026-12-10), 6 lines: Two-inlet change-over regulator; Logged bottle-pressure gauges; Electronic mass-flow controller; Supply and readout cable of the flow controller; Flushing bypass; Parallel feeds: needle valve and rotameter per chamber",
+   "basis": "item list (2026-12-16), 6 lines: Two-inlet change-over regulator; Logged bottle-pressure gauges; Electronic mass-flow controller; Supply and readout cable of the flow controller; Flushing bypass; Parallel feeds: needle valve and rotameter per chamber",
    "tier": "low"
   },
   {
@@ -2264,7 +2267,7 @@
    "c": 1092,
    "lo": 1092,
    "hi": 2184,
-   "basis": "item list (2026-12-10), 5 lines: CAEN N1081B programmable logic units; Dual timer; Linear fan-in/fan-outs; NIM bin with supply and fan tray, for the main rack; Self-triggered channel for the γ monitor. Before: CERN epool catalogue monthly fees (read 25 Nov 2026): 2 × N1081B 70.30 + N93B 14.96 + 4 × 428F 14.76 + NIM bin UEN01 12.18 + 300 W PS UEP22M 27.40 + fan tray 6.09 = 260 CHF/month (the LV, 24.88, dropped 15 Dec: we have our own Delta SM 15-100); × 2 months (the LNL run, Dylan 25 Nov) × 1.07 €/CHF. Low: 3 FIFOs; high: 2 bins and 4 months (also the June–July cosmic test). Whether the modules may go to LNL is still to ask",
+   "basis": "item list (2026-12-16), 5 lines: CAEN N1081B programmable logic units; Dual timer; Linear fan-in/fan-outs; NIM bin with supply and fan tray, for the main rack; Self-triggered channel for the γ monitor. Before: CERN epool catalogue monthly fees (read 25 Nov 2026): 2 × N1081B 70.30 + N93B 14.96 + 4 × 428F 14.76 + NIM bin UEN01 12.18 + 300 W PS UEP22M 27.40 + fan tray 6.09 = 260 CHF/month (the LV, 24.88, dropped 15 Dec: we have our own Delta SM 15-100); × 2 months (the LNL run, Dylan 25 Nov) × 1.07 €/CHF. Low: 3 FIFOs; high: 2 bins and 4 months (also the June–July cosmic test). Whether the modules may go to LNL is still to ask",
    "tier": "need"
   },
   {
@@ -2280,7 +2283,7 @@
    "c": 2200,
    "lo": 1600,
    "hi": 3000,
-   "basis": "item list (2026-12-10), 1 line: Transport to LNL and back: CEA shuttle to CERN, then two van trips driven by Dylan. Before: guess",
+   "basis": "item list (2026-12-16), 1 line: Transport to LNL and back: CEA shuttle to CERN, then two van trips driven by Dylan. Before: guess",
    "tier": "need"
   },
   {
@@ -2288,7 +2291,7 @@
    "c": 3600,
    "lo": 2600,
    "hi": 5600,
-   "basis": "item list (2026-12-10), 1 line: Stephan's mission to LNL, paid by INFN",
+   "basis": "item list (2026-12-16), 1 line: Stephan's mission to LNL, paid by INFN",
    "tier": "need"
   },
   {
@@ -2296,7 +2299,7 @@
    "c": 1250,
    "lo": 500,
    "hi": 2500,
-   "basis": "item list (2026-12-10), 1 line: New aluminised-mylar drift windows. Before: items.py windows €2.5k for 4, × 2/4",
+   "basis": "item list (2026-12-16), 1 line: New aluminised-mylar drift windows. Before: items.py windows €2.5k for 4, × 2/4",
    "tier": "low"
   },
   {
@@ -2304,7 +2307,7 @@
    "c": 470,
    "lo": 345,
    "hi": 750,
-   "basis": "item list (2026-12-10), 2 lines: Low-permeation tube, 6 mm; Compression fittings, 6 mm. Before: items.py gaslines; critical since 26 Nov (gas/GAS_STUDY.md §8)",
+   "basis": "item list (2026-12-16), 2 lines: Low-permeation tube, 6 mm; Compression fittings, 6 mm. Before: items.py gaslines; critical since 26 Nov (gas/GAS_STUDY.md §8)",
    "tier": "need"
   },
   {
@@ -2312,7 +2315,7 @@
    "c": 1400,
    "lo": 850,
    "hi": 1800,
-   "basis": "item list (2026-12-10), 2 lines: Sensor logger; Gas sensor modules. Before: items.py slowctl",
+   "basis": "item list (2026-12-16), 2 lines: Sensor logger; Gas sensor modules. Before: items.py slowctl",
    "tier": "need"
   },
   {
@@ -2320,7 +2323,7 @@
    "c": 1460,
    "lo": 1130,
    "hi": 1810,
-   "basis": "item list (2026-12-10), 4 lines: Hall temperature, humidity and pressure; Chamber temperature; Trace-oxygen cell; Water reference. Before: slow_control/SENSOR_OPTIONS.md",
+   "basis": "item list (2026-12-16), 4 lines: Hall temperature, humidity and pressure; Chamber temperature; Trace-oxygen cell; Water reference. Before: slow_control/SENSOR_OPTIONS.md",
    "tier": "low"
   },
   {
@@ -2328,7 +2331,7 @@
    "c": 1350,
    "lo": 800,
    "hi": 3800,
-   "basis": "item list (2026-12-10), 2 lines: Two-arm stand: the n_TOF arm frame on its side, on a new base; Mounts for the small plastics. Before: items.py mech, frames",
+   "basis": "item list (2026-12-16), 2 lines: Two-arm stand: the n_TOF arm frame on its side, on a new base; Mounts for the small plastics. Before: items.py mech, frames",
    "tier": "need"
   },
   {
@@ -2336,7 +2339,7 @@
    "c": 21624,
    "lo": 21624,
    "hi": 21624,
-   "basis": "item list (2026-12-10), 4 lines: HV channels for the Micromegas; HV channels for the PMTs; SHV cables for the Micromegas; SHV cables for the PMTs. Before: CAEN offer",
+   "basis": "item list (2026-12-16), 4 lines: HV channels for the Micromegas; HV channels for the PMTs; SHV cables for the Micromegas; SHV cables for the PMTs. Before: CAEN offer",
    "tier": "loan"
   },
   {
@@ -2344,7 +2347,7 @@
    "c": 800,
    "lo": 200,
    "hi": 1700,
-   "basis": "item list (2026-12-10), 1 line: 50 Ω resistive splitters for the wall signals. Before: items.py splitters: 20 × €10–84; n_TOF's Ts do the job for the test",
+   "basis": "item list (2026-12-16), 1 line: 50 Ω resistive splitters for the wall signals. Before: items.py splitters: 20 × €10–84; n_TOF's Ts do the job for the test",
    "tier": "low"
   },
   {
@@ -2352,7 +2355,7 @@
    "c": 580,
    "lo": 580,
    "hi": 800,
-   "basis": "item list (2026-12-10), 1 line: Switched power distribution units. Before: items.py pdu",
+   "basis": "item list (2026-12-16), 1 line: Switched power distribution units. Before: items.py pdu",
    "tier": "low"
   },
   {
@@ -2360,7 +2363,7 @@
    "c": 8000,
    "lo": 6000,
    "hi": 10000,
-   "basis": "item list (2026-12-10), 1 line: New CERN-design M1 cards for B. Before: items.py m1: 12 cards €24k → €2k/card",
+   "basis": "item list (2026-12-16), 1 line: New CERN-design M1 cards for B. Before: items.py m1: 12 cards €24k → €2k/card",
    "tier": "high"
   },
   {
@@ -2368,7 +2371,7 @@
    "c": 1331,
    "lo": 1331,
    "hi": 1331,
-   "basis": "item list (2026-12-10), 1 line: Digitizer channels for the scintillators. Before: epool CEP-0579, 124.38 CHF/month each, 5 in stock (25 Nov 2026); 2 months × 1.07 €/CHF; low 3 units (24 ch), high 4 months. If the pool cannot lend off site: V1742 €9,500 (CAEN offer 26OFC.01101)",
+   "basis": "item list (2026-12-16), 1 line: Digitizer channels for the scintillators. Before: epool CEP-0579, 124.38 CHF/month each, 5 in stock (25 Nov 2026); 2 months × 1.07 €/CHF; low 3 units (24 ch), high 4 months. If the pool cannot lend off site: V1742 €9,500 (CAEN offer 26OFC.01101)",
    "tier": "loan"
   },
   {
@@ -2376,7 +2379,7 @@
    "c": 34900,
    "lo": 34900,
    "hi": 34900,
-   "basis": "item list (2026-12-10), 1 line: CAEN N1081B programmable logic units. Before: CAEN offer, €6,980 each",
+   "basis": "item list (2026-12-16), 1 line: CAEN N1081B programmable logic units. Before: CAEN offer, €6,980 each",
    "tier": "loan",
    "conf": "hopefully"
   },
@@ -2385,7 +2388,7 @@
    "c": 6870,
    "lo": 6870,
    "hi": 6870,
-   "basis": "item list (2026-12-10), 1 line: Linear fan-in/fan-outs. Before: CAEN offer, €2,290 each",
+   "basis": "item list (2026-12-16), 1 line: Linear fan-in/fan-outs. Before: CAEN offer, €2,290 each",
    "tier": "loan",
    "conf": "hopefully"
   },
@@ -2394,7 +2397,7 @@
    "c": 5110,
    "lo": 5110,
    "hi": 5110,
-   "basis": "item list (2026-12-10), 1 line: NIM bin with supply and fan tray, for the main rack. Before: CAEN offer €5,110 (12 slots); GANIL tender €4,390",
+   "basis": "item list (2026-12-16), 1 line: NIM bin with supply and fan tray, for the main rack. Before: CAEN offer €5,110 (12 slots); GANIL tender €4,390",
    "tier": "loan",
    "conf": "hopefully"
   },
@@ -2403,7 +2406,7 @@
    "c": 7921,
    "lo": 7921,
    "hi": 7921,
-   "basis": "item list (2026-12-10), 8 lines: LEMO 00 cables, 16 ns; LEMO 00 cables, 5 ns; LEMO 00 cables, 2 ns; LEMO 00 cables, 1 ns; LEMO T connectors; LEMO 50 Ω terminators; BNC → LEMO adapters; BNC T connectors on the PMT bases. Before: items.py splitters: LEMO 00 cable €25–49 made up; T €12–30; LEMO↔BNC adapter €15–40",
+   "basis": "item list (2026-12-16), 8 lines: LEMO 00 cables, 16 ns; LEMO 00 cables, 5 ns; LEMO 00 cables, 2 ns; LEMO 00 cables, 1 ns; LEMO T connectors; LEMO 50 Ω terminators; BNC → LEMO adapters; BNC T connectors on the PMT bases. Before: items.py splitters: LEMO 00 cable €25–49 made up; T €12–30; LEMO↔BNC adapter €15–40",
    "tier": "loan",
    "conf": "very likely"
   },
@@ -2412,7 +2415,7 @@
    "c": 250,
    "lo": 250,
    "hi": 250,
-   "basis": "item list (2026-12-10), 1 line: VME crate and optical bridge. Before: epool (25 Nov 2026): Schroff 7-slot VME64x tower CEP-0542 32.45 + V3718 bridge CEP-0606 73.55 CHF/month, × 2–4 months; none needed with desktop digitizers. To buy: VME8004B + A4818 €4,760 (CAEN offer)",
+   "basis": "item list (2026-12-16), 1 line: VME crate and optical bridge. Before: epool (25 Nov 2026): Schroff 7-slot VME64x tower CEP-0542 32.45 + V3718 bridge CEP-0606 73.55 CHF/month, × 2–4 months; none needed with desktop digitizers. To buy: VME8004B + A4818 €4,760 (CAEN offer)",
    "tier": "loan"
   },
   {
@@ -2420,7 +2423,7 @@
    "c": 2720,
    "lo": 2720,
    "hi": 2720,
-   "basis": "item list (2026-12-10), 1 line: Dual timer. Before: CAEN offer",
+   "basis": "item list (2026-12-16), 1 line: Dual timer. Before: CAEN offer",
    "tier": "loan",
    "conf": "hopefully"
   },
@@ -2429,7 +2432,7 @@
    "c": 17600,
    "lo": 17600,
    "hi": 17600,
-   "basis": "item list (2026-12-10), 1 line: 2″ PMTs with bases. Before: guess; Hamamatsu Italia scale",
+   "basis": "item list (2026-12-16), 1 line: 2″ PMTs with bases. Before: guess; Hamamatsu Italia scale",
    "tier": "loan"
   },
   {
@@ -2438,7 +2441,7 @@
    "c": 2415,
    "lo": 1255,
    "hi": 3990,
-   "basis": "item list (2026-12-10), 9 lines: LEMO connector on the TCM busy output; Support sheet under the bars; Mains distribution; Beam-pipe support moved upstream; Mount for the γ monitor; Grounding kit; Consumables; Network cables: from the DAQ PC, to the N1081Bs and the HV, and spares; LEMO → MCX adapter cables"
+   "basis": "item list (2026-12-16), 9 lines: LEMO connector on the TCM busy output; Support sheet under the bars; Mains distribution; Beam-pipe support moved upstream; Mount for the γ monitor; Grounding kit; Consumables; Network cables: from the DAQ PC, to the N1081Bs and the HV, and spares; LEMO → MCX adapter cables"
   },
   {
    "item": "Smaller items of the item list, optional",
@@ -2446,7 +2449,7 @@
    "c": 2750,
    "lo": 1500,
    "hi": 5000,
-   "basis": "item list (2026-12-10), 2 lines: Lighter Al end piece; Uninterruptible supply for the PC"
+   "basis": "item list (2026-12-16), 2 lines: Lighter Al end piece; Uninterruptible supply for the PC"
   },
   {
    "item": "Loan fallbacks of the item list not in the lines above",
@@ -2454,7 +2457,7 @@
    "c": 28587,
    "lo": 28587,
    "hi": 28587,
-   "basis": "item list (2026-12-10), 10 lines: FEU ↔ M1 signal cables; TCM ↔ FEU links; DAQ PC (DREAM and run control); DREAM rack network cables; Desk, monitors, keyboard and chair for the DAQ PC; SiPM bias supply; Pressure regulators on the bottles; Analog flow controller; Oil bubbler on the exhaust; Fast-closing valve upstream of the target"
+   "basis": "item list (2026-12-16), 10 lines: FEU ↔ M1 signal cables; TCM ↔ FEU links; DAQ PC (DREAM and run control); DREAM rack network cables; Desk, monitors, keyboard and chair for the DAQ PC; SiPM bias supply; Pressure regulators on the bottles; Analog flow controller; Oil bubbler on the exhaust; Fast-closing valve upstream of the target"
   }
  ],
  "loan_conf": [
@@ -2467,10 +2470,6 @@
  "questions": [
   {
    "who": "Pierfrancesco",
-   "q": "Changed 10 Dec: spokesperson and GLIMOS both D. Neff (PF's suggestion; Indico #34 edited). Answered 27 Nov (Dylan, Overleaf): spokesperson and GLIMOS both P. Mastinu. History: spokesperson(s) and GLIMOS for the abstract page? 26 Nov: PF has no idea who the GLIMOS is and asks where we saw it: the abstract must give 'the names of the Group Leader In Matter of Safety (GLIMOS)', on LNL's 'Details for submission' page (lnl.infn.it/en/details-for-submissions), not in the .tex template. Who it should be is not stated: ask LNL (pacbeams@lnl.infn.it)."
-  },
-  {
-   "who": "Pierfrancesco",
    "q": "Answered 26 Nov: the CN can run 24/24, weekends included. We count beam days of 18 h of CN beam (27 Nov; 26 Nov: 24 h at 80 % = 19.2 h): 8 beam days = 144 h, 106 h (5.9 beam days) at 1.10 MeV with the arms opposite: 2.8 × R(ATOMKI) (was 4.3 × for 8 working days of 8 h). Still open: which CN line (−15°, 0°, +15°)? PF did not answer that one."
   },
   {
@@ -2479,7 +2478,7 @@
   },
   {
    "who": "Pierfrancesco",
-   "q": "Target for the proposal: pressed Li on Cu in the existing Cu hemisphere: confirm it fits the CN line end?"
+   "q": "Target for the run: pressed Li on Cu in the existing Cu hemisphere, as in the proposal: confirm it fits the CN line end?"
   },
   {
    "who": "Pierfrancesco",
@@ -2518,10 +2517,6 @@
    "q": "'Commission II': which INFN commission, and when must the request be in? Results before that date?"
   },
   {
-   "who": "Pierfrancesco / Gigi Cosentino",
-   "q": "Author list. 10 Dec: 15 authors on the abstract page. Manna → CERN (her e-mail of 9 Dec); Mastinu adds Monetti (INFN LNL), Steiger, Walter, Kowalewicz (TUM) and Böhles (JGU Mainz), and confirms his own (correspondence/2026-12-10_author_list_replies.md). Still unconfirmed: Mengoni (INFN Bologna). Before: 9 Dec: all ten names and affiliations are in the abstract (proposal/TEXT_CHANGES_2026-12-09.md §0); confirmed: Dylan (INFN LNL), Mucciola (ENEA Bologna, his e-mail of 9 Dec); still to confirm: Mengoni (INFN Bologna, ENEA or CERN?), Manna (Univ. + INFN Bologna, or CERN?). The proposal went to all for a last look on 9 Dec. Earlier: anyone else (n_TOF, CEA, Torino)? 9 Dec: Gigi signed off for the INFN side without answering this. 6 Dec: Massimi (Dept. of Physics and Astronomy, Univ. Bologna; INFN) and Gervino (Dipartimento di Fisica and INFN Torino) gave theirs and approve submission as is; Gustavino (7 Dec) asks to stress the 3D tracking back to the target and the θ acceptance vs ATOMKI (90°) and MEG II (wide angle) (correspondence/2026-12-08_coproponents_draft_proposal.md)."
-  },
-  {
    "who": "LNL Accelerator Division",
    "q": "A CN line (−15°, 0° or +15°, for the full current) ending in ~1.5 × 1.5 m of free floor; beam height; 1 µA at 1.10 MeV? (Spot: PF 26 Nov, FWHM below 5 mm.)"
   },
@@ -2536,10 +2531,6 @@
   {
    "who": "Pierfrancesco",
    "q": "Answered 25 Nov: the call allocates 20 Feb – 30 Jul 2027 (the call page prints 2026, a typo), so we aim for June or July 2027 (proposal changed). Still to ask: does LNL prefer June or July for the CN, and what happens if we are not ready by July (the next period, autumn 2027)?"
-  },
-  {
-   "who": "Pierfrancesco",
-   "q": "Body length: the template says 4 pages, the LNL submission page says 5. Since 27 Nov the draft uses 5 (Dylan): fine with him?"
   },
   {
    "who": "LNL Accelerator Division",
@@ -2647,7 +2638,7 @@
    "r": "Calorimeter (LAB cell or PVT plate) not built in time, or PMTs not found",
    "l": "med",
    "i": "med",
-   "m": "The proposal assumes working liquid cells (2.8 × R(ATOMKI) in the 5.9 beam days at 1.10 MeV); without them 4.8 ×, the run stays a feasibility test. Ask now (S8, S15); the plastics' 8 × 2″ PMTs are enough for one cell or plate per arm with a PMT at each end (4 PMTs for two arms). Option B (PVT plate) has no liquid handling and is the faster build if bought in time. The n_TOF cans are no fallback: ~1 pe/MeV (liquid/LIQUID_PLAN.md §2)."
+   "m": "The proposal's rates assume the plastics followed by a liquid calorimeter at its design response (2.8 × R(ATOMKI) in the 5.9 beam days at 1.10 MeV); without it 4.8 ×, the run stays a test and calibration run. Ask now (S8, S15); the plastics' 8 × 2″ PMTs are enough for one cell or plate per arm with a PMT at each end (4 PMTs for two arms). Option B (PVT plate) has no liquid handling and is the faster build if bought in time. The n_TOF cans are no fallback: ~1 pe/MeV (liquid/LIQUID_PLAN.md §2)."
   },
   {
    "r": "Li film degrades (LiOH) under beam",
@@ -2672,12 +2663,6 @@
    "l": "med",
    "i": "high",
    "m": "Moved from H2 2027 to June–July on 25 Nov (the call covers 20 Feb – 30 Jul). Go/no-go on cosmics by 14 May; B's window and the DREAM loan asked before the PAC (M1, M2); the hardware asks go out in December. If the go/no-go fails, ask LNL to move the 9 days to the next period (autumn 2027, after the August closure)."
-  },
-  {
-   "r": "Proposal deadline missed (next call ~a year later)",
-   "l": "low",
-   "i": "high",
-   "m": "Draft by 27 Nov; submit 9 Dec; get the INFN-AAI account this week."
   }
  ],
  "proposal": {
@@ -2732,21 +2717,103 @@
   ]
  },
  "slot2": {
-  "name": "Slot 2: the ⁸Be X17 measurement",
-  "when": "2028 (next PAC call, est. late 2027)",
+  "name": "Phase 2: the four-arm X17 measurement at LNL",
+  "aim": "The physics run that the two-arm test prepares: a 3σ test of the ATOMKI ratio R(ATOMKI) in ⁸Be at 1.10 MeV, with four MX17 arms and a calorimeter behind each wall. The two-arm test measures the inputs of its reach first.",
+  "when": "Proposal to the next LNL PAC (est. late 2027, task F2), with the results of the two-arm test; beam in 2028 (est.)",
   "setup": [
-   "Four arms: A, B + re-bulked C and D, new windows on all",
-   "Big plastics (4 × ~78 × 80 × 5 cm in-house plates) behind the SiPM walls: ×13–15 in running time; or wide liquid cells from the 70 L we have (~60 × 60 × 3 cm for 4 arms; S7, LIQUID_CELLS.md)",
-   "SiPM walls per bar end (FERS, 160 ch) in the Upgrade preset; ganged in Self",
-   "Own trigger/DAQ (architecture B or D), DREAM still from CEA",
-   "Target from the slot-1 experience (flat Al end cap / Cu ogive, 10–12 µm Li)"
+   "Four arms: A and B from the two-arm test, C and D re-bulked; new drift windows on all four",
+   "One calorimeter per arm behind the SiPM wall, the same unit as in the two-arm test (baseline of 11 Dec): a PVT plate 64 × 58 × 5 cm (option B, preferred) or a LAB cell 64 × 58 × 4.5 cm from our 70 L of liquid (option A). The TNE plate quote decides (S15; liquid/CELL_DESIGN.md §11c)",
+   "A lighter target holder if one can be made (Al ogive + Cu liner instead of the built Cu hemisphere; PF has asked for an engineering thesis, T1). Li films of 10–12 µm, thinner (5–10 µm) for the off-resonance points",
+   "SiPM walls read per bar end (FERS, 160 channels) in the Upgrade budget, ganged by 4 in Self-sufficient; our own trigger and DAQ (x17_facility_search daq_trigger/PLAN.md); DREAM still on loan from CEA; new CERN M1 cards (price asked at CERN on 16 Dec)"
   ],
   "programme": [
    "441 keV calibration (17.64 MeV, no anomaly expected)",
-   "3σ at R(ATOMKI) at 1.10 MeV, then 0.80 and 1.225 MeV off-resonance (clean points need 5–10 µm films)",
-   "The road (proposal Fig. 4, beam days to 3σ at R(ATOMKI), 27 Nov): two arms as built 260; + lighter Al holder 28; + four arms 15; + large plastics ~1.4 (scaling estimate)"
+   "3σ test of R(ATOMKI) at 1.10 MeV, then 0.80 and 1.225 MeV off resonance (clean points need 5–10 µm films)",
+   "The X17 lifetime (ATOMKI, Dec 2026: τ = 4.9 ± 1.2 ps): with the Cu hemisphere, if τ = 4.9 ps the prompt decay could be excluded at 3σ in about 80 live days (peak-shape method, R18; lifetime/X17_LIFETIME_PLAN.md §7.1). The Al holder cannot do this, since its prompt peak is already sharp"
   ],
-  "budget": "Self-sufficient €223k, Upgrade €279k (x17_facility_search budget, 17 Nov 2026); Lean €103k"
+  "road": [
+   {
+    "sec": "The road of the submitted proposal (Fig. 4, 27 Nov): each step adds one change"
+   },
+   {
+    "what": "Two arms as in the test (built Cu hemisphere, plastics + liquid calorimeter at design response)",
+    "days": "260",
+    "basis": "Geant4 (L19)"
+   },
+   {
+    "what": "+ the lighter Al holder (Al ogive + Cu liner)",
+    "days": "28",
+    "basis": "Geant4 (R10); its external conversions rest on 2 MC events (R13)"
+   },
+   {
+    "what": "+ four arms",
+    "days": "15",
+    "basis": "Geant4"
+   },
+   {
+    "what": "+ large plastics that absorb the full lepton energy",
+    "days": "~1.4",
+    "basis": "scaling estimate"
+   },
+   {
+    "sec": "The baseline calorimeter in Geant4, four arms on the built Cu hemisphere (run R12n, 13 Dec)"
+   },
+   {
+    "what": "Four arms as they ran at n_TOF (2 small plastics per arm)",
+    "days": "531",
+    "basis": "Geant4 (Reach vs cost tab)"
+   },
+   {
+    "what": "PVT plate 64 × 58 × 5 cm per arm (option B)",
+    "days": "22.5",
+    "basis": "Geant4 R12n, calibrated response; 66 with a poor response"
+   },
+   {
+    "what": "LAB cell 64 × 58 × 4.5 cm per arm (option A)",
+    "days": "47.9",
+    "basis": "Geant4 R12n; the thin cell keeps more cosmic muons"
+   }
+  ],
+  "notes": [
+   "Why ~20 days here and ~1.4 on the road: the road's last steps use the Al holder, R12n the Cu hemisphere that is built. In Geant4 the hemisphere's 300 µm wall costs about ×9 in days (two arms: 260 against 28 beam days, the first two steps of the road; sim2arm/R10_AL_OGIVE.md).",
+   "All these days assume a prompt X17. With τ = 4.9 ps the four-arm reference row on the Cu hemisphere goes from 267 to 32 days (runs TAU1/TAU2, R17), since an X17 that decays beyond the copper gives a pair that is not scattered. The R12n calorimeters have not yet been fitted with the lifetime, so their days are probably conservative.",
+   "A larger PVT plate gains at most ~14 % in days, most of it by 70 × 64 cm (toy; Geant4 run R12z to confirm; thick_plastics/PLATE_SIZE.md)."
+  ],
+  "budget": "Four-arm budget (x17_facility_search budget, update of 25 Nov): Lean €58.3k, Self-sufficient €223.3k, Upgrade €278.7k. The calorimeter adds €9k (LAB cells) to €16k (PVT plates; €30k at TNE's price) for four arms (CELL_DESIGN.md Table 12, no quote yet).",
+  "handover": [
+   [
+    "441 keV internal pairs: angular resolution, acceptance, energy scale (if H₂⁺ works)",
+    "the reach of the Phase 2 proposal, from data"
+   ],
+   [
+    "opening-angle distributions at 1.10 MeV against Geant4, in shape and rate",
+    "whether the simulation behind every number of Phase 2 can be trusted"
+   ],
+   [
+    "external conversions (day 9, arms at 90°) and the same-arm pairs",
+    "whether the lighter Al holder is needed"
+   ],
+   [
+    "cosmic rays in the window, with and without the track veto (vertical nights)",
+    "shielding, and whether the TOF veto is needed"
+   ],
+   [
+    "arm-to-arm timing",
+    "the TOF veto (Geant4: little gain with the horizontal pair)"
+   ],
+   [
+    "the calorimeter (plate or cell) at LNL rates: light yield, energy scale",
+    "the same unit on four arms"
+   ],
+   [
+    "Li film: lifetime under beam, LiOH, γ-yield stability",
+    "film thickness and holder"
+   ],
+   [
+    "trigger and singles rates against current, DREAM live time",
+    "the four-arm trigger; whether to ask for more than 1 µA"
+   ]
+  ]
  },
  "reach": [
   {
@@ -3653,7 +3720,7 @@
   }
  ],
  "reach_cost": {
-  "updated": "2026-12-10",
+  "updated": "2026-12-16",
   "scenarios": [
    {
     "id": "p2",
