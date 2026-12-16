@@ -1,5 +1,23 @@
 # Handoff
 
+## New M1 cards and readout boards: price asked at CERN MPT — updated 2026-12-16 (dylan-MS-7C84)
+
+**Resume:** wait for Bertrand Mehl's price and lead time (asked 16 Dec; CERN closed 23 Dec – 5 Jan), then update the budget.
+
+**Goal:** know what new M1 cards and readout boards would cost, for the 2027 measurement at LNL.
+
+**Done:** Dylan asked for a rough price and lead time for 16 M1 cards and 4 readout boards. Record, and what the 2025 offers
+tell us: `correspondence/2026-12-16_mehl_m1_boards_request.md`.
+
+**Next steps:**
+1. No answer by about 12 Jan: a short reminder. For M1 cards by 31 March with 8 weeks of lead time, the order must go
+   out in January.
+2. With the answer: replace the €2k per card guess in `planning/plan.py` (`m1new` and its BUDGET line) and in
+   x17_facility_search `budget/items.py` (`m1`), then rebuild both pages. Prices from CERN: ask Dylan before
+   they go on a public page.
+3. Ask Stephan whether any of the 8 readout boards of 2025 are left.
+4. Optional (offered, Dylan has not answered): compare the noise per channel of the four chambers in the n_TOF pedestals.
+
 ## SiPM wall summing board: schematic from Ciro — updated 2026-12-16 (dylan-MS-7C84)
 
 **Resume:** ask Pierfrancesco which 12 V supply fed the boards at n_TOF, and Ciro for the Gerbers and the SiPM model.
