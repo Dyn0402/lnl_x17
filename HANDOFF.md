@@ -1,42 +1,47 @@
 # Handoff
 
-## One LNL page: feasibility page merged into the item page — updated 2026-12-16 (dylan-MS-7C84)
+## LNL run-plan page (one page, Test Run and Physics Run) — updated 2026-12-16 (dylan-MS-7C84)
 
-**Resume:** done and deployed: <https://dylan-neff.web.cern.ch/facilities/lnl-run-plan.html>. Later on 16 Dec Dylan asked to drop
-both old addresses: `lnl-test-items.html` and `lnl-feasibility.html` are deleted (404), with no redirect, and every link on
-the site points at `lnl-run-plan.html`. The Overview was reordered at the same time: the phase strip on top (hover for the
-dates, click for that phase's timeline bars, tasks due and milestones), then the items and cash, then "What the run
-measures" as four Geant4 plots (current scan, 441 keV θ, cosmic θ vertical vs horizontal, 1.10 MeV θ, from
-`sim2arm/out/predictions.json`), then the proposal and the decisions. "The run at a glance" and "Next up" are gone.
+**Resume:** done and live at <https://dylan-neff.web.cern.ch/facilities/lnl-run-plan.html>; next: redo the liquid set-ups once S15 decides.
 
-**What changed (Dylan, 16 Dec: "merge them into a coherent single page, keep the most up to date, sideline the proposal,
-keep the Phase 2 outlook"):**
-- The page is `site/page_template.html` (was `items_template.html`) + `site/plan_panes.html` + `site/plan.js` (the old
-  feasibility tabs, ported into one function, `window.PL`; data `planning/out/plan.json`). Tabs in groups: Overview · Plan
-  (Timeline, Tasks, Risks & questions) · Physics (Beam & reach, Predictions, Reach vs cost) · Apparatus (Detector view,
-  3D model, Trigger, MM readout) · Items & budget · Phase 2 · Comments. `site/template.html` is deleted.
-- Overview: the run in a paragraph, status (submitted 10 Dec, PAC 25–29 Jan), the submitted PDFs (served as
-  `facilities/lnl/MX17_LNL_{Proposal,Abstract}.pdf`), stepper, the run at a glance, next tasks, what the run measures,
-  decisions, then the item summary.
-- Dropped as out of date or duplicated: the deadline countdown and banners, the proposal-sprint calendar, the Proposal
-  tab (page budget, rules), the Set-up view (liquid cells), the Hardware tab and the old Budget tab (the item list's
-  Items / Who brings what / Budget tabs replace them). plan.py HARDWARE, BUDGET and PROPOSAL stay as data but are not drawn.
-- Updated: plan.py SLOT2 → Phase 2 (R12n calorimeter, lifetime, budget totals of 25 Nov, the road with bars); milestones
-  (submitted); P3, P4 done; P10 now "before the PAC"; three answered/obsolete questions and the "deadline missed" risk
-  removed; MM readout's DREAM LV line (own Delta SM 15-100, €0); a note on Reach vs cost that R12n replaced the four-arm
-  calorimeter estimates; test_items.py tagline and config note (the 11 Dec baseline). Risks & questions now lists the
-  item list's open questions too (tagged "item list").
-- Links: site hub, LNL page, gas-cost note, budget page; x17_facility_search `survey/dashboard.py`,
-  `survey/proton/proton_dashboard.py`, `lnl/README.md` (sources only: `data/facilities-*.json` in the site are not
-  regenerated, their old links go through the redirect).
+**Goal:** one page for the LNL programme (Dylan, 16 Dec): the Test Run (two arms, June–July 2027) and the four-arm
+Physics Run. It replaced `lnl-feasibility.html` and `lnl-test-items.html`. Both are deleted (404, no redirect, Dylan's
+choice), and every link on the site, the facility dashboards and the budget page points at `lnl-run-plan.html`.
 
-**Not done / open:**
-1. The item list still prices the liquid as 2 or 3 bars per arm (configs `liq2`, `liq3`); the 11 Dec baseline is one plate or
-   cell per arm. Redo the configs when S15 is decided.
-2. Reach vs cost still draws the 8 Dec scaling estimates for the four-arm calorimeters (note on the tab). Adding the R12n
-   points (Geant4) as solid markers would be the next step.
-3. Task ticks and "asked" ticks are per browser (localStorage keys `lnl-feas-*`, kept); the "asked" ticks are now keyed by
-   question text, so old ones are lost.
+**Done (all 16 Dec, deployed):**
+- Merge: `site/page_template.html` (was `items_template.html`) + `site/plan_panes.html` + `site/plan.js` (the old plan tabs
+  in one function, `window.PL`; data `planning/out/plan.json`). Tabs in groups: Overview · Plan (Timeline, Tasks, Risks &
+  questions) · Physics (Beam & reach, Predictions, Reach vs cost) · Apparatus (Detector view, 3D model, Trigger, MM
+  readout) · Items & budget · Physics Run · Comments. `site/template.html` deleted. Out of date and dropped: the deadline
+  countdown, the proposal-sprint calendar, the Proposal, Set-up, Hardware and old Budget tabs (plan.py HARDWARE, BUDGET,
+  PROPOSAL stay as data, not drawn).
+- Overview, top to bottom: phase strip (hover = dates; click opens that phase's timeline bars, tasks due and milestones,
+  click again closes; closed by default, takes no space) → items and cash (the €14.8k cash tile leads; the DREAM loan and
+  the at-risk tiles are greyed) → "What the run measures" as four Geant4 plots from `sim2arm/out/predictions.json` →
+  about the run (proposal PDFs, links) → decisions. Phase texts are hand-written in `STEPS` in `site/plan.js`.
+- Names: "Phase 2" → "Physics Run", "two-arm test" → "Test Run" everywhere visible; title "LNL X17 Run Plan: Test Run and
+  Physics Run"; one-line tagline (`test_items.py` tagline, CSS nowrap). The tab id stays `#phase2`.
+- plan.py: Physics Run block (SLOT2: R12n calorimeter, lifetime, 25 Nov budget totals, road with bars); milestones
+  (submitted 10 Dec); P3, P4 done; P10 "before the PAC"; answered questions and the deadline risk removed.
+- Pure argon bottle (Dylan, 16 Dec, "for flushing the detectors and other utility"): item `gas_ar` (50 L, 10.6 m³, CERN
+  store CHF 77 → €82, high €160), `gas_reg` now 3 borrowed regulators; drawn in `model3d.py` (`bottle_ar`, grey with a
+  green shoulder, in the gas stand); plan.py gas line and task L2 mention it.
+
+**Next steps / open:**
+1. The item list still prices the liquid as 2 or 3 bars per arm (configs `liq2`, `liq3`); the 11 Dec baseline is one plate
+   or cell per arm. Redo these configs when S15 (TNE plate quote) is decided.
+2. Reach vs cost still draws the 8 Dec scaling estimates for the four-arm calorimeters (a note on the tab says so). Add the
+   R12n Geant4 points.
+3. The argon bottle has no line drawn: it "connects in place of a premix bottle". A flush branch (tee + valve) would be a
+   new item if Dylan wants one.
+
+**Gotchas:**
+- Ticks are per browser (localStorage `lnl-feas-*`); "asked" ticks are keyed by question text since the merge.
+- Build: `python3 site/build_page.py` writes `site/out/lnl-run-plan.html` and copies it (plus the proposal PDFs) into
+  dylan-cern-site; then `python3 scripts/build.py` there, commit on master, and rsync `facilities/lnl-run-plan.html`
+  (and `facilities/lnl/`) to `lxplus:/eos/user/d/dneff/www/`. `build_page.py` changes the site files, so commit before
+  `git pull --rebase` there.
+- Check in headless Chrome: `--use-angle=swiftshader --enable-unsafe-swiftshader` makes the 3D tabs render without a GPU.
 
 ## New M1 cards and readout boards: price asked at CERN MPT — updated 2026-12-16 (dylan-MS-7C84)
 
