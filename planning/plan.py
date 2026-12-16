@@ -161,11 +161,11 @@ TASKS = [
          t="Gas check (gas/GAS_STUDY.md §11–12; gas fixed to Ar/CO₂/iC₄H₁₀ 93/5/2 for the budget, 7 Dec): bench test of chamber A on cosmics at CEA in 93/5/2, with the drift at 1000–1200 V: drift HV hold and discharge rate, gain + spark scan, angle resolution and efficiency against the June 95/5 runs, with the water measured. Also test the cheaper backup Ar/CO₂ 93/7 (CERN store class 1, CHF 169; or 92/8): same scans, since it drifts like 93/5/2 at a quarter of the price and lacks only the isobutane's quenching (gas/COST_STUDY.md, decided by Dylan 8 Dec: 93/5/2 baseline, Ar/CO₂ backup). Ar/CH₄/CO₂ 93/5/2 only if both fail; 1 bottle of each, ~1 week, the 93/5/2 bottle then feeds the cosmic bench (ask CEA). Mesh HV ranges from the gain study (gas/GAS_STUDY.md §14, 13 Dec): the n_TOF working gain needs ~560–590 V in 93/5/2 and ~625–655 V in Ar/CO₂ 93/7 (95/5 ran at 460–490 V); scan 520–620 V and 580–680 V. The gain is reachable in both, so the scan decides on the discharge rate at equal gain (cosmics, plus an alpha or X-ray source if possible)"),
     # --- scint / trigger
     dict(id="S1", ws="scint", due="2027-01-31", who="Pierfrancesco", status="todo",
-         t="Find PMTs: 8 × 2″ for the liquid bars (two by mid-February for the prototype bar), or 4 for the small plastics; ask who lent the n_TOF tubes (PF, 20 Nov: PMTs are short). Item list: lnl-test-items.html"),
+         t="Find PMTs: 8 × 2″ for the liquid bars (two by mid-February for the prototype bar), or 4 for the small plastics; ask who lent the n_TOF tubes (PF, 20 Nov: PMTs are short). Item list: the Items tab of lnl-run-plan.html"),
     dict(id="S2", ws="scint", due="2027-01-31", who="Pierfrancesco", status="todo",
          t="Digitizers: 33–37 channels (20 wall outputs, all 20 bars read + 8–12 PMTs + γ monitor + trigger word) from the LNL pool and INFN groups; else the CERN pool or a CAEN test loan"),
     dict(id="S3", ws="scint", due="2027-02-15", who="Dylan", status="todo",
-         t="Borrow list (25 Nov, counts from the audit of 6 Dec): ~150 LEMO cables, 21 Ts, terminators and adapters from n_TOF (very likely, returned after the run); 5 N1081B, the N93B, 3–5 linear FIFOs, 1 NIM bin (the DREAM rack has the other) (the DREAM LV supply is now our own Delta SM 15-100, 15 Dec); LEMO → MCX adapter cables bought. Every item, by lender: lnl-test-items.html"),
+         t="Borrow list (25 Nov, counts from the audit of 6 Dec): ~150 LEMO cables, 21 Ts, terminators and adapters from n_TOF (very likely, returned after the run); 5 N1081B, the N93B, 3–5 linear FIFOs, 1 NIM bin (the DREAM rack has the other) (the DREAM LV supply is now our own Delta SM 15-100, 15 Dec); LEMO → MCX adapter cables bought. Every item, by lender: the Who brings what tab"),
     dict(id="S4", ws="scint", due="2027-04-15", who="Dylan", status="todo",
          t="Bench tests T1, T2, T4 (prescaler, busy lock 1:1, trigger word)"),
     dict(id="S5", ws="scint", due="2026-11-20", who="Dylan", status="done",
@@ -646,7 +646,7 @@ def budget_from_items(cfg: str | None = None) -> None:
         if o["item"] in acc:
             BUDGET.append(o)
             HARDWARE.append(dict(id="other_" + k, part=o["item"], qty=f"{len(acc[o['item']][4])} lines", grp="Logistics", status="buy" if k != "loan" else "borrow",
-                                 org="purchase", src="see the item list (lnl-test-items.html)", who="Dylan", state="to order" if k != "loan" else "to ask", need="",
+                                 org="purchase", src="see the item list (Items tab)", who="Dylan", state="to order" if k != "loan" else "to ask", need="",
                                  b=o["item"], place=[], tasks=[], note="Items of the detailed list that have no line of their own here: " + "; ".join(acc[o["item"]][4]) + ".",
                                  detail="planning/test_items.py"))
     for name, (bl, c, lo, hi, names) in acc.items():

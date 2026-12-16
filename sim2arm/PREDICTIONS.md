@@ -7,7 +7,7 @@
 Written 2026-11-20; **target corrected the same day** (the first version used the Cu ogive of the 27 Oct sketch, which
 is not built: every beam number below is now the built Cu hemisphere, R 11 mm, 300 µm wall, config `dome300`). Shown on
 the page's **Predictions** tab
-(<https://dylan-neff.web.cern.ch/facilities/lnl-feasibility.html#predict>), with a 3D view of real Geant4 events.
+(<https://dylan-neff.web.cern.ch/facilities/lnl-run-plan.html#predict>), with a 3D view of real Geant4 events.
 Code: `predictions.py` → `out/predictions.json`, `events3d.py` → `out/events3d.json`; lxplus scripts in `lxplus/`
 (`pred_cosmic_scan.py`, `submit_traj.sh`, `run_traj.sh`, `traj_pick.py`).
 

@@ -1,4 +1,4 @@
-/* The "3D model" tab of lnl-test-items.html (site/model3d.js, inlined by build_page.py as a module).
+/* The "3D model" tab of lnl-run-plan.html (site/model3d.js, inlined by build_page.py as a module).
    The parts come from planning/model3d.py (MODEL, inlined). It uses the page's globals: DATA, cfg, tab, ITEM, SEC, STATE,
    SECCOL, per, eur, esc, cssv, dvItemHTML, sums, active.
    Frames: model3d.py lab (mm): x right looking downstream, y up, z along the beam. three.js (m): X = x, Y = y, Z = -z,

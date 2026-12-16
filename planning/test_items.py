@@ -6,7 +6,7 @@ This is the detailed list behind plan.py HARDWARE and BUDGET. plan.py keeps one 
 those lines is split into what must be collected, down to the cables. An item's `hw` names its plan.py HARDWARE id, and
 plan.py takes the cash of its BUDGET lines from here (plan.py `budget_from_items`), so the two cannot drift apart.
 
-The page is built from this file by site/build_page.py (site/page_template.html -> facilities/lnl-test-items.html).
+The page is built from this file by site/build_page.py (site/page_template.html -> facilities/lnl-run-plan.html).
 
 Audit of 6 Dec 2026. The counts come from the n_TOF as-built configuration (nTof_x17_DAQ run_config_beam.json,
 n1081b_module_map.py), x17_facility_search (daq_trigger/PLAN.md, slow_control/, inventory/, budget/items.py) and

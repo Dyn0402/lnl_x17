@@ -2,8 +2,12 @@
 
 ## One LNL page: feasibility page merged into the item page — updated 2026-12-16 (dylan-MS-7C84)
 
-**Resume:** done and deployed: <https://dylan-neff.web.cern.ch/facilities/lnl-test-items.html>. `lnl-feasibility.html` is now a
-redirect (it keeps the hash: `#slot2` → Phase 2, `#setup` → Detector view, `#hardware` → Items, `#proposal` → Overview).
+**Resume:** done and deployed: <https://dylan-neff.web.cern.ch/facilities/lnl-run-plan.html>. Later on 16 Dec Dylan asked to drop
+both old addresses: `lnl-test-items.html` and `lnl-feasibility.html` are deleted (404), with no redirect, and every link on
+the site points at `lnl-run-plan.html`. The Overview was reordered at the same time: the phase strip on top (hover for the
+dates, click for that phase's timeline bars, tasks due and milestones), then the items and cash, then "What the run
+measures" as four Geant4 plots (current scan, 441 keV θ, cosmic θ vertical vs horizontal, 1.10 MeV θ, from
+`sim2arm/out/predictions.json`), then the proposal and the decisions. "The run at a glance" and "Next up" are gone.
 
 **What changed (Dylan, 16 Dec: "merge them into a coherent single page, keep the most up to date, sideline the proposal,
 keep the Phase 2 outlook"):**

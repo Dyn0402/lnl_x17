@@ -1,17 +1,16 @@
-"""Build the LNL page for dylan-cern-site: one page for the two-arm test and the outlook to Phase 2.
+"""Build the LNL run-plan page for dylan-cern-site: one page for the two-arm test and the outlook to Phase 2.
 
     python3 site/build_page.py [--site ~/PycharmProjects/dylan-cern-site]
 
-Until 16 Dec 2026 there were two pages, lnl-feasibility.html (the plan, the proposal, the reach) and lnl-test-items.html
-(the items and budget, the 3D model). They are now one page, served at lnl-test-items.html (the address collaborators
-already have, with its comments); lnl-feasibility.html redirects to it, tab by tab.
+History: until 16 Dec 2026 there were two pages, lnl-feasibility.html (the plan, the proposal, the reach) and
+lnl-test-items.html (the items and budget, the 3D model). They were merged, and on 16 Dec moved to lnl-run-plan.html;
+both old addresses were removed (Dylan).
 
 1. runs planning/plan.py (which reruns two_arm_estimates.py) -> planning/out/plan.json, and planning/model3d.py;
-2. writes site/out/lnl-test-items.html: site/page_template.html with the item list (planning/out/test_items.json, written by
+2. writes site/out/lnl-run-plan.html: site/page_template.html with the item list (planning/out/test_items.json, written by
    planning/test_items.py), the 3D model, the Trigger tab, and the plan tabs (site/plan_panes.html + site/plan.js, with the
-   Predictions tab of site/predict_pane.html + predict.js + predict3d.js inside them); and site/out/lnl-feasibility.html,
-   the redirect;
-3. if the site checkout exists: copies both to pages/facilities/ and the submitted proposal PDFs (proposal/out/submit/)
+   Predictions tab of site/predict_pane.html + predict.js + predict3d.js inside them);
+3. if the site checkout exists: copies it to pages/facilities/, and the submitted proposal PDFs (proposal/out/submit/)
    and the page's files to facilities/lnl/.
 
 Then, in the site repo: python3 scripts/build.py && scripts/deploy-eos.sh (or rsync the files).
@@ -28,16 +27,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "site" / "out"
 
-# lnl-feasibility.html: the old page's tabs map onto the merged page's (OLD_TAB in page_template.html does the rest)
-REDIRECT = """<!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="robots" content="noindex,nofollow">
-<title>LNL X17: moved</title>
-<meta http-equiv="refresh" content="0; url=lnl-test-items.html">
-<script>location.replace("lnl-test-items.html" + (location.hash || ""));</script>
-</head><body style="font-family:system-ui,sans-serif;padding:2em">
-<p>The LNL feasibility page and the item list are now one page: <a href="lnl-test-items.html">LNL X17: two-arm test and Phase 2</a>.</p>
-</body></html>
-"""
+PAGE = "lnl-run-plan.html"
 
 
 def js(obj) -> str:
@@ -75,9 +65,10 @@ def main() -> None:
         tpl = tpl.replace(key, val)
     html = tpl
     OUT.mkdir(parents=True, exist_ok=True)
-    (OUT / "lnl-test-items.html").write_text(html, encoding="utf-8")
-    (OUT / "lnl-feasibility.html").write_text(REDIRECT, encoding="utf-8")
-    print("wrote", OUT / "lnl-test-items.html", "and the redirect", OUT / "lnl-feasibility.html")
+    for old in ["lnl-test-items.html", "lnl-feasibility.html"]:
+        (OUT / old).unlink(missing_ok=True)
+    (OUT / PAGE).write_text(html, encoding="utf-8")
+    print("wrote", OUT / PAGE)
     # Files the page loads next to itself (lnl/...): the Micromegas CAD mesh of the 3D model (planning/mx17_cad_mesh.py)
     assets = sorted((S / "assets").glob("*"))
     (OUT / "lnl").mkdir(exist_ok=True)
@@ -88,8 +79,7 @@ def main() -> None:
     if not site.is_dir():
         print("no site checkout at", site, "- skipped the copy")
         return
-    (site / "pages" / "facilities" / "lnl-test-items.html").write_text(html, encoding="utf-8")
-    (site / "pages" / "facilities" / "lnl-feasibility.html").write_text(REDIRECT, encoding="utf-8")
+    (site / "pages" / "facilities" / PAGE).write_text(html, encoding="utf-8")
     dst = site / "facilities" / "lnl"
     dst.mkdir(parents=True, exist_ok=True)
     # Item pictures (planning/test_items.py SHOP): site/img/items -> facilities/lnl/items, next to the page.

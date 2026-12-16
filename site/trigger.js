@@ -1,4 +1,4 @@
-/* The Trigger tab of lnl-test-items.html (site/trigger_pane.html), inlined by site/build_page.py.
+/* The Trigger tab of lnl-run-plan.html (site/trigger_pane.html), inlined by site/build_page.py.
    1. an event viewer: the two arms drawn in 3D (own projection, SVG), a track per particle, the hit parts light up;
    2. the trigger logic (N1081B sections of planning/test_items.py LOGIC), lit in step with the event;
    3. singles vs pairs, a rate and live-time calculator;

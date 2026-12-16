@@ -2,7 +2,7 @@
 
     python3 planning/model3d.py     # needs planning/out/test_items.json (test_items.py); writes planning/out/model3d.json
 
-The page (site/model3d.js, the "3D model" tab of lnl-test-items.html) draws what this file lists. Nothing here is a CAD
+The page (site/model3d.js, the "3D model" tab of lnl-run-plan.html) draws what this file lists. Nothing here is a CAD
 design: it is a mock-up to see how the parts fit together, how big the arms are with their PMTs, where the rack and the
 gas go, and what touches what in the beam position (arms left and right) and in the cosmic position (arms above and below
 the target). The stand is the n_TOF arm frame on its side, on two trestles (mechanics/STAND_REUSE.md). Between the two

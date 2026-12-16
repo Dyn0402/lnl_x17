@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
-<title>LNL X17: Two-Arm Test and Phase 2</title>
+<title>LNL X17 Run Plan: Two-Arm Test and Phase 2</title>
 <meta name="description" content="The MX17 X17 programme at INFN LNL: the two-arm test and calibration run on the CN (June–July 2027), its plan, beam days, reach and predictions, every item with who provides it and what it costs, the cabling, and the outlook for the four-arm experiment (Phase 2).">
 <script type="importmap">
 { "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
@@ -367,7 +367,7 @@ mark { background: var(--warn-wash); color: inherit; border-radius: 3px; }
   <p class="crumb"><a href="./">Facilities</a> › <a href="lnl.html">LNL</a> › Two-arm test and Phase 2 · <a href="lnl-beamline.html">beam line</a> · <a href="budget.html?preset=self">four-arm budget</a></p>
   <div class="head">
     <div>
-      <h1>LNL X17: Two-Arm Test and Phase 2</h1>
+      <h1>LNL X17 Run Plan: Two-Arm Test and Phase 2</h1>
       <p class="tagline" id="tagline"></p>
     </div>
     <div class="headbtns">
@@ -382,43 +382,46 @@ mark { background: var(--warn-wash); color: inherit; border-radius: 3px; }
   <div class="tabs" role="tablist" id="tabs"></div>
 
   <section class="pane" id="p-overview">
+    <div class="ovh" style="margin-top:4px;padding-top:0;border-top:0"><h2>Where we are</h2><span class="small muted">hover a phase for its dates, click it for what happens in it</span></div>
+    <div class="stepper" id="stepper" role="tablist" aria-label="Phases of the run"></div>
+    <div class="card phdet" id="phdet"></div>
+
+    <div class="ovh"><h2>Items and cash for the test</h2><span class="small muted">every item: <a href="#items" data-go="items">Items</a> · by lender: <a href="#who" data-go="who">Who brings what</a> · <a href="#budget" data-go="budget">Budget</a></span></div>
+    <div id="ov-items"></div>
+
+    <div class="ovh"><h2>What the run measures</h2><span class="small muted">Geant4 predictions, two arms, built Cu hemisphere · all of them: <a href="#predict" data-go="predict">Predictions</a></span></div>
+    <div class="goals">
+      <div class="card"><h3 style="margin-top:0">1 · The apparatus on a proton beam</h3>
+        <div class="prleg" id="ov-d1-l"></div><div class="prchart" id="ov-d1"></div>
+        <p class="small muted" style="margin:4px 0 0">Day 2 scans the current from 0.05 to 1 µA. The trigger legs per arm should grow linearly with it; the live time and the occupancy are measured on the way.</p></div>
+      <div class="card"><h3 style="margin-top:0">2 · A calibration at 441 keV</h3>
+        <div class="prleg" id="ov-d2-l"></div><div class="prchart" id="ov-d2"></div>
+        <p class="small muted" style="margin:4px 0 0">Day 3: the 17.64 MeV M1 pairs, where ATOMKI saw no anomaly, test the angular response and the energy scale. Needs H₂⁺ at 0.883 MV, which LNL tests first.</p></div>
+      <div class="card"><h3 style="margin-top:0">3 · The cosmic background</h3>
+        <div class="prleg" id="ov-d3-l"></div><div class="prchart" id="ov-d3"></div>
+        <p class="small muted" style="margin:4px 0 0">The week before the beam: with the arms vertical every muon crosses both arms, ~25× more than horizontal. The shaded band is the 125–160° window of the 140° cosmic peak MEG II pointed at.</p></div>
+      <div class="card"><h3 style="margin-top:0">4 · The 18.15 MeV region at 1.10 MeV</h3>
+        <div class="prleg" id="ov-d4-l"></div><div class="prchart" id="ov-d4"></div>
+        <p class="small muted" style="margin:4px 0 0">Days 4–8. An X17 at R(ATOMKI) is the thin top layer: ~12 pairs on ~620 in the 5.9 beam days, so this is a test of the simulation, not an X17 search.</p></div>
+    </div>
+
+    <div class="ovh"><h2>About the run</h2></div>
     <div class="card intro">
       <div>
         <p class="lead">Two arms of the MX17 apparatus, which ran at CERN n_TOF in 2026, on ⁷Li(p,e⁺e⁻)⁸Be at the CN accelerator of INFN Legnaro:
           a <b>test and calibration run of 9 beam days</b> (18 h of beam each) in June or July 2027. We compare the measured opening-angle distributions with Geant4
           before a four-arm physics run (<a href="#phase2" data-go="phase2">Phase 2</a>).</p>
-        <p class="small" style="margin:0 0 6px"><b>Where it stands (16 Dec 2026).</b> The proposal was submitted on 10 Dec (Indico abstract #34, 15 authors).
-          Next come the LNL technical review (feedback ~18 Jan) and the PAC, 25–29 Jan 2027. Meanwhile we line up the loans and purchases of the
-          <a href="#items" data-go="items">item list</a>: the go/no-go is both arms working on cosmic rays by mid-May.</p>
-        <p class="small muted" style="margin:0">Title of the proposal: "Test and calibration of the MX17 spectrometer on ⁷Li(p,e⁺e⁻)⁸Be, in preparation for an X17 search at LNL".</p>
+        <p class="small" style="margin:0 0 6px">The proposal was submitted on 10 Dec 2026 (Indico abstract #34, 15 authors; spokesperson and GLIMOS D. Neff).
+          Its title: "Test and calibration of the MX17 spectrometer on ⁷Li(p,e⁺e⁻)⁸Be, in preparation for an X17 search at LNL".</p>
       </div>
       <div class="links">
-        <a class="bigbtn primary" href="lnl/MX17_LNL_Proposal.pdf">The submitted proposal (PDF)<span>the 5-page body, as uploaded on 10 Dec</span></a>
+        <a class="bigbtn" href="lnl/MX17_LNL_Proposal.pdf">The submitted proposal (PDF)<span>the 5-page body, as uploaded on 10 Dec</span></a>
         <a class="bigbtn" href="lnl/MX17_LNL_Abstract.pdf">Its abstract page (PDF)<span>authors, the beam request, the summary</span></a>
         <a class="bigbtn" data-xlink="indico" href="#">LNL PAC call on Indico ↗<span>event 50487: call, review, PAC</span></a>
         <a class="bigbtn" href="../notes/lnl-gas-cost.html">Gas: cost and performance →<span>NSW 93/5/2 the baseline, Ar/CO₂ the cheaper backup</span></a>
       </div>
     </div>
-    <div class="stepper" id="stepper"></div>
-    <div class="grid2" style="margin-top:14px">
-      <div class="card"><h3 style="margin-top:0">The run at a glance</h3><dl class="facts" id="facts"></dl></div>
-      <div class="card"><h3 style="margin-top:0">Next up</h3><ul class="clean small" id="nextup"></ul>
-        <p class="small" style="margin:8px 0 0"><a href="#tasks" data-go="tasks">All tasks →</a> · <a href="#timeline" data-go="timeline">Timeline →</a> · <a href="#risks" data-go="risks">Risks and open questions →</a></p></div>
-    </div>
-    <h2>What the run measures</h2>
-    <div class="goals">
-      <div class="card"><b>1 · The apparatus on a proton beam.</b> Trigger and singles rates against the current, the DREAM live time, the Micromegas occupancy,
-        the Li target's behaviour: everything the Geant4 reach assumes.</div>
-      <div class="card"><b>2 · A calibration at 441 keV.</b> The 17.64 MeV M1 pairs, where ATOMKI saw no anomaly: angular resolution,
-        acceptance and energy scale against Geant4. Needs H₂⁺ at 0.883 MV, at the limit of the CN: LNL tests it first.</div>
-      <div class="card"><b>3 · The backgrounds.</b> Cosmic nights with the arms vertical before the beam (the 140° cosmic peak MEG II pointed at),
-        with and without each veto, and the arm-to-arm time of flight. Accidentals and external conversions with beam (day 9, arms at 90°).</div>
-      <div class="card"><b>4 · The 18.15 MeV region.</b> 5.9 beam days at 1.10 MeV: ~320 selected beam pairs and ~300 cosmic pairs, the pair rate in the
-        signal region to ~8 %. An X17 at R(ATOMKI) adds ~12 pairs, so this run is not an X17 search. <a href="#reach" data-go="reach">Beam &amp; reach →</a></div>
-    </div>
     <details class="card fold" style="margin-top:14px" data-fold="dec"><summary><h3>Decisions so far</h3></summary><ul class="clean small" id="decisions"></ul></details>
-    <div class="ovh"><h2>Items and cash for the test</h2><span class="small muted">every item: <a href="#items" data-go="items">Items</a> · by lender: <a href="#who" data-go="who">Who brings what</a> · <a href="#budget" data-go="budget">Budget</a></span></div>
-    <div id="ov-items"></div>
   </section>
   <section class="pane" id="p-view"></section>
   <section class="pane" id="p-model">
@@ -954,7 +957,6 @@ function detHTML(it) {
       ${dd("Price basis", hl(it.basis))}
       ${dd("Links", (it.links || []).length ? `<span class="links">${it.links.map(l => `<a href="${esc(l.u)}" target="_blank" rel="noopener">${esc(l.t)}</a>`).join(" · ")}</span>` : "")}
       ${dd("If the loan fails", p.fallback ? `${eur(p.fallback)}${it.fb_basis ? ` <span class="muted">· ${hl(it.fb_basis)}</span>` : ""}` : "")}
-      ${dd("In the plan", it.hw ? `<a href="lnl-feasibility.html#hardware">Hardware tab</a>, line <span class="mono">${esc(it.hw)}</span>` : "")}
     </dl>${it.ask ? `<div class="ask"><b>Open question:</b> ${hl(it.ask)}</div>` : ""}</div>
     <div>${it.img ? `<a class="pic" href="lnl/items/${esc(it.img.f)}" target="_blank" rel="noopener" title="${esc(it.img.t)} (picture from ${esc(it.img.u)})"><img src="lnl/items/${esc(it.img.f)}" alt="${esc(it.img.t)}" loading="lazy"><span>${esc(it.img.t)}</span></a>` : ""}<b class="small">Comments${cm.length ? ` (${cm.length})` : ""}</b>
       <div class="cmts">${cm.map(cmHTML).join("") || '<span class="small muted">None yet.</span>'}</div>
@@ -1043,7 +1045,7 @@ function renderBudget() {
     for (const it of l) { const p = it.per[c.id]; if (it.prio === "need") o.need += p.eur; else o.up += p.eur; o.fb += p.fallback || 0; } return [c, o]; });
   const maxCmp = Math.max(1, ...cmp.map(([, o]) => o.need + o.up));
   $("p-budget").innerHTML = `<div class="trow" style="margin-bottom:10px"><span class="lab">Set-up</span>${cfgSeg()}
-      <a class="small" href="lnl-feasibility.html#cost" style="margin-left:auto">What each set-up buys in reach: reach against cost →</a></div>
+      <a class="small" href="#cost" data-go="cost" style="margin-left:auto">What each set-up buys in reach: reach against cost →</a></div>
     <div class="tiles">
       <div class="tile"><div class="k">Needed for the test</div><div class="v">${eur(s.need)}</div><div class="s">${eur(s.needLo)} to ${eur(s.needHi)}</div></div>
       <div class="tile"><div class="k">Optional upgrades</div><div class="v">${eur(s.up)}</div><div class="s">${eur(s.upLo)} to ${eur(s.upHi)}</div></div>

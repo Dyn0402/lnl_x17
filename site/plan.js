@@ -47,33 +47,53 @@ const css = v => getComputedStyle(document.documentElement).getPropertyValue(v).
 /* external links (planning/plan.py LINKS): data-xlink, since data-link is the item page's copy-link button */
 $$("[data-xlink]").forEach(a => { const u = D.links[a.dataset.xlink]; if (u) { a.href = u; a.target = "_blank"; a.rel = "noopener"; } });
 
-/* ---------- overview: the plan block above the item list's summary ---------- */
-const STEPS = [["Proposal", "2026-11-18", "2026-12-10"], ["PAC", "2026-12-11", "2027-01-29"], ["Prepare", "2027-01-30", "2027-03-31"],
-  ["Bench", "2027-04-01", "2027-06-11"], ["Install", "2027-06-12", "2027-07-04"], ["9 beam days", "2027-07-05", "2027-07-17"], ["Results", "2027-07-18", "2027-09-30"]];
-function overview() {
+/* ---------- overview: the phase strip (hover, click), the diagrams of what the run measures, the decisions ---------- */
+const STEPS = [
+  ["Proposal", "2026-11-18", "2026-12-10", "Write the proposal with the co-proponents and submit it on Indico (done 10 Dec, abstract #34)."],
+  ["PAC", "2026-12-11", "2027-01-29", "The LNL technical review (feedback ~7 days before the PAC) and the PAC on 25–29 Jan: a 12 min talk. Meanwhile, ask for every loan and quote, so that the hardware can move right after."],
+  ["Prepare", "2027-01-30", "2027-03-31", "Schedule the beam days with LNL. Loans and purchases: B's drift repair, the DREAM loan, PMTs, digitizers, the NIM logic, the calorimeter, the gas, the target holder and films."],
+  ["Bench", "2027-04-01", "2027-06-11", "Bench tests of the trigger, the gas and the chambers; both arms on cosmic rays with the full chain. Go/no-go on 14 May: both arms work on cosmics."],
+  ["Install", "2027-06-12", "2027-07-04", "Ship to LNL and install at the CN line. A week of cosmic nights with the arms vertical (the veto test), then turn the frame to horizontal."],
+  ["9 beam days", "2027-07-05", "2027-07-17", "Day 1 energy calibration · day 2 current scan, then 1.10 MeV · day 3 441 keV (H₂⁺) · days 4–8 1.10 MeV · day 9 arms at 90°. The call's allocation period ends on 30 Jul."],
+  ["Results", "2027-07-18", "2027-12-31", "Compare every distribution with Geant4, write the first results note, then the Phase 2 proposal for the next PAC."],
+];
+let phSel = null;
+function phaseIdx() { const k = STEPS.findIndex(([, a, b]) => TODAY >= parse(a) && TODAY <= new Date(+parse(b) + DAY)); return k < 0 ? (TODAY < parse(STEPS[0][1]) ? 0 : STEPS.length - 1) : k; }
+function phaseDetail() {
+  const k = phSel === null ? phaseIdx() : phSel, [n, a, b, txt] = STEPS[k], A = parse(a), B = new Date(+parse(b) + DAY);
+  const inWin = d => parse(d) >= A && parse(d) < B;
+  const ph = D.phases.filter(p => parse(p.start) < B && parse(p.end) >= A).sort((x, y) => x.start.localeCompare(y.start));
+  const ms = D.milestones.filter(m => inWin(m.date)).sort((x, y) => x.date.localeCompare(y.date));
+  const tk = D.tasks.filter(t => inWin(t.due)).sort((x, y) => x.due.localeCompare(y.due));
+  const dot = ws => h("span", { class: "dot", style: `background:${WS[ws].col}` });
+  const short = t => t.length > 170 ? t.slice(0, 168).replace(/\s\S*$/, "") + " …" : t;
+  const col = (title, rows) => h("div", {}, h("h4", {}, title), rows.length ? h("ul", {}, ...rows) : h("p", { class: "small muted", style: "margin:0" }, "none"));
+  const box = $("#phdet"); box.innerHTML = "";
+  box.append(h("div", { style: "display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:baseline" },
+      h("b", { style: "font-size:15px" }, n), h("span", { class: "small muted" }, `${fmtY(a)} → ${fmtY(b)}`)),
+    h("p", { class: "small", style: "margin:4px 0 0" }, txt),
+    h("div", { class: "cols" },
+      col("On the timeline", ph.map(p => h("li", {}, h("span", { class: "dt" }, fmt(p.start)), h("span", { class: "tx" }, dot(p.ws), p.name, p.est ? h("span", { class: "muted" }, " (est.)") : null)))),
+      col(`Tasks due (${tk.filter(t => !ticked(t.id)).length} open)`, tk.map(t => { const li = h("li", { class: ticked(t.id) ? "done" : "", title: t.t },
+        h("span", { class: "dt" }, fmt(t.due)), h("span", { class: "tx" }, dot(t.ws), h("b", {}, `${t.id} · ${t.who}: `), ticked(t.id) ? t.t.slice(0, 60).replace(/\s\S*$/, "") + " … (done)" : short(t.t))); return li; })),
+      col("Milestones", ms.map(m => h("li", { class: m.done ? "done" : "" }, h("span", { class: "dt" }, fmt(m.date)), h("span", { class: "tx", style: m.hard ? "color:var(--critical-ink)" : "" }, "◆ " + m.name + (m.est ? " (est.)" : "")))))));
+}
+function overview(lite) {   // lite: only the phase strip and its panel (a click on a phase)
   const st = $("#stepper"); if (!st) return; st.innerHTML = "";
-  for (const [n, a, b] of STEPS) {
-    const cls = TODAY > parse(b) ? "done" : TODAY >= parse(a) ? "now" : "";
-    st.append(h("div", { class: "step " + cls }, n, h("span", { class: "d" }, `${fmt(a, { month: "short", year: "2-digit" })}`)));
-  }
-  const rl = D.reach.find(r => r.target.startsWith("Cu") && r.energy_stack.includes("working"));
-  const rn = D.reach.find(r => r.target.startsWith("Cu") && r.energy_stack.includes("as at"));
-  const rm = D.reach.find(r => r.target.startsWith("Cu") && r.energy_stack.startsWith("SiPM"));
-  const fx = $("#facts"); fx.innerHTML = "";
-  [["Machine", "The CN accelerator (AN2000 probably not available, 25 Nov). Continuous protons of 1.10 MeV, up to 1 µA; H₂⁺ at 0.883 MV, up to 0.5 µA, for 0.441 MeV protons (to be tested by LNL)"],
-   ["Beam days", "9 beam days of 18 h of beam (the CN runs 24/24, weekends included): day 1 energy calibration of the accelerator · day 2 current scan, then 1.10 MeV · day 3 at 441 keV (H₂⁺, else 1.10 MeV) · days 4–8 at 1.10 MeV · day 9 with the arms at 90° for the external conversions. 106 h (5.9 beam days) at 1.10 MeV with the arms opposite. A week of cosmic rays in another LNL lab before the beam, with no beam time"],
-   ["When", "June or July 2027, inside the call's allocation period (20 Feb – 30 Jul 2027). About 5–15 July is our plan, not an allocation"],
-   ["Set-up", "Two opposite MX17 arms (Micromegas A ready, B after a drift-connection repair), SiPM walls, an energy detector behind each wall, a Li film of 10–12 µm on the built Cu hemisphere, a BaF₂ γ monitor"],
-   ["Target", "Metallic lithium (natural, free of boron), 10–12 µm, pressed on the Cu hemisphere (R 11 mm, 300 µm wall)"],
-   ["Expected result", "A test and calibration run, not an X17 search: the measured opening-angle distributions are compared with Geant4 in shape and rate. An X17 at R(ATOMKI) would add ~12 pairs to ~320 beam pairs. The expected 90 % CL limit in the 5.9 beam days is " + (rl ? rl.r90_over_atomki + " × R(ATOMKI)" : "–") + " with the plastics followed by a liquid calorimeter at its design response" + (rn ? `, ${rn.r90_over_atomki} × with the n_TOF stack` : "") + (rm ? `, ${rm.r90_over_atomki} × with the SiPM walls alone` : "") + " (Geant4, prompt X17; MEG II: 2.07 ×)"],
-   ["People", "Spokesperson and GLIMOS: D. Neff (since 10 Dec, at P. Mastinu's suggestion). 15 authors (INFN LNL, LNS, Torino, Roma, Bologna, Trieste, Bari; CERN; TUM; JGU Mainz)"],
-  ].forEach(([k, v]) => fx.append(h("dt", {}, k), h("dd", {}, v)));
-  const nx = $("#nextup"); nx.innerHTML = "";
-  D.tasks.filter(t => t.status !== "done" && !ticked(t.id)).sort((a, b) => a.due.localeCompare(b.due)).slice(0, 7).forEach(t => {
-    const late = parse(t.due) < TODAY;
-    nx.append(h("li", {}, h("span", { class: "chip", style: late ? "border-color:var(--critical);color:var(--critical-ink)" : "" }, h("span", { class: "dot", style: `background:${WS[t.ws].col}` }), t.id + " · " + fmt(t.due)), " ",
-      h("b", {}, t.who + ": "), t.t.length > 230 ? t.t.slice(0, 228).replace(/\s\S*$/, "") + " …" : t.t));
+  const now = phaseIdx(), sel = phSel === null ? now : phSel;
+  STEPS.forEach(([n, a, b, txt], k) => {
+    const A = parse(a), B = new Date(+parse(b) + DAY);
+    const open = D.tasks.filter(t => parse(t.due) >= A && parse(t.due) < B && !ticked(t.id)).length;
+    const cls = TODAY > B ? "done" : k === now ? "now" : "";
+    const el = h("button", { type: "button", class: "step " + cls, role: "tab", "aria-selected": k === sel, on: { click: () => { phSel = k; overview(true); } } },
+      n, h("span", { class: "d" }, `${fmt(a)} – ${fmt(b, { day: "numeric", month: "short", year: "2-digit" })}`),
+      h("span", { class: "n" }, k === now ? "we are here" : open ? `${open} open task${open > 1 ? "s" : ""}` : ""));
+    tipOn(el, `<b>${n}</b> · ${fmtY(a)} → ${fmtY(b)}<br>${txt}<br><span style="color:var(--muted)">${open} open tasks due in it · click for the details</span>`);
+    st.append(el);
   });
+  phaseDetail();
+  if (lite) return;
+  ovDiagrams();
   const dc = $("#decisions"); dc.innerHTML = "";
   const DEC = [
     ["Machine and days", "The CN, 9 beam days of 18 h (8 + the energy calibration, PF 3 Dec). Open: H₂⁺ for 441 keV (LNL tests it), more than 1 µA (4 µA would give ~1.35 × R(ATOMKI)), which CN line."],
@@ -82,8 +102,30 @@ function overview() {
     ["Gas", "Ar/CO₂/iC₄H₁₀ 93/5/2 (non-flammable premix) as the baseline, Ar/CO₂ 93/7 the cheaper backup (8 Dec), both to be tested on the bench (M5)."],
     ["Energy detector", "Baseline of 11 Dec: one 5 cm calorimeter per arm, the same unit later on four arms: a PVT plate 64 × 58 × 5 cm (preferred) or a LAB cell 64 × 58 × 4.5 cm from our 70 L of liquid. The TNE plate quote decides (S15). The item list still prices the small plastics (the default set-up) and the liquid as bars."],
     ["Stand", "The n_TOF frame on its side, turned by 90° with the arms in it between the vertical cosmic nights and the horizontal beam days (mechanics/STAND_REUSE.md)."],
+    ["People", "Spokesperson and GLIMOS: D. Neff (10 Dec, at P. Mastinu's suggestion). 15 authors (INFN LNL, LNS, Torino, Roma, Bologna, Trieste, Bari; CERN; TUM; JGU Mainz)."],
   ];
   for (const [k, v] of DEC) dc.append(h("li", {}, h("b", {}, k + ". "), v));
+}
+// The four small plots of "What the run measures": the Predictions tab's data (sim2arm/out/predictions.json) and chart code
+function ovDiagrams() {
+  if (!$("#ov-d1") || !$("#ov-d1").offsetParent) return;
+  const s = P.singles.ep, I = s["1100"].scan.map(r => r.I_uA);
+  prLegend("ov-d1-l", [["441 keV", "var(--s2)", 1], ["1.10 MeV", "var(--s1)", 1]]);
+  prLine("ov-d1", { x: I, series: [{ name: "441 keV", col: "var(--s2)", y: s["441"].scan.map(r => r.leg_hz) }, { name: "1.10 MeV", col: "var(--s1)", y: s["1100"].scan.map(r => r.leg_hz) }],
+    xlab: "beam current (µA)", ylab: "trigger legs per s, one arm", H: 210 });
+  const stack = (ref, keys, f) => keys.map(k => ({ name: P.comp_names[k], col: CC[k], y: ref[k][f].y, n: ref[k][f].n }));
+  const O4 = ["M1", "epc", "g1", "E1", "cos"], r4 = P.pairs["441"].ref;
+  prLegend("ov-d2-l", O4.map(k => [P.comp_names[k], CC[k]]));
+  prHist("ov-d2", { edges: r4.M1.theta_win.edges, series: stack(r4, O4, "theta_win"), stacked: true, xr: [90, 180], band: [125, 160],
+    xlab: "opening angle θ (°)", ylab: "pairs per 5° per beam day", xstep: 15, unit: "per beam day, 441 keV", xunit: "°", H: 210 });
+  const c = P.cosmics.pairs, nk = P.night_h / 24, sc = x => x.y.map(v => (v || 0) * nk);
+  prLegend("ov-d3-l", [["arms vertical (cosmic nights)", "var(--s1)", 1], ["arms horizontal (beam days)", "var(--s2)", 1]]);
+  prHist("ov-d3", { edges: c.vert.theta.edges, series: [{ name: "vertical", col: "var(--s1)", y: sc(c.vert.theta) }, { name: "horizontal", col: "var(--s2)", y: sc(c.horiz.theta) }],
+    log: true, band: [125, 160], xlab: "opening angle θ (°)", ylab: "pairs per 5° per night", xstep: 30, unit: "per 10 h night", xunit: "°", H: 210 });
+  const O11 = ["E1", "g1", "M1", "epc", "cos", "sig"], r11 = P.pairs["1100"].ref;
+  prLegend("ov-d4-l", O11.map(k => [P.comp_names[k], CC[k]]));
+  prHist("ov-d4", { edges: r11.E1.theta_win.edges, series: stack(r11, O11, "theta_win"), stacked: true, xr: [90, 180], band: [125, 160],
+    xlab: "opening angle θ (°)", ylab: "pairs per 5° per beam day", xstep: 15, unit: "per beam day, 1.10 MeV", xunit: "°", H: 210 });
 }
 
 /* ---------- timeline / gantt ---------- */
@@ -515,5 +557,4 @@ let cur = "overview";
 function show(id) { cur = id; if (PANES[id]) PANES[id](); }
 let rz; addEventListener("resize", () => { clearTimeout(rz); rz = setTimeout(() => show(cur), 150); });
 window.PL = { show, redraw: () => show(cur), tabs: Object.keys(PANES) };
-overview();
 })();

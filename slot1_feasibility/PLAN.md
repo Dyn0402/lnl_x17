@@ -11,7 +11,7 @@
 
 Started 2026-11-18. The first beam request to the LNL PAC (call deadline **10 Dec 2026, 23:59 CET**, PAC 25–29 Jan 2027).
 The data behind every table here is in `../planning/plan.py` and `../planning/two_arm_estimates.py`. The live page
-is <https://dylan-neff.web.cern.ch/facilities/lnl-test-items.html> (one page since 16 Dec 2026).
+is <https://dylan-neff.web.cern.ch/facilities/lnl-run-plan.html> (one page since 16 Dec 2026).
 
 ---
 
