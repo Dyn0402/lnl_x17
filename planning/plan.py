@@ -18,7 +18,7 @@ HERE = Path(__file__).resolve().parent
 OUT = HERE / "out"
 OUT.mkdir(exist_ok=True)
 
-UPDATED = "2026-12-11"
+UPDATED = "2026-12-16"
 DEADLINE = "2026-12-15T23:59:00+01:00"   # PAC proposal deadline, CET
 PAC = ("2027-01-25", "2027-01-29")
 
@@ -81,9 +81,9 @@ PHASES = [
 
 MILESTONES = [
     dict(date="2026-11-18", name="Go from Pierfrancesco: feasibility study, ~8 days", ws="prop", done=True),
-    dict(date="2026-11-27", name="Draft v1 complete", ws="prop"),
-    dict(date="2026-12-03", name="Draft to co-proponents", ws="prop"),
-    dict(date="2026-12-09", name="Submit (one day of margin)", ws="prop"),
+    dict(date="2026-11-27", name="Draft v1 complete", ws="prop", done=True),
+    dict(date="2026-12-03", name="Draft to co-proponents", ws="prop", done=True),
+    dict(date="2026-12-10", name="Proposal submitted on Indico (abstract #34, 15 authors)", ws="prop", done=True),
     dict(date="2026-12-15", name="Deadline 23:59 CET (moved from 10 Dec)", ws="prop", hard=True),
     dict(date="2027-01-18", name="Technical-review feedback (~7 d before PAC)", ws="prop", est=True),
     dict(date="2027-01-25", name="PAC 25–29 Jan", ws="prop", hard=True),
@@ -100,12 +100,12 @@ TASKS = [
          t="Send Pierfrancesco the outline, the two-arm numbers and the questions (spokesperson, GLIMOS, author list). Done 26 Nov (the short version); his answers in correspondence/2026-11-26_mastinu_cn_answers.md"),
     dict(id="P2", ws="prop", due="2026-11-20", who="Pierfrancesco", status="todo",
          t="Informal contact with Anna Selva / the Accelerator Division: the CN (AN2000 probably not available, 25 Nov), 1.10 MeV at 1 µA and H₂⁺ at 0.883 MV, beam hours (PF, 26 Nov: the CN can run 24/24 incl. weekends), line and floor space, June–July 2027 (the call's period ends 30 Jul)"),
-    dict(id="P3", ws="prop", due="2026-11-23", who="Dylan", status="active",
-         t="Get the INFN-AAI account + 'Risorse IT' (needed to submit on Indico). Urgent since 9 Dec: Dylan submits, and LNL says the IT request can take days"),
+    dict(id="P3", ws="prop", due="2026-11-23", who="Dylan", status="done",
+         t="Get the INFN-AAI account + 'Risorse IT' (needed to submit on Indico). Done: logged in to agenda.infn.it for the dry run (9 Dec) and the submission (10 Dec)"),
     dict(id="P3b", ws="prop", due="2026-11-18", who="Dylan", status="done",
          t="Download the LNL LaTeX template from Indico; move the draft into it; upload to Overleaf"),
-    dict(id="P4", ws="prop", due="2026-11-24", who="Dylan", status="todo",
-         t="Ask the co-proponents (Massimi, Mengoni, Gervino, Gustavino, Cosentino) to join; collect names + affiliations"),
+    dict(id="P4", ws="prop", due="2026-11-24", who="Dylan", status="done",
+         t="Ask the co-proponents (Massimi, Mengoni, Gervino, Gustavino, Cosentino) to join; collect names + affiliations. Done: 15 authors on the submitted abstract (10 Dec)"),
     dict(id="P5", ws="prop", due="2026-11-27", who="Dylan", status="done", dep=["R1"],
          t="Done 27 Nov: draft v1 sent to Pierfrancesco (abstract page + 5-page body since 27 Nov; 18 h beam days, the BaF₂ γ monitor, checked references). History: draft v1 in Overleaf, abstract page + body of at most 4 pages (LNL template, 12 pt, figures and references included). 25 Nov: audited against the call and rebuilt around three figures (apparatus + n_TOF data + Geant4 event; the Geant4 predictions; reach and the path to the full experiment), template sections, one rates table; Dylan to proof-read. 26 Nov: reworked for run L19 (limits 4.3 / 5.5 / 7.2 ×, ~200 d to 3σ, the 441 keV day ~70 beam pairs of which a third external conversions, Fig. 2 from the L19 spectra) and the Li film known to ±50 % (rates for 11 µm, thickness from the 1.10 MeV / 441 keV yield ratio, 6.9 / 3.6 × for a film 0.5 / 1.5 × as thick)"),
     dict(id="P6", ws="prop", due="2026-11-30", who="Dylan", status="done", dep=["P5"],
@@ -116,8 +116,8 @@ TASKS = [
          t="Freeze text (authors and affiliations, \\draftfalse, the wording choices A–G of proposal/TEXT_CHANGES_2026-12-09.md: A, A′, B, D, G applied 9 Dec, C, E, F not used); spokesperson and GLIMOS: P. Mastinu (9 Dec), then D. Neff at PF's suggestion (10 Dec, Indico #34 edited); 9 Dec: the beam, target and days questions are now in the Indico form itself (answers in proposal/SUBMISSION_FORM.md); the two PDFs are built (proposal/out/submit/). Done 10 Dec: final, with the ATOMKI lifetime"),
     dict(id="P9", ws="prop", due="2026-12-10", who="Dylan", status="done", dep=["P8"],
          t="Submit on Indico (event 50487). Deadline moved to 15 Dec 23:59 CET (Indico page; Dylan to all, 9 Dec). 9 Dec: Pierfrancesco is ill, so Gigi Cosentino asked Dylan to submit; dry run of the form done on the laptop (logged in, nothing submitted); 10 Dec: Mengoni's affiliation and wording applied, no marker left, PDFs in proposal/out/submit/ final; submit with a note that Dylan submits for Pierfrancesco (proposal/SUBMISSION_FORM.md §3). Done 10 Dec: submitted, Indico abstract #34, 15 authors, both PDFs, the note in Comments and Additional notes (correspondence/2026-12-10_indico_submission.md)"),
-    dict(id="P10", ws="prop", due="2026-12-04", who="Dylan", status="todo",
-         t="Talk to the LNL ⁸Be spectrometer group (T. Marchi et al.) before submitting: how this complements their AN2000 data"),
+    dict(id="P10", ws="prop", due="2027-01-15", who="Dylan", status="todo",
+         t="Talk to the LNL ⁸Be spectrometer group (T. Marchi et al.) before the PAC (was: before submitting): how this complements their AN2000 data"),
     dict(id="P11", ws="prop", due="2027-01-22", who="Dylan", status="todo",
          t="PAC talk: 12 min + 8 min discussion; answer the technical-review points"),
     # --- simulation
@@ -245,7 +245,7 @@ TASKS = [
 #   state   progress: in hand | agreed | to ask | asked | to find | to order | to make | to decide
 #   need    date it must be in hand (the bench tests start Feb–Apr 2027, the cosmic bench April, installation mid-June 2027)
 #   b       the BUDGET line that prices it (cash, tier and the cost if a loan falls through come from there)
-#   place   where it sits on the Hardware tab's diagram (keys of PLACES in site/template.html)
+#   place   where it sat on the old Hardware tab's diagram (dropped 16 Dec 2026, when the feasibility page merged into the item page)
 #   inv     ids in the central inventory (x17_facility_search/inventory/inventory.py): owner, location, condition
 #   conf    for a loan or rental: how sure we are to get it (LOAN_CONF); the fallback price is in its BUDGET line
 #   tasks   task ids; ids mmA, mmB, mmCD, walls, plast, ls are also the layers of the Set-up view.
@@ -468,10 +468,9 @@ BUDGET = [
 # ----------------------------------------------------------------------------------------------
 # Open questions, by who answers.
 QUESTIONS = [
-    dict(who="Pierfrancesco", q="Changed 10 Dec: spokesperson and GLIMOS both D. Neff (PF's suggestion; Indico #34 edited). Answered 27 Nov (Dylan, Overleaf): spokesperson and GLIMOS both P. Mastinu. History: spokesperson(s) and GLIMOS for the abstract page? 26 Nov: PF has no idea who the GLIMOS is and asks where we saw it: the abstract must give 'the names of the Group Leader In Matter of Safety (GLIMOS)', on LNL's 'Details for submission' page (lnl.infn.it/en/details-for-submissions), not in the .tex template. Who it should be is not stated: ask LNL (pacbeams@lnl.infn.it)."),
     dict(who="Pierfrancesco", q="Answered 26 Nov: the CN can run 24/24, weekends included. We count beam days of 18 h of CN beam (27 Nov; 26 Nov: 24 h at 80 % = 19.2 h): 8 beam days = 144 h, 106 h (5.9 beam days) at 1.10 MeV with the arms opposite: 2.8 × R(ATOMKI) (was 4.3 × for 8 working days of 8 h). Still open: which CN line (−15°, 0°, +15°)? PF did not answer that one."),
     dict(who="Pierfrancesco", q="Can the CN give more than 1 µA at 1.10 MeV? The beam sheet says 1 µA at 0.8–2 MeV; the CN paper's ~4 µA limit is set by neutrons, and ⁷Li(p,n) makes none below 1.88 MeV. In the 5.9 beam days at 1.10 MeV, 4 µA would bring the limit from 2.8 to ~1.35 × R(ATOMKI), below MEG II (2.07 ×; scaled from the L19 4 µA fit, CN_BEAM.md §3). 26 Nov: PF says the spot is smaller than 5 mm FWHM ('5 mm diameter is even more than the FWHM'), so our σ = 2 mm Gaussian is conservative; the current itself not yet answered."),
-    dict(who="Pierfrancesco", q="Target for the proposal: pressed Li on Cu in the existing Cu hemisphere: confirm it fits the CN line end?"),
+    dict(who="Pierfrancesco", q="Target for the run: pressed Li on Cu in the existing Cu hemisphere, as in the proposal: confirm it fits the CN line end?"),
     dict(who="Pierfrancesco", q="Stand along the beam. Partly answered 10 Dec (Dylan): the frame comes as it is, and all its profiles were joined with L brackets at the corners, so it has its own end squares (not in the CAD). At LNL its long end points downstream, and the short end's square sits 31–36.5 cm upstream of the target, clear of the line's pumping branch (43–53 cm in your photo of 26 Oct) and of the grey cabinet. New from Dylan's photos (10 Dec evening, mechanics/STAND_REUSE.md §7): at EAR2 the frame is a floor-standing tower, ~1.6–2 m tall (photo estimate), whose posts look continuous from the floor to the square above the arms, with two more squares below the arms; the CAD's posts stop 78 cm long, at the first square below the arms. How long are the posts, and does the part below the arms come off (or can 4 posts of 78 cm be swapped in)? Left on, on its side the frame would reach ~1.4 m downstream of the target, past the γ monitor's floor stand (a cross member must not land 55–89 cm downstream). Still to ask: the profile of the end squares (55 mm as the posts?), the frame's mass with the four walls (for the 90° turn), and a measure of the line upstream of the target: on the model (photo, ±20 %) the short end's square and trestle pass ~7 cm from the pump cross, and the bottom wall's summing boards ~3 cm from the pumping branch. (mechanics/STAND_REUSE.md §4)"),
     dict(who="Stephan", q="Mounting stock for LNL (10 Dec): your June 2026 Bosch 30 × 30 order (New Ingenia OC26-0450: 8 × 800, 16 × 600, 16 × 200, 2 × 2000 mm, 110 + 40 brackets, 10 sets of fixing brackets) went into the n_TOF holders of the liquid cans and plastics. Where is it now (Dylan, 10 Dec: unknown, probably taken apart), and how much was left over? Did the 60 M6 rectangular nuts come (the offer lists 60 more brackets in their place; Dylan does not know)? Dylan, 10 Dec: yes, all of it can go to LNL, and the plan now assumes we have all of it (liquid holders and plastic mounts cut from it). (correspondence/2026-06-22_aune_bosch_order.md)"),
     dict(who="Pierfrancesco", q="Stand (Dylan, 7 Dec: reuse the n_TOF frame on its side, the whole frame turned by 90° with the arms between the cosmic and beam positions (8 Dec), mechanics/STAND_REUSE.md). Can the n_TOF frame and its chamber brackets come to LNL, and who owns them (INFN Roma)? 10 Dec (Dylan): working assumption, the frame comes as it is, still assembled with its four SiPM wall planes; the owner's agreement is still to get. Please resend the 3D files of 30 Mar 2026 (WeTransfer 'x17-x4-22-07-25 singolo step', expired 2 Apr): we have no CAD of the frame. 8 Dec: PF will send them again (correspondence/2026-12-08_mastinu_budget_answers.md). 10 Dec: received (the four arms, SiPM wall planes and brackets; box 650 mm along the beam, 690 × 690 mm across; mechanics/CAD_INVENTORY.md §2.1), but the outer profile frame is not in it, apart from two 55 mm corner posts that sit inside the box's corners (284–339 mm from the beam, not ~400 mm; 3D view https://dylan-neff.web.cern.ch/notes/ntof-apparatus-3d.html). Is the outer frame in another file? Until then, its outer size and profile by tape measure."),
@@ -481,12 +480,10 @@ QUESTIONS = [
     dict(who="Pierfrancesco", q="γ-yield monitor: PF (26 Nov) has a BaF₂, 2 cm thick, or can get a NaI(Tl) if it need not be too thick; he asks the γ energies. Answer him: 17.64 and 18.15 MeV counted above ~5 MeV (the γ₀ yield) and 478 keV at 1.10 MeV (Li content, PIGE). The proposal uses his BaF₂ (27 Nov); a NaI ≥ 3″×3″ would be better (6× the rate, partial γ₀/γ₁ separation), GAMMA_MONITOR.md. Still ask: the BaF₂ diameter and PMT, the NaI size, a free digitizer channel, and how the current is measured on the closed target (the yield per µC is the LiOH alarm)."),
     dict(who="Pierfrancesco", q="Li films (LI_THICKNESS.md, 25 Nov): can LNL measure each film's thickness and uniformity before the run (RBS / NRA / PIGE at a few spots, or weighing)? How long does a film change take on the CN line, and how many spare films can we have?"),
     dict(who="Pierfrancesco", q="'Commission II': which INFN commission, and when must the request be in? Results before that date?"),
-    dict(who="Pierfrancesco / Gigi Cosentino", q="Author list. 10 Dec: 15 authors on the abstract page. Manna → CERN (her e-mail of 9 Dec); Mastinu adds Monetti (INFN LNL), Steiger, Walter, Kowalewicz (TUM) and Böhles (JGU Mainz), and confirms his own (correspondence/2026-12-10_author_list_replies.md). Still unconfirmed: Mengoni (INFN Bologna). Before: 9 Dec: all ten names and affiliations are in the abstract (proposal/TEXT_CHANGES_2026-12-09.md §0); confirmed: Dylan (INFN LNL), Mucciola (ENEA Bologna, his e-mail of 9 Dec); still to confirm: Mengoni (INFN Bologna, ENEA or CERN?), Manna (Univ. + INFN Bologna, or CERN?). The proposal went to all for a last look on 9 Dec. Earlier: anyone else (n_TOF, CEA, Torino)? 9 Dec: Gigi signed off for the INFN side without answering this. 6 Dec: Massimi (Dept. of Physics and Astronomy, Univ. Bologna; INFN) and Gervino (Dipartimento di Fisica and INFN Torino) gave theirs and approve submission as is; Gustavino (7 Dec) asks to stress the 3D tracking back to the target and the θ acceptance vs ATOMKI (90°) and MEG II (wide angle) (correspondence/2026-12-08_coproponents_draft_proposal.md)."),
     dict(who="LNL Accelerator Division", q="A CN line (−15°, 0° or +15°, for the full current) ending in ~1.5 × 1.5 m of free floor; beam height; 1 µA at 1.10 MeV? (Spot: PF 26 Nov, FWHM below 5 mm.)"),
     dict(who="LNL Accelerator Division", q="Answered 26 Nov (PF): the CN runs 24/24 including weekends. The plan counts beam days of 18 h of beam (safety factor, Dylan). Confirm the shift / access rules for night running."),
     dict(who="LNL Accelerator Division", q="H₂⁺ from the CN source at 0.883 MV (two 0.441 MeV protons), up to 0.5 µA? 26 Nov: PF says a small D⁺ contamination is possible and he will ask the machine people for a number. The 441 keV calibration depends on H₂⁺; the proposal does not. 3 Dec (PF, proposal review): the CN can provide H₂⁺, but 0.883 MV is at the limit of the machine, so it must be tested; a one-day test on the 15° line is already planned (also for the D⁺ content)."),
     dict(who="Pierfrancesco", q="Answered 25 Nov: the call allocates 20 Feb – 30 Jul 2027 (the call page prints 2026, a typo), so we aim for June or July 2027 (proposal changed). Still to ask: does LNL prefer June or July for the CN, and what happens if we are not ready by July (the next period, autumn 2027)?"),
-    dict(who="Pierfrancesco", q="Body length: the template says 4 pages, the LNL submission page says 5. Since 27 Nov the draft uses 5 (Dylan): fine with him?"),
     dict(who="LNL Accelerator Division", q="Gas: we plan a non-flammable argon premix from the CERN store (Ar/CO₂/iC₄H₁₀ 93/5/2, or Ar/CH₄/CO₂ 93/5/2; ISO 10156 non-flammable). Does LNL agree with the classification, what does it need for bottles in the hall (storage, exhaust, O₂ monitor), and does LNL stock argon premixes? 8 Dec (PF): pure gases are cheap at LNL, custom mixtures usually expensive; LNL has some pressure reducers, and he asks which one we need (the argon fitting?): to answer."),
     dict(who="Pierfrancesco / LNL director", q="DREAM loan agreement (liability cover, the full system valued at €72k): has Pierfrancesco asked the LNL director to sign it? 9 Dec, Gigi Cosentino: he believes and hopes the director will sign (correspondence/2026-12-09_cosentino_go_ahead.md)."),
     dict(who="CEA (Stephan, DREAM)", q="Repair B's drift window in February 2027, as the proposal says (and 2 new windows, if cheap)? Lend 4 FEUs + TCM for Mar–Jul 2027?"),
@@ -520,7 +517,7 @@ RISKS = [
     dict(r="Cosmic veto weaker than simulated (σ_t > 0.4 ns, segments worse than 3°)", l="med", i="med",
          m="n_TOF beam-off muons: σ_t 0.52–0.64 ns per arm (19 Nov). Horizontal pair for the beam days: its days barely depend on σ_t (17.4 d with no TOF, 17.7 at any σ_t; sim2arm tof_scan); the vertical pair goes 17.1 → 18.7 d from 0.3 to 0.7 ns. R4 with the LNL readout."),
     dict(r="Calorimeter (LAB cell or PVT plate) not built in time, or PMTs not found", l="med", i="med",
-         m="The proposal assumes working liquid cells (2.8 × R(ATOMKI) in the 5.9 beam days at 1.10 MeV); without them 4.8 ×, the run stays a feasibility test. Ask now (S8, S15); the plastics' 8 × 2″ PMTs are enough for one cell or plate per arm with a PMT at each end (4 PMTs for two arms). Option B (PVT plate) has no liquid handling and is the faster build if bought in time. The n_TOF cans are no fallback: ~1 pe/MeV (liquid/LIQUID_PLAN.md §2)."),
+         m="The proposal's rates assume the plastics followed by a liquid calorimeter at its design response (2.8 × R(ATOMKI) in the 5.9 beam days at 1.10 MeV); without it 4.8 ×, the run stays a test and calibration run. Ask now (S8, S15); the plastics' 8 × 2″ PMTs are enough for one cell or plate per arm with a PMT at each end (4 PMTs for two arms). Option B (PVT plate) has no liquid handling and is the faster build if bought in time. The n_TOF cans are no fallback: ~1 pe/MeV (liquid/LIQUID_PLAN.md §2)."),
     dict(r="Li film degrades (LiOH) under beam", l="med", i="med",
          m="10–12 µm films; γ-yield monitor each day; a spare film; a week's conversion test before the run."),
     dict(r="Li film thickness and homogeneity known only to ~50 % (whatever film is made)", l="high", i="med",
@@ -529,8 +526,6 @@ RISKS = [
          m="Run in 2027 is unaffected; follow the decision (x17_facility_search/lnl/NOTE_CN_AN2000_REPLACEMENT.md)."),
     dict(r="Not ready by July: only ~5 months from the PAC (late Jan) to the end of the allocation period (30 Jul 2027)", l="med", i="high",
          m="Moved from H2 2027 to June–July on 25 Nov (the call covers 20 Feb – 30 Jul). Go/no-go on cosmics by 14 May; B's window and the DREAM loan asked before the PAC (M1, M2); the hardware asks go out in December. If the go/no-go fails, ask LNL to move the 9 days to the next period (autumn 2027, after the August closure)."),
-    dict(r="Proposal deadline missed (next call ~a year later)", l="low", i="high",
-         m="Draft by 27 Nov; submit 9 Dec; get the INFN-AAI account this week."),
 ]
 
 # The proposal itself: structure, from https://www.lnl.infn.it/en/details-for-submissions/ (read 2026-11-18).
@@ -556,22 +551,60 @@ PROPOSAL = dict(
     ],
 )
 
+# Phase 2 (was "slot 2"): the four-arm physics experiment. Rewritten 16 Dec 2026 when the feasibility page was merged
+# into the item page; numbers from liquid/CELL_DESIGN.md §11c-d (R12n), lifetime/X17_LIFETIME_PLAN.md §6.1, §7.1 (R17, R18),
+# sim2arm/R10_AL_OGIVE.md, thick_plastics/PLATE_SIZE.md, proposal Fig. 4 and x17_facility_search budget/README.md (25 Nov).
 SLOT2 = dict(
-    name="Slot 2: the ⁸Be X17 measurement",
-    when="2028 (next PAC call, est. late 2027)",
+    name="Phase 2: the four-arm X17 measurement at LNL",
+    aim="The physics run that the two-arm test prepares: a 3σ test of the ATOMKI ratio R(ATOMKI) in ⁸Be at 1.10 MeV, with four MX17 arms "
+        "and a calorimeter behind each wall. The two-arm test measures the inputs of its reach first.",
+    when="Proposal to the next LNL PAC (est. late 2027, task F2), with the results of the two-arm test; beam in 2028 (est.)",
     setup=[
-        "Four arms: A, B + re-bulked C and D, new windows on all",
-        "Big plastics (4 × ~78 × 80 × 5 cm in-house plates) behind the SiPM walls: ×13–15 in running time; or wide liquid cells from the 70 L we have (~60 × 60 × 3 cm for 4 arms; S7, LIQUID_CELLS.md)",
-        "SiPM walls per bar end (FERS, 160 ch) in the Upgrade preset; ganged in Self",
-        "Own trigger/DAQ (architecture B or D), DREAM still from CEA",
-        "Target from the slot-1 experience (flat Al end cap / Cu ogive, 10–12 µm Li)",
+        "Four arms: A and B from the two-arm test, C and D re-bulked; new drift windows on all four",
+        "One calorimeter per arm behind the SiPM wall, the same unit as in the two-arm test (baseline of 11 Dec): a PVT plate 64 × 58 × 5 cm "
+        "(option B, preferred) or a LAB cell 64 × 58 × 4.5 cm from our 70 L of liquid (option A). The TNE plate quote decides (S15; liquid/CELL_DESIGN.md §11c)",
+        "A lighter target holder if one can be made (Al ogive + Cu liner instead of the built Cu hemisphere; PF has asked for an engineering thesis, T1). "
+        "Li films of 10–12 µm, thinner (5–10 µm) for the off-resonance points",
+        "SiPM walls read per bar end (FERS, 160 channels) in the Upgrade budget, ganged by 4 in Self-sufficient; our own trigger and DAQ "
+        "(x17_facility_search daq_trigger/PLAN.md); DREAM still on loan from CEA; new CERN M1 cards (price asked at CERN on 16 Dec)",
     ],
     programme=[
         "441 keV calibration (17.64 MeV, no anomaly expected)",
-        "3σ at R(ATOMKI) at 1.10 MeV, then 0.80 and 1.225 MeV off-resonance (clean points need 5–10 µm films)",
-        "The road (proposal Fig. 4, beam days to 3σ at R(ATOMKI), 27 Nov): two arms as built 260; + lighter Al holder 28; + four arms 15; + large plastics ~1.4 (scaling estimate)",
+        "3σ test of R(ATOMKI) at 1.10 MeV, then 0.80 and 1.225 MeV off resonance (clean points need 5–10 µm films)",
+        "The X17 lifetime (ATOMKI, Dec 2026: τ = 4.9 ± 1.2 ps): with the Cu hemisphere, if τ = 4.9 ps the prompt decay could be excluded at 3σ "
+        "in about 80 live days (peak-shape method, R18; lifetime/X17_LIFETIME_PLAN.md §7.1). The Al holder cannot do this, since its prompt peak is already sharp",
     ],
-    budget="Self-sufficient €223k, Upgrade €279k (x17_facility_search budget, 17 Nov 2026); Lean €103k",
+    road=[
+        dict(sec="The road of the submitted proposal (Fig. 4, 27 Nov): each step adds one change"),
+        dict(what="Two arms as in the test (built Cu hemisphere, plastics + liquid calorimeter at design response)", days="260", basis="Geant4 (L19)"),
+        dict(what="+ the lighter Al holder (Al ogive + Cu liner)", days="28", basis="Geant4 (R10); its external conversions rest on 2 MC events (R13)"),
+        dict(what="+ four arms", days="15", basis="Geant4"),
+        dict(what="+ large plastics that absorb the full lepton energy", days="~1.4", basis="scaling estimate"),
+        dict(sec="The baseline calorimeter in Geant4, four arms on the built Cu hemisphere (run R12n, 13 Dec)"),
+        dict(what="Four arms as they ran at n_TOF (2 small plastics per arm)", days="531", basis="Geant4 (Reach vs cost tab)"),
+        dict(what="PVT plate 64 × 58 × 5 cm per arm (option B)", days="22.5", basis="Geant4 R12n, calibrated response; 66 with a poor response"),
+        dict(what="LAB cell 64 × 58 × 4.5 cm per arm (option A)", days="47.9", basis="Geant4 R12n; the thin cell keeps more cosmic muons"),
+    ],
+    notes=[
+        "Why ~20 days here and ~1.4 on the road: the road's last steps use the Al holder, R12n the Cu hemisphere that is built. "
+        "In Geant4 the hemisphere's 300 µm wall costs about ×9 in days (two arms: 260 against 28 beam days, the first two steps of the road; sim2arm/R10_AL_OGIVE.md).",
+        "All these days assume a prompt X17. With τ = 4.9 ps the four-arm reference row on the Cu hemisphere goes from 267 to 32 days (runs TAU1/TAU2, R17), "
+        "since an X17 that decays beyond the copper gives a pair that is not scattered. The R12n calorimeters have not yet been fitted with the lifetime, "
+        "so their days are probably conservative.",
+        "A larger PVT plate gains at most ~14 % in days, most of it by 70 × 64 cm (toy; Geant4 run R12z to confirm; thick_plastics/PLATE_SIZE.md).",
+    ],
+    budget="Four-arm budget (x17_facility_search budget, update of 25 Nov): Lean €58.3k, Self-sufficient €223.3k, Upgrade €278.7k. "
+           "The calorimeter adds €9k (LAB cells) to €16k (PVT plates; €30k at TNE's price) for four arms (CELL_DESIGN.md Table 12, no quote yet).",
+    handover=[
+        ("441 keV internal pairs: angular resolution, acceptance, energy scale (if H₂⁺ works)", "the reach of the Phase 2 proposal, from data"),
+        ("opening-angle distributions at 1.10 MeV against Geant4, in shape and rate", "whether the simulation behind every number of Phase 2 can be trusted"),
+        ("external conversions (day 9, arms at 90°) and the same-arm pairs", "whether the lighter Al holder is needed"),
+        ("cosmic rays in the window, with and without the track veto (vertical nights)", "shielding, and whether the TOF veto is needed"),
+        ("arm-to-arm timing", "the TOF veto (Geant4: little gain with the horizontal pair)"),
+        ("the calorimeter (plate or cell) at LNL rates: light yield, energy scale", "the same unit on four arms"),
+        ("Li film: lifetime under beam, LiOH, γ-yield stability", "film thickness and holder"),
+        ("trigger and singles rates against current, DREAM live time", "the four-arm trigger; whether to ask for more than 1 µA"),
+    ],
 )
 
 

@@ -6,7 +6,7 @@ This is the detailed list behind plan.py HARDWARE and BUDGET. plan.py keeps one 
 those lines is split into what must be collected, down to the cables. An item's `hw` names its plan.py HARDWARE id, and
 plan.py takes the cash of its BUDGET lines from here (plan.py `budget_from_items`), so the two cannot drift apart.
 
-The page is built from this file by site/build_page.py (site/items_template.html -> facilities/lnl-test-items.html).
+The page is built from this file by site/build_page.py (site/page_template.html -> facilities/lnl-test-items.html).
 
 Audit of 6 Dec 2026. The counts come from the n_TOF as-built configuration (nTof_x17_DAQ run_config_beam.json,
 n1081b_module_map.py), x17_facility_search (daq_trigger/PLAN.md, slow_control/, inventory/, budget/items.py) and
@@ -44,7 +44,7 @@ PLAST_ARM = 4
 NPL = 2 * PLAST_ARM                # small plastics = their PMTs
 FRAME_NOTE = "" if NF.MEASURED else " (n_TOF frame size estimated from photos)"
 LIQ_MOVED = NF.liquid_start(80.0, 41.0) > NF.LIQ_R0_PLAN    # False with the frame from the CAD (10 Dec 2026)
-UPDATED = "2026-12-10"
+UPDATED = "2026-12-16"
 CHF = 1.07
 
 # The comment backend of the general budget page (x17_facility_search/budget/feedback_apps_script.gs). This page writes
@@ -813,7 +813,7 @@ item("split", "cab", "50 Ω resistive splitters for the wall signals", spec="mat
 # ==============================================================================================
 # Things nobody has decided or written down yet, shown on the Overview tab.
 OPEN = [
-    ("Dylan", "Which set-up is the baseline of the test: the small plastics as at n_TOF, or the liquid calorimeter in their place (plan of 4 Dec)?"),
+    ("Dylan", "Which set-up is the baseline of the test: the small plastics as at n_TOF, or a 5 cm calorimeter per arm in their place (PVT plate or LAB cell, the baseline of 11 Dec; task S15)? The list still prices the liquid as bars."),
     ("Dylan", "Five N1081B units and two NIM bins (all the functions of the n_TOF logic), or a cut-down logic on three or four units?"),
     ("Dylan", "The newer Geant4 study of the n_TOF liquid cells (nTof_x17/ntof_liquid_study, 4 Dec) finds ~15 photoelectrons for a muon near the PMT and "
               "recommends a 3 mm front wall. liquid/LIQUID_PLAN.md used 2–4 photoelectrons and 10 mm walls. The two must be reconciled before the bars are drawn."),
@@ -1060,9 +1060,11 @@ def data() -> dict:
         # as at n_TOF (x17_facility_search budget/items.py `dream`: liability €72k for the full 8-FEU system; Dylan, 7 Dec).
         dream_loan=dict(value=72000, basis="as at n_TOF: the full DREAM system (8 FEUs, TCM, cables) was lent with a liability of €72k "
                                            "(x17_facility_search budget/items.py). This test takes 4 FEUs + a spare, the TCM and 36 cables."),
-        tagline="Everything the two-arm feasibility test at the LNL CN accelerator (June–July 2027) needs: each item with its count, who provides it, "
-                "where it stands and what it costs. Audit of 6 December 2026.",
-        config_note="The proposal still describes the small plastics with thin liquid cells. Whether the liquid calorimeter replaces the plastics is not decided yet.",
+        tagline="Two MX17 arms on ⁷Li(p,e⁺e⁻)⁸Be at the CN accelerator of INFN Legnaro, June–July 2027: the plan, the beam days and what they can reach, "
+                "and every item the test needs, with who provides it, where it stands and what it costs. Then the four-arm experiment (Phase 2).",
+        config_note="The submitted proposal (10 Dec) gives its rates for the plastics followed by a liquid calorimeter at its design response. "
+                    "The baseline calorimeter since 11 Dec is one 5 cm unit per arm, a PVT plate 64 × 58 × 5 cm or a LAB cell 64 × 58 × 4.5 cm, chosen when the TNE plate quote "
+                    "comes in (task S15). Until then the list prices the small plastics, and the liquid as bars (a placeholder).",
         cable_note="One row per group of identical cables, for two arms. Lengths are delays at about 5 ns per metre. The detector runs assume that the rack stands "
                    "within about 3 m of the detectors: the LNL layout is not known yet, and no file gives the n_TOF lengths. "
                    "The totals add 20 % spares, at least 2 of each.",

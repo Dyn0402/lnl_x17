@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
-<title>LNL Two-Arm Test: Items and Budget</title>
-<meta name="description" content="Everything the two-arm MX17 feasibility test at INFN LNL needs: every item with its quantity, who provides it, its status and its cost, the cable-by-cable list, and comments from collaborators.">
+<title>LNL X17: Two-Arm Test and Phase 2</title>
+<meta name="description" content="The MX17 X17 programme at INFN LNL: the two-arm test and calibration run on the CN (June–July 2027), its plan, beam days, reach and predictions, every item with who provides it and what it costs, the cabling, and the outlook for the four-arm experiment (Phase 2).">
 <script type="importmap">
 { "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
   "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/" } }
@@ -66,8 +66,8 @@ h3 { font-size: 15px; margin: 16px 0 6px; }
 .muted { color: var(--muted); } .small { font-size: 13px; } .mono { font-family: var(--f-mono); font-size: 12.5px; }
 .num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
 /* tabs */
-.tabs { display: flex; gap: 2px; border-bottom: 1px solid var(--grid); overflow-x: auto; scrollbar-width: thin; position: sticky; top: 0; background: var(--plane); z-index: 6; }
-.tab { border: 0; background: none; color: var(--ink-2); font-size: 14px; padding: 10px 12px; cursor: pointer; border-bottom: 2px solid transparent; white-space: nowrap; }
+.tabs { display: flex; flex-wrap: wrap; gap: 0 2px; border-bottom: 1px solid var(--grid); position: sticky; top: 0; background: var(--plane); z-index: 6; }
+.tab { border: 0; background: none; color: var(--ink-2); font-size: 14px; padding: 9px 9px; cursor: pointer; border-bottom: 2px solid transparent; white-space: nowrap; }
 .tab:hover { color: var(--ink); }
 .tab[aria-selected="true"] { color: var(--ink); border-bottom-color: var(--accent); font-weight: 600; }
 .tab .n { font-size: 11.5px; background: var(--hover); border-radius: 999px; padding: 0 6px; margin-left: 4px; color: var(--ink-2); font-weight: 600; }
@@ -100,7 +100,7 @@ button.chip[aria-pressed="true"] { border-color: var(--accent); color: var(--ink
 .st.ok { color: var(--good-ink); } .st.wait { color: var(--warn-ink); } .st.todo { color: var(--ink-2); } .st.open { color: var(--critical-ink); }
 .offer { display: inline-flex; align-items: center; gap: 4px; font-size: 12px; padding: 1px 8px; border-radius: 999px; background: var(--good-wash); color: var(--good-ink); font-weight: 600; white-space: nowrap; }
 /* toolbar */
-.toolbar { position: sticky; top: 41px; z-index: 5; background: var(--plane); padding: 8px 0 8px; border-bottom: 1px solid var(--grid); margin-bottom: 12px; display: flex; flex-direction: column; gap: 8px; }
+.toolbar { position: sticky; top: var(--tabsh, 41px); z-index: 5; background: var(--plane); padding: 8px 0 8px; border-bottom: 1px solid var(--grid); margin-bottom: 12px; display: flex; flex-direction: column; gap: 8px; }
 .trow { display: flex; flex-wrap: wrap; gap: 6px 10px; align-items: center; font-size: 13.5px; }
 .trow .lab { color: var(--muted); font-size: 12.5px; min-width: 62px; }
 .seg { display: inline-flex; border: 1px solid var(--grid); border-radius: 8px; overflow: hidden; flex-wrap: wrap; }
@@ -364,10 +364,10 @@ mark { background: var(--warn-wash); color: inherit; border-radius: 3px; }
 </head>
 <body>
 <div class="wrap">
-  <p class="crumb"><a href="./">Facilities</a> › <a href="lnl.html">LNL</a> › <a href="lnl-feasibility.html">Feasibility run</a> › Items and budget</p>
+  <p class="crumb"><a href="./">Facilities</a> › <a href="lnl.html">LNL</a> › Two-arm test and Phase 2 · <a href="lnl-beamline.html">beam line</a> · <a href="budget.html?preset=self">four-arm budget</a></p>
   <div class="head">
     <div>
-      <h1>LNL Two-Arm Test: Items and Budget</h1>
+      <h1>LNL X17: Two-Arm Test and Phase 2</h1>
       <p class="tagline" id="tagline"></p>
     </div>
     <div class="headbtns">
@@ -381,7 +381,45 @@ mark { background: var(--warn-wash); color: inherit; border-radius: 3px; }
   <div id="banner"></div>
   <div class="tabs" role="tablist" id="tabs"></div>
 
-  <section class="pane" id="p-overview"></section>
+  <section class="pane" id="p-overview">
+    <div class="card intro">
+      <div>
+        <p class="lead">Two arms of the MX17 apparatus, which ran at CERN n_TOF in 2026, on ⁷Li(p,e⁺e⁻)⁸Be at the CN accelerator of INFN Legnaro:
+          a <b>test and calibration run of 9 beam days</b> (18 h of beam each) in June or July 2027. We compare the measured opening-angle distributions with Geant4
+          before a four-arm physics run (<a href="#phase2" data-go="phase2">Phase 2</a>).</p>
+        <p class="small" style="margin:0 0 6px"><b>Where it stands (16 Dec 2026).</b> The proposal was submitted on 10 Dec (Indico abstract #34, 15 authors).
+          Next come the LNL technical review (feedback ~18 Jan) and the PAC, 25–29 Jan 2027. Meanwhile we line up the loans and purchases of the
+          <a href="#items" data-go="items">item list</a>: the go/no-go is both arms working on cosmic rays by mid-May.</p>
+        <p class="small muted" style="margin:0">Title of the proposal: "Test and calibration of the MX17 spectrometer on ⁷Li(p,e⁺e⁻)⁸Be, in preparation for an X17 search at LNL".</p>
+      </div>
+      <div class="links">
+        <a class="bigbtn primary" href="lnl/MX17_LNL_Proposal.pdf">The submitted proposal (PDF)<span>the 5-page body, as uploaded on 10 Dec</span></a>
+        <a class="bigbtn" href="lnl/MX17_LNL_Abstract.pdf">Its abstract page (PDF)<span>authors, the beam request, the summary</span></a>
+        <a class="bigbtn" data-xlink="indico" href="#">LNL PAC call on Indico ↗<span>event 50487: call, review, PAC</span></a>
+        <a class="bigbtn" href="../notes/lnl-gas-cost.html">Gas: cost and performance →<span>NSW 93/5/2 the baseline, Ar/CO₂ the cheaper backup</span></a>
+      </div>
+    </div>
+    <div class="stepper" id="stepper"></div>
+    <div class="grid2" style="margin-top:14px">
+      <div class="card"><h3 style="margin-top:0">The run at a glance</h3><dl class="facts" id="facts"></dl></div>
+      <div class="card"><h3 style="margin-top:0">Next up</h3><ul class="clean small" id="nextup"></ul>
+        <p class="small" style="margin:8px 0 0"><a href="#tasks" data-go="tasks">All tasks →</a> · <a href="#timeline" data-go="timeline">Timeline →</a> · <a href="#risks" data-go="risks">Risks and open questions →</a></p></div>
+    </div>
+    <h2>What the run measures</h2>
+    <div class="goals">
+      <div class="card"><b>1 · The apparatus on a proton beam.</b> Trigger and singles rates against the current, the DREAM live time, the Micromegas occupancy,
+        the Li target's behaviour: everything the Geant4 reach assumes.</div>
+      <div class="card"><b>2 · A calibration at 441 keV.</b> The 17.64 MeV M1 pairs, where ATOMKI saw no anomaly: angular resolution,
+        acceptance and energy scale against Geant4. Needs H₂⁺ at 0.883 MV, at the limit of the CN: LNL tests it first.</div>
+      <div class="card"><b>3 · The backgrounds.</b> Cosmic nights with the arms vertical before the beam (the 140° cosmic peak MEG II pointed at),
+        with and without each veto, and the arm-to-arm time of flight. Accidentals and external conversions with beam (day 9, arms at 90°).</div>
+      <div class="card"><b>4 · The 18.15 MeV region.</b> 5.9 beam days at 1.10 MeV: ~320 selected beam pairs and ~300 cosmic pairs, the pair rate in the
+        signal region to ~8 %. An X17 at R(ATOMKI) adds ~12 pairs, so this run is not an X17 search. <a href="#reach" data-go="reach">Beam &amp; reach →</a></div>
+    </div>
+    <details class="card fold" style="margin-top:14px" data-fold="dec"><summary><h3>Decisions so far</h3></summary><ul class="clean small" id="decisions"></ul></details>
+    <div class="ovh"><h2>Items and cash for the test</h2><span class="small muted">every item: <a href="#items" data-go="items">Items</a> · by lender: <a href="#who" data-go="who">Who brings what</a> · <a href="#budget" data-go="budget">Budget</a></span></div>
+    <div id="ov-items"></div>
+  </section>
   <section class="pane" id="p-view"></section>
   <section class="pane" id="p-model">
     <div id="m3top"></div>
@@ -395,6 +433,8 @@ mark { background: var(--warn-wash); color: inherit; border-radius: 3px; }
   </section>
 
 <!-- TRIGGER_PANE -->
+<!-- PLAN_PANES -->
+<!-- PREDICT_PANE -->
   <section class="pane" id="p-items">
     <div class="toolbar" id="toolbar"></div>
     <div id="itemlist"></div>
@@ -415,6 +455,7 @@ mark { background: var(--warn-wash); color: inherit; border-radius: 3px; }
   <p class="foot" id="foot"></p>
 </div>
 <div class="tip" id="tip"></div>
+<div class="tip" id="pltip"></div>
 
 <dialog id="cdlg"><form method="dialog" id="cform">
   <h3 id="c-title">Comment</h3>
@@ -569,19 +610,36 @@ function sums(items) {
 }
 
 // ---------------------------------------------------------------- render: tabs, header
-const TABS = [["overview", "Overview"], ["view", "Detector view"], ["model", "3D model"], ["trigger", "Trigger"], ["items", "Items"], ["who", "Who brings what"], ["cables", "Cabling"], ["budget", "Budget"], ["cm", "Comments"]];
+// Tabs in groups (16 Dec 2026: the feasibility page merged into this one; site/plan.js draws the plan tabs)
+const TAB_GROUPS = [
+  ["", [["overview", "Overview"]]],
+  ["Plan", [["timeline", "Timeline"], ["tasks", "Tasks"], ["risks", "Risks & questions"]]],
+  ["Physics", [["reach", "Beam & reach"], ["predict", "Predictions"], ["cost", "Reach vs cost"]]],
+  ["Apparatus", [["view", "Detector view"], ["model", "3D model"], ["trigger", "Trigger"], ["mmro", "MM readout"]]],
+  ["Items & budget", [["items", "Items"], ["who", "Who brings what"], ["cables", "Cabling"], ["budget", "Budget"]]],
+  ["Next", [["phase2", "Phase 2"]]],
+  ["", [["cm", "Comments"]]],
+];
+const TABS = TAB_GROUPS.flatMap(g => g[1]);
+const OLD_TAB = { slot2: "phase2", setup: "view", hardware: "items", proposal: "overview" };   // ids of the old lnl-feasibility.html
 function setTab(t, push) {
+  t = OLD_TAB[t] || t;
   tab = TABS.some(x => x[0] === t) ? t : "overview";
   document.querySelectorAll(".pane").forEach(p => p.classList.toggle("on", p.id === "p-" + tab));
   document.querySelectorAll(".tab").forEach(b => b.setAttribute("aria-selected", b.dataset.t === tab));
   if (push !== false) history.replaceState(null, "", "#" + tab);
   if (window.M3) tab === "model" ? M3.show() : M3.hide();
   if (window.TG) tab === "trigger" ? TG.show() : TG.hide();
+  if (window.PL) PL.show(tab);
 }
+// the tabs wrap onto a second line on narrow screens: the items toolbar sticks just below them
+function tabsH() { const t = $("tabs"); if (t) document.documentElement.style.setProperty("--tabsh", t.offsetHeight + "px"); }
+addEventListener("resize", tabsH);
 function renderTabs() {
   const n = { items: active().length, cm: COMMENTS.length || "" };
-  $("tabs").innerHTML = TABS.filter(([id]) => id !== "cm" || EP).map(([id, name]) =>
-    `<button class="tab" role="tab" data-t="${id}" aria-selected="${id === tab}">${name}${n[id] ? `<span class="n">${n[id]}</span>` : ""}</button>`).join("");
+  $("tabs").innerHTML = TAB_GROUPS.map(([g, ts]) => (g ? `<span class="tabgrp">${g}</span>` : "") + ts.filter(([id]) => id !== "cm" || EP).map(([id, name]) =>
+    `<button class="tab" role="tab" data-t="${id}" aria-selected="${id === tab}">${esc(name)}${n[id] ? `<span class="n">${n[id]}</span>` : ""}</button>`).join("")).join("");
+  tabsH();
 }
 function cfgSeg() {
   return `<span class="seg" role="group" aria-label="Configuration">${DATA.configs.map(c =>
@@ -600,7 +658,7 @@ function renderOverview() {
   const secRows = DATA.sections.map(sec => { const l = its.filter(it => it.sec === sec.id); return [sec, l, sums(l)]; }).filter(r => r[1].length);
   if (secSort === "cost") secRows.sort((a, b) => b[2].need - a[2].need);
   const maxE = Math.max(1, ...secRows.map(r => r[2].need));
-  $("p-overview").innerHTML = `
+  $("ov-items").innerHTML = `
     <div class="trow" style="margin-bottom:10px"><span class="lab">Set-up</span>${cfgSeg()}<span class="small muted">${esc(C.desc)}</span></div>
     <div class="tiles">
       <div class="tile"><div class="k">Cash, needed for the test</div><div class="v">${eur(s.need)}</div><div class="s">range ${eur(s.needLo)} to ${eur(s.needHi)}</div></div>
@@ -651,8 +709,7 @@ function renderOverview() {
         <p class="small muted" style="margin:10px 0 0">${esc(DATA.config_note || "")}</p>
       </details>
     </div>
-    <h2>Open questions on the list</h2>
-    <div class="card"><ul class="small" style="margin:0;padding-left:18px">${(DATA.open || []).map(o => `<li><b>${esc(o.who)}:</b> ${esc(o.q)}</li>`).join("") || "<li>None.</li>"}</ul></div>`;
+    <p class="small" style="margin:18px 0 0">The open questions of the item list are in the <a href="#risks" data-go="risks">Risks &amp; questions</a> tab, with those of the plan.</p>`;
 }
 
 // ---------------------------------------------------------------- render: detector view
@@ -1106,7 +1163,7 @@ $("themebtn").addEventListener("click", () => {
   const cur = document.documentElement.getAttribute("data-theme") || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
   const next = cur === "dark" ? "light" : "dark"; document.documentElement.setAttribute("data-theme", next);
   try { localStorage.setItem("theme", next); } catch (e) {}
-  renderView(); if (window.M3) M3.theme();
+  renderView(); if (window.M3) M3.theme(); if (window.PL) PL.redraw();
 });
 $("csvbtn").addEventListener("click", () => {
   const cols = ["section", "item", "spec", "qty", "unit", "how", "from", "contact", "status", "priority", "cash_eur", "low_eur", "high_eur", "if_loan_fails_eur", "price_basis", "needed_by", "count", "note", "open_question", "links"];
@@ -1125,7 +1182,7 @@ document.addEventListener("mousemove", e => {
 
 // ---------------------------------------------------------------- start
 $("tagline").textContent = DATA.tagline;
-$("foot").innerHTML = `Source: <code>lnl_x17/planning/test_items.py</code> (built by <code>site/build_page.py</code>). ${esc(DATA.foot || "")} Updated ${esc(DATA.updated)}.`;
+$("foot").innerHTML = `Source: <code>lnl_x17</code>: the plan in <code>planning/plan.py</code>, the items in <code>planning/test_items.py</code>, built by <code>site/build_page.py</code>. Physics and detector numbers from <code>x17_facility_search/lnl</code>. ${esc(DATA.foot || "")} Updated ${esc(DATA.updated)}. Unlisted page.`;
 if (DATA.banner) $("banner").innerHTML = `<div class="banner">${esc(DATA.banner)}</div>`;
 const h = location.hash.slice(1);
 if ("scrollRestoration" in history) history.scrollRestoration = "manual";
@@ -1136,6 +1193,13 @@ loadComments();
 <script>
 /* TRIGGER_JS */
 if (location.hash === "#trigger" && window.TG) TG.show();
+</script>
+<script>
+/* PLAN_JS */
+if (window.PL) PL.show(tab);
+</script>
+<script type="module">
+/* PREDICT_3D */
 </script>
 <script type="module">
 /* MODEL_3D */

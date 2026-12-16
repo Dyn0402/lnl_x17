@@ -10,7 +10,8 @@ The physics, detector and reach studies behind this repo are in `~/PycharmProjec
 `daq_trigger/`, `slow_control/`). The detector lives in MX17_Full_Geant / MX17_Geant. This repo holds the plan, the proposal
 and the page; it does not duplicate those studies.
 
-**Live page (unlisted):** <https://dylan-neff.web.cern.ch/facilities/lnl-feasibility.html>
+**Live page (unlisted):** <https://dylan-neff.web.cern.ch/facilities/lnl-test-items.html>: one page since 16 Dec 2026 for the
+plan, the beam days and reach, the item list and budget, and Phase 2 (`lnl-feasibility.html` now redirects to it).
 
 ## Read this first (2026-11-18, reach updated 2026-11-19)
 
@@ -135,8 +136,8 @@ and the page; it does not duplicate those studies.
 | `planning/two_arm_estimates.py` | the two-arm reach rows from `sim2arm/out/summary_reach_pass2*.csv` → `planning/out/two_arm_reach.csv`, `beam_days.csv` |
 | `proposal/figsrc/make_figures.py` | the proposal figures at print size (`proposal/latex/figures/fig_event`, `fig_predictions`, `fig_reach`, the n_TOF photo); `make_ntof_fans.py` redraws the n_TOF run-145 tracks |
 | `planning/figures.py` | the reach figure of the page (`proposal/latex/figures/limit_vs_days.*`; no longer in the proposal) |
-| `site/template.html`, `site/build_page.py` | the page: build, copy into dylan-cern-site |
-| `site/items_template.html` | the item-list page ([lnl-test-items.html](https://dylan-neff.web.cern.ch/facilities/lnl-test-items.html)), built by the same `build_page.py`. Its comments use the Apps Script backend of the general budget page (`x17_facility_search/budget/feedback_apps_script.gs`) with item ids that start with `lnl:` |
+| `site/page_template.html`, `site/build_page.py` | the page ([lnl-test-items.html](https://dylan-neff.web.cern.ch/facilities/lnl-test-items.html)): items, budget, cabling, detector view, 3D model, Trigger tab, and the plan tabs. Its comments use the Apps Script of the four-arm budget page. `build_page.py` builds it and the redirect `lnl-feasibility.html`, and copies both into dylan-cern-site |
+| `site/plan_panes.html`, `site/plan.js` | the plan tabs (from the old feasibility page, merged 16 Dec 2026): the overview's plan block, Timeline, Tasks, Risks & questions, Beam & reach, Reach vs cost, MM readout, Phase 2; data from `planning/out/plan.json`. The Predictions tab (`predict_pane.html`, `predict.js`, `predict3d.js`) is inlined into them |
 | `correspondence/` | short summaries of the e-mails that set decisions |
 | `fresh_look/FRESH_LOOK.md` | a fresh look (4 Dec): other ways to make the measurement. 13 detector concepts on one toy footing, the no-budget detector (helium TPC in a solenoid), ideas close to our hardware (SiPM-wall trigger, crystal walls on loan, deep field cages), ideas different in kind (inverse kinematics, γγ with the n_TOF BaF₂ calorimeter, boron target, LNGS). A study with scaling estimates; four literature reports in `fresh_look/research/`. Two decisions came out of it (4 Dec): the PAIR trigger goes wall-only (`plan.py` S10, S11) and the energy is measured with plastic or the JUNO liquid, with the best resolution for a reasonable cost as the next question (S12) |
 

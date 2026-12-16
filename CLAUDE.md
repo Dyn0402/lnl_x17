@@ -14,7 +14,8 @@ Read `README.md` and the newest `HANDOFF.md` entry first.
 - **Scaling estimates are marked as such** until a simulation replaces them (`two_arm_estimates.py` is one).
 - **`planning/plan.py` is the single source** for tasks, timeline, hardware, budget, questions and risks. Edit it, then
   `python3 site/build_page.py` and redeploy the site page (redeploy without asking; if the site repo has another session's
-  uncommitted work, rsync only `facilities/lnl-feasibility.html` and `facilities/lnl/lnl_x17_pac_proposal.*`).
+  uncommitted work, rsync only `facilities/lnl-test-items.html`, `facilities/lnl-feasibility.html` (the redirect) and `facilities/lnl/`).
+  Since 16 Dec 2026 there is one page, `lnl-test-items.html` (`site/page_template.html` + `site/plan.js`); the proposal is submitted.
 - Geant4 and heavy reductions run only on lxplus (condor), as in x17_facility_search's CLAUDE.md.
 - E-mail: only the threads asked about; summarise decisions in `correspondence/`, no long quotes.
 - Mark facts not public as **(ask)**. Date every update; number sections in write-ups.
