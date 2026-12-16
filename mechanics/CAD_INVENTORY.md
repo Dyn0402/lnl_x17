@@ -18,7 +18,7 @@ The table lists every 3D file found. The folder is relative to the EOS copy. The
 
 | folder | file | what it is | made by, date | size of the part |
 |---|---|---|---|---|
-| `mx17_module/` | `MX17 2026 v1.3 05 06 2026.stp` | One Micromegas module: window, flanges, drift cage, readout board, M1 cards, SHV box, support plate | Timoté Dannely-Lamborion (CEA), Solid Edge, 5 Jun 2026; mail "MX17 up to date CAD", 8 Jun | 536 × 483 × 62 mm |
+| `mx17_module/` | `MX17 2026 v1.3 05 06 2026.stp` | One Micromegas module: window, flanges, drift cage, readout board, M1 cards, SHV box, support plate. The drift-cage boards show the three 5 mm field-cage rings (nTof_x17 `docs/detector_spec/FIELD_CAGE.md`) | Timoté Dannely-Lamborion (CEA), Solid Edge, 5 Jun 2026; mail "MX17 up to date CAD", 8 Jun; Stephan resent the same file (same md5) on 16 Dec 2026 | 536 × 483 × 62 mm |
 | `mx17_module/v1.2_2026-02-11/` | `MX17 2026 v1.2.stp`, SHV box and HV cover | The earlier version, and the 3D-print files of the SHV box and its cover | Timoté (CEA); mail "Urgent needs", 19 Feb 2026 | |
 | `liquid_cell/` | `LS X17.step` | The n_TOF liquid-scintillator can (45 × 45 cm face, neck to one PMT) | Pierfrancesco, Shapr3D, Jun 2026 (from the laptop) | 518 × 135 × 671 mm |
 | `liquid_cell/` | `assembly of scintillators.stp` | Four 3D-printed clamps ("pince scintillateur") designed for the cans; the cans inside are empty placeholders. **Not used at n_TOF:** new clamps were printed and the cans were held with zip ties (Dylan, 7 Dec 2026, from memory), so this file does not show what was mounted | Timoté (CEA), 25 Jun 2026 | 479 × 62 × 393 mm |
