@@ -60,7 +60,10 @@ const STEPS = [
 let phSel = null;
 function phaseIdx() { const k = STEPS.findIndex(([, a, b]) => TODAY >= parse(a) && TODAY <= new Date(+parse(b) + DAY)); return k < 0 ? (TODAY < parse(STEPS[0][1]) ? 0 : STEPS.length - 1) : k; }
 function phaseDetail() {
-  const k = phSel === null ? phaseIdx() : phSel, [n, a, b, txt] = STEPS[k], A = parse(a), B = new Date(+parse(b) + DAY);
+  const box = $("#phdet");
+  if (phSel === null) { box.hidden = true; box.innerHTML = ""; return; }
+  box.hidden = false;
+  const k = phSel, [n, a, b, txt] = STEPS[k], A = parse(a), B = new Date(+parse(b) + DAY);
   const inWin = d => parse(d) >= A && parse(d) < B;
   const ph = D.phases.filter(p => parse(p.start) < B && parse(p.end) >= A).sort((x, y) => x.start.localeCompare(y.start));
   const ms = D.milestones.filter(m => inWin(m.date)).sort((x, y) => x.date.localeCompare(y.date));
@@ -68,7 +71,7 @@ function phaseDetail() {
   const dot = ws => h("span", { class: "dot", style: `background:${WS[ws].col}` });
   const short = t => t.length > 170 ? t.slice(0, 168).replace(/\s\S*$/, "") + " …" : t;
   const col = (title, rows) => h("div", {}, h("h4", {}, title), rows.length ? h("ul", {}, ...rows) : h("p", { class: "small muted", style: "margin:0" }, "none"));
-  const box = $("#phdet"); box.innerHTML = "";
+  box.innerHTML = "";
   box.append(h("div", { style: "display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:baseline" },
       h("b", { style: "font-size:15px" }, n), h("span", { class: "small muted" }, `${fmtY(a)} → ${fmtY(b)}`)),
     h("p", { class: "small", style: "margin:4px 0 0" }, txt),
@@ -80,12 +83,12 @@ function phaseDetail() {
 }
 function overview(lite) {   // lite: only the phase strip and its panel (a click on a phase)
   const st = $("#stepper"); if (!st) return; st.innerHTML = "";
-  const now = phaseIdx(), sel = phSel === null ? now : phSel;
+  const now = phaseIdx(), sel = phSel;
   STEPS.forEach(([n, a, b, txt], k) => {
     const A = parse(a), B = new Date(+parse(b) + DAY);
     const open = D.tasks.filter(t => parse(t.due) >= A && parse(t.due) < B && !ticked(t.id)).length;
     const cls = TODAY > B ? "done" : k === now ? "now" : "";
-    const el = h("button", { type: "button", class: "step " + cls, role: "tab", "aria-selected": k === sel, on: { click: () => { phSel = k; overview(true); } } },
+    const el = h("button", { type: "button", class: "step " + cls, role: "tab", "aria-selected": k === sel, "aria-expanded": k === sel, on: { click: () => { phSel = phSel === k ? null : k; overview(true); } } },
       n, h("span", { class: "d" }, `${fmt(a)} – ${fmt(b, { day: "numeric", month: "short", year: "2-digit" })}`),
       h("span", { class: "n" }, k === now ? "we are here" : open ? `${open} open task${open > 1 ? "s" : ""}` : ""));
     tipOn(el, `<b>${n}</b> · ${fmtY(a)} → ${fmtY(b)}<br>${txt}<br><span style="color:var(--muted)">${open} open tasks due in it · click for the details</span>`);
