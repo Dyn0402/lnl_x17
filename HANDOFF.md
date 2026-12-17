@@ -2,7 +2,7 @@
 
 ## Thin scintillator layers for the X17 lifetime (run TAU3) — updated 2026-12-17 (dylan-MS-7C84)
 
-**Resume:** simulate an Al (or larger) clamp ring, with conversions biased in the ring only. Dylan decides whether to run it.
+**Resume:** parked for the Physics Run (Dylan, 17 Dec). When it is taken up again: simulate an Al or larger clamp ring first.
 
 **Goal:** can thin scintillator layers behind a flat Li target measure the X17 lifetime, and how many layers do we need?
 
@@ -10,7 +10,9 @@
 (summary in `lifetime/X17_LIFETIME_PLAN.md` §7.2). 3 × 250 µm: ±1.0 ps on 4.9 ps in 15 live days (±0.8 with an Al ring, estimate).
 Four errors in the analysis scripts were fixed on the way (LAYERS_SIM.md §6).
 
-**Next steps:**
+**Decision (Dylan, 17 Dec):** the layers are an idea for the final measurement (Physics Run), not for the Test Run. No ring run now.
+
+**Next steps, when it is taken up again:**
 1. Ring run: Al ring and a ring at larger radius, `--conv-bias holder:N` without bias in the layers (a few hundred core-h, estimate).
 2. Bench test of the light of 100 and 250 µm sheets (MECHANICS.md §2).
 3. Cross-check the plain search with the flat Al target: 0.5 live days to 3σ against 22.5 for the Cu hemisphere. Do not quote it before.
@@ -19,6 +21,8 @@ Four errors in the analysis scripts were fixed on the way (LAYERS_SIM.md §6).
 - Run with `~/PycharmProjects/nTof_x17/.venv/bin/python`, `WORK_DATA=/media/ucla/work`.
 - `two_arm_nd.combine_common` keeps only the columns all tables share: a weight column must be in every table.
 - The simulation code is on MX17_Full_Geant branch `lnl_layers` (not merged).
+- The combined tables are only on EOS (the desktop copy was deleted 17 Dec): `rsync -rt lxplus:/eos/experiment/ntof/data/x17/lnl/TAU3/sel/
+  $WORK_DATA/x17_facility_search/sel_tau3/` (11 GB), then `layers_an.py` (5 min), `layers_search.py build` and `reach` (~2 min per stack).
 
 ## LNL run-plan page (one page, Test Run and Physics Run) — updated 2026-12-16 (dylan-MS-7C84)
 

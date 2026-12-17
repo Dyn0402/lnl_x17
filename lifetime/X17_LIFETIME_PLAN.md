@@ -308,7 +308,7 @@ We simulated method 3 with stacks of 2 to 4 thin scintillator layers behind a fl
 1.0 ps in 15 live days at 1 µA. The main background is photon conversion in the Cu clamp ring of the target. With an Al ring the
 uncertainty would be about 0.8 ps (**ESTIMATE**). Three layers are enough: the third one protects the measurement against a dead
 layer, and a fourth one gives no clear gain. The stack costs the ordinary search 17 % to 40 % more beam days for layers
-of 100 to 250 µm. This method needs a flat target and new hardware, so it is a goal for the Physics Run.
+of 100 to 250 µm. This method needs a flat target and new hardware, so we keep it for the final measurement, the Physics Run (decided 17 December).
 
 ## 8. Outside LNL
 

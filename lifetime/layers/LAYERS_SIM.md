@@ -142,10 +142,12 @@ lifetime plan). However, **the size of this gain has not been checked independen
 
 ## 8. What to do next
 
+On 17 December we decided to keep the layers for the final measurement (the Physics Run). These steps wait until then.
+
 1. **Change the clamp ring.** Simulate an Al ring, and a ring at a larger radius, with conversions biased in the ring only
    (a few hundred core-hours, **ESTIMATE**). This is the cheapest improvement.
 2. **Bench test of the light** of a 100 µm and a 250 µm sheet with four SiPMs and a Sr-90 source.
 3. **Check the gain of the flat Al target** for the ordinary search (§5) with an independent selection.
 
 Code: `layers_an.py`, `layers_search.py`, `figs_sim.py` (with `~/PycharmProjects/nTof_x17/.venv/bin/python`). Combined tables:
-`/eos/experiment/ntof/data/x17/lnl/TAU3/sel/`, copy in `$WORK_DATA/x17_facility_search/sel_tau3/`.
+`/eos/experiment/ntof/data/x17/lnl/TAU3/sel/` (11 GB; copy them to `$WORK_DATA/x17_facility_search/sel_tau3/` to rerun).
