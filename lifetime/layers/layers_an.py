@@ -20,6 +20,7 @@ from __future__ import annotations
 
 import argparse
 import contextlib
+import functools
 import io
 import os
 import sys
@@ -184,16 +185,29 @@ def bias_weight(r):
     return np.where(r['ly1_proc'] == 1, w1, np.where(r['ly2_proc'] == 1, w2, w1))
 
 
-def w_epc(r, ngen_pool):
-    """per-line weights; ngen_pool: generated photons of the analog and the biased table together (the two are pooled
-    as shapes_nd pools R12 and R12epc: every generated photon counts once)."""
-    nline = ngen_pool / len(LINES)
+#: Share of the ANALOG gamma sample in the estimate of each conversion volume (17 Dec 2026).  The analog (gam_8Be) and
+#: the biased (epcb) sample are two unbiased estimates of the same rate: rate = A x analog + (1 - A) x biased is
+#: unbiased for any A fixed beforehand.  A is set per volume from the errors of a LOOSE comparison (every pair with
+#: E1, E2 > 1 and E_sum > 6 MeV, forward: the two samples agree in every volume), never from the rows in the signal
+#: window.  Pooling by generated photons (A = 0.84 everywhere, the first version) gave one analog conversion in a layer
+#: 12-23 events per day.  The volumes outside the stack are analog only: the biased photons convert in the layers
+#: first (x200 = 3 mm of PVT) and the few that get through carry weights of up to 1000.
+A_ANALOG = {'layer': 0.05, 'wrap': 0.05, 'backing': 0.25, 'endcap': 0.1, 'wall': 0.1}      # every other volume: 1
+
+
+def analog_share(r):
+    vol = np.array([str(x).rstrip('0123') for x in source(r)])
+    return np.array([A_ANALOG.get(v, 1.0) for v in vol])
+
+
+def w_epc(r):
+    """per-line weights (events per live day) of one gamma table, with the analog / biased share of its volume."""
+    nline = r['ngen'] / len(LINES)
     w = np.zeros(len(r['th']))
     for L, c in NORM['epc'].items():
         w[np.isclose(r['inv_mass'], L, atol=1e-3)] = NORM['ng0'] * c / nline
-    if r['sample'] == 'epcb':
-        w = w * bias_weight(r)
-    return w
+    a = analog_share(r)
+    return w * bias_weight(r) * (1 - a) if r['sample'] == 'epcb' else w * a
 
 
 def proper_time(r):
@@ -292,6 +306,7 @@ THICK = {'S100': [100] * 4, 'S200': [200] * 4, 'S500': [500] * 4, 'S250n3': [250
          'Sgrad': [100, 100, 250, 250]}
 
 
+@functools.lru_cache(maxsize=None)
 def background_rows(geom, cos_min=COS_MIN):
     """every background row of a geometry in the forward signal window: dict of arrays (w, comp, src, lay_e, legs,
     eventID) and the per-component mean weight (for the limits where a bin has no MC event)."""
@@ -302,10 +317,11 @@ def background_rows(geom, cos_min=COS_MIN):
             continue
         parts.append((r, w_ipc(r), 'ipc'))
     ra, rb = table(geom, 'gam_8Be', cos_min), table(geom, 'epcb', cos_min)
-    pool = sum(x['ngen'] for x in (ra, rb) if x is not None)
+    if (ra is None) != (rb is None):
+        raise FileNotFoundError(f'{geom}: the analog / biased shares need both gamma tables')
     for r in (ra, rb):
         if r is not None:
-            parts.append((r, w_epc(r, pool), 'epc'))
+            parts.append((r, w_epc(r), 'epc'))
     out = {k: [] for k in ('w', 'comp', 'src', 'cmin', 'lay_e', 'l1', 'l2', 'mask_vol', 'eventID', 'sample')}
     for r, w, comp in parts:
         n = len(r['th'])
@@ -370,25 +386,48 @@ def intervals(lay_e, n_use, mode, thick, rng, dead=(), eff=None):
     return first_hit(h, skip=dead)
 
 
-def evaluate(geom, n_use, mode, cos_min=COS_MIN, taus=(2.0, 4.9, 10.0), dead=(), eff=None, half=None, seed=7):
-    """per-interval X17 and background per live day and sigma(tau) for DAYS live days.  half: 0 / 1 uses only the
-    MC events of that eventID parity (weights x2)."""
+#: Conversions in the Cu clamp ring (r = 20-26 mm) and in the detector material ('other') never cross the stack: they all
+#: sit in the 'no hit' interval and do not depend on the layers.  Each stack has only ~2-5 full-weight MC rows of them, so
+#: the five stacks are averaged (they share their seeds, so this is less than five independent samples).
+RING_SRC = ('holder', 'other')
+#: what the ring could be: 'cu' as simulated; 'al' the same ring in Al, conversions scaled with the radiation lengths
+#: (X0 = 14.35 mm Cu, 88.97 mm Al: ESTIMATE, no simulation); 'none' no ring conversions (the limit).
+RINGS = {'cu': 1.0, 'al': 14.35 / 88.97, 'none': 0.0}
+
+
+def ring_rows(cos_min=COS_MIN):
+    gs = [g for g in GEOMS if GEOMS[g][0]]
+    w, sc, ev = [], [], []
+    for g in gs:
+        B = background_rows(g, cos_min)
+        m = np.isin(B['src'].astype(str), RING_SRC) & (B['comp'] == 'epc') & (B['cmin'] > cos_min)
+        w.append(B['w'][m] / len(gs)); sc.append(B['src'][m]); ev.append(B['eventID'][m])
+    return np.concatenate(w), np.concatenate(sc), np.concatenate(ev)
+
+
+def evaluate(geom, n_use, mode, cos_min=COS_MIN, taus=(2.0, 4.9, 10.0), dead=(), eff=None, half=None, seed=7,
+             ring='cu', n_boot=0):
+    """per-interval X17 and background per live day and sigma(tau) for DAYS live days.  Each tau uses its own X17
+    sample (a 4.9 ps sample reweighted to 10 ps has an infinite weight variance).  half: 0 / 1 uses only the MC events
+    of that eventID parity (weights x2).  n_boot: 16-84 % range of sigma(tau) from the background MC statistics."""
     n_sim = GEOMS[geom][0]
     thick = THICK[geom]
     nb = n_use + 1
     rng = np.random.default_rng(seed)
-    X = x17_rows(geom, TAU0, cos_min)
+    f2 = 2.0 if half is not None else 1.0
     B = background_rows(geom, cos_min)
     cos_r = cosmics(cos_min)
-    hx = (X['eventID'] % 2 == half) if half is not None else np.ones(len(X['th']), bool)
-    mx = (X['cmin'] > cos_min) & hx
-    kx = intervals(X['ly_lay_e'][mx], n_use, mode, thick, rng, dead, eff)
-    wx = X['w'][mx] * (2.0 if half is not None else 1.0)
     hb = (B['eventID'] % 2 == half) if half is not None else np.ones(len(B['w']), bool)
-    mb = (B['cmin'] > cos_min) & _emul(B['mask_vol'], n_use, n_sim) & hb
+    own = ~(np.isin(B['src'].astype(str), RING_SRC) & (B['comp'] == 'epc'))
+    mb = (B['cmin'] > cos_min) & _emul(B['mask_vol'], n_use, n_sim) & hb & own
     kb = intervals(B['lay_e'][mb], n_use, mode, thick, rng, dead, eff)
-    wb = B['w'][mb] * (2.0 if half is not None else 1.0)
-    comp, src = B['comp'][mb], B['src'][mb]
+    wb = B['w'][mb] * f2
+    comp, src, evb = B['comp'][mb], B['src'][mb], B['eventID'][mb]
+    wr, sr, evr = ring_rows(cos_min)
+    if half is not None:
+        q = evr % 2 == half
+        wr, sr, evr = wr[q] * 2, sr[q], evr[q]
+    wr = wr * np.where(sr == 'holder', RINGS[ring], 1.0)
     wc = cos_r['w'][cos_r['cmin'] > cos_min]
     Bk = {}
     for c in ('ipc', 'epc'):
@@ -396,10 +435,12 @@ def evaluate(geom, n_use, mode, cos_min=COS_MIN, taus=(2.0, 4.9, 10.0), dead=(),
         Bk[c] = binned(kb[m], wb[m], nb)
         Bk['n_' + c] = np.bincount(kb[m], minlength=nb)[:nb]
         Bk['weff_' + c] = _w_eff(wb[m])
+    Bk['ring'] = np.r_[np.zeros(n_use), wr.sum()]
+    Bk['n_ring'] = np.r_[np.zeros(n_use, int), int((wr > 0.1 * wr.max()).sum()) if wr.size and wr.max() > 0 else 0]
     Bk['cos'] = np.r_[np.zeros(n_use), wc.sum()]
     Bk['n_cos'] = np.r_[np.zeros(n_use, int), len(wc)]
     Bk['weff_cos'] = float(cos_r['w'][0])
-    btot = Bk['ipc'] + Bk['epc'] + Bk['cos']
+    btot = Bk['ipc'] + Bk['epc'] + Bk['cos'] + Bk['ring']
     # conservative: a component with no MC event in a bin counts as its 90 % CL limit there (never let empty bins
     # drive the result); the dead layers' bins are empty by construction and stay 0
     lim = np.zeros(nb)
@@ -408,24 +449,39 @@ def evaluate(geom, n_use, mode, cos_min=COS_MIN, taus=(2.0, 4.9, 10.0), dead=(),
         lim += np.where((Bk['n_' + c] == 0) & live_bins, LIM90 * Bk['weff_' + c], 0.0)
     lim[-1] += LIM90 * Bk['weff_cos'] if Bk['n_cos'][-1] == 0 else 0.0
     bcons = btot + lim
+    boots = []
+    if n_boot:          # Poisson weights per generated event
+        rb = np.random.default_rng(99)
+        ub, ib = np.unique(evb, return_inverse=True)
+        ur, ir = np.unique(evr, return_inverse=True)
+        for _ in range(n_boot):
+            boots.append(binned(kb, wb * rb.poisson(1.0, len(ub))[ib], nb)
+                         + np.r_[np.zeros(n_use), (wr * rb.poisson(1.0, len(ur))[ir]).sum()] + Bk['cos'] + lim)
     rows = []
     srcs = sorted(set(src))
     for tau in taus:
-        w_rw, dw = rw_tau(X['t'][mx], tau)
-        s = binned(kx, wx * w_rw, nb)
-        ds = binned(kx, wx * dw, nb)
-        row = dict(geom=geom, n_layers=n_use, mode=mode_name(mode), cos_min=cos_min, tau=tau,
+        X = x17_rows(geom, tau, cos_min)
+        hx = (X['eventID'] % 2 == half) if half is not None else np.ones(len(X['th']), bool)
+        mx = (X['cmin'] > cos_min) & hx
+        kx = intervals(X['ly_lay_e'][mx], n_use, mode, thick, rng, dead, eff)
+        wx, t = X['w'][mx] * f2, X['t'][mx]
+        s = binned(kx, wx, nb)
+        ds = binned(kx, wx * (t / tau ** 2 - 1.0 / tau), nb)
+        row = dict(geom=geom, n_layers=n_use, mode=mode_name(mode), cos_min=cos_min, ring=ring, tau=tau,
                    dead=','.join(map(str, dead)), eff=eff if eff is not None else 1.0,
                    half='' if half is None else half, S_fwd_per_day=float(s.sum()),
                    sigma_tau=sigma_tau(DAYS * s, DAYS * ds, DAYS * btot),
                    sigma_tau_cons=sigma_tau(DAYS * s, DAYS * ds, DAYS * bcons),
                    sigma_tau_nobkg=sigma_tau(DAYS * s, DAYS * ds, 0 * btot))
+        if boots:
+            q = np.percentile([sigma_tau(DAYS * s, DAYS * ds, DAYS * b) for b in boots], [16, 84])
+            row.update(sigma_lo=q[0], sigma_hi=q[1])
         for k in range(nb):
             lab = f'k{k + 1}' if k < n_use else 'none'
             row[f's_{lab}'] = s[k]
             row[f'B_{lab}'] = btot[k]
             row[f'Bcons_{lab}'] = bcons[k]
-            for c in ('ipc', 'epc', 'cos'):
+            for c in ('ipc', 'epc', 'ring', 'cos'):
                 row[f'B{c}_{lab}'] = Bk[c][k]
                 row[f'n{c}_{lab}'] = int(Bk['n_' + c][k])
             for sname in srcs:
@@ -444,7 +500,7 @@ def closure(geom, n_use, mode, cos_min=COS_MIN):
     thick = THICK[geom]
     m0 = X0['cmin'] > cos_min
     k0 = intervals(X0['ly_lay_e'][m0], n_use, mode, thick, rng)
-    for tau in (2.0, 10.0):
+    for tau in (2.0,):          # 10 ps: infinite weight variance, not a test
         Xt = x17_rows(geom, tau, cos_min)
         if Xt is None:
             continue
@@ -457,7 +513,8 @@ def closure(geom, n_use, mode, cos_min=COS_MIN):
         for k in range(n_use + 1):
             out.append(dict(geom=geom, n_layers=n_use, mode=mode_name(mode), tau=tau, interval=k + 1,
                             reweighted=a[k], direct=b[k], n_direct=int(nb_[k]),
-                            pull=(a[k] - b[k]) / max(np.sqrt(nb_[k]) * Xt['w'][0], 1e-30)))
+                            pull=(a[k] - b[k]) / max(np.hypot(np.sqrt(nb_[k]) * Xt['w'][0], np.sqrt(
+                                binned(k0, (X0['w'][m0] * w_rw) ** 2, n_use + 1)[k])), 1e-30)))
     return out
 
 
@@ -548,11 +605,14 @@ def run(geoms, out=OUT, tag=''):
             continue
         for n in range(2, n_sim + 1):
             for mode in [('thr', t) for t in THRS] + list(PE_MODES):
-                sig += evaluate(g, n, mode)
+                sig += evaluate(g, n, mode, n_boot=300 if mode == BASE_MODE else 0)
+            for rg in ('al', 'none'):
+                sig += evaluate(g, n, BASE_MODE, ring=rg, n_boot=300)
             for cm in (0.10, 0.25):
                 sig += evaluate(g, n, BASE_MODE, cos_min=cm)
-            for k in range(n):
-                dead += evaluate(g, n, BASE_MODE, dead=(k,), taus=(TAU0,))
+            for rg in ('cu', 'al'):
+                for k in range(n):
+                    dead += evaluate(g, n, BASE_MODE, dead=(k,), taus=(TAU0,), ring=rg)
             for eff in (0.9999, 0.999, 0.99):
                 dead += evaluate(g, n, BASE_MODE, eff=eff, taus=(TAU0,))
             for hh in (0, 1):

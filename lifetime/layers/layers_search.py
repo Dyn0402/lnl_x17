@@ -39,6 +39,26 @@ def _link(src, dst):
     os.symlink(src, dst)
 
 
+def _epc_tables(g):
+    """the analog and the biased gamma table with '_wfac' in BOTH (two_arm_nd.combine_common keeps only the columns
+    that every table has: with the weight in the biased table alone it was dropped, and the biased conversions counted
+    at full weight).  cell_nd pools the two by generated photons (weight c / (Na + Nb)), so the per-volume shares of
+    layers_an.w_epc become _wfac = A (Na + Nb) / Na for the analog and (1 - A) (Na + Nb) / Nb x bias weight."""
+    d = L.SEL / 'epcw' / g
+    fa, fb = d / 'TAU3_gam_8Be_sel.npz', d / 'TAU3_epcb_sel.npz'
+    d.mkdir(parents=True, exist_ok=True)
+    za = dict(np.load(L.SEL / g / fa.name, allow_pickle=True))
+    zb = dict(np.load(L.SEL / g / fb.name, allow_pickle=True))
+    na, nb = int(za['cnt_n_generated']), int(zb['cnt_n_generated'])
+    for z, f, biased in ((za, fa, False), (zb, fb, True)):
+        z['th'] = z['reco_c']
+        a = L.analog_share(z)
+        z['_wfac'] = (1 - a) * (na + nb) / nb * L.bias_weight(z) if biased else a * (na + nb) / na
+        del z['th']
+        np.savez(f, **z)
+    return fa, fb
+
+
 def _nohit_rows(z, n_layers, cos_min=L.COS_MIN):
     c1, c2 = L._cos_beam(z['c_all1']), L._cos_beam(z['c_all2'])
     m = (np.minimum(c1, c2) > cos_min)
@@ -64,22 +84,24 @@ def build(geoms):
         if not (gd / 'TAU3_X17_tau4.9_sel.npz').exists():
             print(g, 'not combined yet')
             continue
+        fa, fb = _epc_tables(g)
+        src = lambda t3: fa if t3 == 'gam_8Be' else gd / f'TAU3_{t3}_sel.npz'     # noqa: E731
         for var, x17 in ((f'tau3_{g}', 'X17_tau4.9'), (f'tau3_{g}_t0', 'X17_tau0')):
             d = SEARCH / var
             d.mkdir(parents=True, exist_ok=True)
             for r12, t3 in SAMPLES.items():
                 t3 = x17 if r12.startswith('X17') else t3
-                _link(gd / f'TAU3_{t3}_sel.npz', d / f'R12_{r12}_dome300_bigP_sel.npz')
-            _link(gd / 'TAU3_epcb_sel.npz', d / 'R12epc_gam_8Be_dome300_bigP_sel.npz')
+                _link(src(t3), d / f'R12_{r12}_dome300_bigP_sel.npz')
+            _link(fb, d / 'R12epc_gam_8Be_dome300_bigP_sel.npz')
             for f in sorted((L.SEL / 'cosmic_pvt5n').glob('R12_cosmicdisk_any_c*_sel.npz')):
                 _link(f, d / f.name)
         if n_layers:
             d = SEARCH / f'tau3_{g}_nohit'
             d.mkdir(parents=True, exist_ok=True)
             for r12, t3 in SAMPLES.items():
-                k, n = _filtered(gd / f'TAU3_{t3}_sel.npz', d / f'R12_{r12}_dome300_bigP_sel.npz', n_layers)
+                k, n = _filtered(src(t3), d / f'R12_{r12}_dome300_bigP_sel.npz', n_layers)
                 print(f'{g} nohit {t3}: {k} of {n} rows')
-            k, n = _filtered(gd / 'TAU3_epcb_sel.npz', d / 'R12epc_gam_8Be_dome300_bigP_sel.npz', n_layers)
+            k, n = _filtered(fb, d / 'R12epc_gam_8Be_dome300_bigP_sel.npz', n_layers)
             print(f'{g} nohit epcb: {k} of {n} rows')
             for f in sorted((L.SEL / 'cosmic_pvt5n').glob('R12_cosmicdisk_any_c*_sel.npz')):
                 _filtered(f, d / f.name, 0, cosmic=True)

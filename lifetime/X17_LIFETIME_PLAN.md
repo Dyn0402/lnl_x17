@@ -301,6 +301,15 @@ None of this is needed before the X17 is seen. However, the target holder for th
 (Pierfrancesco), and a second backing thickness costs little if it is planned early. The decision belongs to slot 1;
 the measurement itself is more likely a slot-2 goal.
 
+### 7.2 Thin scintillator layers behind a flat target (17 December 2026)
+
+We simulated method 3 with stacks of 2 to 4 thin scintillator layers behind a flat Li target on 100 µm of Al (run TAU3,
+`layers/LAYERS_SIM.md`). If τ = 4.9 ps and the rate is R(ATOMKI), three layers of 250 µm measure τ with an uncertainty of about
+1.0 ps in 15 live days at 1 µA. The main background is photon conversion in the Cu clamp ring of the target. With an Al ring the
+uncertainty would be about 0.8 ps (**ESTIMATE**). Three layers are enough: the third one protects the measurement against a dead
+layer, and a fourth one gives no clear gain. The stack costs the ordinary search 17 % to 40 % more beam days for layers
+of 100 to 250 µm. This method needs a flat target and new hardware, so it is a goal for the Physics Run.
+
 ## 8. Outside LNL
 
 1. **n_TOF (`nTof_x17`).** One check: an X17 sample at 4.9 ps and at τ = 0 in the n_TOF geometry, and the change in
