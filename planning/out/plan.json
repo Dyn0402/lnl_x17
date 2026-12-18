@@ -2167,7 +2167,7 @@
   {
    "id": "other_need",
    "part": "Smaller items of the item list, needed",
-   "qty": "9 lines",
+   "qty": "10 lines",
    "grp": "Logistics",
    "status": "buy",
    "org": "purchase",
@@ -2178,15 +2178,15 @@
    "b": "Smaller items of the item list, needed",
    "place": [],
    "tasks": [],
-   "note": "Items of the detailed list that have no line of their own here: LEMO connector on the TCM busy output; Support sheet under the bars; Mains distribution; Beam-pipe support moved upstream; Mount for the γ monitor; Grounding kit; Consumables; Network cables: from the DAQ PC, to the N1081Bs and the HV, and spares; LEMO → MCX adapter cables.",
+   "note": "Items of the detailed list that have no line of their own here: LEMO connector on the TCM busy output; Data disks for the DAQ PC (local buffer); Support sheet under the bars; Mains distribution; Beam-pipe support moved upstream; Mount for the γ monitor; Grounding kit; Consumables; Network cables: from the DAQ PC, to the N1081Bs and the HV, and spares; LEMO → MCX adapter cables.",
    "detail": "planning/test_items.py",
-   "cash": 2415,
+   "cash": 2535,
    "fallback": 0,
    "tier": "need",
    "inv": [],
-   "lo": 1255,
-   "hi": 3990,
-   "basis": "item list (2026-12-16), 9 lines: LEMO connector on the TCM busy output; Support sheet under the bars; Mains distribution; Beam-pipe support moved upstream; Mount for the γ monitor; Grounding kit; Consumables; Network cables: from the DAQ PC, to the N1081Bs and the HV, and spares; LEMO → MCX adapter cables"
+   "lo": 1345,
+   "hi": 4170,
+   "basis": "item list (2026-12-16), 10 lines: LEMO connector on the TCM busy output; Data disks for the DAQ PC (local buffer); Support sheet under the bars; Mains distribution; Beam-pipe support moved upstream; Mount for the γ monitor; Grounding kit; Consumables; Network cables: from the DAQ PC, to the N1081Bs and the HV, and spares; LEMO → MCX adapter cables"
   },
   {
    "id": "other_low",
@@ -2438,10 +2438,10 @@
   {
    "item": "Smaller items of the item list, needed",
    "tier": "need",
-   "c": 2415,
-   "lo": 1255,
-   "hi": 3990,
-   "basis": "item list (2026-12-16), 9 lines: LEMO connector on the TCM busy output; Support sheet under the bars; Mains distribution; Beam-pipe support moved upstream; Mount for the γ monitor; Grounding kit; Consumables; Network cables: from the DAQ PC, to the N1081Bs and the HV, and spares; LEMO → MCX adapter cables"
+   "c": 2535,
+   "lo": 1345,
+   "hi": 4170,
+   "basis": "item list (2026-12-16), 10 lines: LEMO connector on the TCM busy output; Data disks for the DAQ PC (local buffer); Support sheet under the bars; Mains distribution; Beam-pipe support moved upstream; Mount for the γ monitor; Grounding kit; Consumables; Network cables: from the DAQ PC, to the N1081Bs and the HV, and spares; LEMO → MCX adapter cables"
   },
   {
    "item": "Smaller items of the item list, optional",
@@ -3734,7 +3734,7 @@
     "cost": 0,
     "cost_lo": 0,
     "cost_hi": 143,
-    "total": 14735,
+    "total": 14855,
     "f_geo": 1.0,
     "f_e": 1.0,
     "k": 1.0,
@@ -3765,7 +3765,7 @@
     "cost": 50,
     "cost_lo": 0,
     "cost_hi": 300,
-    "total": 14785,
+    "total": 14905,
     "f_geo": 0.276,
     "f_e": 1.0,
     "k": 1.0,
@@ -3796,7 +3796,7 @@
     "cost": 2050,
     "cost_lo": 1000,
     "cost_hi": 4300,
-    "total": 16785,
+    "total": 16905,
     "f_geo": 0.276,
     "f_e": 1.0,
     "k": 1.0,
@@ -3827,7 +3827,7 @@
     "cost": 7075,
     "cost_lo": 2720,
     "cost_hi": 14370,
-    "total": 21810,
+    "total": 21930,
     "f_geo": 0.141,
     "f_e": 0.216,
     "k": 1.78,
@@ -3858,7 +3858,7 @@
     "cost": 9075,
     "cost_lo": 3720,
     "cost_hi": 18370,
-    "total": 23810,
+    "total": 23930,
     "f_geo": 0.141,
     "f_e": 0.216,
     "k": 1.0,
@@ -3889,7 +3889,7 @@
     "cost": 46220,
     "cost_lo": 30085,
     "cost_hi": 65300,
-    "total": 60955,
+    "total": 61075,
     "f_geo": 0.141,
     "f_e": 0.152,
     "k": 1.78,
@@ -3920,7 +3920,7 @@
     "cost": 48220,
     "cost_lo": 31085,
     "cost_hi": 69300,
-    "total": 62955,
+    "total": 63075,
     "f_geo": 0.141,
     "f_e": 0.152,
     "k": 1.0,
@@ -4210,7 +4210,7 @@
    {
     "arms": 2,
     "name": "Two arms: the feasibility test (slot 1)",
-    "common": 14735,
+    "common": 14855,
     "common_secs": [
      {
       "name": "Shipping, safety and consumables",
@@ -4257,12 +4257,12 @@
       "eur": 216
      },
      {
-      "name": "High and low voltage",
-      "eur": 100
+      "name": "DREAM readout",
+      "eur": 135
      },
      {
-      "name": "DREAM readout",
-      "eur": 15
+      "name": "High and low voltage",
+      "eur": 100
      }
     ],
     "common_src": "the item list: for each needed item, the smallest cash over the three set-ups",

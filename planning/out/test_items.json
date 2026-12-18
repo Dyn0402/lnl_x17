@@ -1022,6 +1022,57 @@
    "img": null
   },
   {
+   "id": "daq_disks",
+   "sec": "dream",
+   "name": "Data disks for the DAQ PC (local buffer)",
+   "spec": "2 × 1 TB internal drives (3.5″ HDD or 2.5″ SATA SSD), SATA, for the DAQ PC",
+   "unit": "disks",
+   "calc": "",
+   "how": "buy",
+   "frm": "to order",
+   "org": "To buy",
+   "who": "Dylan",
+   "state": "to order",
+   "conf": "",
+   "prio": "need",
+   "pconf": "guess",
+   "basis": "1 TB internal drive, ~€45 (HDD) to ~€90 (SSD), no quote yet",
+   "fb_basis": "",
+   "need": "2027-04-01",
+   "hw": "pc",
+   "note": "A local buffer for the raw data before it goes to the n_TOF EOS space (Dylan, 18 Dec 2026, from the 'Computer storage' note item).",
+   "ask": "Free drive bays and SATA ports in the OptiPlex 7060 MT? Which EOS space takes the data at LNL?",
+   "only": "",
+   "per": {
+    "plast": {
+     "qty": 2,
+     "n": 2,
+     "eur": 120,
+     "lo": 90,
+     "hi": 180,
+     "fallback": 0
+    },
+    "liq2": {
+     "qty": 2,
+     "n": 2,
+     "eur": 120,
+     "lo": 90,
+     "hi": 180,
+     "fallback": 0
+    },
+    "liq3": {
+     "qty": 2,
+     "n": 2,
+     "eur": 120,
+     "lo": 90,
+     "hi": 180,
+     "fallback": 0
+    }
+   },
+   "links": [],
+   "img": null
+  },
+  {
    "id": "daq_desk",
    "sec": "dream",
    "name": "Desk, monitors, keyboard and chair for the DAQ PC",

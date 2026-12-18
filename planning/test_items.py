@@ -162,6 +162,11 @@ item("nic", "dream", "10 GbE network card for the DAQ PC", spec="TP-Link TX401, 
      qty=1, unit="card", how="have", org=MX17, frm="Dylan's own", who="Dylan", state="in hand", need="2027-04-01", hw="switch",
      note="Dylan's own card (Dylan, 8 Dec), fitted in the DAQ PC at n_TOF on 22 July 2026 for the raw DREAM data "
           "(nTof_x17_DAQ docs/network_upgrade_10g/). Dylan brings it to LNL with his switch; a Cat6a cable joins it to the switch.")
+item("daq_disks", "dream", "Data disks for the DAQ PC (local buffer)", spec="2 × 1 TB internal drives (3.5″ HDD or 2.5″ SATA SSD), SATA, for the DAQ PC",
+     qty=2, unit="disks", how="buy", org=BUY, frm="to order", who="Dylan", state="to order", need="2027-04-01", hw="pc",
+     each=(60, 45, 90), pconf="guess", basis="1 TB internal drive, ~€45 (HDD) to ~€90 (SSD), no quote yet",
+     note="A local buffer for the raw data before it goes to the n_TOF EOS space (Dylan, 18 Dec 2026, from the 'Computer storage' note item).",
+     ask="Free drive bays and SATA ports in the OptiPlex 7060 MT? Which EOS space takes the data at LNL?")
 item("daq_desk", "dream", "Desk, monitors, keyboard and chair for the DAQ PC", spec="a table ~1.6 × 0.8 m, two monitors, keyboard and mouse, a chair; a few metres from the racks",
      qty=1, unit="desk", how="borrow", org=LNL, frm="LNL", who="Pierfrancesco", state="to ask", need="2027-06-01", hw="", fb=500,
      fb_basis="two 24″ monitors ~€150 each + keyboard and mouse ~€50 + a folding table ~€150 (guess)",
